@@ -14,7 +14,7 @@ Connect project intent, confirmed requirements, implementation, verification and
 
 </div>
 
-> **Version note:** the commands below pin v1.5.0, which includes this initialization, template, reference and tmp/ revision. Source, releases and installed copies remain separate; see [acceptance and fixed-version delivery](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28).
+> **Version note:** the commands below pin v1.5.0. The separate record-read step, automatic record maintenance and default tracking of TODO.md are pending release. See [v1.5.0 delivery](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28) and [current source verification on two hosts](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09).
 
 ---
 
@@ -128,7 +128,7 @@ In Codex CLI/IDE, prefix the same request with `$swift-cycle`. A one-off review 
 
 Expect a file-backed status, findings, unverified scope and next step, without claims of unauthorized document creation. This is an example request, not a new host-execution test result.
 
-After adoption, send normal project tasks. Valid root TODO.md and DEVLOG.md become required only for authorized project creation or formal initialization. Existing valid records are preserved; ordinary maintenance synchronizes affected content.
+Before starting work after adoption, confirm where both project records are kept. Authorized project creation or formal initialization requires valid root TODO.md and DEVLOG.md. New Git projects track TODO.md by default and keep DEVLOG.md and tmp/ ignored. Existing projects follow their confirmed policy and can explicitly enable [automatic record maintenance](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检).
 
 <a id="help"></a>
 <a id="repository-layout"></a>
@@ -139,7 +139,7 @@ After adoption, send normal project tasks. Valid root TODO.md and DEVLOG.md beco
 
 | Goal | Action or entry point |
 | :--- | :--- |
-| Advance existing work | State the goal, scope and preserved items; reconcile the current TODO, then complete the smallest work package and its verification |
+| Start or take over work | State the goal, scope and items to preserve. [Read both confirmed records in a separate read-only step](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff) before opening candidate content, implementing or running acceptance checks |
 | Receive a new requirement | Confirm behavior, acceptance and impact first; schedule additions after completed stages without rewriting the original completion scope |
 | Read the design, directory tree and UML | [Project overview design](DESIGN.md) |
 | Choose documents, names or record policy | [Project structure and document rules](skills/swift-cycle/references/document-profiles.md) |

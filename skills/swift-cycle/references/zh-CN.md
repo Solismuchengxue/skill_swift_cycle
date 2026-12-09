@@ -19,7 +19,7 @@
 | ROADMAP / milestone | 路线图 / 里程碑：阶段结果、依赖和完成判断 |
 | work package | 工作包：实现、必要验证和说明同步组成的小结果 |
 | adoption / document profile | 采用 / 文档档位 |
-| initialization / local records | 初始化 / 本地记录：获准创建或正式初始化须有效交付根级 TODO.md、DEVLOG.md；仅采用不推定初始化，操作边界见文档职责 |
+| initialization / project records | 初始化 / 项目记录：正式初始化有效交付根级双文件；Git 默认策略、等价记录与自动维护边界见[文档职责](document-profiles.md#本地记录与初始化预检) |
 | knowledge promotion / state separation | 知识晋升 / 状态拆分 |
 
 先结论后理由，一段一个重点，明确对象、动作和结果。步骤用列表、比较用表格、复杂关系配图；标题、正文、列表、表格和代码块间留空行，关键前提与操作不折叠。

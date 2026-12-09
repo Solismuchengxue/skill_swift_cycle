@@ -14,7 +14,7 @@
 
 </div>
 
-> **版本说明：**下方命令固定选择 v1.5.0，包含本轮初始化、模板、参考及 tmp/ 修订。源码、Release 和已安装副本分别管理，详见[本轮验收与固定版本交付](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。
+> **版本说明：**下方命令固定选择 v1.5.0。独立读账、自动维护记录和默认跟踪 TODO.md 属于尚未发布的当前源码规则。详见 [v1.5.0 交付](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)与[当前源码双机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)。
 
 ---
 
@@ -128,7 +128,7 @@ Codex CLI/IDE 可在同一请求前加 `$swift-cycle`。一次性检查不建立
 
 应得到与实际文件对应的状态、问题、未验证范围和下一步，而不是声称创建了未授权的文档。此处是请求示例，不是新的宿主执行测试结果。
 
-采用后直接发送普通项目任务；获准创建或正式初始化时，才要求有效交付根级 TODO.md 与 DEVLOG.md。已有有效记录保留，普通维护只同步受影响内容。
+采用后先确认两类项目记录的入口再开工。获准创建或正式初始化时，须有效交付根级 TODO.md 与 DEVLOG.md。新 Git 项目默认跟踪 TODO.md，忽略 DEVLOG.md 和 tmp/。既有项目沿用已确认策略，可明确开启[自动维护记录](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)。
 
 <a id="help"></a>
 <a id="仓库结构"></a>
@@ -139,7 +139,7 @@ Codex CLI/IDE 可在同一请求前加 `$swift-cycle`。一次性检查不建立
 
 | 想做什么 | 操作或入口 |
 | :--- | :--- |
-| 推进现有任务 | 说明目标、范围和保留项；先核对当前 TODO，再完成最小工作包及验证 |
+| 开工或接班 | 说明目标、范围和保留项，先[独立只读核对项目的两类记录](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)，通过后再读取候选、实施或验收 |
 | 接收新需求 | 先确认行为、验收和影响；完成阶段后的新增需求安排后续，不改写原完成范围 |
 | 查看整体设计、目录树与 UML | [项目概要设计](DESIGN.md) |
 | 选择文档、命名或记录策略 | [项目结构与文档规约](skills/swift-cycle/references/document-profiles.md) |
