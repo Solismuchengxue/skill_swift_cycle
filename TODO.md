@@ -6,11 +6,11 @@
 
 **整体目标：**维护一个可移植的单项目工程循环 Skill，帮助项目明确需求、推进工作、核对结果和保留经验。
 
-**当前里程碑：**未划分正式里程碑。本轮已完成项目记录规则对齐、离线联验和双机实测，进入源码交付准备。
+**当前里程碑：**未划分正式里程碑。项目记录规则已完成源码交付、双机实测和 v1.6.0 稳定发布。
 
-**已达成：**固定版 v1.5.0 的交付有[兼容记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。当前源码已补齐[独立读账规则](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)及[项目记录的 Git 默认策略](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)。
+**已达成：**[v1.6.0 稳定版](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0)包含[独立读账](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)、[问题登记](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)及[项目记录的 Git 默认策略](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)，双语 README 的安装命令已同步固定到 v1.6.0。[v1.5.0 交付记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)保留历史依据。
 
-**剩余差距：**当前源码待审查和交付。桌面实测覆盖显式选择项目级技能的隔离样本，系统层自动发现和新版安装需另验。
+**剩余差距：**桌面实测覆盖显式选择项目级技能的隔离样本。v1.6.0 的常用安装和安装后的宿主加载待授权验证。
 
 ## 里程碑总览
 
@@ -27,6 +27,7 @@
 - [x] 两端在 Codex 桌面回合显式选中并实际读取同一套项目级技能。
 - [x] 在第二台主机按源侧停点接续，保留已通过阶段和首败证据，先记账再返修。
 - [x] 接收端以模式 3 自动从 M2 推进到 M3，两阶段通过后经授权补齐源侧原生回执，读回接收端 Goal 已完成。见[双机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)。
+- [x] 核对 v1.6.0 稳定 Release、远端标签和全部 20 个 Skill 文件的 Git 树身份。
 
 ### 已发现问题
 
@@ -34,7 +35,7 @@
 
 ### 阻塞与待确认
 
-- 待联合核对本轮交付清单和 Git 交付授权。若安排新版安装，应使用干净目标核对完整包，并独立核验安装后的宿主加载。
+- 常用安装待授权。切换前应核对现有安装并验证备份，在干净目标核对完整包，切换后独立核验宿主加载。
 
 ### 本轮工作完成条件
 
@@ -46,4 +47,4 @@
 
 **里程碑：**尚未确定。
 
-**后续方向：**先核对源码交付范围，获准后提交和推送。新版发布、安装和回退流程修订各按实际授权安排。
+**后续方向：**获准后验证固定版的安装与回退准备，再开展切换和宿主验收。覆盖安装残留的流程修订继续单独排期。
