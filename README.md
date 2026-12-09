@@ -89,7 +89,7 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 **Success check:** the complete Skill is under the user .agents/skills/swift-cycle directory, with its source visible in `gh skill list`. In ChatGPT desktop, type `@` and choose **Swift Cycle / 快速螺旋**. In Codex CLI/IDE, use `$swift-cycle`.
 
-Before replacing an existing installation, preserve its directory for rollback and explicitly choose the replacement. Keep one independent real entry; avoid a duplicate legacy .codex/skills copy or a Junction into source. Selecting another version and editing this repository do not update an installed copy automatically.
+To replace an existing installation, preserve its directory for rollback, verify a clean candidate, and follow [update and rollback](docs/compatibility.md#codex-installation-and-rollback). Keep one independent real entry; avoid a duplicate legacy .codex/skills copy or a Junction into source. Selecting another version and editing this repository do not update an installed copy automatically.
 
 ### 📦 Other ways to connect
 
