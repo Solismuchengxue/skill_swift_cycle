@@ -1,7 +1,7 @@
 # Swift Cycle 概要设计
 
 > 状态：持续维护；本页按当前源码整理，不代表新 Release 或安装更新。
-> 最近更新：2026-12-09
+> 最近更新：2026-12-14
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
 <a id="swift-cycle-design"></a>
@@ -19,7 +19,9 @@
 
 **设计范围：**单项目工程循环、意图与确认需求分离、逐包收敛、语言与图示交付、按需工具衔接，以及源码/安装/运行证据边界。不负责组织路由、容量管理、独立验收、Registry 或跨项目运行授权。
 
-此前的模板与参考以 25a9c0d 合入 main，本仓库文档自用以 3784966 交付。此基线通过新 Agent 的三个有界场景，发布固定 v1.5.0，并在当轮将本机 Skill 更新到同一固定包。v1.4.0 和 2026-10-19 的本地安装记录留作历史依据。见 [v1.5.0 交付记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。当前待发布源码的运行证据见[双机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)。
+当前稳定基线为 [v1.6.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0)。项目级技能的[双机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)和用户级安装后的[原生发现核对](docs/compatibility.md#codex-user-installation-verification-2026-12-09)分别记录。后续方向见[路线图](docs/ROADMAP.md)。
+
+此前的模板与参考以 25a9c0d 合入 main，本仓库文档自用以 3784966 交付。此基线通过新 Agent 的三个有界场景，发布固定 v1.5.0，并在当轮将本机 Skill 更新到同一固定包。v1.4.0 和 2026-10-19 的本地安装记录留作历史依据。见 [v1.5.0 交付记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。
 
 
 
@@ -54,14 +56,14 @@
 
 | 功能 | 已确认要求 | 实现方式与入口 |
 | --- | --- | --- |
-| 一次采用、持久使用 | 系统层明确调用；项目采用须获用户同意 | 由项目 AGENTS 建立绑定，后续按仓库指令读取 Skill；[采用与路由](skills/swift-cycle/references/adoption-and-routing.md) |
+| 持续采用 | 仅在用户明确批准持续采用后建立项目绑定 | 在项目 AGENTS 合并约定。单次调用、初始化或一次性接管均不新增绑定或开启自动维护。见[采用与路由](skills/swift-cycle/references/adoption-and-routing.md) |
 | 意图与需求分开 | BLUEPRINT 构想不自动成为实施承诺 | 复用完整现有意图来源，确认行为归 PRD 或等价依据；新项目默认 docs/BLUEPRINT.md |
-| 初始化与本地记录 | 正式初始化须有效交付根级 TODO/DEVLOG；既有项目按策略维护 | 正式初始化或已开启自动维护时可补缺和原位修复，保留已有有效来源；[本地记录预检](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检) |
+| 初始化与本地记录 | 正式初始化须有效交付根级 TODO/DEVLOG，既有项目按策略维护 | 初始化或自动维护时只补确认从未建立的缺项，保留有效记录，按需原位修复。见[本地记录预检](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检) |
 | 临时材料集中 | 可写任务必须有根级 tmp/；只读不创建 | Git 精确忽略 /tmp/，可控输出仅按工具/子进程重定向；保留已有内容，不改全局环境或授予清理权限 |
 | 项目进度与经验 | 当前阶段、未解决问题和适用经验在候选首次读取前可定位 | [开工与接班](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)先独立只读核对两类记录，推进时按事件同步 |
-| 每包收敛 | 结果、验证和说明同时完成 | 先确认需求影响，再同步相关用户说明、设计与安排；[持续收敛](skills/swift-cycle/references/lifecycle-and-closeout.md) |
-| 语言与展示 | 会话语言和文件语言分别解析 | 文件优先用户明确要求，再用既有主语言/项目语言；保留精确技术标识。README 用 Emoji 导航，其余模板不继承此风格 |
-| 图示与工具 | 图示按语义、实际关系和可用权限交付 | 架构 UML 使用 Figma 原稿及 PNG/SVG；其他时序/状态/流程按需用 Mermaid 等；[表达与图示](skills/swift-cycle/references/zh-CN.md#工程图) |
+| 每包收敛 | 结果、验证和说明同时完成 | [按变化同步](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)，保留首败、复验与延期责任。明确工作包按章节读取参考，范围变化时补读 |
+| 语言与展示 | 会话语言和文件语言分别解析 | 文件优先用户明确要求，再用既有主语言或项目语言，保留精确技术标识。[README](skills/swift-cycle/references/document-profiles.md#readme-展示)用 Emoji 导航，直达界面或输出预览及开发路线摘要。其他模板不继承此风格 |
+| 图示与工具 | 图示按语义、实际关系和可用权限交付 | 新架构图默认原生 SVG，已有 Figma 原稿与导出配套维护。流程、时序及状态图优先 Mermaid，详见[工程图](skills/swift-cycle/references/zh-CN.md#工程图) |
 
 ### 工程循环
 
@@ -89,13 +91,13 @@ flowchart LR
 
 | 交互 | 输入 → 输出 | 归属与边界 |
 | --- | --- | --- |
-| 宿主加载 | 明确 Skill 选择/项目绑定 → 规范入口及条件参考 | 调用方式依宿主；Codex 元数据保持 allow_implicit_invocation=false |
+| 宿主加载 | 明确 Skill 选择/项目绑定 → 规范入口及条件参考 | 预填提示和绑定指引提前说明首次读取顺序。写入范围由用户授权与项目约定决定。Codex 保持 allow_implicit_invocation=false |
 | 项目维护 | 用户目标、既有文件与真实状态 → 最小修改、验证和相应说明 | 权限来自当前任务，不来自模板、TODO 或 Skill 本身 |
 | 模板采用 | 已确认职责与文件语言 → 真实项目内容 | 不保留教学占位，不复制已有完整等价正文 |
 | 安装器 | 固定来源或本地源码 → 独立安装副本及来源元数据 | 元数据属于部署状态，不能写回规范源码 |
 | 证据交付 | 直接观察与相关检查 → 有边界的结论/必要摘要 | 审查快照交付后冻结；源码、产物、运行和消费者证据不跨层转移 |
 
-规范包与根级 TODO.md 纳入本仓库版本管理。TODO 共享当前进度、问题和后续安排，DEVLOG.md 与 tmp/ 保留在本地。新 Git 项目采用这一默认策略，既有项目沿用已确认的记录和 Git 策略。长期事实写回对应共享正文，跨机接班还需确认本地经验的恢复入口或等价来源。
+规范包与根级 TODO.md 纳入本仓库版本管理。TODO 共享当前进度、问题和后续安排，DEVLOG.md 与 tmp/ 保留在本地。新 Git 项目采用这一默认策略，既有项目沿用已确认的记录和 Git 策略。长期事实写回对应共享正文，换工作树或跨机接班还需核对本地经验和未提交进度。历史缺失时先恢复并独立读回，来源不明时暂停相关工作。
 
 <a id="structure"></a>
 <a id="目录结构"></a>
@@ -114,9 +116,14 @@ skill_swift_cycle/
 ├── docs/
 │   ├── compatibility.md              # 分日期、层次的兼容与交付证据
 │   ├── engineering_standard.md       # 已确认源码规范与模板栏目依据
-│   └── images/
-│       ├── swift_cycle_components.png # 组件图预览
-│       └── swift_cycle_components.svg # Figma 组件图导出
+│   ├── ROADMAP.md                    # 里程碑结果、依赖与退出条件
+│   ├── images/
+│   │   ├── swift_cycle_components.png # 组件图预览
+│   │   └── swift_cycle_components.svg # Figma 组件图导出
+│   └── milestones/
+│       ├── M1_PLAN.md                # 架构图绘制与工具选型计划
+│       ├── M2_PLAN.md                # Codex 原生能力适配计划
+│       └── M3_PLAN.md                # 工程循环轻量化计划
 ├── skills/
 │   └── swift-cycle/                  # 唯一规范安装包
 │       ├── SKILL.md                  # 简短共享入口
@@ -154,7 +161,7 @@ skill_swift_cycle/
 | 可安装产物 | skills/swift-cycle/ 的二十个规范文件；包内无脚本、依赖或厂商复制版本 |
 | 执行位置 | 支持 Agent Skills 的宿主；具体安装路径和调用方式见兼容说明 |
 | 安装副本 | 独立真实目录；固定 Release、本地路径及源码 HEAD 各自保留身份，不由源码编辑自动更新 |
-| 外部工具 | 架构图按条件需要 Figma；Superpowers 为可选衔接，工具可用性及权限不预设 |
+| 外部工具 | 原生 SVG 可直接嵌入。维护 Figma 原稿或协作时核对权限。Superpowers 为可选衔接 |
 | 仓库材料 | 双语入口、设计、规约、图示和历史兼容证据不随整个仓库全量安装 |
 
 ### 文档档位
@@ -187,9 +194,10 @@ skill_swift_cycle/
 
 | 文档 | 回答什么问题 | 何时阅读 |
 | --- | --- | --- |
-| [中文入口](README.zh-CN.md) / [英文入口](README.md) | 用途、准备、安装、首次使用与求助 | 初次使用或用户可见行为变化 |
+| [中文入口](README.zh-CN.md) / [英文入口](README.md) | 用途、输出预览、准备、安装、首次使用、求助与开发路线 | 初次使用，或用户可见行为及阶段成果变化 |
 | [仓库执行规则](AGENTS.md) | 当前维护、语言、权限与验证要求 | 修改本仓库前 |
 | [工程规约](docs/engineering_standard.md) | 已确认工程要求、十核心模板栏目及图示条件 | 变更 Skill 或模板 |
+| [路线图](docs/ROADMAP.md) / [M1 绘图选型](docs/milestones/M1_PLAN.md) / [M2 宿主适配](docs/milestones/M2_PLAN.md) / [M3 工程循环轻量化](docs/milestones/M3_PLAN.md) | 阶段依赖、实施计划与验收依据 | 规划阶段或核对退出条件 |
 | [文档职责](skills/swift-cycle/references/document-profiles.md) | 文档选择、命名、初始化、复用与回收 | 创建/整理文档或结构变化 |
 | [持续收敛](skills/swift-cycle/references/lifecycle-and-closeout.md) | 新需求、每包同步和阶段退出 | 项目推进或整理记录 |
 | [兼容与交付证据](docs/compatibility.md) | 哪个来源、日期及层次真正验证过 | 安装、交付或核对支持声明 |

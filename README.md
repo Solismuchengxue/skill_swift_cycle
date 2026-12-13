@@ -10,7 +10,7 @@ Connect project intent, confirmed requirements, implementation, verification and
 [![License](https://img.shields.io/github/license/Solismuchengxue/skill_swift_cycle?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-portable-2563eb?style=flat-square)](https://agentskills.io/specification)
 
-[简体中文](README.zh-CN.md) · [✨ Features](#features) · [🚀 Quick start](#quick-start) · [🎬 First use](#first-use) · [❓ Help](#help)
+[简体中文](README.zh-CN.md) · [✨ Features](#features) · [🖼️ Output preview](#preview) · [🚀 Quick start](#quick-start) · [🎬 First use](#first-use) · [❓ Help](#help) · [🗺️ Development roadmap](#roadmap)
 
 </div>
 
@@ -47,6 +47,20 @@ Swift Cycle is a document-based Skill following the Agent Skills specification. 
 
 **Outside its scope:** organizational routing, capacity management, cross-project runtime authority, and publication, installation, deployment or deletion without authorization.
 
+<a id="preview"></a>
+
+### 🖼️ Output preview
+
+**What does the next maintainer see when a dependency points the wrong way?**
+
+Swift Cycle runs in your agent host and has no separate UI. In the [M3 test project](docs/compatibility.md#m3-local-regression), a file contained `templates → delivery` where the project required `delivery → templates`. The project's checker produced these results.
+
+| Check | Output excerpt | What the project records show |
+| :--- | :--- | :--- |
+| First run | `FAIL w1` | TODO records the failure and original direction while the fix awaits approval |
+| After the approved fix | `PASS w1 2` | Both target dependencies pass and the issue closes. The existing relationship still needs checking |
+| Full check | `PASS all 3` | All three relationships pass. The unrelated backlog item stays open |
+
 ### 🔁 The short loop
 
 ```mermaid
@@ -68,7 +82,7 @@ Loop Engineering keeps intent, execution, evidence and learning connected in thi
 | Installation tooling | For the commands below, GitHub CLI with gh skill; check local support with `gh skill install --help` |
 | Project material | The current directory, existing instructions, requirements, design and Git state; report gaps and unknowns honestly |
 | Write access | Modify only the authorized project; read-only tasks create no directories, ignore rules or records |
-| Diagram tooling | New or whole-document DESIGN restructuring requires editable Figma architecture sources and PNG/SVG; ordinary prose edits do not require Figma |
+| Diagram tooling | v1.6.0 uses Figma for architecture diagrams. The unreleased source defaults to editable SVG for new architecture diagrams and keeps existing Figma originals. |
 
 The Skill itself adds no runtime scripts or dependency packages. Local reading and maintenance do not require a new cloud account; external tools and permissions depend on the actual task.
 
@@ -128,7 +142,7 @@ In Codex CLI/IDE, prefix the same request with `$swift-cycle`. A one-off review 
 
 Expect a file-backed status, findings, unverified scope and next step, without claims of unauthorized document creation. This is an example request, not a new host-execution test result.
 
-Before starting work after adoption, confirm where both project records are kept. Authorized project creation or formal initialization requires valid root TODO.md and DEVLOG.md. New Git projects track TODO.md by default and keep DEVLOG.md and tmp/ ignored. Existing projects follow their confirmed policy and can explicitly enable [automatic record maintenance](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检).
+Project creation and formal initialization require valid `TODO.md` and `DEVLOG.md` at the root. In the [v1.7.0 candidate](docs/compatibility.md#candidate-record-recheck), [ongoing adoption](skills/swift-cycle/references/adoption-and-routing.md#两层显式性) and [automatic record maintenance](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检) each require explicit approval. Initialization alone enables neither. New Git projects track TODO.md by default and ignore DEVLOG.md and tmp/. Existing projects keep their agreed policy.
 
 <a id="help"></a>
 <a id="repository-layout"></a>
@@ -139,7 +153,8 @@ Before starting work after adoption, confirm where both project records are kept
 
 | Goal | Action or entry point |
 | :--- | :--- |
-| Start or take over work | State the goal, scope and items to preserve. [Read both confirmed records in a separate read-only step](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff) before opening candidate content, implementing or running acceptance checks |
+| Start or take over work | Load the skill and project instructions first. [Check both project records in a separate read-only step](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff). Wait for that check to pass before reading the README, code or diffs. This also applies to adoption and initialization |
+| Switch worktrees or machines | In the candidate, check for missing history, including uncommitted progress and local notes. Restore it from an approved source and read both records again. Pause affected work if the source is unclear. Automatic maintenance may create only records that never existed |
 | Receive a new requirement | Confirm behavior, acceptance and impact first; schedule additions after completed stages without rewriting the original completion scope |
 | Read the design, directory tree and UML | [Project overview design](DESIGN.md) |
 | Choose documents, names or record policy | [Project structure and document rules](skills/swift-cycle/references/document-profiles.md) |
@@ -172,13 +187,31 @@ Central storage does not grant deletion authority. Check the purpose and authori
 
 For unresolved problems, use [GitHub Issues](https://github.com/Solismuchengxue/skill_swift_cycle/issues) with the host, Skill source/version, reproduction steps and sanitized errors. Do not attach credentials or private material.
 
+<a id="roadmap"></a>
+
+### 🗺️ Development roadmap
+
+Building on stable v1.6.0, Swift Cycle aims to make diagrams easier to maintain and project handoffs easier to follow. All three milestones are complete. Their changes are in the **unreleased v1.7.0 candidate**.
+
+| Milestone | What changes for users |
+| :--- | :--- |
+| [M1 Diagram tools](docs/milestones/M1_PLAN.md) | New architecture diagrams default to editable SVG. Existing Figma originals stay in place |
+| [M2 Codex integration](docs/milestones/M2_PLAN.md) | Handoffs start with project records. One-time use, adoption, initialization and automatic maintenance have distinct permissions |
+| [M3 A lighter engineering cycle](docs/milestones/M3_PLAN.md) | Defined tasks load relevant reference sections. Confirmed failures are recorded before repair |
+
+The candidate passed [ten local handoff and authorization scenarios](docs/compatibility.md#candidate-record-recheck). **Next up** is the final review of the delivery scope. No release date has been set.
+
+[Full roadmap](docs/ROADMAP.md) · [Current progress](TODO.md)
+
 <a id="compatibility-and-boundaries"></a>
 <a id="license"></a>
 
 ## 📄 Limits and license
 
 - **Evidence scope:** package validation, source assertions, isolated fixtures, host discovery and actual invocation are separate layers. See [dated compatibility records](docs/compatibility.md). Drawing for this repository does not prove adoption by other projects, fresh agents or other hosts.
-- **External tools:** architecture diagrams use Figma. Local static checks do not establish full Superpowers execution, other hosts or long-term behavior.
+- The [source under development](docs/milestones/M3_PLAN.md) favors Mermaid for flows and sequences. New or fully restructured DESIGN documents still need a UML structure diagram. Minor edits do not require redrawing existing diagrams.
+- During handoff, read both project records before opening the work under review. The source narrows reference reading for defined tasks. Record confirmed defects and failed acceptance checks before repair. Routine exploration needs no running log.
+- Local checks do not establish full Superpowers execution, other hosts or long-term behavior.
 - **Authority:** the Skill grants no publication, installation, deployment, credential, cost, deletion or consumer-switching permission. Local-record privacy depends on the actual Git policy.
 - **License:** [MIT License](LICENSE). Installer-added source metadata belongs to installed copies and must not enter canonical source.
 
