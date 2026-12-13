@@ -14,7 +14,7 @@
 
 </div>
 
-> **版本说明：**下方命令固定选择 [v1.6.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0)。本版包含独立读账、按授权开启自动维护，以及新 Git 项目默认跟踪根级 `TODO.md`。详见[双机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)与 [v1.5.0 历史交付](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。
+> 下方安装命令固定选择 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。本版加强了接班时的历史记录保护，新架构图默认采用可编辑的原生 SVG。历史记录见 [v1.6.0 双机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)与 [v1.5.0 交付记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。
 
 ---
 
@@ -82,7 +82,7 @@ flowchart LR
 | 安装工具 | 使用安装命令时需要提供 gh skill 的 GitHub CLI；先运行 `gh skill install --help` 核对本机支持 |
 | 项目材料 | 当前项目目录、已有执行规则、需求、设计和 Git 状态；缺失或未知内容如实说明 |
 | 写入权限 | 维护时仅写获准项目；只读任务不创建目录、改忽略规则或写入记录 |
-| 图示工具 | v1.6.0 的架构图使用 Figma。未发布源码对新架构图默认使用可编辑的原生 SVG，保留已有 Figma 原稿。 |
+| 图示工具 | 新架构图默认使用可编辑的原生 SVG。已有 Figma 原稿和导出文件配套保留，多人协作时可选用 Figma。 |
 
 Skill 本身没有运行脚本或依赖包。仅做本地阅读和维护不要求新增云端账户；外部工具与权限按实际任务决定。
 
@@ -99,7 +99,7 @@ Skill 本身没有运行脚本或依赖包。仅做本地阅读和维护不要�
 **执行位置：**任意可运行 gh 的目录。**执行环境：**Windows PowerShell 7。
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.6.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.7.0
 ```
 
 **成功判断：**完整 Skill 位于用户级 .agents/skills/swift-cycle，并可在 `gh skill list` 中核对来源。ChatGPT 桌面版输入 `@`选择 **Swift Cycle / 快速螺旋**；Codex CLI/IDE 使用 `$swift-cycle`。
@@ -110,8 +110,8 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 | 场景 | 方式 |
 | :--- | :--- |
-| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.6.0`；调用 /swift-cycle |
-| GitHub Copilot CLI | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.6.0`；调用 /swift-cycle，不外推其他界面 |
+| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.7.0`；调用 /swift-cycle |
+| GitHub Copilot CLI | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.7.0`；调用 /swift-cycle，不外推其他界面 |
 | Codex 仅项目安装 | 将上述 Codex 命令的 --dir 及其值替换为 --agent codex --scope project |
 | 手动安装当前源码 | 复制完整 skills/swift-cycle/ 到宿主支持的 Skill 目录，保留参考、模板和元数据；先处理已有安装的备份与版本选择 |
 | 维护本仓库源码 | 按[AGENTS.md](AGENTS.md#swift-cycle)读取仓库内规范入口；无需为了编辑文档先覆盖用户已安装 Skill |
@@ -142,7 +142,7 @@ Codex CLI/IDE 可在同一请求前加 `$swift-cycle`。一次性检查不建立
 
 应得到与实际文件对应的状态、问题、未验证范围和下一步，而不是声称创建了未授权的文档。此处是请求示例，不是新的宿主执行测试结果。
 
-获准创建项目或正式初始化时，须有效交付根级 `TODO.md` 与 `DEVLOG.md`。[v1.7.0 候选](docs/compatibility.md#candidate-record-recheck)中，仅初始化不会建立[持久绑定](skills/swift-cycle/references/adoption-and-routing.md#两层显式性)或开启[自动维护记录](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)，两项各需明确授权。新 Git 项目默认跟踪 TODO.md，忽略 DEVLOG.md 和 tmp/。既有项目沿用已确认策略。
+获准创建项目或正式初始化时，须有效交付根级 `TODO.md` 与 `DEVLOG.md`。仅初始化不会建立[持久绑定](skills/swift-cycle/references/adoption-and-routing.md#两层显式性)或开启[自动维护记录](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)，两项各需明确授权。新 Git 项目默认跟踪 TODO.md，忽略 DEVLOG.md 和 tmp/。既有项目沿用已确认策略。
 
 <a id="help"></a>
 <a id="仓库结构"></a>
@@ -154,7 +154,7 @@ Codex CLI/IDE 可在同一请求前加 `$swift-cycle`。一次性检查不建立
 | 想做什么 | 操作或入口 |
 | :--- | :--- |
 | 开工或接班 | 先加载技能和项目约定，再[独立只读核对项目的两类记录](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)。通过后另行读取 README、源码或差异。首次采用和初始化也遵循此顺序 |
-| 换工作树或跨机 | 候选版先核对未提交的进度和本地经验。历史缺失时从获准来源恢复，再独立读完两类记录。来源不清先暂停相关工作。自动维护只补确认从未建立的记录 |
+| 换工作树或跨机 | 先核对未提交的进度和本地经验。历史缺失时从获准来源恢复，再独立读完两类记录。来源不清先暂停相关工作。自动维护只补确认从未建立的记录 |
 | 接收新需求 | 先确认行为、验收和影响；完成阶段后的新增需求安排后续，不改写原完成范围 |
 | 查看整体设计、目录树与 UML | [项目概要设计](DESIGN.md) |
 | 选择文档、命名或记录策略 | [项目结构与文档规约](skills/swift-cycle/references/document-profiles.md) |
@@ -191,7 +191,7 @@ Codex CLI/IDE 可在同一请求前加 `$swift-cycle`。一次性检查不建立
 
 ### 🗺️ 开发路线
 
-从稳定版 v1.6.0 出发，Swift Cycle 正在简化架构图维护和项目接班。以下三个里程碑已完成，成果仍在 **v1.7.0 候选源码**中。
+三个里程碑的成果已纳入 **v1.7.0**。团队可以在 Git 中审阅架构图的改动，接班时也能核对项目历史是否完整。
 
 | 里程碑 | 给使用者带来的变化 |
 | :--- | :--- |
@@ -199,7 +199,7 @@ Codex CLI/IDE 可在同一请求前加 `$swift-cycle`。一次性检查不建立
 | [M2 Codex 适配](docs/milestones/M2_PLAN.md) | 接班时先核对进度和经验，区分一次调用、持续采用、初始化和自动维护 |
 | [M3 工程循环轻量化](docs/milestones/M3_PLAN.md) | 已明确的工作包只读相关参考章节，确认失败后先登记再返修 |
 
-候选源码已通过[十个本地场景复验](docs/compatibility.md#candidate-record-recheck)。**下一步**是复核最终交付范围，发布日期尚未确定。
+本版技能包已通过[十个本地场景复验](docs/compatibility.md#candidate-record-recheck)。用户级技能的桌面点选验证和隔离回退演练仍待排期，下一里程碑尚未确定。
 
 [查看完整路线图](docs/ROADMAP.md) · [查看当前进度](TODO.md)
 
@@ -209,8 +209,8 @@ Codex CLI/IDE 可在同一请求前加 `$swift-cycle`。一次性检查不建立
 ## 📄 限制与许可
 
 - **验证范围：**包校验、源码断言、隔离样例、宿主发现及真实调用是不同证据层，具体日期和范围见[兼容记录](docs/compatibility.md)。本仓库自用绘图不证明其他项目、全新 Agent 或其他宿主都已采用。
-- [开发中的源码](docs/milestones/M3_PLAN.md)对流程和时序图优先使用 Mermaid。新建或整篇重整 DESIGN 仍须提供 UML 结构图，普通小改不强制重绘。
-- 接班仍须先独立读完两类项目记录，再查看候选。源码对明确的工作包按需读取参考章节。确认缺陷和验收失败须先登记再返修，日常探索不写流水。
+- [绘图规约](skills/swift-cycle/references/zh-CN.md#工程图)优先用 Mermaid 表达流程和时序。新建或整篇重整 DESIGN 仍须提供 UML 结构图，普通小改不强制重绘。
+- 接班仍须先独立读完两类项目记录，再查看候选。工作包明确后按需读取参考章节。确认缺陷和验收失败须先登记再返修，日常探索不写流水。
 - 本地检查不能证明完整 Superpowers 执行、其他宿主或长期行为。
 - **权限边界：**Skill 不授予发布、安装、部署、凭据、费用、删除或消费者切换权限；本地记录是否私有取决于实际 Git 策略。
 - **许可证：**[MIT License](LICENSE)。安装器来源元数据属于安装副本，不写回规范源码。

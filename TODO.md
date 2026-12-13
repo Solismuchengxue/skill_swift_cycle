@@ -6,11 +6,11 @@
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
-**当前位置：**[M3 工程循环轻量化](docs/milestones/M3_PLAN.md)已完成。交付审查提出的三项问题已修正，[新版候选十个场景复验](docs/compatibility.md#candidate-record-recheck)通过。v1.7.0 尚未提交、发布或更新安装。
+**当前位置：**[M3 工程循环轻量化](docs/milestones/M3_PLAN.md)已完成。[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 汇集 M1–M3 成果。交付审查提出的三项问题已修正，同版技能包通过[十个场景复验](docs/compatibility.md#candidate-record-recheck)。
 
-**已达成：**[v1.6.0 稳定版](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0)已交付[独立读账](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)、[问题登记](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)和[记录跟踪策略](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)。已完成项目级[双机联验](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)及用户级[安装与原生发现核对](docs/compatibility.md#codex-user-installation-verification-2026-12-09)。联验中的阶段编号属于合成项目。
+**此前交付：**[v1.6.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0)已交付[独立读账](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)、[问题登记](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)和[记录跟踪策略](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)。已完成项目级[双机联验](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)及用户级[安装与原生发现核对](docs/compatibility.md#codex-user-installation-verification-2026-12-09)。联验中的阶段编号属于合成项目。
 
-**剩余差距：**下一步按最终工作树复核交付范围。Git 交付、发布和安装分别按授权处理。
+**剩余差距：**本次发布不更新用户级安装。桌面点选验证与隔离回退演练待排期。
 
 ## 里程碑总览
 
@@ -47,14 +47,14 @@
 - [x] **M3 进度同步**　已清除旧阶段重复标题并补齐 M2 计划直达链接。四章结构、导航和原有待排期事项复核通过。
 - [x] M2 已处理的读账顺序、入口核对、接续版本与等待恢复问题，保留在 [M2 实施计划](docs/milestones/M2_PLAN.md)及其关联实测记录中。
 
-以下两项由项目负责人另行排期，不影响本次源码审查。
+以下两项由项目负责人另行排期。
 
-- [ ] **用户级桌面点选补证**　安装后已确认原生发现。待在桌面显式选择用户级入口并核对回合实际加载的路径和版本。
+- [ ] **用户级桌面点选补证**　v1.6.0 安装后已确认原生发现。待在桌面显式选择用户级入口并核对回合实际加载的路径和版本。
 - [ ] **隔离故障回退演练**　[更新与回退指引](docs/compatibility.md#codex-installation-and-rollback)已修正，待在隔离环境验证切换失败后能恢复原版本。真实回切按实际需要另行授权和验收。
 
 ### 阻塞与待确认
 
-本地源码调整不改变已安装版本。M2 未验证桌面自动预填、自动唤醒和跨回合恢复。
+M2 未验证桌面自动预填、自动唤醒和跨回合恢复。v1.7.0 的本地复验不覆盖这些行为。
 
 ### 本轮工作完成条件
 
@@ -63,4 +63,4 @@
 
 ## 下一里程碑
 
-尚未安排 M4。交付决定与后续里程碑分开处理。
+尚未安排 M4。

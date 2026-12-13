@@ -14,7 +14,7 @@ Connect project intent, confirmed requirements, implementation, verification and
 
 </div>
 
-> **Version note:** the commands below pin [v1.6.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0). It includes a separate record-read step, opt-in automatic record maintenance, and default tracking of root `TODO.md` in new Git projects. See [two-host verification](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09) and the [v1.5.0 delivery record](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28).
+> The installation commands pin [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0). This release protects local history during handoffs and defaults to editable SVG for new architecture diagrams. Earlier versions are covered in the [v1.6.0 two-host checks](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09) and the [v1.5.0 delivery record](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28).
 
 ---
 
@@ -82,7 +82,7 @@ Loop Engineering keeps intent, execution, evidence and learning connected in thi
 | Installation tooling | For the commands below, GitHub CLI with gh skill; check local support with `gh skill install --help` |
 | Project material | The current directory, existing instructions, requirements, design and Git state; report gaps and unknowns honestly |
 | Write access | Modify only the authorized project; read-only tasks create no directories, ignore rules or records |
-| Diagram tooling | v1.6.0 uses Figma for architecture diagrams. The unreleased source defaults to editable SVG for new architecture diagrams and keeps existing Figma originals. |
+| Diagram tooling | Use editable SVG for new architecture diagrams. Keep existing Figma originals and their exports. Figma is optional for collaborative editing. |
 
 The Skill itself adds no runtime scripts or dependency packages. Local reading and maintenance do not require a new cloud account; external tools and permissions depend on the actual task.
 
@@ -98,7 +98,7 @@ The Skill itself adds no runtime scripts or dependency packages. Local reading a
 **Working directory:** anywhere gh is available. **Shell:** Windows PowerShell 7.
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.6.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.7.0
 ```
 
 **Success check:** the complete Skill is under the user .agents/skills/swift-cycle directory, with its source visible in `gh skill list`. In ChatGPT desktop, type `@` and choose **Swift Cycle / 快速螺旋**. In Codex CLI/IDE, use `$swift-cycle`.
@@ -109,8 +109,8 @@ To replace an existing installation, preserve its directory for rollback, verify
 
 | Scenario | Route |
 | :--- | :--- |
-| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.6.0`; invoke /swift-cycle |
-| GitHub Copilot CLI | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.6.0`; invoke /swift-cycle, without assuming that syntax in other interfaces |
+| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.7.0`; invoke /swift-cycle |
+| GitHub Copilot CLI | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.7.0`; invoke /swift-cycle, without assuming that syntax in other interfaces |
 | Codex project-only installation | Replace --dir and its value in the Codex command with --agent codex --scope project |
 | Manually install current source | Copy the entire skills/swift-cycle/ package to the host's supported Skill directory, including references, templates and metadata; first resolve backup and version selection for an existing installation |
 | Maintain this repository | Follow [AGENTS.md](AGENTS.md#swift-cycle) and read the in-repository canonical entry; documentation editing does not require replacing the user's installed Skill |
@@ -142,7 +142,7 @@ In Codex CLI/IDE, prefix the same request with `$swift-cycle`. A one-off review 
 
 Expect a file-backed status, findings, unverified scope and next step, without claims of unauthorized document creation. This is an example request, not a new host-execution test result.
 
-Project creation and formal initialization require valid `TODO.md` and `DEVLOG.md` at the root. In the [v1.7.0 candidate](docs/compatibility.md#candidate-record-recheck), [ongoing adoption](skills/swift-cycle/references/adoption-and-routing.md#两层显式性) and [automatic record maintenance](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检) each require explicit approval. Initialization alone enables neither. New Git projects track TODO.md by default and ignore DEVLOG.md and tmp/. Existing projects keep their agreed policy.
+Project creation and formal initialization require valid `TODO.md` and `DEVLOG.md` at the root. [Ongoing adoption](skills/swift-cycle/references/adoption-and-routing.md#两层显式性) and [automatic record maintenance](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检) each require explicit approval. Initialization alone enables neither. New Git projects track TODO.md by default and ignore DEVLOG.md and tmp/. Existing projects keep their agreed policy.
 
 <a id="help"></a>
 <a id="repository-layout"></a>
@@ -154,7 +154,7 @@ Project creation and formal initialization require valid `TODO.md` and `DEVLOG.m
 | Goal | Action or entry point |
 | :--- | :--- |
 | Start or take over work | Load the skill and project instructions first. [Check both project records in a separate read-only step](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff). Wait for that check to pass before reading the README, code or diffs. This also applies to adoption and initialization |
-| Switch worktrees or machines | In the candidate, check for missing history, including uncommitted progress and local notes. Restore it from an approved source and read both records again. Pause affected work if the source is unclear. Automatic maintenance may create only records that never existed |
+| Switch worktrees or machines | Check for missing history, including uncommitted progress and local notes. Restore it from an approved source and read both records again. Pause affected work if the source is unclear. Automatic maintenance may create only records that never existed |
 | Receive a new requirement | Confirm behavior, acceptance and impact first; schedule additions after completed stages without rewriting the original completion scope |
 | Read the design, directory tree and UML | [Project overview design](DESIGN.md) |
 | Choose documents, names or record policy | [Project structure and document rules](skills/swift-cycle/references/document-profiles.md) |
@@ -191,7 +191,7 @@ For unresolved problems, use [GitHub Issues](https://github.com/Solismuchengxue/
 
 ### 🗺️ Development roadmap
 
-Building on stable v1.6.0, Swift Cycle aims to make diagrams easier to maintain and project handoffs easier to follow. All three milestones are complete. Their changes are in the **unreleased v1.7.0 candidate**.
+**v1.7.0** brings together three completed milestones. Teams can review diagram changes in Git and check for missing project history when resuming work.
 
 | Milestone | What changes for users |
 | :--- | :--- |
@@ -199,7 +199,7 @@ Building on stable v1.6.0, Swift Cycle aims to make diagrams easier to maintain 
 | [M2 Codex integration](docs/milestones/M2_PLAN.md) | Handoffs start with project records. One-time use, adoption, initialization and automatic maintenance have distinct permissions |
 | [M3 A lighter engineering cycle](docs/milestones/M3_PLAN.md) | Defined tasks load relevant reference sections. Confirmed failures are recorded before repair |
 
-The candidate passed [ten local handoff and authorization scenarios](docs/compatibility.md#candidate-record-recheck). **Next up** is the final review of the delivery scope. No release date has been set.
+The release package passed [ten local handoff and authorization scenarios](docs/compatibility.md#candidate-record-recheck). Desktop selection of the user-level Skill and an isolated rollback drill remain open. The next milestone has yet to be scheduled.
 
 [Full roadmap](docs/ROADMAP.md) · [Current progress](TODO.md)
 
@@ -209,8 +209,8 @@ The candidate passed [ten local handoff and authorization scenarios](docs/compat
 ## 📄 Limits and license
 
 - **Evidence scope:** package validation, source assertions, isolated fixtures, host discovery and actual invocation are separate layers. See [dated compatibility records](docs/compatibility.md). Drawing for this repository does not prove adoption by other projects, fresh agents or other hosts.
-- The [source under development](docs/milestones/M3_PLAN.md) favors Mermaid for flows and sequences. New or fully restructured DESIGN documents still need a UML structure diagram. Minor edits do not require redrawing existing diagrams.
-- During handoff, read both project records before opening the work under review. The source narrows reference reading for defined tasks. Record confirmed defects and failed acceptance checks before repair. Routine exploration needs no running log.
+- [Diagram guidance](skills/swift-cycle/references/zh-CN.md#工程图) favors Mermaid for flows and sequences. A new or fully restructured DESIGN document needs a UML structure diagram. Minor edits can keep existing diagrams.
+- During handoff, read both project records before opening the work under review. For a defined task, read only the relevant reference sections. Record confirmed defects and failed acceptance checks before repair. Routine exploration needs no running log.
 - Local checks do not establish full Superpowers execution, other hosts or long-term behavior.
 - **Authority:** the Skill grants no publication, installation, deployment, credential, cost, deletion or consumer-switching permission. Local-record privacy depends on the actual Git policy.
 - **License:** [MIT License](LICENSE). Installer-added source metadata belongs to installed copies and must not enter canonical source.

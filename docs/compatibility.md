@@ -7,9 +7,9 @@
 ## 状态
 
 - 状态：维护中。
-- 当前结论：分发一个兼容 Agent Skills 的安装包，各宿主使用对应的安装命令。Codex 的 v1.6.0 用户级安装与原生发现已在两台维护机核对。见[安装验收](#codex-user-installation-verification-2026-12-09)。
+- 安装命令固定到 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。各宿主共用一个 Agent Skills 包。两台维护机的 Codex [用户级安装与原生发现验收](#codex-user-installation-verification-2026-12-09)对应 v1.6.0。
 - 更新触发：Agent Skills 路径、调用语法或 GitHub CLI 支持发生变化时，重新核对本文。
-- 2026-12-14 的 [M3 回归](#m3-local-regression)对应 W6 冻结源码。[交付审查后的候选复验](#candidate-record-recheck)覆盖后续 [README 展示](#readme-preview-and-roadmap)与记录规则修订后的同版技能包。v1.6.0 的安装和发现结论仍限定于原版本。
+- 2026-12-14 的 [M3 回归](#m3-local-regression)对应 W6 冻结源码。[交付审查后的复验](#candidate-record-recheck)覆盖后续 [README 展示](#readme-preview-and-roadmap)与记录规则修订，使用与 [v1.7.0 发布包](#fixed-version-delivery)一致的 20 个文件。
 
 <a id="package-format"></a>
 
@@ -25,9 +25,9 @@
 
 | 宿主 | 用户范围安装 | 官方文档记载的显式调用 | 说明 |
 | --- | --- | --- | --- |
-| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.6.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
-| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.6.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
-| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.6.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
+| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.7.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
+| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.7.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
+| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.7.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
 
 GitHub CLI 还支持其他 Agent 宿主。运行`gh skill install --help`查看当前可用的`--agent`值，不依赖静态清单。
 
@@ -122,7 +122,7 @@ Swift Cycle 采用两层显式机制，不使用语义隐式调用：
 
 ### 首次读取顺序复验（2026-12-13）
 
-未发布的候选源码把顺序提示前移至[技能入口](../skills/swift-cycle/SKILL.md)、[预填提示](../skills/swift-cycle/agents/openai.yaml)和[项目绑定示例](../skills/swift-cycle/templates/AGENTS.md)。预填提示只要求按本次授权工作。首次采用时应把真实记录入口写进绑定，已有项目保留原约定。
+当时的 W4 候选源码把顺序提示前移至[技能入口](../skills/swift-cycle/SKILL.md)、[预填提示](../skills/swift-cycle/agents/openai.yaml)和[项目绑定示例](../skills/swift-cycle/templates/AGENTS.md)。预填提示只要求按本次授权工作。首次采用时应把真实记录入口写进绑定，已有项目保留原约定。
 
 四个独立的 Codex 子代理各处理一个全新的合成 Git 项目，分别收到新版预填文本和对应的用户请求。初始化和自动维护样本使用新版绑定示例。按实际工具事件计数，下表中的序号从各自回合的第一次命令或文件修改开始，初始模板读取不计作读回项目记录。
 
@@ -172,9 +172,9 @@ Swift Cycle 采用两层显式机制，不使用语义隐式调用：
 
 连续接班样本中，登记和返修回合均在第 5 次操作独立核对记录，第 6 次才读验收输入。序号与 [W4](#codex-w4-retest) 采用相同口径。对照结果和限制见 [M3 评估](milestones/M3_PLAN.md#当前状态与下一步)。
 
-另按当前候选的实际组成制作一份独立原生 SVG。按 960 CSS 像素宽度渲染并目检六个对象、五条依赖和一条维护关系，未见裁切、走线穿过节点或文字。分别试改节点、文字与路径，原有正式 PNG 与 SVG 摘要未变。未移动或重新编辑既有 Figma 原稿。
+另按 W6 候选的实际组成制作一份独立原生 SVG。按 960 CSS 像素宽度渲染并目检六个对象、五条依赖和一条维护关系，未见裁切、走线穿过节点或文字。分别试改节点、文字与路径，原有正式 PNG 与 SVG 摘要未变。未移动或重新编辑既有 Figma 原稿。
 
-上述执行使用本地 Codex 子代理和明确指定的源码。未验证桌面自动预填、隐式发现、跨机恢复或其他宿主对该候选的采用。未更新用户安装，未发布。
+上述执行使用本地 Codex 子代理和明确指定的源码。未验证桌面自动预填、隐式发现、跨机恢复或其他宿主对该候选的采用。W6 当时未发布，也未更新用户安装。
 
 <a id="readme-preview-and-roadmap"></a>
 
@@ -259,6 +259,8 @@ Codex 新装到用户级时，可使用 `$HOME/.agents/skills/swift-cycle` 下�
 <a id="fixed-version-delivery"></a>
 
 ## 固定版本交付
+
+[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 沿用[已验收的源码提交 1d467a0](https://github.com/Solismuchengxue/skill_swift_cycle/commit/1d467a07229f79e68d9685b5e8cf655ddaf419c0)中的 `skills/swift-cycle/`。发布提交仅同步文档，技能子树仍为 `f8645ee3d7e2ae71ce6044cd6475086f4087527d`。20 个文件的清单摘要和验证范围见[十个场景复验](#candidate-record-recheck)。本次发布未更新用户级安装。
 
 2026-10-13 另获授权的 r29 交付发布了稳定、非草稿的 [v1.4.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.4.0)，指向源码提交`ef184206977517171649081b55ae1bdce3e002ba`。通过 SSH Git 核对了远端提交与标签。已有标签（包括`v1.3.2`）未移动。之后的交付状态文档不改变该标签下的 Skill 安装包，其 Git 树为`e0e5a6affa15da61a7a043a79ca295d42d104496`。
 

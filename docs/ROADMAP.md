@@ -1,12 +1,12 @@
 # Swift Cycle 产品路线图
 
-> 2026-12-14 · M1–M3 已完成。v1.7.0 候选在交付审查后通过[十个场景复验](compatibility.md#candidate-record-recheck)，尚未发布。详见[候选评估](milestones/M3_PLAN.md#当前状态与下一步)与[当前事项](../TODO.md)。
+> 2026-12-14 · M1–M3 已完成。[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 的技能包通过[十个场景复验](compatibility.md#candidate-record-recheck)。详见[候选评估](milestones/M3_PLAN.md#当前状态与下一步)与[当前事项](../TODO.md)。
 
 ## 当前方向与蓝图关联
 
 Swift Cycle 帮助单个项目从需求确认走到交付验证，并保留后续维护所需的经验。沿用[项目意图与能力边界](../README.zh-CN.md#features)和[已确认工程规约](engineering_standard.md)，以 [v1.6.0 稳定版](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0) 为基线。
 
-面向 Codex 与 GPT‑6.3 Astra，先评估绘图工具的选择空间，再验证不同工作环境下的接续和授权，最后精简重复指令与记录。每一步都要保留需求依据、可复查的验收结果和问题责任。v1.7.0 是候选版本，尚无发布日期。
+面向 Codex 与 GPT‑6.3 Astra，先评估绘图工具的选择空间，再验证不同工作环境下的接续和授权，最后精简重复指令与记录。每一步都要保留需求依据、可复查的验收结果和问题责任。下一里程碑尚未确定。
 
 ## 阶段结果与退出条件
 
@@ -23,7 +23,7 @@ flowchart LR
     A["v1.6.0<br/>稳定基线"] --> B["M1<br/>架构图绘制与选型"]
     B --> C["M2<br/>Codex 原生能力适配"]
     C --> D["M3<br/>工程循环轻量化"]
-    D --> E["整体验证<br/>候选版本评估"]
+    D --> E["整体验证<br/>v1.7.0 交付"]
     style A fill:#dcfce7,stroke:#16a34a,color:#166534
     style B fill:#dcfce7,stroke:#16a34a,color:#166534
     style C fill:#dcfce7,stroke:#16a34a,color:#166534
