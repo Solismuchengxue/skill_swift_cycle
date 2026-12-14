@@ -1,6 +1,6 @@
 # Swift Cycle 概要设计
 
-> 本页描述 v1.7.0 的设计。各宿主的安装与运行结果见[兼容记录](docs/compatibility.md#status)。
+> 本页以 v1.7.0 为基线。当前源码调整了[按需加载](skills/swift-cycle/SKILL.md#按需加载)的范围，简单查询和简短进展无需额外读取交付参考。各宿主的安装与运行结果见[兼容记录](docs/compatibility.md#status)。
 > 最近更新：2026-12-14
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 

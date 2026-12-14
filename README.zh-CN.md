@@ -199,7 +199,9 @@ Codex CLI/IDE 可在同一请求前加 `$swift-cycle`。一次性检查不建立
 | [M2 Codex 适配](docs/milestones/M2_PLAN.md) | 接班时先核对进度和经验，区分一次调用、持续采用、初始化和自动维护 |
 | [M3 工程循环轻量化](docs/milestones/M3_PLAN.md) | 已明确的工作包只读相关参考章节，确认失败后先登记再返修 |
 
-本版技能包已通过[十个本地场景复验](docs/compatibility.md#candidate-record-recheck)。在两台 Windows 主机上显式指定技能路径后，Codex 均在 GPT‑6.3 Astra 只读回合中[加载了用户级技能](docs/compatibility.md#codex-user-installation-verification-2026-12-14)。桌面菜单点选仍待验证，下一里程碑尚未确定。
+v1.7.0 技能包已通过[十个本地场景复验](docs/compatibility.md#candidate-record-recheck)。在两台 Windows 主机上显式指定技能路径后，Codex 均在 GPT‑6.3 Astra 只读回合中[加载了用户级技能](docs/compatibility.md#codex-user-installation-verification-2026-12-14)。桌面菜单点选仍待验证。
+
+[尚未发布的指引](skills/swift-cycle/SKILL.md#图示验证与交付)简化了进度答复，交付时仍需说明实际结果、验证范围和限制。下一里程碑尚未确定。
 
 [查看完整路线图](docs/ROADMAP.md) · [查看当前进度](TODO.md)
 
