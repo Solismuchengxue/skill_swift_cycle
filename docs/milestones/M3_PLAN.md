@@ -92,4 +92,4 @@
 
 按 W1 的七个场景统计，M2、W6、审查后候选分别写入 Markdown 12、13、14 次。W6 持续采用多改一次绑定。相比 W6，本次多登记一次接班阻塞和一次解除状态，未绑定项目初始化少改一次 AGENTS。无变化时仍未写文档。样本的授权和初始状态有差异，不能据此断言总写入次数下降。
 
-**候选评估。** W6 通过本地回归后进入交付审查。审查修订后的 20 个文件与 [v1.7.0 发布包](../compatibility.md#fixed-version-delivery)一致。用户级桌面点选与隔离回退演练仍在 [TODO](../../TODO.md) 中独立待排期。
+**候选评估。** W6 通过本地回归后进入交付审查。审查修订后的 20 个文件与 [v1.7.0 发布包](../compatibility.md#fixed-version-delivery)一致。发布后的[用户级验收](../compatibility.md#codex-user-installation-verification-2026-12-14)单独记录，后续事项见 [TODO](../../TODO.md)。

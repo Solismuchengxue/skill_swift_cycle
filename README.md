@@ -199,7 +199,7 @@ For unresolved problems, use [GitHub Issues](https://github.com/Solismuchengxue/
 | [M2 Codex integration](docs/milestones/M2_PLAN.md) | Handoffs start with project records. One-time use, adoption, initialization and automatic maintenance have distinct permissions |
 | [M3 A lighter engineering cycle](docs/milestones/M3_PLAN.md) | Defined tasks load relevant reference sections. Confirmed failures are recorded before repair |
 
-The release package passed [ten local handoff and authorization scenarios](docs/compatibility.md#candidate-record-recheck). Desktop selection of the user-level Skill and an isolated rollback drill remain open. The next milestone has yet to be scheduled.
+The release package passed [ten local handoff and authorization scenarios](docs/compatibility.md#candidate-record-recheck). On two Windows hosts, [Codex loaded the user-level Skill](docs/compatibility.md#codex-user-installation-verification-2026-12-14) in read-only GPT‑6.3 Astra turns with an explicit Skill path. Desktop menu selection remains unverified. The next milestone has yet to be scheduled.
 
 [Full roadmap](docs/ROADMAP.md) · [Current progress](TODO.md)
 

@@ -19,7 +19,7 @@
 
 **设计范围：**单项目工程循环、意图与确认需求分离、逐包收敛、语言与图示交付、按需工具衔接，以及源码/安装/运行证据边界。不负责组织路由、容量管理、独立验收、Registry 或跨项目运行授权。
 
-当前稳定版为 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。[十个本地场景](docs/compatibility.md#candidate-record-recheck)覆盖接班、授权和文档维护。项目级[双机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)与用户级[原生发现核对](docs/compatibility.md#codex-user-installation-verification-2026-12-09)对应 v1.6.0。各阶段成果见[路线图](docs/ROADMAP.md)。
+当前稳定版为 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。[十个本地场景](docs/compatibility.md#candidate-record-recheck)覆盖接班、授权和文档维护。两台维护机均已验证用户级[安装、原生发现和显式指定路径后的回合加载](docs/compatibility.md#codex-user-installation-verification-2026-12-14)。此前的[项目级跨机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)对应 v1.6.0。各阶段成果见[路线图](docs/ROADMAP.md)。
 
 此前的模板与参考以 25a9c0d 合入 main，本仓库文档自用以 3784966 交付。此基线通过新 Agent 的三个有界场景，发布固定 v1.5.0，并在当轮将本机 Skill 更新到同一固定包。v1.4.0 和 2026-10-19 的本地安装记录留作历史依据。见 [v1.5.0 交付记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。
 

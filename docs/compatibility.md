@@ -7,7 +7,7 @@
 ## 状态
 
 - 状态：维护中。
-- 安装命令固定到 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。各宿主共用一个 Agent Skills 包。两台维护机的 Codex [用户级安装与原生发现验收](#codex-user-installation-verification-2026-12-09)对应 v1.6.0。
+- 安装命令固定到 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。各宿主共用一个 Agent Skills 包。两台 Windows 维护机均已核对 [Codex 用户级安装、原生发现和显式指定路径后的回合加载](#codex-user-installation-verification-2026-12-14)。
 - 更新触发：Agent Skills 路径、调用语法或 GitHub CLI 支持发生变化时，重新核对本文。
 - 2026-12-14 的 [M3 回归](#m3-local-regression)对应 W6 冻结源码。[交付审查后的复验](#candidate-record-recheck)覆盖后续 [README 展示](#readme-preview-and-roadmap)与记录规则修订，使用与 [v1.7.0 发布包](#fixed-version-delivery)一致的 20 个文件。
 
@@ -42,7 +42,7 @@ GitHub CLI 还支持其他 Agent 宿主。运行`gh skill install --help`查看�
 Swift Cycle 采用两层显式机制，不使用语义隐式调用：
 
 - **宿主或系统层由用户明确选择。** 未采用 Swift Cycle 的项目，不得仅因请求类似其工作流而加载它。Codex 通过包内`agents/openai.yaml`（仓库路径为`skills/swift-cycle/agents/openai.yaml`）中的`allow_implicit_invocation: false`执行这一边界。
-- **项目采用只需一次显式动作。** 采用后，项目的`AGENTS.md`可以持久要求后续项目任务加载`swift-cycle`。面向 Codex 的指令写作`$swift-cycle`；这是仓库绑定，不表示 ChatGPT 桌面用户通过`$`调用。
+- **项目采用只需一次显式动作。** 采用后，项目的 `AGENTS.md` 可以要求后续任务加载 `$swift-cycle`。接班时核对该指引是否生效及实际加载的入口。ChatGPT 桌面用户通过 `@` 菜单选择技能。
 - Claude Code 支持直接使用`/swift-cycle`，Copilot CLI 支持`/swift-cycle`。其他 Copilot 界面支持 Agent Skills，但本文不宣称它们也提供 Copilot CLI 的斜杠语法。项目指令、持久绑定及自动调用行为仍取决于各宿主。
 
 上述宿主专用字段不写入规范安装包的 frontmatter；OpenAI 校验器只接受更窄的可移植 frontmatter 字段集合。
@@ -51,12 +51,13 @@ Swift Cycle 采用两层显式机制，不使用语义隐式调用：
 
 ## Codex 工作树与持续运行
 
-2026-12-13 核对。以下区分宿主提供的能力和 Swift Cycle 本轮已验证的范围，详见 [M2 实施计划](milestones/M2_PLAN.md)。
+2026-12-14 核对。下表列出当前宿主的使用条件，实测范围见下方记录和 [M2 实施计划](milestones/M2_PLAN.md)。
 
 | 场景 | 使用时需确认的事实 |
 | --- | --- |
-| [桌面本地托管工作树](https://learn.chatgpt.com/docs/environments/git-worktrees) | 起点取决于所选分支和本地改动。被忽略的本地文件可通过仓库根的 `.worktreeinclude` 选择性复制，已有目标不覆盖。此机制不适用于自行创建的 Git 工作树或远程工作树。只核对所需记录，避免携带整个临时目录 |
-| [Persistent 模式](https://learn.chatgpt.com/docs/long-running-work) | 在支持该模式的模型上，`/persistent` 和 `/goal` 均可开启持续运行，没有独立 Goal 需要管理。权限与审批边界不变。等待输入不代表任务完成 |
+| [桌面本地托管工作树](https://learn.chatgpt.com/docs/environments/git-worktrees) | 起点取决于所选分支和本地改动。Codex 会自动带入被忽略的 `AGENTS.override.md`。其他必要的已忽略文件可通过仓库根的 `.worktreeinclude` 选择性复制。跳过源符号链接，不覆盖已有目标。自行创建的 Git 工作树和远程工作树不适用这套复制规则 |
+| [实际生效的项目指引](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | 从项目根到当前目录逐层检查。每层最多采用一份指引，依次查找 `AGENTS.override.md`、`AGENTS.md` 和已配置的后备文件。先确认新位置的技能绑定和记录入口，再独立核对记录。缺档先查原有历史，不整包复制 `tmp/` |
+| [桌面 Persistent 模式](https://learn.chatgpt.com/docs/long-running-work?surface=app) | 在支持该模式的桌面会话中，`/persistent` 和 `/goal` 均可开启持续运行，没有独立 Goal 需要管理。使用 [GPT‑6.3 Astra](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra) 时另查模式是否开启。权限与审批边界不变，等待输入不代表任务完成 |
 | [带独立 Goal 的流程](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex) | 按该流程实际提供的目标、验证结果与停止原因核对。[既往双机验收](#cross-host-joint-acceptance-2026-12-09)中的原生回执只证明对应目标的状态 |
 | [技能调用](https://learn.chatgpt.com/docs/build-skills) | 显式选择使技能可用于本次请求。项目长期采用、正式初始化和自动维护各按用户授权与已有项目约定判断，见[调用策略](#invocation-policy) |
 
@@ -260,7 +261,7 @@ Codex 新装到用户级时，可使用 `$HOME/.agents/skills/swift-cycle` 下�
 
 ## 固定版本交付
 
-[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 沿用[已验收的源码提交 1d467a0](https://github.com/Solismuchengxue/skill_swift_cycle/commit/1d467a07229f79e68d9685b5e8cf655ddaf419c0)中的 `skills/swift-cycle/`。发布提交仅同步文档，技能子树仍为 `f8645ee3d7e2ae71ce6044cd6475086f4087527d`。20 个文件的清单摘要和验证范围见[十个场景复验](#candidate-record-recheck)。本次发布未更新用户级安装。
+[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 沿用[已验收的源码提交 1d467a0](https://github.com/Solismuchengxue/skill_swift_cycle/commit/1d467a07229f79e68d9685b5e8cf655ddaf419c0)中的 `skills/swift-cycle/`。发布提交仅同步文档，技能子树仍为 `f8645ee3d7e2ae71ce6044cd6475086f4087527d`。20 个文件的清单摘要和验证范围见[十个场景复验](#candidate-record-recheck)。用户级安装在发布后[单独核验](#codex-user-installation-verification-2026-12-14)。
 
 2026-10-13 另获授权的 r29 交付发布了稳定、非草稿的 [v1.4.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.4.0)，指向源码提交`ef184206977517171649081b55ae1bdce3e002ba`。通过 SSH Git 核对了远端提交与标签。已有标签（包括`v1.3.2`）未移动。之后的交付状态文档不改变该标签下的 Skill 安装包，其 Git 树为`e0e5a6affa15da61a7a043a79ca295d42d104496`。
 
@@ -522,3 +523,17 @@ DESIGN中的UML组件图在Figma内以可编辑节点、文字和连线实际绘
 两台 Windows 维护机已将 Swift Cycle 用户级安装更新到 [v1.6.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0)。标签对应提交 `6f53dbb9949e834b6e685c09c212482b66d378ed`，Skill 子树为 `03964f7e8ecb614b9258bea1b4c33fa8416ba3d9`。每台均核对 20 个规范文件。一台使用带 GitHub 来源元数据的安装器产物，另一台使用固定 Git 对象的原字节。切换前后均核对完整文件，旧安装保存在发现目录之外并逐项复核。
 
 安装后，两台均以桌面同版 Codex 的原生 `skills/list(forceReload=true)` 读回实际路径，一台使用独立探针目录，另一台在项目上下文核对。两端各有一个启用的用户级 `swift-cycle`，发现错误为零。安装后的桌面点选和回合内加载未重测。此前[项目级实测](#cross-host-joint-acceptance-2026-12-09)保留其独立范围。本次安装未执行实际故障回切。
+
+<a id="codex-user-installation-verification-2026-12-14"></a>
+
+## Codex 用户级 v1.7.0 安装验收（2026-12-14）
+
+两台维护机均按[更新与回退](#codex-installation-and-rollback)保全了完整的 v1.6.0 旧包，沿用各自的独立用户级入口。对照[固定版本](#fixed-version-delivery)核对全部 20 个文件。一台由 GitHub CLI 固定到 v1.7.0，入口正文和可移植字段一致，另核对了安装器写入的来源信息。另一台按标签对应的提交安装，全部文件逐字节一致。
+
+两端均在各自的项目上下文中用桌面同版 Codex 0.177.4 执行 `skills/list(forceReload=true)`。切换后分别复核两次，每次都只有一个启用的用户级 `swift-cycle`，发现错误为零。读回的预填提示包含先独立核对项目记录的要求。
+
+### 用户级技能的回合加载
+
+随后在两台机器上各选一个空目录，通过桌面随附的 [Codex App Server](https://learn.chatgpt.com/docs/app-server) 启动一个临时只读回合。`turn/start` 显式指定用户级技能名和发现路径，回合事件均返回对应的技能引用。提问只指定要找的段落，不提供答案。GPT‑6.3 Astra 在两个回合中都准确返回了该段的三个章节标题和参考文件相对路径，未调用工具。两次回合均正常完成，各自安装的 20 个文件在运行前后均与安装清单一致。
+
+这项实测覆盖显式指定路径后的正文加载。桌面菜单点选和自动预填仍待界面证据。本次未执行故障回切。
