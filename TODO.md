@@ -2,17 +2,17 @@
 
 ## 当前进度
 
-> **下一步**　确认 M4–M5 的源码交付范围。保留现用安装，M6 尚未启动。
+> **下一步**　选定 M6 试点前，先核对项目正在使用的版本和实际受影响的能力。保留现用安装。
 >
-> **当前位置**　[M5/W6](docs/milestones/M5_PLAN.md#w6) 已通过[整包验收](docs/compatibility.md#m5-evidence-review)、[写入前专项复验](docs/compatibility.md#m5-prewrite)和[交付前复核](docs/compatibility.md#m5-delivery-review) · 2026-12-16
+> **当前位置**　[v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) 收录 M4–M5 成果。源码已交付至 `main`（[4d785c5](https://github.com/Solismuchengxue/skill_swift_cycle/commit/4d785c50ad1e3a64813ad4609bff8fcc90d92373)） · 2026-12-16
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
 **已达成**　M1–M5 已完成本地验收。M4 先通过 [W1–W5 验收](docs/compatibility.md#m4-local-acceptance)，再通过 [W6–W9 追加验收](docs/compatibility.md#m4-domain-acceptance)。
 
-**交付状态**　[模板修订](docs/compatibility.md#template-examples-2026-12-15)和[双语速查](docs/compatibility.md#readme-quick-reference)已完成本地验证。M4 的 Agent 实测只覆盖当时的候选。当前改动未暂存、提交、推送、发布或更新安装。
+**验证依据**　[模板修订](docs/compatibility.md#template-examples-2026-12-15)和[双语速查](docs/compatibility.md#readme-quick-reference)已分别验证。M4 实测对应当时的候选。v1.8.0 的 20 个技能文件与 [M5/W6 整包验收](docs/compatibility.md#m5-evidence-review)、[写入前专项复验](docs/compatibility.md#m5-prewrite)和[交付前复核](docs/compatibility.md#m5-delivery-review)使用的版本一致。
 
-**发布后进展**　两台维护机已安装并[显式加载固定源码 `ae679f4`](docs/compatibility.md#codex-source-load-2026-12-14)。正式版仍为 v1.7.0。该安装仍待桌面菜单实际点选及预填显示补证。
+**安装状态**　两台维护机上次核验的是[固定源码 `ae679f4`](docs/compatibility.md#codex-source-load-2026-12-14)。本次未更新安装，现有项目按[实际影响](docs/milestones/M5_PLAN.md#w6)判断是否升级。
 
 ## 里程碑总览
 
@@ -23,17 +23,17 @@
 | [M1 架构图绘制与工具选型](docs/milestones/M1_PLAN.md)<br>已完成 | [绘图选型](docs/milestones/M1_PLAN.md)确定新架构图默认采用原生 SVG，保留既有图源 |
 | [M2 Codex 原生能力适配](docs/milestones/M2_PLAN.md)<br>已完成 | [已确认必须保留的检查](docs/milestones/M2_PLAN.md#当前状态与下一步) |
 | [M3 工程循环轻量化](docs/milestones/M3_PLAN.md)<br>已完成 | [候选评估](docs/milestones/M3_PLAN.md#当前状态与下一步)分别记录 W6 与审查后候选的结果 |
-| [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md)<br>已完成 | 体检、增量检查、授权修正与专业判断提醒。[九个工作包](docs/milestones/M4_PLAN.md#当前状态与下一步)均已验收，候选尚未发布 |
-| [M5 技能自检与升级](docs/milestones/M5_PLAN.md)<br>已本地验收 | [五组对照](docs/compatibility.md#m5-rule-comparison)后保留完整技能，补强[仓库校验](tools/README.md)。原五项复验通过，完整包两轮各通过 96 个场景 |
+| [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md)<br>已完成 · v1.8.0 | [九个工作包](docs/milestones/M4_PLAN.md#当前状态与下一步)均已验收，覆盖体检、增量检查、授权修正与专业判断提醒 |
+| [M5 技能自检与升级](docs/milestones/M5_PLAN.md)<br>已完成 · v1.8.0 | [五组对照](docs/compatibility.md#m5-rule-comparison)后保留完整技能，补强[仓库校验](tools/README.md)。原五项复验通过，完整包两轮各通过 96 个场景 |
 | M6 项目版本跟进<br>待开展 | 按项目影响决定迁移，复用工程检查。需要 M5 的适用范围和差异证据 |
 | M7 自动化与规模化验证<br>待开展 | 验证外部只读触发及多类项目回归。需要可重复的单项目检查和恢复流程 |
 
 <details>
 <summary>已交付版本与复核依据</summary>
 
-**交付基线：**[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 汇集 M1–M3 成果。交付审查提出的三项问题已修正，同版技能包通过[十个场景复验](docs/compatibility.md#candidate-record-recheck)，发布后完成[双机用户级安装、原生发现和回合加载核对](docs/compatibility.md#codex-user-installation-verification-2026-12-14)。
+**上一版本**　[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 汇集 M1–M3 成果。交付审查提出的三项问题已修正，同版技能包通过[十个场景复验](docs/compatibility.md#candidate-record-recheck)，发布后完成[双机用户级安装、原生发现和回合加载核对](docs/compatibility.md#codex-user-installation-verification-2026-12-14)。
 
-**此前交付：**[v1.6.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0)已交付[独立读账](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)、[问题登记](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)和[记录跟踪策略](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)。已完成项目级[双机联验](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)及用户级[安装与原生发现核对](docs/compatibility.md#codex-user-installation-verification-2026-12-09)。联验中的阶段编号属于合成项目。
+**此前交付**　[v1.6.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0)已交付[独立读账](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)、[问题登记](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)和[记录跟踪策略](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)。已完成项目级[双机联验](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)及用户级[安装与原生发现核对](docs/compatibility.md#codex-user-installation-verification-2026-12-09)。联验中的阶段编号属于合成项目。
 
 - [x] **交付后收尾**　已核对[固定提交的双机加载回执](docs/compatibility.md#codex-source-load-2026-12-14)。重复副本和一次性测试材料已移入回收站，原路径和内容核对通过，保留原始验收记录及回退包。
 - [x] **按需汇报**　[源码指引](skills/swift-cycle/SKILL.md#图示验证与交付)已区分简单答复和复杂交付。七个场景完成静态对照，保留读账、问题登记、验收和授权要求。实际汇报质量与用量变化未测。
@@ -161,7 +161,7 @@ M4/W1 的预置故障符合预期。桌面验证独立待排期，不计入 M4 �
 
 ### 阻塞与待确认
 
-原始失败与补充复验分别保留。源码交付待审批，仓库工具只在明确接入时执行。安装和项目迁移未启动，桌面点选补证独立待排期。
+M4–M5 的原始失败与补充复验分别保留。仓库校验须由维护者显式运行或接入。M6 试点范围待确认，桌面点选补证独立待排期。
 
 ### 里程碑完成条件
 

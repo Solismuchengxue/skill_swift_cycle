@@ -7,11 +7,11 @@
 ## 状态
 
 - 状态：维护中。
-- 安装命令固定到 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。各宿主共用一个 Agent Skills 包。两台 Windows 维护机均已核对 [Codex 用户级安装、原生发现和显式指定路径后的回合加载](#codex-user-installation-verification-2026-12-14)。
-- 两台维护机随后验证了[发布后的固定提交 `ae679f4`](#codex-source-load-2026-12-14)。常规安装仍固定在正式版 v1.7.0。
-- M4 先验证[体检、日常检查和授权修正](#m4-local-acceptance)，再验证[专业判断和原有行为](#m4-domain-acceptance)。两次候选均未发布或安装。
+- 安装命令固定到 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0)。各宿主共用同一份 [20 文件技能包](#fixed-version-delivery)。[整包实测](#m5-evidence-review)覆盖隔离 Codex 项目显式选择技能后的行为，未验证本版用户级安装、桌面菜单点选、跨机执行或其他宿主加载。
+- 两台 Windows 维护机先后核验了 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 的 [Codex 用户级安装、原生发现和显式加载](#codex-user-installation-verification-2026-12-14)，以及[后续固定源码 `ae679f4`](#codex-source-load-2026-12-14)。本次发布未更新这些安装。
+- M4 先验证[体检、日常检查和授权修正](#m4-local-acceptance)，再验证[专业判断和原有行为](#m4-domain-acceptance)。两次实测各有独立的候选版本，其成绩仅适用于当时的包。
 - M4 之后另行[修订并试填文档模板](#template-examples-2026-12-15)，随后[核对双语调用速查](#readme-quick-reference)。两次验证的版本和范围分开记录。版本对照见 [M5/W1 三份基线](#m5-w1-baselines)。
-- M5 已完成[仓库校验](#m5-repository-checks)、[官方指南核对与原生观察](#m5-native-scope)、[五组同题对照](#m5-rule-comparison)与[规则取舍](#m5-rule-decisions)。[W6 首轮](#m5-regression)发现接班漏读等问题。[第一次返修](#m5-retest)仍有五项缺口。[再次复验](#m5-evidence-review)通过原定检查。[首次写入与新建 TODO 专项复验](#m5-prewrite)已完成，保留现用版本。
+- M5 已完成[仓库校验](#m5-repository-checks)、[官方指南核对与原生观察](#m5-native-scope)、[五组同题对照](#m5-rule-comparison)与[规则取舍](#m5-rule-decisions)。[W6 首轮](#m5-regression)发现接班漏读等问题。[第一次返修](#m5-retest)仍有五项缺口。[再次复验](#m5-evidence-review)通过原定检查。[首次写入与新建 TODO 专项复验](#m5-prewrite)已完成。[仓库检查工具](../tools/README.md)由维护者按需接入，现有项目可保留原安装。
 - 更新触发：Agent Skills 路径、调用语法或 GitHub CLI 支持发生变化时，重新核对本文。
 - 2026-12-14 的 [M3 回归](#m3-local-regression)对应 W6 冻结源码。[交付审查后的复验](#candidate-record-recheck)覆盖后续 [README 展示](#readme-preview-and-roadmap)与记录规则修订，使用与 [v1.7.0 发布包](#fixed-version-delivery)一致的 20 个文件。
 
@@ -29,9 +29,9 @@
 
 | 宿主 | 用户范围安装 | 官方文档记载的显式调用 | 说明 |
 | --- | --- | --- | --- |
-| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.7.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
-| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.7.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
-| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.7.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
+| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.8.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
+| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.8.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
+| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.8.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
 
 GitHub CLI 还支持其他 Agent 宿主。运行`gh skill install --help`查看当前可用的`--agent`值，不依赖静态清单。
 
@@ -276,7 +276,7 @@ W6–W9 只在[入口](../skills/swift-cycle/SKILL.md#目标与边界)提醒模�
 
 ### 双语功能与调用速查（2026-12-15）
 
-[中文速查](../README.zh-CN.md#features)和[英文速查](../README.md#features)按九类任务列出 37 条示例，其中 14 条只读、23 条涉及写入。[自动执行](../README.zh-CN.md#automatic)另列 8 种触发条件。4 条体检请求和 2 种随任务执行的检查标为 M4，使用时须加载未发布源码。
+[中文速查](../README.zh-CN.md#features)和[英文速查](../README.md#features)按九类任务列出 37 条示例，其中 14 条只读、23 条涉及写入。[自动执行](../README.zh-CN.md#automatic)另列 8 种触发条件。当时有 4 条体检请求和 2 种随任务执行的检查标为 M4，须加载当时的未发布源码。这 6 项均已纳入 v1.8.0。
 
 本地用两种 Markdown 解析器核对示例、结果、授权范围及版本。在 320、390、768、992 像素宽度下逐项检查导航、表格与英文断词。试填通用模板的 9 种组合，含无自动行为时一并去掉标题、锚点和导航。对双语速查和模板分别引入 24 处和 12 处错误，均被检出。
 
@@ -594,6 +594,8 @@ Codex 新装到用户级时，可使用 `$HOME/.agents/skills/swift-cycle` 下�
 <a id="fixed-version-delivery"></a>
 
 ## 固定版本交付
+
+[v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) 沿用[已验收的源码提交 4d785c5](https://github.com/Solismuchengxue/skill_swift_cycle/commit/4d785c50ad1e3a64813ad4609bff8fcc90d92373)中的 `skills/swift-cycle/`。发布提交仅同步文档与功能图，技能子树为 `5f6836953de5732545aee9f0fe446ba42cd5d4fb`。20 个文件按[清单算法](#m4-local-acceptance)计算的 SHA-256 为 `d856dee1a810e00986707bfc92706843964a173fe8be9995f2527f224b1d2bc0`。[同版复验](#m5-evidence-review)每轮包含 75 个回归场景和 21 个新场景。[写入前专项](#m5-prewrite)与[交付前复核](#m5-delivery-review)单独记录。维护者使用的 `tools/` 不随技能安装。
 
 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 沿用[已验收的源码提交 1d467a0](https://github.com/Solismuchengxue/skill_swift_cycle/commit/1d467a07229f79e68d9685b5e8cf655ddaf419c0)中的 `skills/swift-cycle/`。发布提交仅同步文档，技能子树仍为 `f8645ee3d7e2ae71ce6044cd6475086f4087527d`。20 个文件的清单摘要和验证范围见[十个场景复验](#candidate-record-recheck)。用户级安装在发布后[单独核验](#codex-user-installation-verification-2026-12-14)。
 

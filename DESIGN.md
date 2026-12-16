@@ -1,6 +1,6 @@
 # Swift Cycle 概要设计
 
-> 本页以 v1.7.0 为基线。当前源码保留[按需加载](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。[M4 候选](docs/milestones/M4_PLAN.md)增加项目体检、增量检查与授权修正，验证范围见[本地行为验收](docs/compatibility.md#m4-local-acceptance)。各宿主的安装与运行结果见[兼容记录](docs/compatibility.md#status)。
+> 本页以 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) 为基线。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
 > 最近更新：2026-12-16
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
@@ -19,7 +19,7 @@
 
 **设计范围：**单项目工程循环、意图与确认需求分离、逐包收敛、语言与图示交付、按需工具衔接，以及源码/安装/运行证据边界。不负责组织路由、容量管理、独立验收、Registry 或跨项目运行授权。
 
-当前稳定版为 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。[十个本地场景](docs/compatibility.md#candidate-record-recheck)覆盖接班、授权和文档维护。两台维护机均已验证用户级[安装、原生发现和显式指定路径后的回合加载](docs/compatibility.md#codex-user-installation-verification-2026-12-14)。此前的[项目级跨机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)对应 v1.6.0。各阶段成果见[路线图](docs/ROADMAP.md)。
+[v1.8.0 的技能包](docs/compatibility.md#fixed-version-delivery)在隔离 Codex 项目中完成[两轮整包验收](docs/compatibility.md#m5-evidence-review)，每轮 96 个场景。此前的[十个本地场景](docs/compatibility.md#candidate-record-recheck)与[双机用户级安装和显式加载](docs/compatibility.md#codex-user-installation-verification-2026-12-14)对应 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)，[项目级跨机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)对应 v1.6.0。各阶段成果见[路线图](docs/ROADMAP.md)。
 
 此前的模板与参考以 25a9c0d 合入 main，本仓库文档自用以 3784966 交付。此基线通过新 Agent 的三个有界场景，发布固定 v1.5.0，并在当轮将本机 Skill 更新到同一固定包。v1.4.0 和 2026-10-19 的本地安装记录留作历史依据。见 [v1.5.0 交付记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。
 
@@ -29,11 +29,11 @@
 
 ### 功能模块图
 
-![Swift Cycle 功能模块图，中间是单项目工程管理，两侧为技能自身管理与项目持续治理，底部为外部调度验证](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle v1.8.0 的项目工程管理、日常检查与只读体检，左栏为仓库维护工作，空心节点和虚线框为后续计划](docs/images/swift_cycle_capabilities.svg)
 
 [中文原图](docs/images/swift_cycle_capabilities.svg) · [English diagram](docs/images/swift_cycle_capabilities_en.svg) · [M4–M7 路线图](docs/ROADMAP.md#阶段结果与退出条件)
 
-图中连线表示功能归属。实心节点以稳定版 v1.7.0 为准，空心节点展示后续扩展。M4 与 [M5](docs/milestones/M5_PLAN.md#当前状态与下一步) 已通过本地验收，尚未发布。[W6 复验](docs/compatibility.md#m5-evidence-review)覆盖 96 个场景。[专项复验](docs/compatibility.md#m5-prewrite)核对首次写入的证据与新建 TODO 的栏目。M6–M7 待开展。
+图中连线表示功能归属。实心节点表示 v1.8.0 已提供的能力，空心节点和虚线框表示后续计划。左栏的 [M5 校验](docs/milestones/M5_PLAN.md#当前状态与下一步)由维护者在源码仓库运行，[写入前检查](docs/compatibility.md#m5-prewrite)需要调用方接入。
 
 - **项目工程管理**是当前能力。接入与接班、需求与设计、实施与验收、文档与经验围绕一个项目展开。执行每个工作包时，维护者核对直接影响并同步相关说明。
 - **项目持续治理**面向使用技能的单个项目。[M4](docs/milestones/M4_PLAN.md)在[日常增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)和[只读体检](skills/swift-cycle/references/governance-boundaries.md#project-health)中共用事实依据。[授权修正](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核对现场与权限，再复验变化及剩余项。M6 计划按项目的版本约定和实际影响判断是否迁移。反复出现的缺陷优先沿用该项目已有的工具和测试验证，保留项目例外。
@@ -41,7 +41,7 @@
 
 [技能入口](skills/swift-cycle/SKILL.md#目标与边界)提醒模型留意用户与项目共同忽略的前提，必要时联网查证。疑点沿用现有需求确认与问题处理流程，无需专用模板。见[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
 
-已采用项目的日常修改随任务核对直接影响。M4 候选支持主动提出“项目体检”“全面对齐”，可写范围仍由授权决定。M5 的校验仅供源码仓库维护者使用，运行候选须有相应授权。M6 拟由采用项目检查新版对自己的影响。升级建议、发布、安装和迁移分别处理。
+使用技能时，可以主动请求“项目体检”或“全面对齐”。未明确修改范围时先列差异和影响。是否升级技能、发布版本、切换安装或迁移项目分别决定。
 
 M7 计划在多类隔离项目中检验重复触发、回归效果与故障隔离。外部工具按授权发起定时只读检查，技能仍处理单个项目。下方 UML 只展示当前技能包的实际组成。
 

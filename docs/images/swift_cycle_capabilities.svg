@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1200" height="878" viewBox="0 0 1200 878" role="img" aria-labelledby="title desc"
      font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
   <title id="title">Swift Cycle · 功能模块图</title>
-  <desc id="desc">Swift Cycle 的单项目工程循环。M4 项目体检、M5/W6 技能自检与升级已通过本地验收。建议保留现用版本。M6 拟按项目评估迁移，M7 拟验证外部触发和多项目回归。</desc>
+  <desc id="desc">Swift Cycle v1.8.0 功能图。技能支持单项目工程管理、日常增量检查、只读体检和授权修正。M5 校验由源码仓库的维护者运行。M6 项目版本跟进和 M7 自动化验证仍在规划中。</desc>
   <rect x="0" y="0" width="1200" height="878" rx="0" fill="#FFFFFF"/>
   <g id="heading">
   <g transform="translate(25 47)" stroke="#142C40" stroke-width="2.4" fill="none"><rect x="11" width="14" height="9" rx="2"/><path d="M18 9v13M5 22v-7h26v7"/><rect y="22" width="10" height="9" rx="2"/><rect x="13" y="22" width="10" height="9" rx="2"/><rect x="26" y="22" width="10" height="9" rx="2"/></g>
@@ -11,9 +11,9 @@
     <text x="634" y="60" font-size="35" font-weight="700" text-anchor="middle" fill="#FFFFFF">Swift Cycle</text>
     <text x="634" y="91" font-size="20" text-anchor="middle" fill="#CDEFEA">单项目工程循环</text>
     <circle cx="884" cy="62" r="7" fill="#00665D"/>
-    <text x="901" y="69" font-size="19" font-weight="700" fill="#142C40">v1.7.0</text>
+    <text x="901" y="69" font-size="19" font-weight="700" fill="#142C40">v1.8.0</text>
     <circle cx="1036" cy="62" r="6.5" fill="#FFFFFF" stroke="#40596D" stroke-width="2.5"/>
-    <text x="1053" y="69" font-size="19" font-weight="700" fill="#142C40">后续扩展</text>
+    <text x="1053" y="69" font-size="19" font-weight="700" fill="#142C40">后续计划</text>
   </g>
   <g id="branches">
     <path d="M600 112v47M201 159v-11q0-12 12-12h774q12 0 12 12v11" stroke="#7E94A5" stroke-width="3" fill="none"/>
@@ -23,28 +23,28 @@
     <rect x="20" y="159" width="362" height="591" rx="18" fill="#FDF6ED"/>
     <path d="M20 252v-75q0-18 18-18h326q18 0 18 18v75Z" fill="#934715"/>
     <g transform="translate(97 176)" stroke="#FFFFFF" fill="none" stroke-width="2.3"><path d="M4 10h16m6 0h2M4 22h2m7 0h15"/><circle cx="23" cy="10" r="3.5"/><circle cx="9.5" cy="22" r="3.5"/></g>
-    <text x="222" y="202" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">技能自身管理</text>
-    <text x="201" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">M5/W6 本地通过 · 技能源码仓库</text>
+    <text x="222" y="202" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">技能维护</text>
+    <text x="201" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">M5 · 仅限源码仓库</text>
     <path d="M40 252V618" stroke="#D6A166" stroke-width="2.4" fill="none"/>
     <g id="guidance">
       <path d="M40 292q0 10 10 10h4" stroke="#D6A166" stroke-width="2.4" fill="none"/>
-      <circle cx="54" cy="302" r="4.7" fill="#FFFFFF" stroke="#934715" stroke-width="2.2"/>
-      <text x="68" y="310" font-size="23" font-weight="700" fill="#934715">规则盘点与自检</text>
+      <circle cx="54" cy="302" r="4.7" fill="#934715"/>
+      <text x="68" y="310" font-size="23" font-weight="700" fill="#934715">规则与版本核对</text>
       <text x="68" y="351" font-size="19.5" fill="#142C40">对照官方指南与模型表现</text>
       <text x="68" y="383" font-size="19.5" fill="#142C40">判断哪些变化影响现有用法</text>
       <path d="M68 422h292" stroke="#D6A166" stroke-width="1.25" fill="none" opacity=".6"/>
     </g>
     <g id="impact">
       <path d="M40 455q0 10 10 10h4" stroke="#D6A166" stroke-width="2.4" fill="none"/>
-      <circle cx="54" cy="465" r="4.7" fill="#FFFFFF" stroke="#934715" stroke-width="2.2"/>
-      <text x="68" y="473" font-size="23" font-weight="700" fill="#934715">工程校验与分组对照</text>
-      <text x="68" y="514" font-size="19.5" fill="#142C40">用工具复查确定性要求</text>
+      <circle cx="54" cy="465" r="4.7" fill="#934715"/>
+      <text x="68" y="473" font-size="23" font-weight="700" fill="#934715">仓库校验与分组对照</text>
+      <text x="68" y="514" font-size="19.5" fill="#142C40">检查链接、模板与待办保留情况</text>
       <text x="68" y="546" font-size="19.5" fill="#142C40">比较保留与移除提示的效果</text>
       <path d="M68 585h292" stroke="#D6A166" stroke-width="1.25" fill="none" opacity=".6"/>
     </g>
     <g id="candidate">
       <path d="M40 618q0 10 10 10h4" stroke="#D6A166" stroke-width="2.4" fill="none"/>
-      <circle cx="54" cy="628" r="4.7" fill="#FFFFFF" stroke="#934715" stroke-width="2.2"/>
+      <circle cx="54" cy="628" r="4.7" fill="#934715"/>
       <text x="68" y="636" font-size="23" font-weight="700" fill="#934715">精简与回归验证</text>
       <text x="68" y="677" font-size="19.5" fill="#142C40">按证据精简，复验关键行为</text>
       <text x="68" y="709" font-size="19.5" fill="#142C40">验证失败时保留现用版本</text>
@@ -55,7 +55,7 @@
     <path d="M400 252v-75q0-18 18-18h364q18 0 18 18v75Z" fill="#00665D"/>
     <g transform="translate(496 176)" stroke="#FFFFFF" fill="none" stroke-width="2.3"><path d="m16 3 13 7-13 7L3 10Zm-13 13 13 7 13-7M3 22l13 7 13-7"/></g>
     <text x="621" y="202" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">项目工程管理</text>
-    <text x="600" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">现有能力 · 单个项目</text>
+    <text x="600" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">技能内置 · 单个项目</text>
     <path d="M420 252V642" stroke="#65B5A7" stroke-width="2.4" fill="none"/>
     <g id="adopt">
       <path d="M420 276q0 10 10 10h4" stroke="#65B5A7" stroke-width="2.4" fill="none"/>
@@ -94,26 +94,26 @@
     <path d="M818 252v-75q0-18 18-18h326q18 0 18 18v75Z" fill="#225395"/>
     <g transform="translate(895 176)" stroke="#FFFFFF" fill="none" stroke-width="2.3"><path d="M22 22l7 7M9 14l4 4 7-8"/><circle cx="14" cy="14" r="11"/></g>
     <text x="1020" y="202" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">项目持续治理</text>
-    <text x="999" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">M4 已本地验收 · M6 规划</text>
+    <text x="999" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">M4 随技能提供 · M6 规划中</text>
     <path d="M838 252V618" stroke="#88ACE1" stroke-width="2.4" fill="none"/>
     <g id="incremental">
       <path d="M838 292q0 10 10 10h4" stroke="#88ACE1" stroke-width="2.4" fill="none"/>
-      <circle cx="852" cy="302" r="4.7" fill="#FFFFFF" stroke="#225395" stroke-width="2.2"/>
+      <circle cx="852" cy="302" r="4.7" fill="#225395"/>
       <text x="866" y="310" font-size="23" font-weight="700" fill="#225395">日常增量检查</text>
       <rect x="1119" y="288" width="44" height="28" rx="7" fill="#DDEAFB"/>
       <text x="1141" y="309" font-size="17" font-weight="700" text-anchor="middle" fill="#225395">M4</text>
-      <text x="866" y="351" font-size="19.5" fill="#142C40">沿用现有的局部核对</text>
-      <text x="866" y="383" font-size="19.5" fill="#142C40">与全面体检共用判断依据</text>
+      <text x="866" y="351" font-size="19.5" fill="#142C40">改标题查引用，改行为查调用者</text>
+      <text x="866" y="383" font-size="19.5" fill="#142C40">只核对本次修改的直接影响</text>
       <path d="M866 422h292" stroke="#88ACE1" stroke-width="1.25" fill="none" opacity=".6"/>
     </g>
     <g id="assessment">
       <path d="M838 455q0 10 10 10h4" stroke="#88ACE1" stroke-width="2.4" fill="none"/>
-      <circle cx="852" cy="465" r="4.7" fill="#FFFFFF" stroke="#225395" stroke-width="2.2"/>
+      <circle cx="852" cy="465" r="4.7" fill="#225395"/>
       <text x="866" y="473" font-size="23" font-weight="700" fill="#225395">项目全面体检</text>
       <rect x="1119" y="451" width="44" height="28" rx="7" fill="#DDEAFB"/>
       <text x="1141" y="472" font-size="17" font-weight="700" text-anchor="middle" fill="#225395">M4</text>
-      <text x="866" y="514" font-size="19.5" fill="#142C40">从八个维度只读查缺口</text>
-      <text x="866" y="546" font-size="19.5" fill="#142C40">按授权修正并复查</text>
+      <text x="866" y="514" font-size="19.5" fill="#142C40">从八个方面只读核对</text>
+      <text x="866" y="546" font-size="19.5" fill="#142C40">仅修正获准内容，复查剩余问题</text>
       <path d="M866 585h292" stroke="#88ACE1" stroke-width="1.25" fill="none" opacity=".6"/>
     </g>
     <g id="migration">

@@ -1,6 +1,6 @@
 # M4 项目体检与持续治理实施计划
 
-> 2026-12-15 · W1–W9 已完成。已通过[初次验收](../compatibility.md#m4-local-acceptance)与[追加验证](../compatibility.md#m4-domain-acceptance)，尚未发布或更新安装。[路线图](../ROADMAP.md#阶段结果与退出条件) · [功能模块图](../../DESIGN.md#capability-map) · [当前进度](../../TODO.md)
+> W1–W9 于 2026-12-15 完成[初次验收](../compatibility.md#m4-local-acceptance)与[追加验证](../compatibility.md#m4-domain-acceptance)。项目体检、增量检查、授权修正与专业判断提醒纳入 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0)。[最终版本复验](../compatibility.md#m5-evidence-review)另列。[路线图](../ROADMAP.md#阶段结果与退出条件) · [功能模块图](../../DESIGN.md#capability-map) · [当前进度](../../TODO.md)
 
 ## 目标与关联
 

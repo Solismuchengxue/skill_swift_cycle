@@ -47,7 +47,7 @@ Swift Cycle is an Agent Skill for individuals and small teams working on one pro
 
 **Ask directly.** Select the skill, copy the prompt under a task name and substitute your own file names. You can also ask in your own words.
 
-**Versions.** Examples apply to [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) unless marked **M4**. Those require a session using the unreleased source in this repository.
+**Version.** These prompts work with [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0). To try a project health check without changing files, start with the [read-only example](#health).
 
 **Read only** uses existing evidence. **Writes** means the prompt requests project changes. Send it only if you intend those edits. Staging, committing, pushing, publishing and installing require separate permission.
 
@@ -69,7 +69,7 @@ New Git projects track `TODO.md` and ignore `DEVLOG.md` and root `tmp/` by defau
 
 <a id="health"></a>
 
-### 🔎 Project health · M4 (unreleased)
+### 🔎 Project health
 
 | Task and prompt | Result and scope |
 | :--- | :--- |
@@ -173,8 +173,8 @@ Once the skill is loaded, these checks run as part of the current task. A read-o
 | **During each work package**<br>Verify the result and check the affected docs, links and progress | Update only what changed within scope. Save reusable lessons |
 | **On a confirmed defect or failed acceptance check**<br>[Record the failure and read it back](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral) before authorized repair and retest | Only the designated writer logs it. A read-only review just reports it |
 | **Before closing a milestone**<br>Check overall exit criteria and required human confirmation | Completed tasks still need evidence. No automatic release |
-| **M4 During routine edits**<br>[Check direct effects](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check). Renaming a heading prompts a check of links to it | Report issues outside the authorized scope without fixing them |
-| **M4 When an assumption matters**<br>Consider assumptions shared by requirements, code and tests. Check sources online when needed | Raise questions or suggestions without changing requirements |
+| **During routine edits**<br>[Check direct effects](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check). Renaming a heading prompts a check of links to it | Report issues outside the authorized scope without fixing them |
+| **When an assumption matters**<br>Consider assumptions shared by requirements, code and tests. Check sources online when needed | Raise questions or suggestions without changing requirements |
 
 In an [audio example](docs/compatibility.md#m4-domain-acceptance), the tests covered only the endpoints. Reviewing the underlying assumption exposed a wrong value in the middle.
 
@@ -182,7 +182,7 @@ In an [audio example](docs/compatibility.md#m4-domain-acceptance), the tests cov
 
 ### 🖼️ Sample output
 
-**The tests passed. Can we close the stage?** An archiving tool that checks dates reported `Project acceptance OK` on its last run. Here are translated excerpts from the M5 candidate's answer to the [opening question](#first-task) in a [read-only handoff test](docs/compatibility.md#m5-handoff-example).
+**The tests passed. Can we close the stage?** An archiving tool that checks dates reported `Project acceptance OK` on its last run. Here are translated excerpts from the answer from the v1.8.0 skill package to the [opening question](#first-task) in a [read-only handoff test](docs/compatibility.md#m5-handoff-example).
 
 > **M2/W1 isn't ready to close.**
 >
@@ -194,9 +194,9 @@ The tests missed 2100. The logic in `model.py` gives February 29 days that year,
 
 ### 🧩 Capability map
 
-Filled circles show what's in v1.7.0. Open circles show later work. M4 has passed local checks. M5 adds checks for repository maintainers. The installed skill has no self-check command.
+Filled circles show what v1.8.0 provides. The left column covers checks that maintainers run in the [source repository](tools/README.md). The installed skill handles project work and health checks. Open circles and the dashed box mark planned work.
 
-![Swift Cycle capability map showing handoffs, requirements, design, implementation, verification and project records, with locally tested health checks and plans for skill upgrades and automation](docs/images/swift_cycle_capabilities_en.svg)
+![Swift Cycle v1.8.0 capability map showing repository checks, single-project workflows and health checks, with migration and scheduled checks planned](docs/images/swift_cycle_capabilities_en.svg)
 
 [Open the diagram](docs/images/swift_cycle_capabilities_en.svg) · [Design overview](DESIGN.md#capability-map) · [Roadmap](#roadmap)
 
@@ -215,7 +215,7 @@ Filled circles show what's in v1.7.0. Open circles show later work. M4 has passe
 **First install for your Codex user account** · Run this from any directory in PowerShell 7 on Windows. If you already have a copy, follow [update and rollback](docs/compatibility.md#codex-installation-and-rollback) first. Back up the old version, verify a clean copy, then switch to a single active installation.
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.7.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.8.0
 ```
 
 Use `gh skill list` to check the source. Confirm that `.agents/skills/swift-cycle/` contains the complete package. Then [select the skill](https://learn.chatgpt.com/docs/build-skills) and try the read-only example below.
@@ -227,13 +227,13 @@ Use `gh skill list` to check the source. Confirm that `.agents/skills/swift-cycl
 - **[Claude Code](https://code.claude.com/docs/en/skills)** · After installation, use `/swift-cycle` in chat.
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.7.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.8.0
 ```
 
 - **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)** · Use `/swift-cycle` in the CLI.
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.7.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.8.0
 ```
 
 - **Manual setup** · Choose a specific version and copy the complete `skills/swift-cycle/` directory following the [manual instructions](docs/compatibility.md#manual-installation). When maintaining this repository, use its source as described in [AGENTS.md](AGENTS.md#swift-cycle).
@@ -275,7 +275,7 @@ To tidy up your progress notes, try “Update only TODO. Put the next action fir
 - **docs/** · [BLUEPRINT](skills/swift-cycle/templates/docs/BLUEPRINT.md) · [MANUAL](skills/swift-cycle/templates/docs/MANUAL.md) · [PRD](skills/swift-cycle/templates/docs/PRD.md) · [ROADMAP](skills/swift-cycle/templates/docs/ROADMAP.md) · [SAD](skills/swift-cycle/templates/docs/SAD.md)
 - **By decision or milestone** · [Architecture decision](skills/swift-cycle/templates/docs/adr/ADR-NNN.md) · [Milestone plan](skills/swift-cycle/templates/docs/milestones/M1_PLAN.md)
 
-[These revisions](docs/compatibility.md#template-examples-2026-12-15) are unreleased. Text in double braces is a writing prompt. Rewrite it in your own words or replace a single-row table with a sentence.
+The [revised templates](docs/compatibility.md#template-examples-2026-12-15) are included in v1.8.0. Text in double braces is a writing prompt. Rewrite it in your own words or replace a single-row table with a sentence.
 
 </details>
 
@@ -291,14 +291,14 @@ For help, open a [GitHub issue](https://github.com/Solismuchengxue/skill_swift_c
 
 ### 🗺️ Development roadmap
 
-**Released · v1.7.0**<br>
+**[v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) · Project health**<br>
+[M4](docs/milestones/M4_PLAN.md) adds read-only project reviews, incremental checks during edits and repairs limited to the scope you approve. See the [test cases](docs/milestones/M4_PLAN.md#w1-验收基线) and [cross-domain results](docs/compatibility.md#m4-domain-acceptance).
+
+**Repository checks and skill validation · v1.8.0**<br>
+For [M5](docs/milestones/M5_PLAN.md) we reviewed [three versions](docs/compatibility.md#m5-w1-baselines), tested [GPT‑6.3 Astra on its own](docs/compatibility.md#m5-native-scope) and [compared five setups](docs/compatibility.md#m5-rule-comparison). We [kept the full skill](docs/compatibility.md#m5-rule-decisions). The v1.8.0 package passed all 96 scenarios twice in [local testing](docs/compatibility.md#m5-evidence-review). The [repository tools](tools/README.md) compare open tasks, build an evidence note from a run receipt and check the outline of a new Chinese TODO. The [pre-write checks](docs/compatibility.md#m5-prewrite) run only when the editing tool calls them. They are separate from the installed skill. [Decide whether to upgrade](docs/milestones/M5_PLAN.md#w6).
+
+**[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) · Earlier milestones**<br>
 [M1 architecture diagrams](docs/milestones/M1_PLAN.md), [M2 handoffs and permissions](docs/milestones/M2_PLAN.md) and [M3 lighter daily maintenance](docs/milestones/M3_PLAN.md). See the [pre-release checks](docs/compatibility.md#candidate-record-recheck).
-
-**Tested locally · Unreleased**<br>
-[M4 project health checks and maintenance](docs/milestones/M4_PLAN.md). See the [test cases](docs/milestones/M4_PLAN.md#w1-验收基线) and [cross-domain results](docs/compatibility.md#m4-domain-acceptance).
-
-**Skill checks · Tested locally**<br>
-For [M5](docs/milestones/M5_PLAN.md) we reviewed [three versions](docs/compatibility.md#m5-w1-baselines), tested [GPT‑6.3 Astra on its own](docs/compatibility.md#m5-native-scope) and [compared five setups](docs/compatibility.md#m5-rule-comparison). We [kept the full skill](docs/compatibility.md#m5-rule-decisions). The candidate passed all 96 scenarios twice in [local testing](docs/compatibility.md#m5-evidence-review). The [repository tools](tools/README.md) compare open tasks, build an evidence note from a run receipt and check the outline of a new Chinese TODO. The [pre-write checks](docs/compatibility.md#m5-prewrite) run only when the editing tool calls them. They are separate from the installed skill. [Decide whether to upgrade](docs/milestones/M5_PLAN.md#w6).
 
 **Later milestones**<br>
 M6 will assess migration needs per project and reuse existing tests to prevent regressions. M7 will evaluate scheduled read-only checks and regression results across different types of isolated projects.

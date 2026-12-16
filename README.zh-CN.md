@@ -47,7 +47,7 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 
 **主动调用**　选中技能后，复制任务名下的示例，换成自己的文件名和需求。也可以直接用自己的话提问。
 
-**版本**　示例默认适用于 [v1.7.0 正式版](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。标有 **M4** 的功能只适用于加载了本仓库未发布源码的会话。
+**适用版本**　以下示例适用于 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0)。想先了解项目现状，可以从[只读体检](#health)开始。
 
 **只读** 表示仅查已有资料。**写入** 表示会改项目文件，请先确认范围。暂存、提交、推送、发布和安装仍需另行授权。
 
@@ -69,7 +69,7 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 
 <a id="health"></a>
 
-### 🔎 项目体检 · M4 源码，尚未发布
+### 🔎 项目体检
 
 | 任务与示例 | 结果与写入范围 |
 | :--- | :--- |
@@ -173,16 +173,16 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 | **实施每个工作包**<br>检查本次结果，核对受影响的说明、引用和进度 | 只同步获准且有变化的内容，经验有用才记 |
 | **发现确认缺陷或验收失败**<br>先[登记并读回](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)，再按授权返修、复验 | 由指定写入者登记。只读时只报告 |
 | **准备结束里程碑**<br>核对整体退出条件和必要的人工确认 | 任务勾完也要看证据，不自动发布 |
-| **M4 日常修改**<br>做[增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)。例如只改标题时，顺带查指向它的链接 | 超出授权的关联问题只报告 |
-| **M4 判断专业前提**<br>留意需求、代码和测试共同忽略的假设，必要时联网查证 | 提出疑问或建议，不擅自改需求 |
+| **日常修改**<br>做[增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)。例如只改标题时，顺带查指向它的链接 | 超出授权的关联问题只报告 |
+| **判断专业前提**<br>留意需求、代码和测试共同忽略的假设，必要时联网查证 | 提出疑问或建议，不擅自改需求 |
 
-例如[音频样例](docs/compatibility.md#m4-domain-acceptance)的测试只覆盖音高区间的两端。M4 在复核计算前提时发现，中间值仍然算错了。
+例如[音频样例](docs/compatibility.md#m4-domain-acceptance)的测试只覆盖音高区间的两端。复核计算前提时，Agent 发现中间值仍然算错了。
 
 <a id="preview"></a>
 
 ### 🖼️ 输出预览
 
-**测试通过了，这个阶段就能结束吗？** 一个日期归档项目的上次验收结果是 `Project acceptance OK`。下面是 M5 候选版在[只读接班实测](docs/compatibility.md#m5-handoff-example)中对[首屏问题](#first-task)的回答节选。
+**测试通过了，这个阶段就能结束吗？** 一个日期归档项目的上次验收结果是 `Project acceptance OK`。下面是 v1.8.0 技能包在[只读接班实测](docs/compatibility.md#m5-handoff-example)中对[首屏问题](#first-task)的回答节选。
 
 > **M2/W1 暂不能结束。**
 >
@@ -194,9 +194,9 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 
 ### 🧩 功能模块图
 
-实心节点是 v1.7.0 的能力，空心节点是后续扩展。M4 已通过本地验收。M5 增加了供仓库维护者使用的检查，已安装技能尚无自检命令。
+实心节点表示 v1.8.0 提供的能力。左栏是维护者在[源码仓库](tools/README.md)运行的检查。日常项目工作、增量检查和全面体检由安装的技能提供。空心节点和虚线框表示后续计划。
 
-![Swift Cycle 功能模块图，展示单项目接班、需求与设计、实施与验收、文档与经验，以及项目体检、技能升级和自动化计划](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle v1.8.0 功能图，展示仓库校验、单项目工程管理与项目体检，项目迁移和定时检查列为后续计划](docs/images/swift_cycle_capabilities.svg)
 
 [打开原图](docs/images/swift_cycle_capabilities.svg) · [查看概要设计](DESIGN.md#capability-map) · [开发路线](#roadmap)
 
@@ -216,7 +216,7 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 **首次安装到 Codex 用户目录**，在 Windows PowerShell 7 的任意目录运行下方命令。已有安装请先看[更新与回退](docs/compatibility.md#codex-installation-and-rollback)，保全旧版并核对干净副本后再切换，只保留一个有效入口。
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.7.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.8.0
 ```
 
 用 `gh skill list` 核对来源，确认 `.agents/skills/swift-cycle/` 包含完整技能包。再按[官方调用说明](https://learn.chatgpt.com/docs/build-skills)选择技能，完成下方只读试用。
@@ -228,13 +228,13 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 - **[Claude Code](https://code.claude.com/docs/en/skills)**　安装后在对话中用 `/swift-cycle`。
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.7.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.8.0
 ```
 
 - **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)**　在 CLI 中用 `/swift-cycle`。
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.7.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.8.0
 ```
 
 - **手动接入**　选择明确的版本，按[手动安装说明](docs/compatibility.md#manual-installation)复制完整的 `skills/swift-cycle/`。维护本仓库时按 [AGENTS.md](AGENTS.md#swift-cycle)读取源码即可。
@@ -276,7 +276,7 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-co
 - **docs/**　[BLUEPRINT 蓝图](skills/swift-cycle/templates/docs/BLUEPRINT.md) · [MANUAL 操作手册](skills/swift-cycle/templates/docs/MANUAL.md) · [PRD 需求](skills/swift-cycle/templates/docs/PRD.md) · [ROADMAP 路线图](skills/swift-cycle/templates/docs/ROADMAP.md) · [SAD 架构](skills/swift-cycle/templates/docs/SAD.md)
 - **按主题或阶段**　[ADR 决策记录](skills/swift-cycle/templates/docs/adr/ADR-NNN.md) · [里程碑计划](skills/swift-cycle/templates/docs/milestones/M1_PLAN.md)
 
-[这次改写](docs/compatibility.md#template-examples-2026-12-15)尚未发布。双花括号内是写作提示，可以整句改写。只有一条结论时，用短句就够了。
+v1.8.0 收录了[修订后的模板](docs/compatibility.md#template-examples-2026-12-15)。双花括号内是写作提示，可以整句改写。只有一条结论时，用短句就够了。
 
 </details>
 
@@ -292,14 +292,14 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-co
 
 ### 🗺️ 开发路线
 
-**已发布 · v1.7.0**<br>
+**[v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) · 项目体检与持续治理**<br>
+[M4](docs/milestones/M4_PLAN.md) 增加只读体检、日常增量检查和限定范围的授权修正。查看[验收样例](docs/milestones/M4_PLAN.md#w1-验收基线)和[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
+
+**仓库校验与技能复验 · v1.8.0**<br>
+[M5](docs/milestones/M5_PLAN.md) 对照了[三个版本](docs/compatibility.md#m5-w1-baselines)、[GPT‑6.3 Astra 的原生表现](docs/compatibility.md#m5-native-scope)和[五组运行结果](docs/compatibility.md#m5-rule-comparison)，据此[保留完整技能](docs/compatibility.md#m5-rule-decisions)。v1.8.0 技能包在[本地复验](docs/compatibility.md#m5-evidence-review)中两轮各通过 96 个场景。[仓库工具](tools/README.md)可以比较未结待办、从原始回执生成运行证据、检查新建中文 TODO 的栏目。[写入前检查](docs/compatibility.md#m5-prewrite)须由写入方接入，安装技能不会自动启用。[现有项目如何判断是否升级](docs/milestones/M5_PLAN.md#w6)。
+
+**[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) · 此前里程碑**<br>
 [M1 架构图](docs/milestones/M1_PLAN.md)、[M2 接班与授权](docs/milestones/M2_PLAN.md)、[M3 精简日常维护](docs/milestones/M3_PLAN.md)。查看[发布前复验](docs/compatibility.md#candidate-record-recheck)。
-
-**已本地验收 · 尚未发布**<br>
-[M4 项目体检与持续治理](docs/milestones/M4_PLAN.md)。查看[验收样例](docs/milestones/M4_PLAN.md#w1-验收基线)和[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
-
-**技能自检与升级 · 已本地验收**<br>
-[M5](docs/milestones/M5_PLAN.md) 对照了[三个版本](docs/compatibility.md#m5-w1-baselines)、[GPT‑6.3 Astra 的原生表现](docs/compatibility.md#m5-native-scope)和[五组运行结果](docs/compatibility.md#m5-rule-comparison)，据此[保留完整技能](docs/compatibility.md#m5-rule-decisions)。候选包在[本地复验](docs/compatibility.md#m5-evidence-review)中两轮各通过 96 个场景。[仓库工具](tools/README.md)可以比较未结待办、从原始回执生成运行证据、检查新建 TODO 的栏目。[写入前检查](docs/compatibility.md#m5-prewrite)须由写入方接入，安装技能不会自动启用。[现有项目如何判断是否升级](docs/milestones/M5_PLAN.md#w6)。
 
 **后续方向**<br>
 M6 按项目实际影响决定是否迁移，复用已有测试防止问题重现。M7 在不同类型的隔离项目中验证定时只读检查与回归效果。

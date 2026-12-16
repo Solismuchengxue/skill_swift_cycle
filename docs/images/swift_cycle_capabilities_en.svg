@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="1200" height="878" viewBox="0 0 1200 878" role="img" aria-labelledby="title desc"
      font-family="Segoe UI, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
   <title id="title">Swift Cycle · Capability map</title>
-  <desc id="desc">M4 project checks and M5/W6 skill checks passed local acceptance. Keep the current installation. M6 and M7 cover planned migration checks and external triggers in isolated projects.</desc>
+  <desc id="desc">Swift Cycle v1.8.0 covers project workflows, incremental checks, read-only health reviews and approved fixes. Maintainers run M5 checks in the source repository. M6 migration reviews and M7 automation are planned.</desc>
   <rect x="0" y="0" width="1200" height="878" rx="0" fill="#FFFFFF"/>
   <g id="heading">
   <g transform="translate(25 47)" stroke="#142C40" stroke-width="2.4" fill="none"><rect x="11" width="14" height="9" rx="2"/><path d="M18 9v13M5 22v-7h26v7"/><rect y="22" width="10" height="9" rx="2"/><rect x="13" y="22" width="10" height="9" rx="2"/><rect x="26" y="22" width="10" height="9" rx="2"/></g>
@@ -11,9 +11,9 @@
     <text x="634" y="60" font-size="35" font-weight="700" text-anchor="middle" fill="#FFFFFF">Swift Cycle</text>
     <text x="634" y="91" font-size="20" text-anchor="middle" fill="#CDEFEA">One project at a time</text>
     <circle cx="884" cy="62" r="7" fill="#00665D"/>
-    <text x="901" y="69" font-size="19" font-weight="700" fill="#142C40">v1.7.0</text>
+    <text x="901" y="69" font-size="19" font-weight="700" fill="#142C40">v1.8.0</text>
     <circle cx="1036" cy="62" r="6.5" fill="#FFFFFF" stroke="#40596D" stroke-width="2.5"/>
-    <text x="1053" y="69" font-size="19" font-weight="700" fill="#142C40">Later work</text>
+    <text x="1053" y="69" font-size="19" font-weight="700" fill="#142C40">Planned</text>
   </g>
   <g id="branches">
     <path d="M600 112v47M201 159v-11q0-12 12-12h774q12 0 12 12v11" stroke="#7E94A5" stroke-width="3" fill="none"/>
@@ -24,27 +24,27 @@
     <path d="M20 252v-75q0-18 18-18h326q18 0 18 18v75Z" fill="#934715"/>
     <g transform="translate(73 176)" stroke="#FFFFFF" fill="none" stroke-width="2.3"><path d="M4 10h16m6 0h2M4 22h2m7 0h15"/><circle cx="23" cy="10" r="3.5"/><circle cx="9.5" cy="22" r="3.5"/></g>
     <text x="222" y="202" font-size="24" font-weight="700" text-anchor="middle" fill="#FFFFFF">Skill maintenance</text>
-    <text x="201" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">M5/W6 tested · Skill source</text>
+    <text x="201" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">M5 · Repository only</text>
     <path d="M40 252V618" stroke="#D6A166" stroke-width="2.4" fill="none"/>
     <g id="guidance">
       <path d="M40 292q0 10 10 10h4" stroke="#D6A166" stroke-width="2.4" fill="none"/>
-      <circle cx="54" cy="302" r="4.7" fill="#FFFFFF" stroke="#934715" stroke-width="2.2"/>
-      <text x="68" y="310" font-size="21.5" font-weight="700" fill="#934715">Review existing rules</text>
+      <circle cx="54" cy="302" r="4.7" fill="#934715"/>
+      <text x="68" y="310" font-size="21.5" font-weight="700" fill="#934715">Review rules and versions</text>
       <text x="68" y="351" font-size="18.4" fill="#142C40">Compare official guidance</text>
       <text x="68" y="383" font-size="18.4" fill="#142C40">and observed model behavior.</text>
       <path d="M68 422h292" stroke="#D6A166" stroke-width="1.25" fill="none" opacity=".6"/>
     </g>
     <g id="impact">
       <path d="M40 455q0 10 10 10h4" stroke="#D6A166" stroke-width="2.4" fill="none"/>
-      <circle cx="54" cy="465" r="4.7" fill="#FFFFFF" stroke="#934715" stroke-width="2.2"/>
-      <text x="68" y="473" font-size="21.5" font-weight="700" fill="#934715">Compare approaches</text>
-      <text x="68" y="514" font-size="18.4" fill="#142C40">Automate repeatable checks.</text>
+      <circle cx="54" cy="465" r="4.7" fill="#934715"/>
+      <text x="68" y="473" font-size="21.5" font-weight="700" fill="#934715">Checks and comparisons</text>
+      <text x="68" y="514" font-size="18.4" fill="#142C40">Check links, templates and tasks.</text>
       <text x="68" y="546" font-size="18.4" fill="#142C40">Test with and without prompts.</text>
       <path d="M68 585h292" stroke="#D6A166" stroke-width="1.25" fill="none" opacity=".6"/>
     </g>
     <g id="candidate">
       <path d="M40 618q0 10 10 10h4" stroke="#D6A166" stroke-width="2.4" fill="none"/>
-      <circle cx="54" cy="628" r="4.7" fill="#FFFFFF" stroke="#934715" stroke-width="2.2"/>
+      <circle cx="54" cy="628" r="4.7" fill="#934715"/>
       <text x="68" y="636" font-size="21.5" font-weight="700" fill="#934715">Simplify and retest</text>
       <text x="68" y="677" font-size="18.4" fill="#142C40">Retest critical tasks after edits.</text>
       <text x="68" y="709" font-size="18.4" fill="#142C40">Keep the prior version on failure.</text>
@@ -55,7 +55,7 @@
     <path d="M400 252v-75q0-18 18-18h364q18 0 18 18v75Z" fill="#00665D"/>
     <g transform="translate(464 176)" stroke="#FFFFFF" fill="none" stroke-width="2.3"><path d="m16 3 13 7-13 7L3 10Zm-13 13 13 7 13-7M3 22l13 7 13-7"/></g>
     <text x="621" y="202" font-size="24" font-weight="700" text-anchor="middle" fill="#FFFFFF">Project engineering</text>
-    <text x="600" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">Available · One project</text>
+    <text x="600" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">In the skill · One project</text>
     <path d="M420 252V642" stroke="#65B5A7" stroke-width="2.4" fill="none"/>
     <g id="adopt">
       <path d="M420 276q0 10 10 10h4" stroke="#65B5A7" stroke-width="2.4" fill="none"/>
@@ -94,26 +94,26 @@
     <path d="M818 252v-75q0-18 18-18h326q18 0 18 18v75Z" fill="#225395"/>
     <g transform="translate(861.5 176)" stroke="#FFFFFF" fill="none" stroke-width="2.3"><path d="M22 22l7 7M9 14l4 4 7-8"/><circle cx="14" cy="14" r="11"/></g>
     <text x="1020" y="202" font-size="24" font-weight="700" text-anchor="middle" fill="#FFFFFF">Project governance</text>
-    <text x="999" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">M4 tested locally · M6 planned</text>
+    <text x="999" y="233" font-size="18" text-anchor="middle" fill="#FFFFFF">M4 in the skill · M6 planned</text>
     <path d="M838 252V618" stroke="#88ACE1" stroke-width="2.4" fill="none"/>
     <g id="incremental">
       <path d="M838 292q0 10 10 10h4" stroke="#88ACE1" stroke-width="2.4" fill="none"/>
-      <circle cx="852" cy="302" r="4.7" fill="#FFFFFF" stroke="#225395" stroke-width="2.2"/>
+      <circle cx="852" cy="302" r="4.7" fill="#225395"/>
       <text x="866" y="310" font-size="21.5" font-weight="700" fill="#225395">Change checks</text>
       <rect x="1119" y="288" width="44" height="28" rx="7" fill="#DDEAFB"/>
       <text x="1141" y="309" font-size="17" font-weight="700" text-anchor="middle" fill="#225395">M4</text>
-      <text x="866" y="351" font-size="18.4" fill="#142C40">Apply the same criteria to local</text>
-      <text x="866" y="383" font-size="18.4" fill="#142C40">changes and full reviews.</text>
+      <text x="866" y="351" font-size="18.4" fill="#142C40">Check incoming links after edits</text>
+      <text x="866" y="383" font-size="18.4" fill="#142C40">and callers if behavior changes.</text>
       <path d="M866 422h292" stroke="#88ACE1" stroke-width="1.25" fill="none" opacity=".6"/>
     </g>
     <g id="assessment">
       <path d="M838 455q0 10 10 10h4" stroke="#88ACE1" stroke-width="2.4" fill="none"/>
-      <circle cx="852" cy="465" r="4.7" fill="#FFFFFF" stroke="#225395" stroke-width="2.2"/>
+      <circle cx="852" cy="465" r="4.7" fill="#225395"/>
       <text x="866" y="473" font-size="21.5" font-weight="700" fill="#225395">Project health check</text>
       <rect x="1119" y="451" width="44" height="28" rx="7" fill="#DDEAFB"/>
       <text x="1141" y="472" font-size="17" font-weight="700" text-anchor="middle" fill="#225395">M4</text>
       <text x="866" y="514" font-size="18.4" fill="#142C40">Review eight areas without edits.</text>
-      <text x="866" y="546" font-size="18.4" fill="#142C40">Recheck approved fixes.</text>
+      <text x="866" y="546" font-size="18.4" fill="#142C40">Fix approved items and recheck.</text>
       <path d="M866 585h292" stroke="#88ACE1" stroke-width="1.25" fill="none" opacity=".6"/>
     </g>
     <g id="migration">
