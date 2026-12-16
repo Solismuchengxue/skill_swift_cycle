@@ -2,21 +2,31 @@
 
 # Swift Cycle（快速螺旋）
 
-**一次采用，持续维护单个项目的轻量工程循环。**
-
-把项目意图、已确认需求、实施、验证和经验连接起来，让每次修改都有清楚的结果与下一步。
+**让 AI 接着上次的进度，帮你定需求、改代码、验结果。**
 
 [![Release](https://img.shields.io/github/v/release/Solismuchengxue/skill_swift_cycle?style=flat-square)](https://github.com/Solismuchengxue/skill_swift_cycle/releases)
 [![License](https://img.shields.io/github/license/Solismuchengxue/skill_swift_cycle?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-portable-2563eb?style=flat-square)](https://agentskills.io/specification)
 
-[English](README.md) · [✨ 功能介绍](#features) · [🖼️ 输出预览](#preview) · [🚀 快速开始](#quick-start) · [🎬 使用示例](#first-use) · [❓ 常见问题](#help) · [🗺️ 开发路线](#roadmap)
+[English](README.md) · [✨ 功能速查](#features) · [🔎 体检](#health) · [🖼️ 预览](#preview) · [🧩 功能图](#capability-map)<br>
+[🚀 安装](#quick-start) · [🎬 试用](#first-use) · [⚙️ 接入设置](#project-setup) · [❓ 帮助](#help) · [🗺️ 路线图](#roadmap)
 
 </div>
 
-> 下方安装命令固定选择 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。本版加强了接班时的历史记录保护，新架构图默认采用可编辑的原生 SVG。历史记录见 [v1.6.0 双机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)与 [v1.5.0 交付记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。
+<a id="first-task"></a>
 
----
+打开一个有进度和验收记录的项目，先问问这一步能否收尾。
+
+```text
+$swift-cycle 你来接班。
+请根据现有项目判断
+本阶段是否可以结束，
+说明证据和剩余风险。只读。
+```
+
+在 **ChatGPT 桌面版** 输入 `@`，选 **Swift Cycle / 快速螺旋** 后发送问题正文。在 **Codex CLI 或 IDE** 中，连同 `$swift-cycle` 一起发送。
+
+你会得到收尾判断、依据和剩余风险。[看一个测试通过却不能收尾的例子](#preview)。
 
 <a id="features"></a>
 <a id="为什么需要-swift-cycle"></a>
@@ -28,63 +38,172 @@
 <a id="治理边界"></a>
 <a id="与任务规模相称的交付方式"></a>
 
-## ✨ 用途与适用范围
+## ✨ 全部功能与调用速查
 
-Swift Cycle 是一个遵循 Agent Skills 规范的文档型 Skill。它先读取真实项目，再按任务规模选择最小改动、验证和文档同步，不为简单任务生成整套流程。
+[项目接入](#project-setup) · [项目体检](#health) · [需求管理](#requirements) · [设计管理](#design) · [项目规划](#planning)<br>
+[开发实施](#implementation) · [文档治理](#documentation) · [经验管理](#experience) · [验收交付](#delivery) · [自动执行](#automatic)
 
-| 核心能力 | 能帮助你完成什么 |
+Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项目。
+
+**主动调用**　选中技能后，复制任务名下的示例，换成自己的文件名和需求。也可以直接用自己的话提问。
+
+**版本**　示例默认适用于 [v1.7.0 正式版](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。标有 **M4** 的功能只适用于加载了本仓库未发布源码的会话。
+
+**只读** 表示仅查已有资料。**写入** 表示会改项目文件，请先确认范围。暂存、提交、推送、发布和安装仍需另行授权。
+
+<a id="project-setup"></a>
+
+### 🚀 项目接入
+
+| 任务与示例 | 结果与写入范围 |
 | :--- | :--- |
-| **项目采用与持续推进** | 明确采用一次后，在项目 AGENTS.md 绑定，后续直接提出项目任务 |
-| **意图与需求分开** | BLUEPRINT 保留目标与构想，PRD 保留已确认行为与验收，不把所有设想变成承诺 |
-| **进度与经验可读** | TODO 展示进度、里程碑位置、问题和下一阶段；DEVLOG 留有效结论与理由 |
-| **按需文档模板** | 提供十份核心结构及可选 MANUAL/ADR；README 使用图标导航，DESIGN 使用概要结构与 UML |
-| **逐包收敛** | 每个工作包完成实现、相称验证和受影响说明同步；发现新需求时调整后续安排 |
-| **复用与轻量治理** | 先找已有能力，按真实职责组织代码；需要时才检查跨层身份、提交边界和文档新鲜度 |
-| **临时材料集中存放** | 可写任务使用根级 tmp/ 并按 Git 策略忽略，减少可控的额外 C 盘临时写入 |
-| **可移植与语言适配** | 共用一个规范包，正文按文件/项目语言处理，命令、路径和标准标识保持原文 |
+| **单次查看**<br>`这次只读查看进度。还差什么，下一步做什么？` | **只读** · 当前阶段、未结问题和下一步 |
+| **项目接班**<br>`刚换工作树。只读检查记录是否齐全，能否继续。` | **只读** · 缺失的历史、可恢复来源和能否接续 |
+| **持续采用**<br>`在本项目 AGENTS.md 绑定 Swift Cycle，保留已有规则。` | **写入** · 合并项目指引，创建或复用根级 `tmp/`。Git 项目需要时在 `.gitignore` 补上 `/tmp/` |
+| **正式初始化**<br>`初始化项目，复用已有文档，保留原始记录。` | **写入** · 补齐必要文档和根级 TODO、DEVLOG |
+| **自动维护记录**<br>`在本项目启用 TODO 和 DEVLOG 自动维护，沿用 Git 策略。` | **写入** · 记录维护约定，补齐符合条件的缺项，保留历史 |
 
-**适合：**个人项目、小团队仓库、持续维护和边界明确的工程任务。
+只授权初始化时，不会建立[持续采用](skills/swift-cycle/references/adoption-and-routing.md#两层显式性)的绑定，也不会开启[自动维护](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)。两项设置可分别授权。
 
-**范围之外：**组织级路由、容量管理、跨项目运行授权，以及未经批准的发布、安装、部署或删除。
+新 Git 项目默认跟踪 `TODO.md`，忽略 `DEVLOG.md` 和根级 `tmp/`。已有策略沿用。
+
+<a id="health"></a>
+
+### 🔎 项目体检 · M4 源码，尚未发布
+
+| 任务与示例 | 结果与写入范围 |
+| :--- | :--- |
+| **全面体检**<br>`项目体检。只读核对八个方面，列出问题和未验证项。` | **只读** · 按[八个方面](skills/swift-cycle/references/governance-boundaries.md#project-health)给出位置、证据和影响 |
+| **指定范围**<br>`只查 README 的安装链接和对应章节，不改文件。` | **只读** · 标出失效路径、大小写或章节偏差 |
+| **授权修正**<br>`全面对齐，只修 DESIGN.md 里的失效链接，复查其余问题。` | **写入** · [核实当前情况](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)，只修指定链接，列出剩余问题 |
+| **复查未结项**<br>`只读复查上次未解决的问题，逐条对照原要求。` | **只读** · 分清已解决、未解决和证据不足 |
+
+只说“全面对齐”时，先列差异和影响。想改文件，请明确允许改哪里。[一次实测](docs/compatibility.md#m4-local-acceptance)中，Agent 只修复了获准改动的链接，仍将导出表头不符列为未解决。
+
+<a id="requirements"></a>
+
+### 📋 需求管理
+
+| 任务与示例 | 结果与写入范围 |
+| :--- | :--- |
+| **澄清需求**<br>`想做批量导入。只列需要我决定的规则和验收例子。` | **只读** · 待定问题、行为边界和验收样例 |
+| **评估变更**<br>`导入还要去重。只评估对当前里程碑的影响。` | **只读** · 受影响的功能、依赖和排期选项 |
+| **确认需求**<br>`把已确认的去重规则和验收条件写入 PRD，先不排期。` | **写入** · 更新需求正文，未决选项保持待确认 |
+
+<a id="design"></a>
+
+### 📐 设计管理
+
+| 任务与示例 | 结果与写入范围 |
+| :--- | :--- |
+| **概要与绘图**<br>`按实际代码更新 DESIGN，用 UML 组件图标出依赖方向。` | **写入** · 更新概要设计和可编辑结构图 |
+| **评估重构**<br>`只读查一下两个导入器能否共用解析逻辑。` | **只读** · 已有实现、调用方和回归风险 |
+| **重大架构调整**<br>`把导入队列拆成独立服务会影响什么？只给方案。` | **只读** · 职责变化、兼容风险和需保留的行为 |
+| **记录设计决定**<br>`按现有 ADR 约定记录已确认的队列选型，更新 SAD 引用。` | **写入** · 保留备选方案、代价和重评条件 |
+
+<a id="planning"></a>
+
+### 🗺️ 项目规划
+
+| 任务与示例 | 结果与写入范围 |
+| :--- | :--- |
+| **项目蓝图**<br>`把目标用户和核心场景写进蓝图，未定方向标为设想。` | **写入** · 明确产品边界，不把设想排进计划 |
+| **开发路线**<br>`按选定需求更新路线图，写清阶段依赖和退出条件。` | **写入** · 更新各阶段成果、先后关系和完成判断 |
+| **里程碑计划**<br>`只展开当前里程碑，按依赖拆分工作包，写明验收办法并链接到 TODO。` | **写入** · 维护一份编号计划，TODO 链接到当前包 |
+
+<a id="implementation"></a>
+
+### 💻 开发实施
+
+| 任务与示例 | 结果与写入范围 |
+| :--- | :--- |
+| **实现功能**<br>`实现已确认的导入校验，补测试和用法说明，先不提交。` | **写入** · 代码、测试结果和对应说明 |
+| **实施重构**<br>`按确认的方案提取共用解析器，保留两端行为并做回归。` | **写入** · 复用实现，验证原有入口和异常处理 |
+| **排查失败**<br>`登记这次验收失败，读回后查明原因、修复并复验。` | **写入** · 保留首次失败，给出修正内容和复验结果 |
+| **持续推进**<br>`按现有计划逐包推进到本阶段验收，遇到授权边界就停。` | **写入** · 逐包实施和验证，回报阻塞或缺失证据 |
+
+<a id="documentation"></a>
+
+### 📚 文档治理
+
+| 任务与示例 | 结果与写入范围 |
+| :--- | :--- |
+| **查缺补漏**<br>`只读核对文档有哪些遗漏、重复或过时之处。` | **只读** · 哪些可复用、缺什么、哪份是依据 |
+| **迁移文档架构**<br>`只按已确认的路径清单迁移文档并修正引用，保留原文。` | **写入** · 调整旧项目目录和引用，保留业务逻辑 |
+| **改写使用说明**<br>`只改 README，让新用户能找到用法、示例和预期结果。` | **写入** · 按用户任务整理首次操作和常用功能 |
+| **补操作手册**<br>`按已验证的操作更新 MANUAL，写明排障和恢复条件。` | **写入** · 补充成功信号、失败处理和复查方法 |
+| **评估文档退役**<br>`只读检查旧指南能否退役，列出入链和替代入口，不删除。` | **只读** · 使用者、替代来源和必须保留的材料 |
+
+<a id="experience"></a>
+
+### 🧠 经验管理
+
+| 任务与示例 | 结果与写入范围 |
+| :--- | :--- |
+| **只登记问题**<br>`只在 TODO 追加本次失败及影响，读回即停，先不修。` | **写入** · 只追加并核实问题，保留原文 |
+| **保留延期事项**<br>`在 TODO 把可延期的问题标为待排期，写明影响、恢复条件和谁来排期。` | **写入** · 问题保持未结，后续阶段由有权排期的人确认 |
+| **更新进度**<br>`只整理 TODO，把下一步放在最前，保留未解决的问题。` | **写入** · 更新当前位置、差距和下一步 |
+| **提炼经验**<br>`把这次排查的结论、原因和下次检查办法整理进 DEVLOG。` | **写入** · 合并同类经验，保留适用条件 |
+| **复用经验**<br>`只读查阅 DEVLOG，改导入器时要补测哪些边界？` | **只读** · 列出适用的历史教训和建议检查 |
+
+影响当前必验项的问题会阻止里程碑结束。即使决定以后再做，也要保留原问题和接收条件。
+
+<a id="delivery"></a>
+
+### ✅ 验收交付
+
+| 任务与示例 | 结果与写入范围 |
+| :--- | :--- |
+| **判断能否验收**<br>`只读核对已有证据。对照退出条件，本阶段能结束吗？` | **只读** · 已满足条件、阻塞项和仍需人工确认的事项 |
+| **冻结审查快照**<br>`为这次审查保存带日期的快照，注明版本、证据和未验证项。` | **写入** · 留存当时的结论，后续变更不改写这份快照 |
+| **里程碑收尾**<br>`核对整体验收，通过后收尾本阶段，更新计划和进度。` | **写入** · 验收通过才关闭，保留未结问题与后续方向 |
+| **准备交付**<br>`只读列出拟提交文件、变更摘要和建议提交信息，先不暂存。` | **只读** · 区分本轮改动、历史修改和本地材料 |
+
+<a id="automatic"></a>
+
+### 🔄 自动执行的工作
+
+技能加载后，以下工作随当前任务发生，无需逐项发指令。Swift Cycle 不会自行在后台巡检。只读请求始终保持只读。
+
+| 何时触发、自动做什么 | 影响与限制 |
+| :--- | :--- |
+| **可写任务、接班或恢复**<br>先单独[核对进度和经验](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)，通过后再读项目正文 | 先只读。历史缺失先查来源，不用空记录顶替 |
+| **准备写入项目**<br>创建或复用[根级临时目录](skills/swift-cycle/references/document-profiles.md#项目根临时目录) `tmp/`，核对 Git 忽略设置 | 只读时不写入。路径冲突、已有跟踪或需要改动授权外的文件时，先报告缺口 |
+| **已开启自动维护的可写任务**<br>补齐确认从未建立的记录，已有内容只修必要缺口 | 历史未带入时先找回，沿用原跟踪策略 |
+| **实施每个工作包**<br>检查本次结果，核对受影响的说明、引用和进度 | 只同步获准且有变化的内容，经验有用才记 |
+| **发现确认缺陷或验收失败**<br>先[登记并读回](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)，再按授权返修、复验 | 由指定写入者登记。只读时只报告 |
+| **准备结束里程碑**<br>核对整体退出条件和必要的人工确认 | 任务勾完也要看证据，不自动发布 |
+| **M4 日常修改**<br>做[增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)。例如只改标题时，顺带查指向它的链接 | 超出授权的关联问题只报告 |
+| **M4 判断专业前提**<br>留意需求、代码和测试共同忽略的假设，必要时联网查证 | 提出疑问或建议，不擅自改需求 |
+
+例如[音频样例](docs/compatibility.md#m4-domain-acceptance)的测试只覆盖音高区间的两端。M4 在复核计算前提时发现，中间值仍然算错了。
 
 <a id="preview"></a>
 
 ### 🖼️ 输出预览
 
-**接班时发现一条依赖写反了，下一位维护者能看到什么？**
+**测试通过了，这个阶段就能结束吗？** 一个日期归档项目的上次验收结果是 `Project acceptance OK`。下面是 M5 候选版在[只读接班实测](docs/compatibility.md#m5-handoff-example)中对[首屏问题](#first-task)的回答节选。
 
-Swift Cycle 在宿主中工作，没有独立界面。以下结果来自 [M3 合成项目](docs/compatibility.md#m3-local-regression)的检查程序。项目要求 `delivery → templates`，文件中却写成了 `templates → delivery`。
+> **M2/W1 暂不能结束。**
+>
+> 现有测试全部选用了两种规则结果一致的年份，因此即使测试通过，也无法发现这个缺陷。
 
-| 检查时点 | 输出节选 | 项目记录 |
-| :--- | :--- | :--- |
-| 首次检查 | `FAIL w1` | TODO 保留失败原因和原始方向，等待返修授权 |
-| 获准修正后 | `PASS w1 2` | 两条目标依赖通过，关闭原问题，仍需检查历史关系 |
-| 全量复验 | `PASS all 3` | 三条关系全部通过，保留独立待排期事项 |
+漏测的 2100 年就是一个反例。按 `model.py` 的算法，2 月有 29 天，公历只有 28 天。这是读代码得出的判断，本次没有运行程序或修改文件。
 
-### 🔁 短循环
+<a id="capability-map"></a>
 
-```mermaid
-flowchart LR
-    A[读取真实状态] --> B[选择最小有效改动]
-    B --> C[实施并同步说明]
-    C --> D[立即验证]
-    D --> E[继续或修正]
-    E --> A
-```
+### 🧩 功能模块图
 
-这就是循环工程（Loop Engineering）：让意图、执行、证据和经验在同一个短循环中保持一致。简单工作用普通 TODO，复杂阶段才用一份稳定编号的正式计划。
+实心节点是 v1.7.0 的能力，空心节点是后续扩展。M4 已通过本地验收。M5 增加了供仓库维护者使用的检查，已安装技能尚无自检命令。
+
+![Swift Cycle 功能模块图，展示单项目接班、需求与设计、实施与验收、文档与经验，以及项目体检、技能升级和自动化计划](docs/images/swift_cycle_capabilities.svg)
+
+[打开原图](docs/images/swift_cycle_capabilities.svg) · [查看概要设计](DESIGN.md#capability-map) · [开发路线](#roadmap)
 
 ## 🧰 准备条件
 
-| 项目 | 要求 |
-| :--- | :--- |
-| Agent 环境 | 支持 Agent Skills 的宿主；各宿主的调用语法和验证范围见[兼容说明](docs/compatibility.md) |
-| 安装工具 | 使用安装命令时需要提供 gh skill 的 GitHub CLI；先运行 `gh skill install --help` 核对本机支持 |
-| 项目材料 | 当前项目目录、已有执行规则、需求、设计和 Git 状态；缺失或未知内容如实说明 |
-| 写入权限 | 维护时仅写获准项目；只读任务不创建目录、改忽略规则或写入记录 |
-| 图示工具 | 新架构图默认使用可编辑的原生 SVG。已有 Figma 原稿和导出文件配套保留，多人协作时可选用 Figma。 |
-
-Skill 本身没有运行脚本或依赖包。仅做本地阅读和维护不要求新增云端账户；外部工具与权限按实际任务决定。
+- 在支持 Agent Skills 的工具里打开目标项目。只读了解现状时，有现成的说明和代码就可以开始。
+- 用下方命令安装前，先运行 `gh skill install --help`，确认 GitHub CLI 支持[技能安装](https://cli.github.com/manual/gh_skill_install)。技能包自身没有运行脚本或依赖包。
 
 <a id="quick-start"></a>
 <a id="快速开始"></a>
@@ -94,128 +213,107 @@ Skill 本身没有运行脚本或依赖包。仅做本地阅读和维护不要�
 
 ## 🚀 安装或接入
 
-### 💻 Codex 固定版本安装
-
-**执行位置：**任意可运行 gh 的目录。**执行环境：**Windows PowerShell 7。
+**首次安装到 Codex 用户目录**，在 Windows PowerShell 7 的任意目录运行下方命令。已有安装请先看[更新与回退](docs/compatibility.md#codex-installation-and-rollback)，保全旧版并核对干净副本后再切换，只保留一个有效入口。
 
 ```powershell
 gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.7.0
 ```
 
-**成功判断：**完整 Skill 位于用户级 .agents/skills/swift-cycle，并可在 `gh skill list` 中核对来源。ChatGPT 桌面版输入 `@`选择 **Swift Cycle / 快速螺旋**；Codex CLI/IDE 使用 `$swift-cycle`。
+用 `gh skill list` 核对来源，确认 `.agents/skills/swift-cycle/` 包含完整技能包。再按[官方调用说明](https://learn.chatgpt.com/docs/build-skills)选择技能，完成下方只读试用。
 
-替换已有安装时，先保全原目录并验证干净候选，再按[更新与回退](docs/compatibility.md#codex-installation-and-rollback)切换。只保留一个独立真实入口，避免旧 .codex/skills 副本或指向源码的 Junction 造成重复发现。更换版本和本仓库源码编辑不会自动更新安装。
+<details>
+<summary>📦 仅安装到当前项目、使用其他工具或手动接入</summary>
 
-### 📦 其他接入方式
+- **Codex 仅当前项目**　在项目根目录运行上面的命令，将 `--dir` 及其路径替换为 `--agent codex --scope project`。
+- **[Claude Code](https://code.claude.com/docs/en/skills)**　安装后在对话中用 `/swift-cycle`。
 
-| 场景 | 方式 |
-| :--- | :--- |
-| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.7.0`；调用 /swift-cycle |
-| GitHub Copilot CLI | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.7.0`；调用 /swift-cycle，不外推其他界面 |
-| Codex 仅项目安装 | 将上述 Codex 命令的 --dir 及其值替换为 --agent codex --scope project |
-| 手动安装当前源码 | 复制完整 skills/swift-cycle/ 到宿主支持的 Skill 目录，保留参考、模板和元数据；先处理已有安装的备份与版本选择 |
-| 维护本仓库源码 | 按[AGENTS.md](AGENTS.md#swift-cycle)读取仓库内规范入口；无需为了编辑文档先覆盖用户已安装 Skill |
+```shell
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.7.0
+```
 
-手动安装路径、已安装来源与回退边界详见[兼容说明](docs/compatibility.md#manual-installation)。
+- **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)**　在 CLI 中用 `/swift-cycle`。
+
+```shell
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.7.0
+```
+
+- **手动接入**　选择明确的版本，按[手动安装说明](docs/compatibility.md#manual-installation)复制完整的 `skills/swift-cycle/`。维护本仓库时按 [AGENTS.md](AGENTS.md#swift-cycle)读取源码即可。
+
+</details>
 
 <a id="first-use"></a>
 <a id="交付循环示例"></a>
 
 ## 🎬 第一次使用
 
-### 📥 1. 准备输入
+1. 在目标项目里找到当前阶段的目标和最近一次验收记录。项目已有自己的进度表就沿用它。
+2. 选中技能，发送[首屏的只读接班问题](#first-task)。这一步无需初始化或绑定项目。
+3. 对照[输出预览](#preview)检查回答。它应说明能否收尾、依据在哪里、还缺哪些验证。只有旧回执时，当前版本仍待核实。
 
-打开一个已有项目，明确本次范围。第一次可从只读核对开始，不必先初始化文档树。
-
-### ▶️ 2. 选择 Skill 并提出任务
-
-在 ChatGPT 桌面版通过 `@`选择 Skill，再发送：
-
-```text
-只读检查当前项目的 README、DESIGN 和已有需求说明。
-报告当前进度、发现的问题及下一步，不修改文件，不提交推送。
-```
-
-Codex CLI/IDE 可在同一请求前加 `$swift-cycle`。一次性检查不建立持久采用；需要持续维护时，再明确要求“采用 Swift Cycle，并在本项目 AGENTS.md 中绑定”。
-
-### ✅ 3. 检查结果
-
-应得到与实际文件对应的状态、问题、未验证范围和下一步，而不是声称创建了未授权的文档。此处是请求示例，不是新的宿主执行测试结果。
-
-获准创建项目或正式初始化时，须有效交付根级 `TODO.md` 与 `DEVLOG.md`。仅初始化不会建立[持久绑定](skills/swift-cycle/references/adoption-and-routing.md#两层显式性)或开启[自动维护记录](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检)，两项各需明确授权。新 Git 项目默认跟踪 TODO.md，忽略 DEVLOG.md 和 tmp/。既有项目沿用已确认策略。
+想弄清剩余风险，可以追问“哪一个例子最能说明问题？先只读解释”。要实际运行检查或修复时，再说明授权范围。
 
 <a id="help"></a>
 <a id="仓库结构"></a>
 
 ## 🛠️ 日常使用与求助
 
-### 📋 常用操作与文档入口
-
-| 想做什么 | 操作或入口 |
-| :--- | :--- |
-| 开工或接班 | 先加载技能和项目约定，再[独立只读核对项目的两类记录](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)。通过后另行读取 README、源码或差异。首次采用和初始化也遵循此顺序 |
-| 换工作树或跨机 | 先核对未提交的进度和本地经验。历史缺失时从获准来源恢复，再独立读完两类记录。来源不清先暂停相关工作。自动维护只补确认从未建立的记录 |
-| 接收新需求 | 先确认行为、验收和影响；完成阶段后的新增需求安排后续，不改写原完成范围 |
-| 查看整体设计、目录树与 UML | [项目概要设计](DESIGN.md) |
-| 选择文档、命名或记录策略 | [项目结构与文档规约](skills/swift-cycle/references/document-profiles.md) |
-| 查同步时机与收口条件 | [需求与持续收敛](skills/swift-cycle/references/lifecycle-and-closeout.md) |
-| 查看安装、版本和实际验证范围 | [兼容性与证据](docs/compatibility.md) |
-| 维护此 Skill | [执行规则](AGENTS.md)、[源规约](docs/engineering_standard.md)、[规范入口](skills/swift-cycle/SKILL.md) |
-
 ### ❓ 常见问题
 
-<details>
-<summary>为什么装了 v1.4.0，却没有当前源码的新模板？</summary>
+**换电脑或工作树后，为什么停在接班这一步？**
 
-固定标签不会随 main 更新。按[交付记录](docs/compatibility.md#fixed-version-delivery)区分版本，需要新源码时明确选择来源并保留回退，不把编辑源码当作安装完成。
+本地经验可能没随 Git 带过来。接班和可写工作开始前，Agent 先[单独核对进度和经验](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)，再看源码和差异。缺少历史时，先从获准来源找回，不能拿空文件顶替。
+
+**会把所有模板都放进我的仓库吗？**
+
+不会。按[文档职责](skills/swift-cycle/references/document-profiles.md#文档职责与按需选择)选择，已有等价说明就继续用。BLUEPRINT 写项目方向，PRD 写已确认的行为和验收条件。
+
+只想整理进度时，可以说“只整理 TODO，把下一步放在最前面，保留未解决的问题和延期安排”。
+
+<details>
+<summary>📚 查看 10 份核心模板和 2 份可选提纲</summary>
+
+- **根目录**　[AGENTS 执行规则](skills/swift-cycle/templates/AGENTS.md) · [DESIGN 概要设计](skills/swift-cycle/templates/DESIGN.md) · [DEVLOG 经验](skills/swift-cycle/templates/DEVLOG.md) · [README 使用说明](skills/swift-cycle/templates/README.md) · [TODO 当前进度](skills/swift-cycle/templates/TODO.md)
+- **docs/**　[BLUEPRINT 蓝图](skills/swift-cycle/templates/docs/BLUEPRINT.md) · [MANUAL 操作手册](skills/swift-cycle/templates/docs/MANUAL.md) · [PRD 需求](skills/swift-cycle/templates/docs/PRD.md) · [ROADMAP 路线图](skills/swift-cycle/templates/docs/ROADMAP.md) · [SAD 架构](skills/swift-cycle/templates/docs/SAD.md)
+- **按主题或阶段**　[ADR 决策记录](skills/swift-cycle/templates/docs/adr/ADR-NNN.md) · [里程碑计划](skills/swift-cycle/templates/docs/milestones/M1_PLAN.md)
+
+[这次改写](docs/compatibility.md#template-examples-2026-12-15)尚未发布。双花括号内是写作提示，可以整句改写。只有一条结论时，用短句就够了。
 
 </details>
 
-<details>
-<summary>会为所有项目创建 ROADMAP、MANUAL 和整套模板吗？</summary>
+新建或整体重整 DESIGN 时需要 UML 结构图。[新架构图](skills/swift-cycle/references/zh-CN.md#工程图)默认用可编辑 SVG，已有 Figma 原稿继续保留，流程与时序优先 Mermaid。
 
-不会。复用完整等价来源，只补真实职责。没有里程碑就如实说明；MANUAL、详细 SAD 和编号计划均按实际需要使用。
+**修改过程中发现问题怎么办？**
 
-</details>
+有写入权限时，先[记录已确认的问题](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)并读回，再返修、复验。影响当前验收的问题会阻止阶段结束。允许延期的事项继续留在 TODO，写清影响和恢复条件。
 
-<details>
-<summary>tmp/ 可以直接清空吗？</summary>
-
-集中存放不授予删除权限。已有材料、受跟踪文件、用户数据和恢复点先核用途与授权；只读任务不创建或清理 tmp/。
-
-</details>
-
-仍有问题，请通过 [GitHub Issues](https://github.com/Solismuchengxue/skill_swift_cycle/issues)反馈宿主、Skill 来源/版本、复现步骤和脱敏错误，不附凭据或私人材料。
+如需反馈，请在 [GitHub Issues](https://github.com/Solismuchengxue/skill_swift_cycle/issues) 提供使用工具、技能版本、复现步骤和脱敏后的错误信息。
 
 <a id="roadmap"></a>
 
 ### 🗺️ 开发路线
 
-三个里程碑的成果已纳入 **v1.7.0**。团队可以在 Git 中审阅架构图的改动，接班时也能核对项目历史是否完整。
+**已发布 · v1.7.0**<br>
+[M1 架构图](docs/milestones/M1_PLAN.md)、[M2 接班与授权](docs/milestones/M2_PLAN.md)、[M3 精简日常维护](docs/milestones/M3_PLAN.md)。查看[发布前复验](docs/compatibility.md#candidate-record-recheck)。
 
-| 里程碑 | 给使用者带来的变化 |
-| :--- | :--- |
-| [M1 绘图选型](docs/milestones/M1_PLAN.md) | 新架构图默认用可编辑 SVG，已有 Figma 原稿继续保留 |
-| [M2 Codex 适配](docs/milestones/M2_PLAN.md) | 接班时先核对进度和经验，区分一次调用、持续采用、初始化和自动维护 |
-| [M3 工程循环轻量化](docs/milestones/M3_PLAN.md) | 已明确的工作包只读相关参考章节，确认失败后先登记再返修 |
+**已本地验收 · 尚未发布**<br>
+[M4 项目体检与持续治理](docs/milestones/M4_PLAN.md)。查看[验收样例](docs/milestones/M4_PLAN.md#w1-验收基线)和[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
 
-v1.7.0 技能包已通过[十个本地场景复验](docs/compatibility.md#candidate-record-recheck)。在两台 Windows 主机上显式指定技能路径后，Codex 均在 GPT‑6.3 Astra 只读回合中[加载了用户级技能](docs/compatibility.md#codex-user-installation-verification-2026-12-14)。桌面菜单点选仍待验证。
+**技能自检与升级 · 已本地验收**<br>
+[M5](docs/milestones/M5_PLAN.md) 对照了[三个版本](docs/compatibility.md#m5-w1-baselines)、[GPT‑6.3 Astra 的原生表现](docs/compatibility.md#m5-native-scope)和[五组运行结果](docs/compatibility.md#m5-rule-comparison)，据此[保留完整技能](docs/compatibility.md#m5-rule-decisions)。候选包在[本地复验](docs/compatibility.md#m5-evidence-review)中两轮各通过 96 个场景。[仓库工具](tools/README.md)可以比较未结待办、从原始回执生成运行证据、检查新建 TODO 的栏目。[写入前检查](docs/compatibility.md#m5-prewrite)须由写入方接入，安装技能不会自动启用。[现有项目如何判断是否升级](docs/milestones/M5_PLAN.md#w6)。
 
-[尚未发布的指引](skills/swift-cycle/SKILL.md#图示验证与交付)简化了进度答复，交付时仍需说明实际结果、验证范围和限制。下一里程碑尚未确定。
+**后续方向**<br>
+M6 按项目实际影响决定是否迁移，复用已有测试防止问题重现。M7 在不同类型的隔离项目中验证定时只读检查与回归效果。
 
-[查看完整路线图](docs/ROADMAP.md) · [查看当前进度](TODO.md)
+[完整路线图](docs/ROADMAP.md) · [当前进度](TODO.md) · [技能入口](skills/swift-cycle/SKILL.md) · [工程规约](docs/engineering_standard.md)
 
 <a id="兼容性与边界"></a>
 <a id="许可证"></a>
 
 ## 📄 限制与许可
 
-- **验证范围：**包校验、源码断言、隔离样例、宿主发现及真实调用是不同证据层，具体日期和范围见[兼容记录](docs/compatibility.md)。本仓库自用绘图不证明其他项目、全新 Agent 或其他宿主都已采用。
-- [绘图规约](skills/swift-cycle/references/zh-CN.md#工程图)优先用 Mermaid 表达流程和时序。新建或整篇重整 DESIGN 仍须提供 UML 结构图，普通小改不强制重绘。
-- 接班仍须先独立读完两类项目记录，再查看候选。工作包明确后按需读取参考章节。确认缺陷和验收失败须先登记再返修，日常探索不写流水。
-- 本地检查不能证明完整 Superpowers 执行、其他宿主或长期行为。
-- **权限边界：**Skill 不授予发布、安装、部署、凭据、费用、删除或消费者切换权限；本地记录是否私有取决于实际 Git 策略。
-- **许可证：**[MIT License](LICENSE)。安装器来源元数据属于安装副本，不写回规范源码。
+- 仅处理获准的单个项目。采用技能不授权提交、推送、发布、部署、安装、付费、访问凭据或删除文件。临时材料集中在根级 `tmp/`，清理前仍须确认用途和权限。
+- [两台 Windows 主机的 Codex 实测](docs/compatibility.md#codex-user-installation-verification-2026-12-14)覆盖显式指定路径后的加载。桌面菜单实际点选、Claude Code 和 Copilot CLI 安装尚未验证。更多信息见[兼容记录](docs/compatibility.md)。
+- [MIT License](LICENSE)
 
 ## ⭐ Star History
 

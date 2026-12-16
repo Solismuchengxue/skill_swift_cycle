@@ -1,40 +1,51 @@
 # Swift Cycle 产品路线图
 
-> 2026-12-14 · M1–M3 已完成。[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 的技能包通过[十个场景复验](compatibility.md#candidate-record-recheck)。详见[候选评估](milestones/M3_PLAN.md#当前状态与下一步)与[当前事项](../TODO.md)。
+> 2026-12-16 · M1–M3 已完成，已发布 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)。[M4 项目体检与持续治理](milestones/M4_PLAN.md)已完成 W1–W9 本地验收，尚未发布。[M5 已完成 W1–W6 本地验收](milestones/M5_PLAN.md#当前状态与下一步)。[当前进度与问题](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
 ## 当前方向与蓝图关联
 
-Swift Cycle 帮助单个项目从需求确认走到交付验证，并保留后续维护所需的经验。沿用[项目意图与能力边界](../README.zh-CN.md#features)和[已确认工程规约](engineering_standard.md)，以 [v1.6.0 稳定版](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0) 为基线。
+Swift Cycle 帮助维护者从需求确认走到交付验证，让下一次接手有据可查。沿用[项目意图](../README.zh-CN.md#features)和[已确认工程规约](engineering_standard.md)。以 [v1.6.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.6.0) 为起点的前三个阶段，已确定绘图方案、核对宿主接续并精简日常工程循环。相关证据见[候选评估](milestones/M3_PLAN.md#当前状态与下一步)与[十个场景复验](compatibility.md#candidate-record-recheck)。
 
-面向 Codex 与 GPT‑6.3 Astra，先评估绘图工具的选择空间，再验证不同工作环境下的接续和授权，最后精简重复指令与记录。每一步都要保留需求依据、可复查的验收结果和问题责任。下一里程碑尚未确定。
+M4 让维护者既能在日常工作中检查本次变更的影响，也能主动检查整个项目。两种检查共用判断依据，修正前先明确可写范围。即使项目材料相互一致，也提醒模型留意可能共同忽略的前提，必要时联网查证。这组[行为实测](compatibility.md#m4-domain-acceptance)提供了回归样例，尚不能判断每条提示的独立价值。
+
+**当前重点**　[M5](milestones/M5_PLAN.md) 完成[整包复验](compatibility.md#m5-evidence-review)，并通过[写入前专项复验](compatibility.md#m5-prewrite)。下一步审阅交付差异，保留现用版本。
+
+M4–M6 优先级为 P1，M7 为 P2。M6、M7 只明确方向、依赖和退出条件，待前序结果明确后再展开。不预定发版号和日期。
 
 ## 阶段结果与退出条件
 
-| 里程碑 | 预期结果 | 退出条件 | 状态 |
-| --- | --- | --- | --- |
-| [M1 架构图绘制与工具选型](milestones/M1_PLAN.md) | [确定新架构图默认使用原生 SVG](milestones/M1_PLAN.md#w5-选型决策)，明确 Mermaid 与 Figma 的适用条件 | 完成实际渲染和相同模块调整的对照，有证据说明取舍，用户确认绘制规范决策 | 已完成 |
-| [M2 Codex 原生能力适配](milestones/M2_PLAN.md) | 明确工作树中 TODO、DEVLOG 的接续方式，区分 Persistent 模式与其他宿主的完成依据，厘清调用、采用、初始化和自动维护的授权 | 正常接续、记录缺失、权限不足及不同停止条件均有验证。跨机恢复、首败登记和阶段退出规则保留，静态检查与原生运行证据分列 | 已完成 |
-| [M3 工程循环轻量化](milestones/M3_PLAN.md) | 区分 DEVLOG 有效经验与历史记录，减少重复加载和无效同步，区分内部探索与正式工程问题，落实 M1 绘图选型 | 对照同类任务确认重复维护减少，回归验证覆盖读账、授权、问题回流、延期责任、图示和验收，形成候选版本评估 | 已完成 |
+| 里程碑与状态 | 阶段成果与退出条件 |
+| --- | --- |
+| [M1 架构图绘制与工具选型](milestones/M1_PLAN.md)<br>已完成 | 用相同架构事实和编辑任务比较三种图源，实际渲染并经用户确认。[新图默认使用原生 SVG](milestones/M1_PLAN.md#w5-选型决策)，保留 Mermaid 与 Figma 的适用条件。 |
+| [M2 Codex 原生能力适配](milestones/M2_PLAN.md)<br>已完成 | 按宿主核对工作树接续与 Persistent 完成依据。复验正常接续、记录缺失、权限不足和不同停止条件，分清调用、采用、初始化与自动维护。 |
+| [M3 工程循环轻量化](milestones/M3_PLAN.md)<br>已完成 | 复用 M2 接班和授权场景，按需加载参考、区分探索与正式失败、落实 M1 选型。回归覆盖读账、延期、图示与验收，形成候选评估。 |
+| [M4 项目体检与持续治理](milestones/M4_PLAN.md)<br>已本地验收 | 沿用 v1.7.0 回归场景。[前五包](compatibility.md#m4-local-acceptance)验证只读体检、日常增量检查和授权修正，覆盖缺档与修后重放。[追加验证](compatibility.md#m4-domain-acceptance)覆盖共同错误、合理例外和未决取舍。 |
+| [M5 技能自检与升级](milestones/M5_PLAN.md)<br>已本地验收 | **当前进展**　已固定[三份基线](compatibility.md#m5-w1-baselines)，完成[仓库校验](../tools/README.md)、[原生能力核对](compatibility.md#m5-native-scope)、[五组同题对照](compatibility.md#m5-rule-comparison)和[规则取舍](milestones/M5_PLAN.md#w5)。[W6](milestones/M5_PLAN.md#w6) 两轮各通过 96 个场景。对首次写入和新建 TODO 的观察已另行复验。<br>**成果**　对照官方指南，判断哪些规则应保留、精简或交给工具，给出升级建议。<br>**通过依据**　已知错误可检出。真实 Agent 分组对照和同版回归支持取舍，授权与历史保护无退化。能说明何时保留现版。 |
+| M6 项目版本跟进<br>待开展 | **前提**　沿用 M5 已明确的[适用版本、项目影响与验证方法](milestones/M5_PLAN.md#w6)。<br>**成果**　单个项目能按自身约定判断是否迁移，将可复现的经验转成项目检查。<br>**通过依据**　无影响时零改动。有影响时能说明改动、授权和恢复方法，获准迁移后通过原有检查和针对性复验。 |
+| M7 自动化与规模化验证<br>待开展 | **前提**　M6 可重复的单项目检查与恢复流程。<br>**成果**　在不同类型的隔离项目中验证外部触发、重复回归与效果评估。<br>**通过依据**　能区分未触发、受阻和完成。只读无写入，重放不重复修改，一个项目失败不影响其他项目的权限与结论。 |
 
 ## 依赖与推进顺序
 
 ```mermaid
 flowchart LR
-    A["v1.6.0<br/>稳定基线"] --> B["M1<br/>架构图绘制与选型"]
-    B --> C["M2<br/>Codex 原生能力适配"]
-    C --> D["M3<br/>工程循环轻量化"]
-    D --> E["整体验证<br/>v1.7.0 交付"]
+    A["M1–M3 已完成<br/>v1.7.0 已发布"] --> B["M4 已完成<br/>项目体检与持续治理"]
+    B --> C["M5 已本地验收<br/>技能自检与升级"]
+    C --> D["M6<br/>项目版本跟进"]
+    D --> E["M7<br/>自动化与规模化验证"]
     style A fill:#dcfce7,stroke:#16a34a,color:#166534
     style B fill:#dcfce7,stroke:#16a34a,color:#166534
     style C fill:#dcfce7,stroke:#16a34a,color:#166534
-    style D fill:#dcfce7,stroke:#16a34a,color:#166534
-    style E fill:#dcfce7,stroke:#16a34a,color:#166534
 ```
 
-M1 确定绘图选型，M2 验证接班和验收边界。M3 保留这些检查并落实绘图规则。两类接班任务的参考读取量下降，未观察到文档总写入次数下降。
+- **M3 → M4**　沿用接班、首败登记与按变化同步的验证。M3 两类接班任务的参考读取量下降，未观察到文档总写入次数下降。M4 单独核对了无变化接班和修正后重放，这两例均无写入。
+- **M4 → M5**　复用[固定请求](milestones/M4_PLAN.md#w1-验收基线)和[实际失败与恢复场景](milestones/M4_PLAN.md#当前状态与下一步)。[五组对照](milestones/M5_PLAN.md#w4)已用于[规则取舍](compatibility.md#m5-rule-decisions)。[W6 首轮](compatibility.md#m5-regression)覆盖 47 个既有场景和 12 个首次留出场景。[复验](compatibility.md#m5-retest)将这 59 个场景全部转入回归，另用 16 个新场景。随后复用这 75 个场景，另取 21 个新项目。写入前检查另测原题与新样例，不计入整包成绩。已用样例以后只作回归。
+- **M5 → M6**　按单个项目已确认的来源和实际使用的能力判断影响。仓库工具或示例变化无需改项目。体检、接班、进度同步、增量检查和模板接口有实际差异时，对照既有基线，区分兼容增强与不兼容变化。缺少版本、历史或授权时暂停受影响部分。复用项目已有测试，为重复缺陷补反例，DEVLOG 保留原因和复验入口。
+- **M6 → M7**　先证明单个项目能独立验证、安全停止和恢复，再用不同技术栈的隔离项目检查定期回归、误报与维护成本。外部工具按授权定时发起只读检查。调度、跨项目授权与结果汇总留在技能包之外。
 
 ## 风险、待决事项与调整触发
 
-- 新架构图默认采用原生 SVG，已有 Figma 原稿按原约定维护。必要工具或授权缺失时，保留已有证据并标明未完成。
-- 宿主行为或模型能力变化时，按实际环境复核受影响的场景。保留[历史联验](compatibility.md#cross-host-joint-acceptance-2026-12-09)的原始范围，避免将旧回执推广到新模式。
-- 必验项失败时先登记，再返修和复验。可延期事项保留影响和恢复条件，确认接收阶段后更新原条目。桌面菜单点选的验证进度见 [TODO](../TODO.md)。
+- 工具能验证结构时，仍须另查实际行为。缺少有效对照、必要证据或恢复条件时，保留原有规则和现用版本。阶段验收不自动授权发布、安装或迁移。
+- 已有等价文档、特殊目录或跟踪策略时，先确认职责是否满足。发现架构或业务目标冲突时保留现场，由项目负责人决定取舍。
+- 宿主行为、官方指南或模型能力变化时，复核来源、日期和适用环境。证据不足标明未验证，保留[历史联验](compatibility.md#cross-host-joint-acceptance-2026-12-09)的原始范围。定时检查的宿主、频率和试点对象留到 M7 确认。
+- 必验项失败时由授权写入者登记并读回，再返修复验。延期保留影响和恢复条件，接收阶段确认后更新原条目。桌面菜单点选仍在 [TODO](../TODO.md) 单独跟踪。
+- 需求或依赖实质变化时调整未完成阶段，保留已完成阶段当时的范围与证据。既有 Figma 原稿继续保留，新增架构图沿用 [M1 绘图决策](milestones/M1_PLAN.md#w5-选型决策)。

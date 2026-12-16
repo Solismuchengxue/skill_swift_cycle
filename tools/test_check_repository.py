@@ -1,0 +1,313 @@
+"""Regression tests. Mutations substitute reads in memory, never edit the real project."""
+from pathlib import Path
+import re
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_repository as repo
+
+
+def sample(guide, operation):
+    """Mutate the first table of a shared task group, independent of the row count."""
+    name = "project-setup"
+    text = (repo.ROOT / guide).read_text("utf-8")
+    pos = text.index('<a id="' + name + '">')
+    row = text.index("| **", pos)
+    end = text.index("\n", row)
+    return text[:row] + operation(text[row:end]) + text[end:]
+
+
+class RepositoryTests(unittest.TestCase):
+    def with_changes(self, **changes):
+        read = Path.read_text
+
+        def alternate(p, *args, **kwargs):
+            key = p.relative_to(repo.ROOT).as_posix()
+            return changes[key] if key in changes else read(p, *args, **kwargs)
+
+        with patch.object(Path, "read_text", alternate):
+            errors, _ = repo.check(repo.ROOT)
+        return "\n".join(errors)
+
+    def test_canonical_input_and_frontmatter(self):
+        self.assertEqual(self.with_changes(), "")
+
+    def test_real_heading_jump(self):
+        f = repo.PACKAGE + "SKILL.md"
+        text = (repo.ROOT / f).read_text("utf-8").replace("\n## ", "\n### ", 1)
+        self.assertIn(f + ": expected at most H2", self.with_changes(**{f: text}))
+
+    def test_metadata_boolean(self):
+        f = repo.PACKAGE + "agents/openai.yaml"
+        text = (repo.ROOT / f).read_text("utf-8")
+        changed = re.sub(r"allow_implicit_invocation:\s*false", 'allow_implicit_invocation: "false"', text)
+        self.assertIn("boolean false", self.with_changes(**{f: changed}))
+
+    def test_mirror_can_grow_or_rephrase(self):
+        en, zh = repo.GUIDES
+        pair = {
+            en: sample(en, lambda r: r + "\n| **Illustration**<br>`Read the plan.` | **Read only** · Goal |"),
+            zh: sample(zh, lambda r: r + "\n| **举例**<br>`看看已有计划。` | **只读** · 阶段目标 |"),
+        }
+        self.assertEqual(self.with_changes(**pair), "")
+        self.assertIn("#project-setup", self.with_changes(**{en: pair[en]}))
+
+    def test_missing_row_and_changed_authorization(self):
+        f = repo.GUIDES[1]
+        removed = sample(f, lambda r: "")
+        self.assertIn("#project-setup", self.with_changes(**{f: removed}))
+        swapped = sample(f, lambda r: r.replace("**只读**", "**写入**") if "**只读**" in r
+                         else r.replace("**写入**", "**只读**"))
+        self.assertIn("#project-setup row 1", self.with_changes(**{f: swapped}))
+
+    def test_actual_headings_only(self):
+        errors = []
+        page = repo.Page("## A\n\n<!--\n## Example\n-->\n\n```md\n## Example\n```\n\n## B")
+        repo.check_outline("example", page, ["A", "B"], errors)
+        self.assertFalse(errors)
+        repo.check_outline("example", page, ["B", "A"], errors)
+        self.assertIn("expected H2", errors[0])
+
+    def test_optional_navigation_and_last_section(self):
+        f = repo.TEMPLATES + "README.md"
+        text = (repo.ROOT / f).read_text("utf-8")
+        for key in ("preview", "automatic"):
+            text = re.sub(rf'<a id="{key}"></a>.*?(?=\n## |\n<a id=)', "", text, flags=re.S)
+            self.assertIn("#" + key, self.with_changes(**{f: text}))
+            text = re.sub(rf"^.*\]\(#{key}\).*\n", "", text, flags=re.M)
+        self.assertEqual(self.with_changes(**{f: text}), "")
+        self.assertIn("Star History last", self.with_changes(**{f: text + "\n## Other\n"}))
+
+    def test_equivalent_source_html_anchors_and_case(self):
+        target = "docs/approved.md"
+        pages = {target: repo.Page('# 现有说明\n\n<a id="scope"></a>\n\n## 范围')}
+        errors = []
+        for url in ("docs/approved.md#scope", "docs/approved.md#%E8%8C%83%E5%9B%B4"):
+            repo.check_links("README.md", repo.Page(f"[意图]({url})"), pages, set(pages), errors)
+        self.assertFalse(errors)
+        src = '[x](docs/Approved.md) [y](docs/approved.md#gone) <img src="lost.png">'
+        repo.check_links("README.md", repo.Page(src), pages, set(pages), errors)
+        self.assertEqual(len(errors), 3)
+        for part in ("docs/approved.md", "#gone", "lost.png"):
+            self.assertIn(part, " ".join(errors))
+
+    def test_placeholder_is_scoped(self):
+        errors = []
+        page = repo.Page("[doc]({{DOC_URL}})")
+        repo.check_links(repo.TEMPLATES + "README.md", page, {}, set(), errors)
+        self.assertFalse(errors)
+        repo.check_links("README.md", page, {}, set(), errors)
+        self.assertEqual(len(errors), 1)
+
+    def test_profile_template_must_match_its_document(self):
+        path = repo.PACKAGE + "references/document-profiles.md"
+        body = (repo.ROOT / path).read_text("utf-8")
+        url = "../templates/docs/PRD.md"
+        wrong = body.replace(url, "../templates/docs/SAD.md", 1)
+        self.assertIn("PRD.md expected templates", self.with_changes(**{path: wrong}))
+        valid = body.replace(url, "../templates/docs/./%50RD.md", 1)
+        self.assertNotEqual(body, valid)
+        self.assertEqual(self.with_changes(**{path: valid}), "")
+
+    def test_profile_tables_sort_paths_and_keep_the_directory(self):
+        path = repo.PACKAGE + "references/document-profiles.md"
+        text = (repo.ROOT / path).read_text("utf-8")
+        first, second = re.findall(r"^ *\|\s*`?tmp/`?\s*\|.*$", text, re.M)
+        for row, error in [(first, "responsibility paths"), (second, "conditional paths")]:
+            with self.subTest(table=error):
+                self.assertIn(error, self.with_changes(**{path: text.replace(row + "\n", "", 1)}))
+        pair = text[text.index(second):].splitlines()[:2]
+        moved = text.replace("\n".join(pair), "\n".join(reversed(pair)), 1)
+        self.assertIn("conditional paths", self.with_changes(**{path: moved}))
+        # Conditional rows can be omitted without removing the corresponding responsibility.
+        fewer = text.replace("\n".join(pair), second, 1)
+        self.assertEqual(self.with_changes(**{path: fewer}), "")
+
+    def test_only_clickable_links_count_as_routes(self):
+        page = repo.Page('[doc](a.md) <a href="b.md">next</a> ![img](c.png) '
+                         '<img src="d.png"> <span href="e.md">text</span> `[example](f.md)`')
+        self.assertEqual(list(repo.linked_paths("docs/index.md", page.blocks)), ["docs/a.md", "docs/b.md"])
+        self.assertIn("c.png", page.links)
+        self.assertIn("d.png", page.links)
+
+    def test_protected_package(self):
+        known = repo.manifest(repo.ROOT)
+        known["SKILL.md"] = "0" * 64
+        known["missing.txt"] = "1" * 64
+        del known["agents/openai.yaml"]
+        errors, _ = repo.check(repo.ROOT, known)
+        self.assertEqual(len(errors), 3)
+        for name in ("SKILL.md", "missing.txt", "agents/openai.yaml"):
+            self.assertIn(repo.PACKAGE + name, " ".join(errors))
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_pending_changes(self):
+        original = "- [ ] **确认**签字\n  - [ ] 收到样本\n- [ ] 收到样本\n- [x] 旧任务\n"
+        moved = "- [ ] 新任务\n- [ ] [确认签字](note.md)\n- [ ] 收到样本\n- [ ] 收到样本\n"
+        self.assertEqual(repo.todo_changes(original, moved), [])
+        changed = moved.replace("[ ] 收到样本", "[X] 收到样本", 1)
+        self.assertEqual(len(repo.todo_changes(original, changed)), 1)
+        self.assertIn("收到样本", repo.todo_changes(original, changed)[0])
+        self.assertTrue(repo.todo_changes(original, moved.replace("确认签字", "已取消")))
+
+    def test_pending_prose(self):
+        original = "当前等待签字，另有印样待审。"
+        self.assertEqual(repo.todo_changes(original, "新样送审，仍等待**签字**。", ["签字"]), [])
+        self.assertTrue(repo.todo_changes(original, "仅印样待审。", ["签字"]))
+        for label in ["", "错误的起点"]:
+            with self.assertRaises(ValueError):
+                repo.todo_changes(original, original, [label])
+        with self.assertRaises(ValueError):
+            repo.todo_changes(original, original)
+
+    def test_irrelevant_copies_do_not_hide_a_loss(self):
+        for copy in ("<!-- 待签 -->", "> 待签", "    待签", "~~~\n待签\n~~~", "[旧链接](待签)",
+                     "~~待签~~", "## 待签", "- [x] 待签", "![待签](photo.png)"):
+            with self.subTest(copy=copy):
+                self.assertTrue(repo.todo_changes("仍待签。", copy, ["待签"]))
+        example = "> - [ ] 示例\n\n~~~\n- [ ] 示例\n~~~\n\n- [ ] 实际\n"
+        self.assertEqual(repo.todo_changes(example, "- [ ] 实际"), [])
+
+    def test_quoted_or_deleted_text_cannot_keep_a_task_open(self):
+        before = "- [ ] 待签\n- [ ] 待签\n"
+        for copy in ("> 待签", "~~待签~~", "<del>待签</del>", "<s>待签</s>",
+                     "<STRIKE>待签</STRIKE>", '<DEL datetime="2026-01-01">**待签**</DEL>'):
+            with self.subTest(copy=copy):
+                after = "- [ ] [待签](note.md)\n- [ ]\n  " + copy + "\n"
+                changes = repo.todo_changes(before, after)
+                self.assertEqual(len(changes), 1)
+                self.assertIn("待签", changes[0])
+                self.assertEqual(repo.pending_text(after)[0], {"待签": 1})
+                self.assertTrue(repo.todo_changes("仍待签。", copy, ["待签"]))
+
+    def test_live_task_survives_deleted_history_and_a_quote(self):
+        before = "- [ ] 待签\n  - [ ] 复核\n"
+        after = "- [ ] <del>搁置</del>**待签**\n  > 旧状态\n  - [ ] 复核\n"
+        self.assertEqual(repo.todo_changes(before, after, ["待签", "复核"]), [])
+        self.assertEqual(repo.todo_changes("仍待签。", "<s>旧状态</s>仍待签。", ["待签"]), [])
+
+    def test_receipt_binds_bytes_and_invocation(self):
+        raw = b"ok\r\n"
+        program = repo.hashlib.sha256(b"pass").hexdigest()
+        receipt = repo.run_receipt("run1", ["check.py", "first"], program, 1, raw, b"")
+        digest = receipt.pop("receipt_sha256")
+        self.assertEqual(program, receipt["program_sha256"])
+        self.assertEqual(repo.hashlib.sha256(raw).hexdigest(), receipt["stdout_sha256"])
+        self.assertEqual(repo.hashlib.sha256(b"").hexdigest(), receipt["stderr_sha256"])
+        self.assertNotIn(digest, (program, receipt["stdout_sha256"]))
+        encoded = repo.json.dumps(receipt, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        self.assertEqual(digest, repo.hashlib.sha256(encoded.encode()).hexdigest())
+        for run, argv, code, out, err in [
+                ("run2", ["check.py", "first"], 1, raw, b""),
+                ("run1", ["check.py", "second"], 1, raw, b""),
+                ("run1", ["check.py", "first"], 0, raw, b""),
+                ("run1", ["check.py", "first"], 1, b"ok\n", b""),
+                ("run1", ["check.py", "first"], 1, raw, b"error")]:
+            other = repo.run_receipt(run, argv, program, code, out, err)
+            self.assertNotEqual(digest, other["receipt_sha256"])
+
+    def test_invalid_identity(self):
+        for tag, program_hash in [("", "a" * 64), ("job", "abcd")]:
+            with self.assertRaises(ValueError):
+                repo.run_receipt(tag, ["check.py"], program_hash, 0, b"", b"")
+
+
+class DraftTests(unittest.TestCase):
+    def setUp(self):
+        self.proof = repo.run_receipt("case-7", ["check.py"], "a" * 64, 1, b"raw\r\n", b"err\n")
+        self.note = "数量不同，保留待复核状态。"
+
+    def test_derive_evidence(self):
+        original = dict(self.proof)
+        result = repo.prepare_evidence(self.proof, self.note)
+        self.assertEqual(self.proof, original)
+        self.assertTrue(result.startswith(self.note + "\n"))
+        for key in ("program_sha256", "stdout_sha256", "stderr_sha256", "receipt_sha256", "run_id", "exit"):
+            self.assertEqual(result.count(f"{key}={original[key]}"), 1)
+        self.assertNotIn("raw", result)
+
+    def test_reject_broken_receipts(self):
+        for key, value in self.proof.items():
+            for bad in (None, False, [], "", "undefined", self.proof["stdout_sha256"], self.proof["receipt_sha256"]):
+                if bad != value:
+                    with self.subTest(key=key, bad=bad), self.assertRaises(ValueError):
+                        repo.prepare_evidence({**self.proof, key: bad}, self.note)
+            with self.assertRaises(ValueError):
+                repo.prepare_evidence({k: v for k, v in self.proof.items() if k != key}, self.note)
+        for change in ({"stdout": "raw\n"}, {"argv": ["other.py"]}, {"exit": True}, {"run_id": "case-8"},
+                       {"extra": 1}, {"program_sha256": "b" * 64}):
+            with self.assertRaises(ValueError):
+                repo.prepare_evidence({**self.proof, **change}, self.note)
+
+    def test_no_manual_hashes_or_missing_values(self):
+        for note in ("", "摘要 " + self.proof["stdout_sha256"], "编号 undefined", "原件 \x00",
+                     "{{摘要}}", "回执 null", "回执为undefined", "${sha256}"):
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                repo.prepare_evidence(self.proof, note)
+
+    def test_no_duplicate_receipt_keys(self):
+        duplicate = '{"exit": 9, ' + repo.json.dumps(self.proof)[1:]
+        with self.assertRaises(ValueError):
+            repo.read_receipt(duplicate)
+
+    def test_note_cannot_supply_generated_fields(self):
+        for field in ("run_id", "exit", "program_sha256", "stdout_sha256", "stderr_sha256", "receipt_sha256"):
+            for note in (f"旧值 `{field}=old`", f"{field} = {self.proof[field]}", f'"{field}": 0'):
+                with self.subTest(note=note), self.assertRaises(ValueError):
+                    repo.prepare_evidence(self.proof, note)
+        for note in ("本次EXIT：0", "旧值 `run_id` = case-0", "结果 **exit**: 0"):
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                repo.prepare_evidence(self.proof, note)
+
+    def test_assignments_with_unicode_spacing(self):
+        for note in ("结果　exit　＝　0", "旧值“run_id”\u00a0：case-0", "本次exit\u202f= 0"):
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                repo.prepare_evidence(self.proof, note)
+
+    def test_note_can_discuss_a_failed_check(self):
+        note = "复核 exit 和 run_id 后仍有差异，业务字段 expected_exit=0。"
+        record = repo.prepare_evidence(self.proof, note)
+        self.assertTrue(record.startswith(note))
+        self.assertIn("`exit=1`", record)
+        self.assertIn("`run_id=case-7`", record)
+
+    def test_new_todo_without_milestone(self):
+        draft = ("# 进度\n\n## 当前进度\n> 先校对样本\n\n## 里程碑总览\n尚未划分里程碑。\n"
+                 "## 当前里程碑 TODO\n### 工作\n- [ ] 复核样本\n\n## 下一里程碑\n未定。\n")
+        repo.check_new_todo(draft, repo.ROOT)
+        for wrong in ("", "# 进度\n", "## 下一步\n", "> ## 里程碑总览\n", "~~~\n## 里程碑总览\n~~~\n",
+                      "<!--\n## 里程碑总览\n-->\n", "## 里程碑总览\n## 里程碑总览\n"):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                repo.check_new_todo(draft.replace("## 里程碑总览\n", wrong), repo.ROOT)
+        swapped = draft.replace("当前进度", "X").replace("里程碑总览", "当前进度").replace("X", "里程碑总览")
+        for wrong in (swapped, draft.replace("# 进度\n", ""), draft.replace("复核样本", "{{任务}}"),
+                      draft.replace("未定。", "<!-- 提示 -->"), draft.replace("未定。", "### 暂无"),
+                      draft.replace("### 工作", "#### 工作")):
+            with self.assertRaises(ValueError):
+                repo.check_new_todo(wrong, repo.ROOT)
+
+    def test_new_todo_needs_content_beyond_the_table_header(self):
+        draft = ("# 进度\n\n## 当前进度\n> 先校对样本\n\n## 里程碑总览\n{body}\n\n"
+                 "## 当前里程碑 TODO\n- [ ] 复核样本\n\n## 下一里程碑\n未定。\n")
+        header = "| 里程碑 | 状态 |\n| --- | --- |\n"
+        for row in ("", "| | |", "| <!-- 历史 --> | |", "| ~~M1~~ | <del>完成</del> |"):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "里程碑总览"):
+                repo.check_new_todo(draft.format(body=header + row), repo.ROOT)
+        for body in (header + "| [M1](plan.md) | 复核中 |", "尚未划分里程碑。", "> 未划分里程碑。"):
+            with self.subTest(body=body):
+                repo.check_new_todo(draft.format(body=body), repo.ROOT)
+
+    def test_structure_is_opt_in(self):
+        # An established equivalent ledger must still be comparable without a migration.
+        old = "# 工作表\n- [ ] 等待签字\n"
+        self.assertTrue(repo.todo_changes(old, old + "新增说明。\n"))
+        self.assertEqual(repo.todo_changes(old, old + "\n新增说明。\n"), [])
+        with self.assertRaises(ValueError):
+            repo.check_new_todo(old, repo.ROOT)
+
+
+if __name__ == "__main__":
+    unittest.main()

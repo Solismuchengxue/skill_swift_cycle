@@ -1,0 +1,647 @@
+"""Read-only checks for the Swift Cycle source repository, never for an adopted project."""
+import argparse
+from collections import Counter
+import hashlib
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+import uuid
+from urllib.parse import unquote, urlsplit
+
+try:
+    import mistune
+    import yaml
+    if not mistune.__version__.startswith("3."):
+        raise ImportError("expected Mistune 3")
+except ImportError as exc:
+    print(f"TOOL: {exc} (need mistune 3 and PyYAML)", file=sys.stderr)
+    sys.exit(2)
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = "skills/swift-cycle/"
+TEMPLATES = PACKAGE + "templates/"
+PROFILE = PACKAGE + "references/document-profiles.md"
+STANDARD = "docs/engineering_standard.md"
+GUIDES = ("README.md", "README.zh-CN.md")
+GROUPS = ("project-setup", "health", "requirements", "design", "planning", "implementation",
+          "documentation", "experience", "delivery", "automatic")
+SCOPE = {"Read only": "read", "Writes": "write", "只读": "read", "写入": "write"}
+FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+PARSER = mistune.create_markdown(renderer="ast", plugins=["table", "strikethrough"])
+
+
+def walk(nodes):
+    for node in nodes:
+        yield node
+        yield from walk(node.get("children", []))
+
+
+def label(node):
+    return "".join(n.get("raw", "") for n in walk([node]) if n["type"] in ("text", "codespan"))
+
+
+def redirected(p):
+    return p.is_symlink() or p.is_junction()
+
+
+def files(root, subtree):
+    """Reject redirected paths. Do not follow a link into another checkout."""
+    directory = root / subtree
+    if any(redirected(p) for p in [directory, *directory.parents] if p.is_relative_to(root)):
+        raise ValueError(f"{subtree}: expected a local directory, found a link")
+    for p in sorted(directory.iterdir()):
+        if redirected(p):
+            raise ValueError(f"{p}: unexpected link")
+        if p.is_dir():
+            yield from files(root, p.relative_to(root))
+        elif p.is_file():
+            yield p.relative_to(root).as_posix()
+
+
+def manifest(root):
+    return {p[len(PACKAGE):]: hashlib.sha256((root / p).read_bytes()).hexdigest()
+            for p in files(root, PACKAGE)}
+
+
+class Page(HTMLParser):
+    """Parse real headings, link targets, HTML anchors and tables in document order."""
+
+    def __init__(self, text):
+        super().__init__()
+        self.headings, self.links, self.ids = [], [], []
+        self.anchors, self.tables, self.sections = set(), {}, {}
+        self.blocks = PARSER(text)
+        pending = []
+        section = None
+        for t in walk(self.blocks):
+            kind = t["type"]
+            if kind in ("block_html", "inline_html"):
+                count = len(self.ids)
+                self._hrefs = []
+                self.feed(t["raw"])
+                if self._hrefs:
+                    t["hrefs"] = self._hrefs
+                pending.extend(self.ids[count:])
+            elif kind in ("link", "image"):
+                self.links.append(t["attrs"]["url"])
+            elif kind == "heading":
+                title = label(t).strip()
+                section = (t["attrs"]["level"], title)
+                self.headings.append(section)
+                self.sections.update(dict.fromkeys(pending, section))
+                pending.clear()
+                base = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+                slug, i = base, 0
+                while slug in self.anchors:
+                    i += 1
+                    slug = f"{base}-{i}"
+                self.anchors.add(slug)
+            elif kind == "table":
+                rows = [n["children"] for n in walk([t]) if n["type"] == "table_row"]
+                self.tables.setdefault(section, []).append(rows)
+        self.close()
+        self.anchors.update(self.ids)
+
+    def handle_starttag(self, tag, attrs):
+        for k, v in attrs:
+            if k in ("href", "src"):
+                self.links.append(v or "")
+                if tag == "a" and k == "href" and v:
+                    self._hrefs.append(v)
+            elif (k == "id" or (k == "name" and tag == "a")) and v:
+                self.ids.append(v)
+
+    def titles(self, level):
+        return [name for n, name in self.headings if n == level]
+
+
+def resolve_path(source, path):
+    return posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(path)))
+
+
+def check_links(f, page, pages, paths, errors):
+    for url in page.links:
+        if not url.strip() or "\\" in url or re.match(r"^[a-zA-Z]:", url):
+            errors.append(f"{f}: expected a URL or relative link, got {url!r}")
+            continue
+        u = urlsplit(url)
+        if u.scheme in ("https", "http", "mailto", "codex") or u.netloc:
+            continue
+        if u.scheme:
+            errors.append(f"{f}: unexpected link scheme in {url!r}")
+            continue
+        if f == TEMPLATES + "README.md" and re.fullmatch(
+                r"\{\{(LICENSE_PATH|DOC_URL|SUPPORT_URL|ROADMAP_URL|PREVIEW_IMAGE)\}\}", unquote(url)):
+            continue
+        target = resolve_path(f, u.path) if u.path else f
+        fragment = unquote(u.fragment)
+        if target not in paths:
+            found = next((p for p in paths if p.casefold() == target.casefold()), "missing")
+            errors.append(f"{f}: expected exact path {target!r} from {url!r}, found {found!r}")
+        elif fragment and (target not in pages or fragment not in pages[target].anchors):
+            errors.append(f"{f}: expected #{fragment} in {target}, found no such anchor")
+
+
+def template_columns(standard):
+    """The approved H2 order lives in the standard, not in this script."""
+    required = {}
+    name = None
+    for t in standard.blocks:
+        if t["type"] == "heading":
+            found = re.fullmatch(r"4\.\d+ (\S+\.md)：.*", label(t))
+            name = found[1].replace("{N}", "1") if found else None
+        elif name and t["type"] == "table" and label(t["children"][0]).startswith("必填栏目"):
+            required[name] = [label(n["children"][0]) for n in walk([t]) if n["type"] == "table_row"]
+        elif name == "DEVLOG.md" and t["type"] == "block_code":
+            required[name] = re.findall(r"^## (.+)$", t["raw"], re.M)
+    return required
+
+
+def check_outline(f, page, expected, errors):
+    actual = page.titles(2)
+    if f == TEMPLATES + "README.md":
+        if actual[-1:] == ["⭐ Star History"]:
+            actual = actual[:-1]
+        extra = ["⚙️ 配置与数据", "🔄 更新与迁移", "⏸️ 暂停、恢复与卸载"]
+        expected = expected[:-1] + [item for item in extra if item in actual] + expected[-1:]
+    if actual != expected:
+        errors.append(f"{f}: expected H2 {expected!r}, got {actual!r}")
+
+
+def resource_key(path):
+    name = path.rstrip("/")
+    return name.count("/"), posixpath.basename(name).casefold()
+
+
+def linked_paths(source, nodes):
+    """Only actual link destinations count as routes. Images are checked separately."""
+    for node in walk(nodes):
+        urls = [node["attrs"]["url"]] if node["type"] == "link" else node.get("hrefs", ())
+        for url in urls:
+            parts = urlsplit(url)
+            if not parts.scheme and not parts.netloc and parts.path:
+                yield resolve_path(source, parts.path)
+
+
+def check_profiles(pages, columns, errors):
+    """Cross-check the source tables, never impose their layout on an adopted project."""
+    entry = PACKAGE + "SKILL.md"
+    prefix = PACKAGE + "references/"
+    references = {p for p in pages if p.startswith(prefix)}
+    linked = references.intersection(linked_paths(entry, pages[entry].blocks))
+    if len(references) != 6 or linked != references:
+        errors.append(f"{entry}: expected six linked references, found {len(references)}, "
+                      f"unlinked {sorted(references - linked)}")
+
+    # The guide is optional in a user project. ADR decisions have a separate outline.
+    documents = {p.replace("M1_PLAN.md", "M{N}_PLAN.md") for p in columns} | {"docs/MANUAL.md"}
+    tables = [rows for heading, group in pages[STANDARD].tables.items()
+              if heading and heading[0] == 2 and heading[1].startswith("3.") for rows in group]
+    names = [label(row[0]).strip() for row in tables[0]] if tables else []
+    expected = sorted(documents, key=resource_key)
+    if names != expected:
+        errors.append(f"{STANDARD}: expected section 3 paths {expected}, got {names}")
+
+    profile = pages[PROFILE]
+    tables = [rows for group in profile.tables.values() for rows in group]
+    count = len(profile.titles(2))
+    if count != 6 or len(tables) != 2:
+        errors.append(f"{PROFILE}: expected six H2s and two tables, got {count} and {len(tables)}")
+    if len(tables) != 2:
+        return
+    duties, options = tables
+    expected = sorted(documents | {"tmp/"}, key=resource_key)
+    actual = [label(row[0]).strip() for row in duties]
+    if actual != expected:
+        errors.append(f"{PROFILE}: expected responsibility paths {expected}, got {actual}")
+    # Only the directory must occur in both tables. Other conditions may vary.
+    names = [label(row[0]).strip() for row in options]
+    subset = [p for p in expected if p in names or p == "tmp/"]
+    if names != subset:
+        errors.append(f"{PROFILE}: expected conditional paths {subset}, got {names}")
+    for name, row in zip(actual, duties):
+        targets = linked_paths(PROFILE, [row[-1]])
+        templates = {p for p in targets if p.startswith(TEMPLATES)}
+        wanted = set() if name == "tmp/" else {TEMPLATES + name.replace("{N}", "1")}
+        if templates != wanted:
+            errors.append(f"{PROFILE}: {name} expected templates {sorted(wanted)}, got {sorted(templates)}")
+
+
+def navigation(f, page, errors):
+    for key in ("automatic", "preview", "roadmap"):
+        present = key in page.ids
+        link = "#" + key in page.links
+        if (present != link or (present and page.sections.get(key, (0,))[0] != 3)
+                or (not present and (key == "roadmap" or f in GUIDES))):
+            errors.append(f"{f}: expected matching navigation, anchor and H3 for #{key}, "
+                          f"got id={present}, link={link}")
+    if "⭐ Star History" in page.titles(2) and page.headings[-1] != (2, "⭐ Star History"):
+        errors.append(f"{f}: expected Star History last, got {page.headings[-1]}")
+
+
+def task_signature(f, page, errors):
+    result = {}
+    for key in GROUPS:
+        section = page.sections.get(key)
+        tables = page.tables.get(section, [])
+        name = f"{f}#{key}"
+        if (not section or section[0] != 3 or "#" + key not in page.links
+                or len(tables) != 1 or not tables[0]):
+            errors.append(f"{name}: expected linked H3 and one populated task table, "
+                          f"found {section}, {len(tables)} table(s)")
+            continue
+        signatures = []
+        seen = set()
+        for i, row in enumerate(tables[0], 1):
+            cells = [label(c).strip() for c in row]
+            where = f"{name} row {i}"
+            if len(cells) != 2 or not all(cells):
+                errors.append(f"{where}: expected task and result, got {cells}")
+                continue
+            left, right = row
+            title = next((label(n) for n in walk([left]) if n["type"] == "strong"), "")
+            if not title or title in seen:
+                errors.append(f"{where}: expected a unique task, got {title!r}")
+            seen.add(title)
+            mode = "auto"
+            if key != "automatic":
+                scope = next((label(n) for n in walk([right]) if n["type"] == "strong"), "")
+                mode = SCOPE.get(scope)
+                if not mode or not cells[1].removeprefix(scope).strip(" ·"):
+                    errors.append(f"{where}: expected read/write boundary and result, got {cells[1]!r}")
+                if not any(n["type"] == "codespan" and n["raw"].strip() for n in walk([left])):
+                    errors.append(f"{where}: expected a prompt for {title!r}, found none")
+            links = tuple(n["attrs"]["url"] for n in walk(row) if n["type"] == "link")
+            versions = tuple(re.findall(r"M\d+|v\d+\.\d+\.\d+", title))
+            signatures.append((mode, versions, links))
+        result[key] = (re.findall(r"M\d+", section[1]), signatures)
+    return result
+
+
+def metadata(root, errors):
+    f = PACKAGE + "SKILL.md"
+    entry = (root / f).read_text("utf-8")
+    if len(entry.splitlines()) >= 500:
+        errors.append(f"{f}: expected <500 lines, got {len(entry.splitlines())}")
+    match = FRONTMATTER.match(entry)
+    values = yaml.safe_load(match[1]) if match else None
+    if not isinstance(values, dict) or values.get("name") != "swift-cycle" or not (
+            isinstance(values.get("description"), str) and values["description"].strip()):
+        errors.append(f"{f}: expected swift-cycle and a nonempty description in the frontmatter")
+    f = PACKAGE + "agents/openai.yaml"
+    host = yaml.safe_load((root / f).read_text("utf-8"))
+    if not isinstance(host, dict):
+        errors.append(f"{f}: expected a YAML mapping, got {type(host).__name__}")
+        return
+    policy = host.get("policy")
+    if not isinstance(policy, dict) or policy.get("allow_implicit_invocation") is not False:
+        errors.append(f"{f}: expected boolean false for allow_implicit_invocation, got {policy!r}")
+    for field in ("display_name", "short_description", "default_prompt"):
+        ui = host.get("interface")
+        value = ui.get(field) if isinstance(ui, dict) else None
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"{f}: expected nonempty string for {field}, got {value!r}")
+
+
+def check_git(root, errors):
+    def git(*args, codes=(0,)):
+        proc = subprocess.run(["git", "--no-optional-locks", *args], cwd=root, capture_output=True)
+        if proc.returncode not in codes:
+            raise ValueError(f"git {args[0]}: {proc.stderr.decode('utf-8', 'replace').strip()}")
+        return proc.stdout.decode("utf-8").splitlines()
+
+    if not (root / ".git").exists():
+        return "N/A (no .git)"
+    if not shutil.which("git"):
+        raise FileNotFoundError(2, "git not found", "git")
+    if Path(git("rev-parse", "--show-toplevel")[0]).resolve() != root:
+        raise ValueError("unexpected Git root")
+    local = ["DEVLOG.md", "METHODOLOGY.md", "tmp/"]
+    records = ["TODO.md", *local]
+    tracked = git("ls-files", "--", *records)
+    ignored = git("check-ignore", "--no-index", "--", *records, codes=(0, 1))
+    if tracked != ["TODO.md"] or ignored != local:
+        errors.append(f"Git: expected tracked TODO.md and ignored {local}, got tracked {tracked}, ignored {ignored}")
+    return "checked"
+
+
+def check(root, baseline=None):
+    errors = []
+    skill = manifest(root)
+    if baseline is not None:
+        for path in sorted(skill.keys() | baseline.keys()):
+            if baseline.get(path) != skill.get(path):
+                errors.append(f"{PACKAGE}{path}: expected {baseline.get(path, 'absent')}, "
+                              f"got {skill.get(path, 'absent')}")
+    names = {p.name for p in root.iterdir() if not redirected(p) and p.is_file()
+             and p.name not in ("DEVLOG.md", "METHODOLOGY.md")}
+    for tree in ("docs", "tools", "skills"):
+        names.update(files(root, tree))
+    required = {*GUIDES, STANDARD, PROFILE, "AGENTS.md", "TODO.md", "DESIGN.md", "docs/ROADMAP.md",
+                PACKAGE + "SKILL.md", PACKAGE + "agents/openai.yaml"}
+    missing = required - names
+    if missing:
+        errors.append(f"expected repository paths with exact case, missing {sorted(missing)}")
+        return errors, "incomplete tree"
+    metadata(root, errors)
+    paths = names | {str(p.as_posix()) for f in names for p in Path(f).parents}
+    pages = {}
+    for f in sorted(names):
+        if f.lower().endswith(".md"):
+            text = (root / f).read_text("utf-8")
+            pages[f] = Page(FRONTMATTER.sub("", text) if f == PACKAGE + "SKILL.md" else text)
+    for f, page in pages.items():
+        check_links(f, page, pages, paths, errors)
+        for key, n in Counter(page.ids).items():
+            if n > 1:
+                errors.append(f"{f}: expected a unique #{key}, got {n}")
+        if len(page.titles(1)) != 1:
+            errors.append(f"{f}: expected one H1, got {page.titles(1)}")
+        previous = 0
+        for level, title in page.headings:
+            if level > previous + 1:
+                errors.append(f"{f}: expected at most H{previous + 1}, got H{level} {title}")
+            previous = level
+        if f in GUIDES or f == TEMPLATES + "README.md":
+            navigation(f, page, errors)
+    columns = template_columns(pages[STANDARD])
+    if len(columns) != 10 or not all(columns.values()):
+        errors.append(f"{STANDARD}: expected ten nonempty core outlines, got {list(columns)}")
+    check_profiles(pages, columns, errors)
+    for key, expected in columns.items():
+        f = TEMPLATES + key
+        if f not in pages:
+            errors.append(f"{STANDARD}: expected {f}, missing")
+        else:
+            check_outline(f, pages[f], expected, errors)
+    for f in pages:
+        if f in ("DESIGN.md", "TODO.md", "docs/ROADMAP.md"):
+            check_outline(f, pages[f], columns.get(f, []), errors)
+        if f.startswith("docs/milestones/"):
+            if not re.fullmatch(r"docs/milestones/M[1-9]\d*_PLAN\.md", f):
+                errors.append(f"expected M{{N}}_PLAN.md (positive integer), got {f}")
+            else:
+                check_outline(f, pages[f], columns.get("docs/milestones/M1_PLAN.md", []), errors)
+    en, zh = (task_signature(f, pages[f], errors) for f in GUIDES)
+    for key in GROUPS:
+        if key not in en or key not in zh:
+            continue
+        en_version, en_rows = en[key]
+        zh_version, zh_rows = zh[key]
+        name = f"README.zh-CN.md#{key}"
+        if en_version != zh_version or len(en_rows) != len(zh_rows):
+            errors.append(f"{name}: README.md has {en_version}, {len(en_rows)} rows, "
+                          f"got {zh_version}, {len(zh_rows)} rows")
+        for i, (a, b) in enumerate(zip(en_rows, zh_rows), 1):
+            if a != b:
+                errors.append(f"{name} row {i}: expected README.md signature {a}, got {b}")
+    git = check_git(root, errors)
+    summary = (f"{len(pages)} Markdown files, {len(skill)} package files, {len(columns)} outlines, "
+               f"{sum(len(t[1]) for t in en.values())} guide rows, Git {git}")
+    return errors, summary
+
+
+TASKS = mistune.create_markdown(renderer="ast", plugins=["table", "strikethrough", "task_lists"])
+
+
+def body_text(node, *, allow_quotes=False):
+    """Read active Markdown content. A new TODO may put its next action in a quote."""
+    hidden = []
+
+    def inline(token):
+        kind = token["type"]
+        if kind in ("strikethrough", "image", "table_head", "heading"):
+            return ""
+        if kind == "block_quote" and not allow_quotes:
+            return ""
+        if kind == "inline_html":
+            # Mistune emits separate opening and closing tokens around the deleted text.
+            raw = token["raw"]
+            tag = re.match(r"<(/?)(del|s|strike|blockquote)(?=[\s>/])", raw, re.I)
+            if tag and not raw.endswith("/>"):
+                name = tag[2].lower()
+                if not tag[1]:
+                    hidden.append(name)
+                elif hidden and hidden[-1] == name:
+                    hidden.pop()
+            return ""
+        if kind in ("text", "codespan"):
+            return "" if hidden else token["raw"]
+        if kind in ("linebreak", "softbreak"):
+            return "" if hidden else " "
+        return "".join(inline(child) for child in token.get("children", ()))
+
+    return inline(node)
+
+
+def pending_text(text):
+    """Count open task labels. Keep visible prose separately for explicitly named items."""
+    tasks, lines = Counter(), []
+
+    def visit(nodes):
+        for node in nodes:
+            kind, children = node["type"], node.get("children", ())
+            if kind == "task_list_item":
+                parts = [n for n in children if n["type"] != "list"]
+                if not node["attrs"]["checked"]:
+                    title = " ".join(" ".join(body_text(n) for n in parts).split())
+                    if title:
+                        tasks[title] += 1
+                    visit(parts)
+                visit(n for n in children if n["type"] == "list")
+            elif kind in ("paragraph", "block_text", "table_cell"):
+                lines.append(" ".join(body_text(node).split()))
+            elif kind in ("list", "list_item", "table", "table_body", "table_row"):
+                visit(children)
+
+    visit(TASKS(text))
+    return tasks, lines
+
+
+def todo_changes(before, after, keep=()):
+    """Return review candidates, never infer completion or authorization from wording."""
+    old, prior = pending_text(before)
+    new, current = pending_text(after)
+    if not (old or keep):
+        raise ValueError("No open checkboxes in the earlier TODO. Specify --keep-open for prose.")
+    review = [f"TODO.md: review {count} changed or removed open task(s): {title}"
+              for title, count in (old - new).items()]
+    for item in dict.fromkeys(keep):
+        phrase = " ".join(item.split())
+        count = sum(line.count(phrase) for line in prior)
+        if not phrase or not count:
+            raise ValueError(f"Expected a visible phrase in the earlier TODO: {item!r}")
+        if sum(line.count(phrase) for line in current) < count:
+            review.append(f"TODO.md: review missing or changed text: {phrase}")
+    return review
+
+
+def run_receipt(run_id, argv, program_sha256, exit_code, stdout, stderr):
+    """Bind an invocation to program and stream bytes. Hash the fields before adding the receipt hash."""
+    if not run_id.strip() or not re.fullmatch("[a-f0-9]{64}", program_sha256):
+        raise ValueError("Expected a run identifier and a program SHA-256")
+    payload = dict(run_id=run_id, argv=list(argv), program_sha256=program_sha256, exit=exit_code,
+                   stdout=stdout.decode("utf-8"), stderr=stderr.decode("utf-8"),
+                   stdout_sha256=hashlib.sha256(stdout).hexdigest(), stderr_sha256=hashlib.sha256(stderr).hexdigest())
+    encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return {**payload, "receipt_sha256": hashlib.sha256(encoded).hexdigest()}
+
+
+def read_receipt(text):
+    """Only one trusted JSON object. A repeated key must not silently replace the original."""
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("Duplicate receipt field")
+        return result
+
+    return json.loads(text, object_pairs_hook=unique)
+
+
+def prepare_evidence(receipt, note):
+    """Build the proposed update from an original run_receipt, without writing to the project."""
+    if not isinstance(receipt, dict):
+        raise ValueError("Expected one original receipt")
+    run, argv, status = (receipt.get(k) for k in ("run_id", "argv", "exit"))
+    if (not isinstance(run, str) or not re.fullmatch(r"[a-zA-Z0-9_.:-]+", run)
+            or run.lower() in ("null", "undefined") or type(status) is not int
+            or not isinstance(argv, list) or not argv or not all(isinstance(v, str) for v in argv)
+            or not argv[0].strip() or not all(isinstance(receipt.get(k), str)
+                                             for k in ("program_sha256", "stdout", "stderr"))):
+        raise ValueError("Missing or invalid receipt fields")
+    expected = run_receipt(run, argv, receipt["program_sha256"], status,
+                           receipt["stdout"].encode("utf-8"), receipt["stderr"].encode("utf-8"))
+    if receipt != expected:
+        raise ValueError("Receipt or stream digest mismatch; check the original run")
+    if not note.strip() or re.search(r"(?ai)\x00|\b(?:undefined|null)\b|\{\{|\$\{|[a-f0-9]{64}", note):
+        raise ValueError("Supply a result note without placeholders or hand-copied digests")
+    keys = ("run_id", "exit", "program_sha256", "stdout_sha256", "stderr_sha256", "receipt_sha256")
+    # Only field names use ASCII word boundaries. Separators can contain Unicode spaces.
+    field = rf"(?ai:\b(?:{'|'.join(keys)}))"
+    if re.search(field + r"""[`'"*_”’]*\s*[:=：＝]""", note):
+        raise ValueError("Leave generated run fields out of the result note")
+    return note.rstrip() + "\n\n" + " ".join(f"`{k}={expected[k]}`" for k in keys) + "\n"
+
+
+def check_new_todo(text, root):
+    """Only for a new Chinese TODO draft. Do not impose this outline on an existing ledger."""
+    expected = template_columns(Page((root / STANDARD).read_text("utf-8"))).get("TODO.md")
+    if not expected or "\x00" in text or re.search(r"\{\{.+?\}\}", text):
+        raise ValueError("Missing TODO outline or unfilled template fields")
+    headings, sections, depth = [], [], 0
+    for node in TASKS(text):
+        if node["type"] == "heading":
+            level = node["attrs"]["level"]
+            if level > depth + 1:
+                raise ValueError("New TODO: skipped a heading level")
+            depth = level
+            if level <= 2:
+                headings.append((level, label(node).strip()))
+            if level == 2:
+                sections.append(False)
+        elif sections and node["type"] in ("paragraph", "list", "table", "block_quote"):
+            sections[-1] |= any(c.isalnum() for c in body_text(node, allow_quotes=True))
+    if (not headings or headings[0][0] != 1 or not headings[0][1]
+            or headings[1:] != [(2, title) for title in expected]):
+        raise ValueError(f"New TODO: expected one title and these H2 headings in order: {expected!r}")
+    for name, present in zip(expected, sections):
+        if not present:
+            raise ValueError(f"New TODO: empty section {name!r}")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path, default=ROOT)
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--baseline", type=Path, help="compare package paths and SHA-256 with a trusted JSON manifest")
+    mode.add_argument("--print-manifest", action="store_true", help="print the package manifest only")
+    mode.add_argument("--prepare-evidence", nargs=2, type=Path, metavar=("RECEIPT", "NOTE"),
+                      help="render an update from one trusted receipt JSON and a result note, without writing")
+    mode.add_argument("--new-todo", type=Path, help="check only a new Chinese TODO draft before creation")
+    cli.add_argument("--quick-validator", type=Path, help="path to the official quick_validate.py")
+    cli.add_argument("--show-receipt", action="store_true", help="print the quick validator's run receipt as JSON")
+    cli.add_argument("--todo-before", type=Path, help="review open tasks against an earlier TODO.md snapshot")
+    cli.add_argument("--keep-open", action="append", default=[], help="visible pending text to retain (repeatable)")
+    args = cli.parse_args()
+    if args.show_receipt and not args.quick_validator:
+        cli.error("--show-receipt requires --quick-validator")
+    if args.keep_open and not args.todo_before:
+        cli.error("--keep-open requires --todo-before")
+    if sys.version_info < (3, 12):
+        print("TOOL: Python 3.12+ required", file=sys.stderr)
+        return 2
+    root = args.root.resolve()
+    try:
+        if (args.print_manifest or args.prepare_evidence or args.new_todo) and (args.quick_validator or args.todo_before):
+            cli.error("Output and draft modes cannot run repository checks")
+        if args.prepare_evidence:
+            source, note = args.prepare_evidence
+            proof = read_receipt(source.read_text("utf-8-sig"))
+            print(prepare_evidence(proof, note.read_text("utf-8-sig")), end="")
+            return 0
+        if args.new_todo:
+            check_new_todo(args.new_todo.read_text("utf-8-sig"), root)
+            print("OK (new TODO outline only): section content still needs review")
+            return 0
+        if args.print_manifest:
+            print(json.dumps(manifest(root), ensure_ascii=False, sort_keys=True, indent=2))
+            return 0
+        if args.quick_validator and not args.quick_validator.is_file():
+            print(f"TOOL: missing validator {args.quick_validator}", file=sys.stderr)
+            return 2
+        baseline = None
+        if args.baseline:
+            baseline = json.loads(args.baseline.read_text("utf-8-sig"))
+            if not isinstance(baseline, dict) or not baseline or not all(
+                    isinstance(v, str) and re.fullmatch("[0-9a-f]{64}", v) for v in baseline.values()):
+                raise ValueError(f"{args.baseline}: expected path to SHA-256 mapping")
+        errors, summary = check(root, baseline)
+        if baseline is not None:
+            summary += ", baseline checked"
+        if args.todo_before:
+            todo = root / "TODO.md"
+            if redirected(todo) or args.todo_before.samefile(todo):
+                raise ValueError("Use a separate earlier snapshot and a local TODO.md")
+            errors.extend(todo_changes(args.todo_before.read_text("utf-8-sig"),
+                                       todo.read_text("utf-8-sig"), args.keep_open))
+            summary += ", pending text compared"
+        if args.quick_validator:
+            validator = args.quick_validator.resolve()
+            program = hashlib.sha256(validator.read_bytes()).hexdigest()
+            tool = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(validator),
+                                   str(root / PACKAGE)], capture_output=True)
+            if program != hashlib.sha256(validator.read_bytes()).hexdigest():
+                raise ValueError("quick_validate changed during execution")
+            if args.show_receipt:
+                proof = run_receipt(uuid.uuid4().hex, [validator.name, PACKAGE], program,
+                                    tool.returncode, tool.stdout, tool.stderr)
+                print(json.dumps(proof, ensure_ascii=False, sort_keys=True))
+            if tool.returncode:
+                output = (tool.stdout or tool.stderr).decode("utf-8", errors="replace")
+                errors.append(f"quick_validate: expected exit 0, got {tool.returncode}: {output}")
+            else:
+                summary += ", quick_validate passed"
+        else:
+            summary += ", quick_validate not run"
+    except FileNotFoundError as exc:
+        if exc.filename == "git":
+            print("TOOL: git not found", file=sys.stderr)
+            return 2
+        print(f"INPUT: {exc}", file=sys.stderr)
+        return 3
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        print(f"INVALID: {exc}", file=sys.stderr)
+        return 1
+    for message in errors:
+        print(f"FAIL: {message}", file=sys.stderr)
+    print(("FAIL" if errors else "OK") + f" (structure only): {summary}. Behavior and translation not evaluated.")
+    return int(bool(errors))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

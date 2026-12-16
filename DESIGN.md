@@ -1,7 +1,7 @@
 # Swift Cycle 概要设计
 
-> 本页以 v1.7.0 为基线。当前源码调整了[按需加载](skills/swift-cycle/SKILL.md#按需加载)的范围，简单查询和简短进展无需额外读取交付参考。各宿主的安装与运行结果见[兼容记录](docs/compatibility.md#status)。
-> 最近更新：2026-12-14
+> 本页以 v1.7.0 为基线。当前源码保留[按需加载](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。[M4 候选](docs/milestones/M4_PLAN.md)增加项目体检、增量检查与授权修正，验证范围见[本地行为验收](docs/compatibility.md#m4-local-acceptance)。各宿主的安装与运行结果见[兼容记录](docs/compatibility.md#status)。
+> 最近更新：2026-12-16
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
 <a id="swift-cycle-design"></a>
@@ -23,9 +23,27 @@
 
 此前的模板与参考以 25a9c0d 合入 main，本仓库文档自用以 3784966 交付。此基线通过新 Agent 的三个有界场景，发布固定 v1.5.0，并在当轮将本机 Skill 更新到同一固定包。v1.4.0 和 2026-10-19 的本地安装记录留作历史依据。见 [v1.5.0 交付记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。
 
-
-
 ## 整体结构与模块职责
+
+<a id="capability-map"></a>
+
+### 功能模块图
+
+![Swift Cycle 功能模块图，中间是单项目工程管理，两侧为技能自身管理与项目持续治理，底部为外部调度验证](docs/images/swift_cycle_capabilities.svg)
+
+[中文原图](docs/images/swift_cycle_capabilities.svg) · [English diagram](docs/images/swift_cycle_capabilities_en.svg) · [M4–M7 路线图](docs/ROADMAP.md#阶段结果与退出条件)
+
+图中连线表示功能归属。实心节点以稳定版 v1.7.0 为准，空心节点展示后续扩展。M4 与 [M5](docs/milestones/M5_PLAN.md#当前状态与下一步) 已通过本地验收，尚未发布。[W6 复验](docs/compatibility.md#m5-evidence-review)覆盖 96 个场景。[专项复验](docs/compatibility.md#m5-prewrite)核对首次写入的证据与新建 TODO 的栏目。M6–M7 待开展。
+
+- **项目工程管理**是当前能力。接入与接班、需求与设计、实施与验收、文档与经验围绕一个项目展开。执行每个工作包时，维护者核对直接影响并同步相关说明。
+- **项目持续治理**面向使用技能的单个项目。[M4](docs/milestones/M4_PLAN.md)在[日常增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)和[只读体检](skills/swift-cycle/references/governance-boundaries.md#project-health)中共用事实依据。[授权修正](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核对现场与权限，再复验变化及剩余项。M6 计划按项目的版本约定和实际影响判断是否迁移。反复出现的缺陷优先沿用该项目已有的工具和测试验证，保留项目例外。
+- **技能自身管理**面向 Swift Cycle 源码仓库。[M5 计划](docs/milestones/M5_PLAN.md)区分仓库校验和用户安装包。[仓库工具](tools/README.md)检查栏目、链接、双语任务和模板引用。按需[比较未结事项](tools/README.md#review-evidence)，改写或减少时核对销项依据。[写入前检查](tools/README.md#before-write)从可信回执生成证据，按工程规约核对新建 TODO 草稿。工具只读，授权写入与读回由调用方负责。[五组对照](docs/compatibility.md#m5-rule-comparison)后，[W5](docs/compatibility.md#m5-rule-decisions) 保留完整技能包，精简本仓的重复核对步骤。[W6 评估](docs/milestones/M5_PLAN.md#w6)用真实事件核对读写顺序、历史恢复和授权，再对照答复与落盘内容。工具留在维护仓库，保留项目的授权边界。
+
+[技能入口](skills/swift-cycle/SKILL.md#目标与边界)提醒模型留意用户与项目共同忽略的前提，必要时联网查证。疑点沿用现有需求确认与问题处理流程，无需专用模板。见[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
+
+已采用项目的日常修改随任务核对直接影响。M4 候选支持主动提出“项目体检”“全面对齐”，可写范围仍由授权决定。M5 的校验仅供源码仓库维护者使用，运行候选须有相应授权。M6 拟由采用项目检查新版对自己的影响。升级建议、发布、安装和迁移分别处理。
+
+M7 计划在多类隔离项目中检验重复触发、回归效果与故障隔离。外部工具按授权发起定时只读检查，技能仍处理单个项目。下方 UML 只展示当前技能包的实际组成。
 
 ### UML 结构图
 
@@ -41,7 +59,7 @@
 | --- | --- | --- |
 | 规范入口 | 明确调用边界、采用检测、最小路由、有限工作包和验证原则 | [SKILL.md](skills/swift-cycle/SKILL.md)，按需链接参考 |
 | 条件参考 | 分别维护采用、文档职责、治理、同步收口、可选工具及表达细则 | [references/](skills/swift-cycle/references/)；完整规则各有唯一位置 |
-| 可选模板 | 十份核心结构与可选 MANUAL、ADR，不自动生成全树 | [templates/](skills/swift-cycle/templates/)，由文档职责选择 |
+| 可选模板 | 十份核心模板与 MANUAL、ADR 两份可选提纲，按[文档职责](skills/swift-cycle/references/document-profiles.md#文档职责与按需选择)选用 | [templates/](skills/swift-cycle/templates/) 提供可改写的 Markdown。双花括号和注释提示要回答的问题，无需模板引擎。见[试填与验证范围](docs/compatibility.md#template-examples-2026-12-15) |
 | 宿主元数据 | Codex 显示信息、默认提示词及关闭系统层隐式调用 | [agents/openai.yaml](skills/swift-cycle/agents/openai.yaml) |
 | 维护仓库 | 用户入口、概要设计、工程规约、兼容证据和本地行动 | 本页、双语 README、[AGENTS](AGENTS.md)及 docs/；不全量装入 Skill |
 
@@ -61,8 +79,10 @@
 | 初始化与本地记录 | 正式初始化须有效交付根级 TODO/DEVLOG，既有项目按策略维护 | 初始化或自动维护时只补确认从未建立的缺项，保留有效记录，按需原位修复。见[本地记录预检](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检) |
 | 临时材料集中 | 可写任务必须有根级 tmp/；只读不创建 | Git 精确忽略 /tmp/，可控输出仅按工具/子进程重定向；保留已有内容，不改全局环境或授予清理权限 |
 | 项目进度与经验 | 当前阶段、未解决问题和适用经验在候选首次读取前可定位 | [开工与接班](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)先独立只读核对两类记录，推进时按事件同步 |
+| 项目体检与持续治理 | 选择日常或全面检查范围，复核已授权修正及剩余问题 | [技能入口](skills/swift-cycle/SKILL.md#按需加载)选择范围，[治理参考](skills/swift-cycle/references/governance-boundaries.md#project-health)按事实归类。复用现有来源，不新增扫描服务、台账或模板。见 [M4 验收](docs/milestones/M4_PLAN.md#w1-验收基线) |
 | 每包收敛 | 结果、验证和说明同时完成 | [按变化同步](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)，保留首败、复验与延期责任。明确工作包按章节读取参考，范围变化时补读 |
-| 语言与展示 | 会话语言和文件语言分别解析 | 文件优先用户明确要求，再用既有主语言或项目语言，保留精确技术标识。[README](skills/swift-cycle/references/document-profiles.md#readme-展示)用 Emoji 导航，直达界面或输出预览及开发路线摘要。其他模板不继承此风格 |
+| 语言与展示 | 会话语言和文件语言分别解析 | 文件优先用户明确要求，再用既有主语言或项目语言，保留精确技术标识。[README](skills/swift-cycle/references/document-profiles.md#readme-展示) 用 Emoji 导航，直达功能、预览和路线。其他模板不继承此风格 |
+| 调用速查 | [中文](README.zh-CN.md#features)与[英文](README.md#features)按九类任务展示请求、结果和写入影响 | [自动执行](README.zh-CN.md#automatic)说明触发条件与限制。分类只用于查找示例，执行仍由宿主按当前技能和项目授权处理 |
 | 图示与工具 | 图示按语义、实际关系和可用权限交付 | 新架构图默认原生 SVG，已有 Figma 原稿与导出配套维护。流程、时序及状态图优先 Mermaid，详见[工程图](skills/swift-cycle/references/zh-CN.md#工程图) |
 
 ### 工程循环
@@ -119,11 +139,15 @@ skill_swift_cycle/
 │   ├── ROADMAP.md                    # 里程碑结果、依赖与退出条件
 │   ├── images/
 │   │   ├── swift_cycle_components.png # 组件图预览
-│   │   └── swift_cycle_components.svg # Figma 组件图导出
+│   │   ├── swift_cycle_components.svg # Figma 组件图导出
+│   │   ├── swift_cycle_capabilities.svg # 中文功能模块图，原生 SVG
+│   │   └── swift_cycle_capabilities_en.svg # 英文功能模块图，原生 SVG
 │   └── milestones/
 │       ├── M1_PLAN.md                # 架构图绘制与工具选型计划
 │       ├── M2_PLAN.md                # Codex 原生能力适配计划
-│       └── M3_PLAN.md                # 工程循环轻量化计划
+│       ├── M3_PLAN.md                # 工程循环轻量化计划
+│       ├── M4_PLAN.md                # 项目体检与持续治理计划
+│       └── M5_PLAN.md                # 技能自检与升级计划
 ├── skills/
 │   └── swift-cycle/                  # 唯一规范安装包
 │       ├── SKILL.md                  # 简短共享入口
@@ -141,7 +165,11 @@ skill_swift_cycle/
 │               ├── BLUEPRINT.md / MANUAL.md / PRD.md / ROADMAP.md / SAD.md
 │               ├── adr/ADR-NNN.md   # 独立决策候选提纲
 │               └── milestones/M1_PLAN.md # 稳定编号实施计划
-└── tmp/                              # 可写任务临时工作区；忽略
+├── tmp/                              # 可写任务临时工作区，Git 忽略
+└── tools/                            # 仅供源码维护
+    ├── check_repository.py           # 检查源码、包清单、记录差异及草稿
+    ├── README.md                     # 命令、前提和证据边界
+    └── test_check_repository.py      # 在内存中验证正反例
 ```
 
 代码树展示主要实际路径，合并行仅为排版，不改变实体布局。新普通 docs 路径使用小写 snake_case，固定专业文档名和稳定 M 编号计划按规约保留例外；已有完整等价来源不自动改名。
@@ -162,7 +190,7 @@ skill_swift_cycle/
 | 执行位置 | 支持 Agent Skills 的宿主；具体安装路径和调用方式见兼容说明 |
 | 安装副本 | 独立真实目录；固定 Release、本地路径及源码 HEAD 各自保留身份，不由源码编辑自动更新 |
 | 外部工具 | 原生 SVG 可直接嵌入。维护 Figma 原稿或协作时核对权限。Superpowers 为可选衔接 |
-| 仓库材料 | 双语入口、设计、规约、图示和历史兼容证据不随整个仓库全量安装 |
+| 仓库材料 | 双语入口、设计、规约、图示、历史证据和 [Python 校验工具](tools/README.md)留在仓库，不随技能安装 |
 
 ### 文档档位
 
@@ -172,7 +200,7 @@ skill_swift_cycle/
 | standard | 独立维护的详细架构、ROADMAP 与决策 | 确有长期事实，不由跨会话或多提交触发 |
 | runtime_integration | 操作、合同、安全、存储、集成和身份层 | 当前任务真实涉及多个相关层次 |
 
-档位不构成必建目录树或合规台账。本仓库复用既有 README 和源规约，不为自用增加空 BLUEPRINT、PRD、ROADMAP、MANUAL 或重复计划。
+按实际需要选择文档。本仓库复用既有 README 和工程规约承载意图与需求，[路线图](docs/ROADMAP.md)说明跨阶段依赖。只为已展开的里程碑维护一份编号计划。
 
 ### 职责与授权边界
 
@@ -197,13 +225,15 @@ skill_swift_cycle/
 | [中文入口](README.zh-CN.md) / [英文入口](README.md) | 用途、输出预览、准备、安装、首次使用、求助与开发路线 | 初次使用，或用户可见行为及阶段成果变化 |
 | [仓库执行规则](AGENTS.md) | 当前维护、语言、权限与验证要求 | 修改本仓库前 |
 | [工程规约](docs/engineering_standard.md) | 已确认工程要求、十核心模板栏目及图示条件 | 变更 Skill 或模板 |
-| [路线图](docs/ROADMAP.md) / [M1 绘图选型](docs/milestones/M1_PLAN.md) / [M2 宿主适配](docs/milestones/M2_PLAN.md) / [M3 工程循环轻量化](docs/milestones/M3_PLAN.md) | 阶段依赖、实施计划与验收依据 | 规划阶段或核对退出条件 |
+| [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
+| [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |
+| [M1 绘图选型](docs/milestones/M1_PLAN.md) / [M2 宿主适配](docs/milestones/M2_PLAN.md) / [M3 工程循环轻量化](docs/milestones/M3_PLAN.md) | 已完成阶段的取舍、验证范围和限制 | 复用基线或检查行为是否退化 |
 | [文档职责](skills/swift-cycle/references/document-profiles.md) | 文档选择、命名、初始化、复用与回收 | 创建/整理文档或结构变化 |
 | [持续收敛](skills/swift-cycle/references/lifecycle-and-closeout.md) | 新需求、每包同步和阶段退出 | 项目推进或整理记录 |
 | [兼容与交付证据](docs/compatibility.md) | 哪个来源、日期及层次真正验证过 | 安装、交付或核对支持声明 |
 | [可选工具衔接](skills/swift-cycle/references/superpowers-bridge.md) | 编号计划和辅助器边界 | 项目实际选择 Superpowers 时 |
 
-当前必要概要由本页承载，无需为自用新增空 SAD 或 ADR。机械校验仅在既有校验与针对性审查不足时考虑；本地校验结果不替代实际 Agent、宿主或长期行为。图示源稿和导出本次已经交付，其他宿主、完整辅助流程等仍按兼容记录分别标明未验证。
+当前必要概要由本页承载，无需为自用新增空 SAD 或 ADR。[W2](docs/compatibility.md#m5-repository-checks) 已将能稳定复现的结构问题交给工具。实际 Agent、宿主与长期行为仍需分别验证。图示源稿和导出本次已经交付，其他宿主、完整辅助流程等仍按兼容记录分别标明未验证。
 
 ### 既有修订记录
 
