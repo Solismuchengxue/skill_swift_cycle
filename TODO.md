@@ -2,9 +2,9 @@
 
 ## 当前进度
 
-> **下一步**　汇总[项目体检](README.zh-CN.md#health)的使用反馈，复核 M10 退出条件。两份草稿 PR 保持未合并。
+> **下一步**　两份 PR 保持草稿。合并获准后先处理 #4，再确认 #5 目标为 `main` 并复验。长期使用效果随实际任务观察。
 >
-> **当前位置**　[M10 工程质量自动化](docs/milestones/M10_PLAN.md) · 仓库检查与 CI 已复验，体检已返修，待反馈和合并。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
+> **当前位置**　[M10 工程质量自动化](docs/milestones/M10_PLAN.md) · 仓库检查与 CI 已复验，体检已返修，待合并与主分支复验。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -29,7 +29,7 @@
 | [M7 自动化与规模化验证](docs/milestones/M7_PLAN.md)<br>按次隔离验收通过 | 验证外部只读触发及多类项目回归。需要可重复的单项目检查和恢复流程 |
 | [M8 能力产品化与实际接入](docs/milestones/M8_PLAN.md) · 本仓试点通过 | 验证真实用户调用、修正和复查的收益 |
 | [M9 持续治理与自动化闭环](docs/milestones/M9_PLAN.md) · 限时试点通过 | 验证外部定时检查与真实问题闭环 |
-| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · 体检已返修，待反馈和合并 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
+| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · 体检已返修，待合并与主分支复验 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
 | [M11–M14](docs/ROADMAP.md#阶段结果与退出条件) · 已规划 | 任务交接 → 目标驱动持续迭代 → GitHub 协作 → 真实项目验证 |
 
 <details>
@@ -53,7 +53,7 @@
 - [x] **W5**　项目检查复用现有工具，缺失依赖单独标明。
 - [x] **W6**　[PR #5](https://github.com/Solismuchengxue/skill_swift_cycle/pull/5) 已验证失效链接可检出、移除后 86 项回归通过。合并前需核对基线已切换至 `main`。
 - [x] **体检返修**　已复现双语手册同步缺项漏检，补充各组计数校验。两版手册均可按首页名称找到 10 项被动技能。本地回归 89/89。
-- [ ] **W7**　八方面只读体检与返修复验已完成，待使用体验反馈及里程碑退出复核。
+- [x] **W7**　已完成[项目体检](README.zh-CN.md#health)、返修和复验。用户决定延后评价长期效果，不阻塞当前交付。
 
 <details>
 <summary>M8–M9 试点与交付复核</summary>
@@ -212,4 +212,4 @@ M4/W1 的预置故障符合预期。桌面验证独立待排期，不计入 M4 �
 
 ## 下一里程碑
 
-M11 任务交接与连续性。沿用 M10 的检查证据，验证换聊天后能否从原停点继续。后续方向见[路线图](docs/ROADMAP.md#依赖与推进顺序)。
+M11 任务交接与连续性。从 M10 双 PR 停点核对基线、最新检查与未授权操作，验证换聊天后能否继续。后续真实使用时观察漏报、误报及重复操作。后续方向见[路线图](docs/ROADMAP.md#依赖与推进顺序)。

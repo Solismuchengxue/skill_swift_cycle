@@ -70,7 +70,7 @@
 
 ## 当前状态与下一步
 
-**仓库检查与 CI 已复验，体检已返修，待反馈和合并。** [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 经两轮返修后合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已快进同步，开发分支及失效跟踪引用已清理。[M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1) 仍有后续工作包。
+**仓库检查与 CI 已复验，体检已返修，待合并与主分支复验。** [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 经两轮返修后合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已快进同步，开发分支及失效跟踪引用已清理。[M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1) 仍有后续工作包。
 
 **W3 交付**　[PR #3](https://github.com/Solismuchengxue/skill_swift_cycle/pull/3) 已合入 `main`（`2c8eec4`）。GitHub 返回的渲染内容中，两份首页各有两组 10 项，手册各有 49 条，旧锚点保留。已同步本地主分支并清理 W3 分支。
 
@@ -82,9 +82,11 @@
 
 **远端验证**　[草稿 PR #5](https://github.com/Solismuchengxue/skill_swift_cycle/pull/5) 基于 [PR #4](https://github.com/Solismuchengxue/skill_swift_cycle/pull/4) 的分支。[首轮 a655002](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/50604306613) 仅在运行器的 README 副本中加入失效链接，结构检查指出 `docs/intentional-missing.md` 并退出 1，后续回归未运行。[复验 5492512](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/50604423090) 只撤去注入步骤，空白检查、结构检查和三组回归通过（86 项，测试耗时 16.914 秒）。官方格式校验仅在本机执行。
 
-**试用与复盘**　改名前共 73 项回归，首次 CI 复验 86 项。保留双语入口检查与独立测试目录。按用户反馈缩短首页，保留两组各 10 项与手册导航。首次 PR 的返修记录可供 M13 参考。用户按首页示例发起八方面只读体检后，确认处理两项发现。使用体验反馈待补，未计用户操作耗时。M11 可沿用提交号、运行链接和未验事项接续。
+**试用与复盘**　改名前共 73 项回归，首次 CI 复验 86 项。保留双语入口检查与独立测试目录。按用户反馈缩短首页，保留两组各 10 项与手册导航。首次 PR 的返修记录可供 M13 参考。用户按首页示例发起八方面只读体检后，确认处理两项发现。用户决定将长期效果留到后续实际使用时评价。本轮未计用户操作耗时，不推算节省时间。M11 首个接续用例沿用这次双 PR 交付。
 
 **体检返修**　双语同时删去同一条体检示例或被动触发条件时，旧检查器未报告缺项。现按各组折叠标题独立核对表格行数，保留同步扩充示例的能力。两版手册各补齐 7 项首页名称，原有 40 条主动示例与 9 种触发条件保留。首轮名称对照 14 项失败，返修后原例通过，本机三组回归共 89 项通过（24.439 秒）。
+
+**交付复核**　[返修提交 0d6e722 的远端回归](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/50605942175)通过 89 项。两份 PR 仍为草稿，#5 以 #4 的分支为基线。接续时先读回两份 PR 的最新提交、目标分支和检查结果。基线变化后重新验证，保留尚未授权合并的边界。后续真实任务按实际情况记录漏报、误报和重复步骤。
 
 **W3 入口**　[中文](../../README.zh-CN.md#features)与[英文](../../README.md#features)首页用短例区分主动与被动技能。[中文手册](../MANUAL.zh-CN.md)和[英文手册](../MANUAL.md)保留完整速查，首页直达[校验说明](../../tools/README.md)。
 
