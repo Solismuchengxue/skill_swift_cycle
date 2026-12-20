@@ -373,7 +373,7 @@ An external timer ran the [repository checker](../tools/README.md) during the tr
 **Completed · [M10 engineering quality automation](milestones/M10_PLAN.md)**<br>
 [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) separated the validation tools in `tools/` from regression tests in `tests/`. [Skill Lint](#lint) runs locally. Use each project's own checks. The PR workflow runs repository checks and regressions. Run the official format validator locally.
 
-[M11 handoff command](milestones/M11_PLAN.md) is a source candidate and unavailable in v1.9.0.
+[M11 handoff command](milestones/M11_PLAN.md) has passed source review. It is not included in v1.9.0.
 
 [Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
 

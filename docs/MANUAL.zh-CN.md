@@ -374,7 +374,7 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 **已完成 · [M10 工程质量自动化](milestones/M10_PLAN.md)**<br>
 [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合并，校验工具放在 `tools/`，回归测试放在 `tests/`。[Skill Lint](#lint) 可在本地运行。项目检查沿用各项目已有工具。PR 工作流检查仓库结构并运行回归测试，官方格式校验在本机执行。
 
-[M11 交接命令](milestones/M11_PLAN.md)已进入源码候选，v1.9.0 尚未提供。
+[M11 交接命令](milestones/M11_PLAN.md)已通过源码验收，v1.9.0 尚未提供。
 
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
 

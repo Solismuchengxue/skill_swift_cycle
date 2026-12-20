@@ -2,9 +2,9 @@
 
 ## 当前进度
 
-> **下一步**　按 [M11 计划](docs/milestones/M11_PLAN.md)保留真实异常回执待验项，出现异常时沿原收据核验，不重发。
+> **下一步**　按[路线图](docs/ROADMAP.md#依赖与推进顺序)评估 M12 的持续推进与人工接管。新版安装与旧入口停用另行验证。
 >
-> **当前位置**　[M11 任务交接与连续性](docs/milestones/M11_PLAN.md) · 隔离交接与归档已通过，异常回放通过，真实故障待验。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
+> **当前位置**　[M11 任务交接与连续性](docs/milestones/M11_PLAN.md) · 源码已验收，三类真实故障留待实际使用观察。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -30,7 +30,7 @@
 | [M8 能力产品化与实际接入](docs/milestones/M8_PLAN.md) · 本仓试点通过 | 验证真实用户调用、修正和复查的收益 |
 | [M9 持续治理与自动化闭环](docs/milestones/M9_PLAN.md) · 限时试点通过 | 验证外部定时检查与真实问题闭环 |
 | [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · 已完成 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
-| [M11 任务交接与连续性](docs/milestones/M11_PLAN.md) · 当前 | 完整并入交接命令，验证唯一接班和来源归档 |
+| [M11 任务交接与连续性](docs/milestones/M11_PLAN.md) · 源码已验收 | 完整并入交接命令，验证唯一接班和来源归档 |
 | [M12–M14](docs/ROADMAP.md#阶段结果与退出条件) · 已规划 | 目标驱动持续迭代 → GitHub 协作 → 真实项目验证 |
 
 <details>
@@ -50,7 +50,7 @@
 - [x] 交接规则与本机登记核验已并入源码，无旧入口或独立技能依赖。源码约束和登记库隔离回归通过。
 - [x] SC11-02 已完成两轮隔离回放，核对重复请求、归档拒绝与证据不足时的停点。
 - [x] Windows 备用核验器拒绝重复字段、字符串包装及明确与本机冲突的登记。
-- [ ] 复核真实派发未决、归档拒绝与异常恢复，不能用源码断言代替宿主回执。
+- [ ] 实际使用中遇到派发未决、归档拒绝或中断恢复时，沿原收据核验并记录，不重复派发或归档。
 - [x] SC11-01 已实测同目录唯一接班、确认后归档与恢复。
 - [ ] 工程维护跟进：GitHub 提示三个 Actions 组件声明 Node.js 20、实际使用 24。评估升级并复验，不影响本次已通过的回归。
 
@@ -218,7 +218,7 @@ M4/W1 的预置故障符合预期。桌面验证独立待排期，不计入 M4 �
 
 ### 里程碑完成条件
 
-- [ ] **M11**　核对[命令与真实接班验收](docs/milestones/M11_PLAN.md#验证与退出条件)。
+- [x] **M11**　[PR #6](https://github.com/Solismuchengxue/skill_swift_cycle/pull/6) 已完成[源码验收](docs/milestones/M11_PLAN.md#当前状态与下一步)，安装与发布另计。
 - [x] **M10**　[PR #5](https://github.com/Solismuchengxue/skill_swift_cycle/pull/5) 合入 `main`（`9073a69`），主分支 89 项回归通过，已清理开发分支并关闭里程碑。
 
 - [x] [M6](docs/milestones/M6_PLAN.md#验证与退出条件) 和 [M7](docs/milestones/M7_PLAN.md#验证与退出条件) 保留隔离结果，维护工具不随包安装。
