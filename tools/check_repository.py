@@ -27,7 +27,8 @@ PACKAGE = "skills/swift-cycle/"
 TEMPLATES = PACKAGE + "templates/"
 PROFILE = PACKAGE + "references/document-profiles.md"
 STANDARD = "docs/engineering_standard.md"
-GUIDES = ("README.md", "README.zh-CN.md")
+LANDINGS = ("README.md", "README.zh-CN.md")
+GUIDES = ("docs/MANUAL.md", "docs/MANUAL.zh-CN.md")
 GROUPS = ("project-setup", "health", "requirements", "design", "planning", "implementation",
           "documentation", "experience", "delivery", "automatic")
 SCOPE = {"Read only": "read", "Writes": "write", "只读": "read", "写入": "write"}
@@ -233,6 +234,13 @@ def check_profiles(pages, columns, errors):
 
 
 def navigation(f, page, errors):
+    if "⭐ Star History" in page.titles(2) and page.headings[-1] != (2, "⭐ Star History"):
+        errors.append(f"{f}: expected Star History last, got {page.headings[-1]}")
+    if f in LANDINGS:
+        for url in (GUIDES[LANDINGS.index(f)], "tools/README.md", "#active", "#automatic"):
+            if url not in page.links:
+                errors.append(f"{f}: missing navigation to {url}")
+        return
     for key in ("automatic", "preview", "roadmap"):
         present = key in page.ids
         link = "#" + key in page.links
@@ -240,8 +248,6 @@ def navigation(f, page, errors):
                 or (not present and (key == "roadmap" or f in GUIDES))):
             errors.append(f"{f}: expected matching navigation, anchor and H3 for #{key}, "
                           f"got id={present}, link={link}")
-    if "⭐ Star History" in page.titles(2) and page.headings[-1] != (2, "⭐ Star History"):
-        errors.append(f"{f}: expected Star History last, got {page.headings[-1]}")
 
 
 def task_signature(f, page, errors):
@@ -284,7 +290,7 @@ def task_signature(f, page, errors):
             signatures.append((mode, versions, links))
         if key in {"project-setup", "health", "documentation", "automatic"}:
             anchor = "bounded-alignment" if key == "documentation" else "version-impact"
-            target = PACKAGE + "references/governance-boundaries.md#" + anchor
+            target = "../" + PACKAGE + "references/governance-boundaries.md#" + anchor
             expected = "auto" if key == "automatic" else "read"
             if not any(mode == expected and target in links for mode, links in release_rows):
                 errors.append(f"{name}: missing v1.9.0 route ({expected}, #{anchor})")
@@ -387,7 +393,7 @@ def check(root, baseline=None):
              and p.name not in ("DEVLOG.md", "METHODOLOGY.md")}
     for tree in ("docs", "tools", "tests", "skills"):
         names.update(files(root, tree))
-    required = {*GUIDES, STANDARD, PROFILE, "AGENTS.md", "TODO.md", "DESIGN.md", "docs/ROADMAP.md",
+    required = {*LANDINGS, *GUIDES, STANDARD, PROFILE, "AGENTS.md", "TODO.md", "DESIGN.md", "docs/ROADMAP.md",
                 PACKAGE + "SKILL.md", PACKAGE + "agents/openai.yaml"}
     missing = required - names
     if missing:
@@ -412,7 +418,7 @@ def check(root, baseline=None):
             if level > previous + 1:
                 errors.append(f"{f}: expected at most H{previous + 1}, got H{level} {title}")
             previous = level
-        if f in GUIDES or f == TEMPLATES + "README.md":
+        if f in LANDINGS or f in GUIDES or f == TEMPLATES + "README.md":
             navigation(f, page, errors)
     check_design_tree(pages["DESIGN.md"], names, errors)
     # A valid link elsewhere does not make a plan accessible from the reading guide.
@@ -445,13 +451,13 @@ def check(root, baseline=None):
             continue
         en_version, en_rows = en[key]
         zh_version, zh_rows = zh[key]
-        name = f"README.zh-CN.md#{key}"
+        name = f"{GUIDES[1]}#{key}"
         if en_version != zh_version or len(en_rows) != len(zh_rows):
-            errors.append(f"{name}: README.md has {en_version}, {len(en_rows)} rows, "
+            errors.append(f"{name}: {GUIDES[0]} has {en_version}, {len(en_rows)} rows, "
                           f"got {zh_version}, {len(zh_rows)} rows")
         for i, (a, b) in enumerate(zip(en_rows, zh_rows), 1):
             if a != b:
-                errors.append(f"{name} row {i}: expected README.md signature {a}, got {b}")
+                errors.append(f"{name} row {i}: expected {GUIDES[0]} signature {a}, got {b}")
     git = check_git(root, errors)
     summary = (f"{len(pages)} Markdown files, {len(skill)} package files, {len(columns)} outlines, "
                f"{sum(len(t[1]) for t in en.values())} guide rows, Git {git}")

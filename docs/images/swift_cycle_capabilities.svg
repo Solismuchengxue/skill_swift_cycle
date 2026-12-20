@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1200" height="878" viewBox="0 0 1200 878" role="img" aria-labelledby="title desc"
      font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
   <title id="title">Swift Cycle · 功能模块图</title>
-  <desc id="desc">Swift Cycle v1.9.0 功能图。技能支持单项目工程管理、日常增量检查、只读体检和授权修正。M5 校验由源码仓库的维护者运行。M6 升级影响评估和 M7 自动化验证仍在规划中。</desc>
+  <desc id="desc">Swift Cycle v1.9.0 功能图。技能支持单项目工程管理、日常增量检查、只读体检和授权修正。技能可评估升级影响。仓库工具由维护者运行，外部定时检查试点已结束。</desc>
   <rect x="0" y="0" width="1200" height="878" rx="0" fill="#FFFFFF"/>
   <g id="heading">
   <g transform="translate(25 47)" stroke="#142C40" stroke-width="2.4" fill="none"><rect x="11" width="14" height="9" rx="2"/><path d="M18 9v13M5 22v-7h26v7"/><rect y="22" width="10" height="9" rx="2"/><rect x="13" y="22" width="10" height="9" rx="2"/><rect x="26" y="22" width="10" height="9" rx="2"/></g>

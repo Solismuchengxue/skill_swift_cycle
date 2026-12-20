@@ -70,7 +70,13 @@
 
 ## 当前状态与下一步
 
-**W1 已完成，W2 本地验证通过，待合并。** [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1) 已关联 [M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1)，范围与五项路径对照一致。已从规划提交 `fa927ca` 创建 `codex/validation-tool-layout`。合并后再核对远端结果和 Issue 状态。
+**W1–W2 已完成，W3 已本地复验，待交付。** [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 经两轮返修后合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已快进同步，开发分支及失效跟踪引用已清理。[M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1) 仍有后续工作包。
+
+**W3 入口**　[中文](../../README.zh-CN.md#features)与[英文](../../README.md#features)首页用短例区分主动与被动技能。[中文手册](../MANUAL.zh-CN.md)和[英文手册](../MANUAL.md)保留完整速查，首页直达[校验说明](../../tools/README.md)。W4 再完善校验工具。
+
+**W3 本地复验**　以 `9f37614` 为基线，对双语手册按九类任务及触发条件逐行核对两种语言，40 条主动示例和 9 条随任务行为的原文、顺序、授权与链接均保留。Edge 本地渲染在 320、375、768、1024 像素宽度下分别收起和展开 10 组内容，展开后各见 49 行，功能图加载成功，页内导航目标齐全，页面无横向溢出。上述检查对应 71 行精简版，仓库校验器回归 36/36。
+
+**W3 返修复验**　中文功能图辅助说明已校正。手册补充能力复用、即时验证与持续推进。对照 `9f37614`，中文 34 个、英文 33 个显式锚点全部保留，各 49 条速查原文及顺序不变。新版两份首页各列 10 项主动、10 项被动技能。本地 Edge 在上述四种宽度下检查首页和手册，页内导航、功能图、折叠展示和页面宽度通过，回归 36/36。未检查 GitHub 在线渲染和远程图片。W4 补充首页列表缺项检测。
 
 **W2 本地复验**　[新命令](../../tools/README.md)下，仓库校验 35 项、迁移 26 项、按次触发 14 项均通过。按测试类和方法名比对，W1 的 73 项全部保留，另加两项同目录错误文件名检查。目录清单也覆盖 `tests/`，子进程拒绝用例核对具体失败原因。技能包 20 个文件未变。
 

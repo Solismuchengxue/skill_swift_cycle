@@ -1,0 +1,371 @@
+# Swift Cycle user manual
+
+[Home](../README.md) · [简体中文](MANUAL.zh-CN.md) · [Install](#quick-start) · [Active skills](#active) · [Passive skills](#automatic) · [Output](#preview) · [Help](#help) · [Roadmap](#roadmap) · [Lint](#lint)
+
+<a id="features"></a>
+
+## 📖 Tasks and examples
+
+<a id="active"></a>
+
+### 💬 Active skills
+
+<a id="first-task"></a>
+
+Open a project with progress notes and a recent test report. Try a read-only handoff.
+
+```text
+$swift-cycle Pick up this work.
+Can we close this stage?
+Explain the evidence and risks.
+Read only.
+```
+
+In **ChatGPT desktop**, type `@`, select **Swift Cycle / 快速螺旋**, and send the question. In the **Codex CLI or IDE extension**, include `$swift-cycle`.
+
+You'll get a decision, the evidence behind it and any remaining risks. [See why passing tests can still leave a stage open](#preview).
+
+[Setup](#project-setup) · [Health](#health) · [Requirements](#requirements) · [Design](#design) · [Planning](#planning)<br>
+[Implementation](#implementation) · [Documentation](#documentation) · [Lessons](#experience) · [Delivery](#delivery)
+
+**Ask directly.** Select the skill, copy the prompt under a task name and substitute your own file names. You can also ask in your own words.
+
+**Version** · [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) adds the four prompts marked v1.9.0. Check which version your session loaded before using them. Start with a [read-only check](#health).
+
+**Read only** uses existing evidence. **Writes** means the prompt requests project changes. Send it only if you intend those edits. Staging, committing, pushing, publishing and installing require separate permission.
+
+<a id="project-setup"></a>
+
+### 🚀 Project setup
+
+<details>
+<summary>Pick up work, adopt the skill or initialize a project · 6 prompts</summary>
+
+| Task and prompt | Result and scope |
+| :--- | :--- |
+| **Check progress**<br>`Review progress without editing. What remains and what comes next?` | **Read only** · Current stage, open issues and next action |
+| **Resume work**<br>`I switched worktrees. Check whether I can resume. No edits.` | **Read only** · Missing history, recovery sources and whether work can resume |
+| **Adopt the skill**<br>`Add Swift Cycle to this project's AGENTS.md. Keep existing rules.` | **Writes** · Merge project instructions, create or reuse root `tmp/` and, in Git projects, add `/tmp/` to `.gitignore` if needed |
+| **Before adoption · v1.9.0**<br>`We only use the TODO template. What would an upgrade change? Do not adopt the skill.` | **Read only** · Compare the template in use with project conventions and [assess migration needs](../skills/swift-cycle/references/governance-boundaries.md#version-impact) without binding the project |
+| **Initialize**<br>`Initialize the project. Reuse existing docs and preserve the records.` | **Writes** · Provide the required docs and root TODO and DEVLOG |
+| **Enable record maintenance**<br>`Enable automatic TODO and DEVLOG maintenance here. Keep the Git policy.` | **Writes** · Record the choice, fill eligible gaps and preserve history |
+
+Initialization alone enables neither [adoption](../skills/swift-cycle/references/adoption-and-routing.md#两层显式性) nor [automatic maintenance](../skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检). Authorize each separately.
+
+New Git projects track `TODO.md` and ignore `DEVLOG.md` and root `tmp/` by default. Existing projects keep their policy.
+
+</details>
+
+<a id="health"></a>
+
+### 🔎 Project health
+
+<details>
+<summary>Find gaps, assess upgrades and recheck fixes · 5 prompts</summary>
+
+| Task and prompt | Result and scope |
+| :--- | :--- |
+| **Full check**<br>`Run a read-only project health check. Flag issues and unknowns.` | **Read only** · Location, evidence and impact across [eight areas](../skills/swift-cycle/references/governance-boundaries.md#project-health) |
+| **Focused check**<br>`Check only README installation links and their targets. No edits.` | **Read only** · Broken paths, case mismatches or missing sections |
+| **Upgrade impact · v1.9.0**<br>`What must change if we upgrade to this candidate? Preserve business requirements. Read only.` | **Read only** · Use [actual dependencies](../skills/swift-cycle/references/governance-boundaries.md#version-impact) to identify changes, what can stay, missing evidence and how to verify |
+| **Fix and recheck**<br>`Fix only broken links in DESIGN.md. Recheck all other findings without editing them.` | **Writes** · [Verify current files](../skills/swift-cycle/references/governance-boundaries.md#bounded-alignment), repair only those links and list open issues |
+| **Revisit findings**<br>`Review open findings against the original criteria. No edits.` | **Read only** · Resolved, still open or unverified, with evidence |
+
+Asking to “align everything” gets a list of differences and their impact. Specify what may change. In a [test project](compatibility.md#m4-local-acceptance), the agent fixed only the approved link and reported a mismatched export header as unresolved.
+
+</details>
+
+<a id="requirements"></a>
+
+### 📋 Requirements
+
+<details>
+<summary>Clarify scope and evaluate a change · 3 prompts</summary>
+
+| Task and prompt | Result and scope |
+| :--- | :--- |
+| **Clarify a need**<br>`For bulk imports, list the decisions I need to make and example acceptance checks. No edits.` | **Read only** · Open decisions, boundaries and examples |
+| **Assess a change**<br>`We also need deduplication. Only assess the impact on this milestone.` | **Read only** · Affected features, what depends on them and when to schedule the change |
+| **Record requirements**<br>`Update the PRD with agreed deduplication rules and acceptance criteria. Leave scheduling open.` | **Writes** · Update the requirements and keep undecided options open |
+
+</details>
+
+<a id="design"></a>
+
+### 📐 Design
+
+<details>
+<summary>Draw the system and record decisions · 4 prompts</summary>
+
+| Task and prompt | Result and scope |
+| :--- | :--- |
+| **Map the architecture**<br>`Update DESIGN from the code. Show dependency directions in a UML component diagram.` | **Writes** · Update the overview and editable diagram |
+| **Assess a refactor**<br>`Can both importers share a parser? Review only.` | **Read only** · Existing code, callers and regression risks |
+| **Assess a redesign**<br>`What would moving the import queue into a service affect? Propose only.` | **Read only** · Responsibility changes, compatibility risks and behavior to preserve |
+| **Record a decision**<br>`Use our ADR convention for the agreed queue choice. Link it from the SAD.` | **Writes** · Document alternatives, trade-offs and when to revisit the choice |
+
+</details>
+
+<a id="planning"></a>
+
+### 🗺️ Project planning
+
+<details>
+<summary>Set direction and plan a milestone · 3 prompts</summary>
+
+| Task and prompt | Result and scope |
+| :--- | :--- |
+| **Shape the blueprint**<br>`Update the blueprint with users and scenarios. Mark undecided ideas as tentative.` | **Writes** · Clarify product boundaries and keep proposals out of the schedule |
+| **Plan milestones**<br>`Update the roadmap for the selected requirements. Include dependencies and exit criteria.` | **Writes** · Define outcomes, sequence and completion criteria |
+| **Detail one milestone**<br>`Detail only this milestone. Order work packages by dependency, add checks and link the plan from TODO.` | **Writes** · Maintain one numbered plan and link the current package from TODO |
+
+</details>
+
+<a id="implementation"></a>
+
+### 💻 Implementation
+
+<details>
+<summary>Build, refactor or investigate a failure · 4 prompts</summary>
+
+| Task and prompt | Result and scope |
+| :--- | :--- |
+| **Build a feature**<br>`Implement the agreed import checks. Add tests and usage notes. Leave it uncommitted.` | **Writes** · Code, test results and usage notes |
+| **Refactor**<br>`Extract the agreed shared parser. Preserve both entry points and run regression tests.` | **Writes** · Share the logic and verify existing behavior and errors |
+| **Fix a failure**<br>`Record this failed check and read it back. Find the cause, fix it and retest.` | **Writes** · Keep the initial failure, describe the fix and report retest results |
+| **Work through a plan**<br>`Follow the current plan through milestone acceptance. Stop at permission boundaries.` | **Writes** · Implement and verify each package, reporting blockers and missing evidence |
+
+</details>
+
+<a id="documentation"></a>
+
+### 📚 Documentation
+
+<details>
+<summary>Find gaps and update project documents · 6 prompts</summary>
+
+| Task and prompt | Result and scope |
+| :--- | :--- |
+| **Review the docs**<br>`Review the docs for gaps, duplicates and outdated advice. No edits.` | **Read only** · What to reuse, what is missing and which source governs |
+| **Migrate existing docs**<br>`Move only the docs in the agreed path list. Fix links and preserve the text.` | **Writes** · Update approved paths and incoming links, leaving business logic alone |
+| **Improve onboarding**<br>`Edit only README. Show new users how to try each task and recognize success.` | **Writes** · Organize first use and common tasks around user goals |
+| **After a change · v1.9.0**<br>`Check only whether new files appear in the design tree, reading guide and README navigation.` | **Read only** · Distinguish broken links from missing routes. [Specify the scope](../skills/swift-cycle/references/governance-boundaries.md#bounded-alignment) before repairs |
+| **Update a manual**<br>`Update MANUAL from verified steps. Include troubleshooting and recovery conditions.` | **Writes** · Add success signals, error handling and recovery checks |
+| **Review retirement**<br>`Check whether we can retire the old guide. List incoming links and replacements. No edits.` | **Read only** · Readers, replacement sources and material to preserve |
+
+</details>
+
+<a id="experience"></a>
+
+### 🧠 Progress and lessons
+
+<details>
+<summary>Track problems and reuse lessons · 5 prompts</summary>
+
+| Task and prompt | Result and scope |
+| :--- | :--- |
+| **Log only**<br>`Append this failure and its impact to TODO. Read it back and stop. No fix yet.` | **Writes** · Add one issue and leave earlier entries intact |
+| **Defer an issue**<br>`Mark the issue as unscheduled in TODO. Record impact, when to revisit it and who can schedule it.` | **Writes** · Keep it open until resolved. The authorized planner assigns a milestone |
+| **Update progress**<br>`Update only TODO. Put the next action first and keep unresolved issues.` | **Writes** · Show the current stage, remaining gap and next action |
+| **Capture a lesson**<br>`Update DEVLOG with the finding, its cause and a check to reuse next time.` | **Writes** · Consolidate related lessons and keep their limits |
+| **Reuse lessons**<br>`Review DEVLOG without editing. Which edge cases should we test when changing the importer?` | **Read only** · Relevant lessons and suggested checks |
+
+A failed required check blocks milestone closure. Keep the issue and its acceptance conditions visible even when work is deferred.
+
+</details>
+
+<a id="delivery"></a>
+
+### ✅ Acceptance and delivery
+
+<details>
+<summary>Check evidence and prepare a handoff · 4 prompts</summary>
+
+| Task and prompt | Result and scope |
+| :--- | :--- |
+| **Check readiness**<br>`Review existing evidence without edits. Are the milestone exit criteria met?` | **Read only** · Met criteria, blockers and outstanding human checks |
+| **Save a review snapshot**<br>`Save a dated review snapshot with the version, evidence and unverified items.` | **Writes** · Freeze the review as it stood without overwriting it later |
+| **Close a milestone**<br>`Verify overall acceptance. If it passes, close the milestone and update the plan and progress.` | **Writes** · Close only on success and preserve open issues and next steps |
+| **Prepare delivery**<br>`List proposed files, a summary and a commit message. No edits or staging.` | **Read only** · Separate this change from earlier edits and local materials |
+
+</details>
+
+<a id="automatic"></a>
+
+### 🔄 Passive skills
+
+Once the skill is loaded, these checks run as part of the current task. A read-only request stays read-only. The skill does not run a background service.
+
+On a handoff, the agent checks project records first. Before closeout, it checks the evidence against the exit criteria.
+
+- **Reuse** — Before adding a feature or refactoring, [check existing code, callers and tests](../skills/swift-cycle/references/document-profiles.md#代码组织与能力复用). Explain what can be reused or extended and which behavior must stay intact.
+- **Immediate verification** — After each small change, run the authorized check closest to the risk. If it cannot run, report what remains unverified.
+- **Continuing work** — [Continue within the agreed scope](../skills/swift-cycle/references/adoption-and-routing.md#自动继续与暂停) while the goal, permissions and recovery options hold. Pause for a new decision or an unauthorized side effect.
+
+<details>
+<summary>9 triggers and their limits</summary>
+
+| Trigger and action | Limits |
+| :--- | :--- |
+| **Before edits, handoff or recovery**<br>[Read progress and lessons separately](../skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff) before opening project content | Read first. Trace missing history before creating anything |
+| **External follow-up · v1.9.0**<br>When explicitly invoked by another system, [compare with the previous result](../skills/swift-cycle/references/governance-boundaries.md#version-impact) | Read only by default. Flag missing baselines. The caller handles scheduling, notifications and persistence |
+| **Before writing project files**<br>Create or reuse [root `tmp/`](../skills/swift-cycle/references/document-profiles.md#项目根临时目录) and check Git ignore rules | Read-only tasks leave files untouched. Report path conflicts, tracked files or required edits outside the approved scope before proceeding |
+| **On authorized edits with record maintenance enabled**<br>Fill confirmed gaps or create records known never to have existed | Recover missing history first and preserve the Git policy |
+| **During each work package**<br>Verify the result and check the affected docs, links and progress | Update only what changed within scope. Save reusable lessons |
+| **On a confirmed defect or failed acceptance check**<br>[Record the failure and read it back](../skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral) before authorized repair and retest | Only the designated writer logs it. A read-only review just reports it |
+| **Before closing a milestone**<br>Check overall exit criteria and required human confirmation | Completed tasks still need evidence. No automatic release |
+| **During routine edits**<br>[Check direct effects](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check). Renaming a heading prompts a check of links to it | Report issues outside the authorized scope without fixing them |
+| **When an assumption matters**<br>Consider assumptions shared by requirements, code and tests. Check sources online when needed | Raise questions or suggestions without changing requirements |
+
+In an [audio example](compatibility.md#m4-domain-acceptance), the tests covered only the endpoints. Reviewing the underlying assumption exposed a wrong value in the middle.
+
+</details>
+
+<a id="lint"></a>
+
+### 🧪 Skill Lint and regression tests
+
+Maintaining this repository? From its root, follow the [setup instructions](../tools/README.md) and run the structural check. Projects using the skill keep their own checks.
+
+```console
+python -I -B -X utf8 tools/check_repository.py
+```
+
+This checks links, templates, bilingual navigation and Git policy. Add `--quick-validator` with the path to the official `quick_validate.py` for package format checks. Run [regression tests](../tests/) separately. Neither check proves actual agent behavior.
+
+<a id="preview"></a>
+
+### 🖼️ Sample output
+
+**The tests passed. Can we close the stage?** An archiving tool that checks dates reported `Project acceptance OK` on its last run. Here are translated excerpts from the answer from the v1.8.0 skill package to the [opening question](#first-task) in a [read-only handoff test](compatibility.md#m5-handoff-example).
+
+> **M2/W1 isn't ready to close.**
+>
+> The tests only cover years where both rules agree, so even a passing run would miss this defect.
+
+The tests missed 2100. The logic in `model.py` gives February 29 days that year, but the Gregorian calendar gives it 28. The agent traced the code without running the program or editing any files.
+
+## 🧰 Prerequisites
+
+- Open the project in a tool that supports Agent Skills. You can start a read-only review with the code and docs you already have.
+- Before using the commands below, run `gh skill install --help` to check that your GitHub CLI supports [skill installation](https://cli.github.com/manual/gh_skill_install). The skill itself has no runtime scripts or package dependencies.
+
+<a id="quick-start"></a>
+<a id="codex"></a>
+<a id="claude-code"></a>
+<a id="github-copilot"></a>
+
+## 🚀 Install or connect
+
+**First install for your Codex user account** · Run this from any directory in PowerShell 7 on Windows. If you already have a copy, follow [update and rollback](compatibility.md#codex-installation-and-rollback) first. Back up the old version, verify a clean copy, then switch to a single active installation.
+
+```powershell
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.9.0
+```
+
+Use `gh skill list` to check the source. Confirm that `.agents/skills/swift-cycle/` contains the complete package. Then [select the skill](https://learn.chatgpt.com/docs/build-skills) and try the read-only example below.
+
+[Windows verification](compatibility.md#codex-user-installation-verification-2026-12-20) · Both machines loaded v1.9.0 in a live Codex turn with the skill selected explicitly. Desktop menu selection was outside this check.
+
+<details>
+<summary>📦 Project-only installs, other tools and manual setup</summary>
+
+- **Codex for one project** · From the project root, replace `--dir` and its path in the command above with `--agent codex --scope project`.
+- **[Claude Code](https://code.claude.com/docs/en/skills)** · After installation, use `/swift-cycle` in chat.
+
+```shell
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.9.0
+```
+
+- **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)** · Use `/swift-cycle` in the CLI.
+
+```shell
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.9.0
+```
+
+- **Manual setup** · Choose a specific version and copy the complete `skills/swift-cycle/` directory following the [manual instructions](compatibility.md#manual-installation). When maintaining this repository, use its source as described in [AGENTS.md](../AGENTS.md#swift-cycle).
+
+</details>
+
+<a id="first-use"></a>
+<a id="example-delivery-loops"></a>
+
+## 🎬 Try it on an existing project
+
+1. Locate the goal for the current stage and the latest test report. Use your project's existing progress tracker.
+2. Select the skill and send the [read-only handoff prompt](#first-task). You can try it without initializing the project or adopting the skill.
+3. Compare the answer with the [sample output](#preview). Look for a decision, references to the evidence and any remaining checks. A past report alone leaves the current version unverified.
+
+To explore the risk, ask “Which example best illustrates the problem? Keep this read-only.” Give a separate scope for running checks or making repairs.
+
+<a id="help"></a>
+<a id="repository-layout"></a>
+
+## 🛠️ Everyday use and help
+
+### ❓ Common questions
+
+**Why did the handoff stop when I switched machines or worktrees?**
+
+Git may have left local history behind. At handoff or before editing, the agent [checks progress and maintenance notes](../skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff) in a separate step. Only then does it read code or diffs. Recover missing history from an approved source. An empty replacement would lose it.
+
+**Will every project get a full set of templates?**
+
+No. Swift Cycle [chooses documents by purpose](../skills/swift-cycle/references/document-profiles.md#文档职责与按需选择) and reuses existing equivalents. BLUEPRINT describes the product direction. PRD records agreed behavior and acceptance criteria.
+
+To tidy up your progress notes, try “Update only TODO. Put the next action first and keep open issues and deferred work.”
+
+<details>
+<summary>📚 Browse ten core templates and two optional outlines</summary>
+
+- **Project root** · [AGENTS](../skills/swift-cycle/templates/AGENTS.md) · [DESIGN](../skills/swift-cycle/templates/DESIGN.md) · [DEVLOG](../skills/swift-cycle/templates/DEVLOG.md) · [README](../skills/swift-cycle/templates/README.md) · [TODO](../skills/swift-cycle/templates/TODO.md)
+- **docs/** · [BLUEPRINT](../skills/swift-cycle/templates/docs/BLUEPRINT.md) · [MANUAL](../skills/swift-cycle/templates/docs/MANUAL.md) · [PRD](../skills/swift-cycle/templates/docs/PRD.md) · [ROADMAP](../skills/swift-cycle/templates/docs/ROADMAP.md) · [SAD](../skills/swift-cycle/templates/docs/SAD.md)
+- **By decision or milestone** · [Architecture decision](../skills/swift-cycle/templates/docs/adr/ADR-NNN.md) · [Milestone plan](../skills/swift-cycle/templates/docs/milestones/M1_PLAN.md)
+
+The [revised templates](compatibility.md#template-examples-2026-12-15) are included in v1.8.0. Text in double braces is a writing prompt. Rewrite it in your own words or replace a single-row table with a sentence.
+
+</details>
+
+A new or fully rewritten DESIGN needs a UML structure diagram. [New architecture diagrams](../skills/swift-cycle/references/zh-CN.md#工程图) default to editable SVG. Keep existing Figma originals and prefer Mermaid for flows and sequences.
+
+**What happens if a check fails?**
+
+With write access, the agent [records confirmed problems](../skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral) and reads the entry back before fixing and retesting. A failed required check blocks milestone completion. Deferred issues stay in TODO with their impact and the conditions for revisiting them.
+
+For help, open a [GitHub issue](https://github.com/Solismuchengxue/skill_swift_cycle/issues) with your tool, skill version, steps to reproduce and sanitized error details.
+
+<a id="roadmap"></a>
+
+### 🗺️ Development roadmap
+
+**[v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) · Project health**<br>
+[M4](milestones/M4_PLAN.md) adds read-only project reviews, incremental checks during edits and repairs limited to the scope you approve. See the [test cases](milestones/M4_PLAN.md#w1-验收基线) and [cross-domain results](compatibility.md#m4-domain-acceptance).
+
+**Repository checks and skill validation · v1.8.0**<br>
+For [M5](milestones/M5_PLAN.md) we reviewed [three versions](compatibility.md#m5-w1-baselines), tested [GPT‑6.3 Astra on its own](compatibility.md#m5-native-scope) and [compared five setups](compatibility.md#m5-rule-comparison). We [kept the full skill](compatibility.md#m5-rule-decisions). The v1.8.0 package passed all 96 scenarios twice in [local testing](compatibility.md#m5-evidence-review). The [repository tools](../tools/README.md) compare open tasks, build an evidence note from a run receipt and check the outline of a new Chinese TODO. The [pre-write checks](compatibility.md#m5-prewrite) run only when the editing tool calls them. They are separate from the installed skill. [Decide whether to upgrade](milestones/M5_PLAN.md#w6).
+
+**[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) · Earlier milestones**<br>
+[M1 architecture diagrams](milestones/M1_PLAN.md), [M2 handoffs and permissions](milestones/M2_PLAN.md) and [M3 lighter daily maintenance](milestones/M3_PLAN.md). See the [pre-release checks](compatibility.md#candidate-record-recheck).
+
+**Repository trials**<br>
+[M6](milestones/M6_PLAN.md) evaluates [actual version impact](../tools/README.md#project-version-impact); try the [reusable local link check](../tools/README.md#project-link-check). [M7](milestones/M7_PLAN.md) tests explicit one-shot, read-only checks across isolated project types. These trials neither schedule checks nor ship with the skill.
+
+**[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) · [Upgrade reviews](milestones/M8_PLAN.md) and [external follow-up](milestones/M9_PLAN.md)**
+
+Start with upgrade impact under [project health](#health). Once the scope is clear, try “Fix only the gap we confirmed in the DESIGN.md reading guide, run existing checks and reassess.”
+
+An external timer ran the [repository checker](../tools/README.md) during the trial. A maintainer logged and fixed the issue. The timer has ended. Automatic skill loading and notification delivery were not tested.
+
+**In progress · [M10 engineering quality automation](milestones/M10_PLAN.md)**<br>
+[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) separated the validation tools in `tools/` from regression tests in `tests/`. [Skill Lint](#lint) runs locally. Project lint selection and CI are still pending.
+
+[Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
+
+<a id="compatibility-and-boundaries"></a>
+<a id="license"></a>
+
+## 📄 Limits and license
+
+- Swift Cycle works on one authorized project. Adoption grants no permission to commit, push, publish, deploy, install, incur charges, access credentials or delete files. Temporary work goes in root `tmp/`. Check ownership and permissions before cleanup.
+- [Codex tests on two Windows machines](compatibility.md#codex-user-installation-verification-2026-12-14) covered loading by explicit path. Desktop menu selection and installation in Claude Code or Copilot CLI remain unverified. See [compatibility and evidence](compatibility.md).
+- [MIT License](../LICENSE)

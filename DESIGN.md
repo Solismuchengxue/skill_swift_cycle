@@ -86,7 +86,7 @@
 | 项目体检与持续治理 | 选择日常或全面检查范围，复核已授权修正及剩余问题 | [技能入口](skills/swift-cycle/SKILL.md#按需加载)选择范围，[治理参考](skills/swift-cycle/references/governance-boundaries.md#project-health)按事实归类。复用现有来源，不新增扫描服务、台账或模板。见 [M4 验收](docs/milestones/M4_PLAN.md#w1-验收基线) |
 | 每包收敛 | 结果、验证和说明同时完成 | [按变化同步](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)，保留首败、复验与延期责任。明确工作包按章节读取参考，范围变化时补读 |
 | 语言与展示 | 会话语言和文件语言分别解析 | 文件优先用户明确要求，再用既有主语言或项目语言，保留精确技术标识。[README](skills/swift-cycle/references/document-profiles.md#readme-展示) 用 Emoji 导航，直达功能、预览和路线。其他模板不继承此风格 |
-| 调用速查 | [中文](README.zh-CN.md#features)与[英文](README.md#features)按九类任务展示请求、结果和写入影响 | [自动执行](README.zh-CN.md#automatic)说明触发条件与限制。分类只用于查找示例，执行仍由宿主按当前技能和项目授权处理 |
+| 调用速查 | [中文手册](docs/MANUAL.zh-CN.md#active)与[英文手册](docs/MANUAL.md#active)按九类任务展示请求、结果和写入影响 | [被动技能](docs/MANUAL.zh-CN.md#automatic)说明触发条件和权限边界 |
 | 图示与工具 | 图示按语义、实际关系和可用权限交付 | 新架构图默认原生 SVG，已有 Figma 原稿与导出配套维护。流程、时序及状态图优先 Mermaid，详见[工程图](skills/swift-cycle/references/zh-CN.md#工程图) |
 
 ### 工程循环
@@ -140,6 +140,8 @@ skill_swift_cycle/
 ├── docs/
 │   ├── compatibility.md              # 分日期、层次的兼容与交付证据
 │   ├── engineering_standard.md       # 已确认源码规范与模板栏目依据
+│   ├── MANUAL.md                     # 英文使用手册与调用速查
+│   ├── MANUAL.zh-CN.md               # 中文使用手册与调用速查
 │   ├── ROADMAP.md                    # 里程碑结果、依赖与退出条件
 │   ├── images/
 │   │   ├── swift_cycle_components.png # 组件图预览
@@ -237,7 +239,7 @@ skill_swift_cycle/
 
 | 文档 | 回答什么问题 | 何时阅读 |
 | --- | --- | --- |
-| [中文入口](README.zh-CN.md) / [英文入口](README.md) | 用途、输出预览、准备、安装、首次使用、求助与开发路线 | 初次使用，或用户可见行为及阶段成果变化 |
+| [中文入口](README.zh-CN.md) / [英文入口](README.md) | 功能图、主动与被动技能、安装试用、手册和校验入口 | 初次使用，或用户可见行为及阶段成果变化 |
 | [仓库执行规则](AGENTS.md) | 当前维护、语言、权限与验证要求 | 修改本仓库前 |
 | [工程规约](docs/engineering_standard.md) | 已确认工程要求、十核心模板栏目及图示条件 | 变更 Skill 或模板 |
 | [M8 实际接入](docs/milestones/M8_PLAN.md) / [M9 定期复查](docs/milestones/M9_PLAN.md) | 真实维护是否省事，怎样验证定期触发和修后复查 | 评估候选与试点范围 |
