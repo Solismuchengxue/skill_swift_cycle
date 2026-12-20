@@ -11,9 +11,9 @@ import time
 import unittest
 from unittest.mock import patch
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import m6_project_migration as gate
+TOOLS = Path(__file__).resolve().parents[1] / "tools"
+sys.path.insert(0, str(TOOLS))
+import project_migration as gate
 
 OLD = b"[API](design-v17.md#api)"
 NEW = b"[API](design-v18.md#interfaces)"
@@ -179,6 +179,11 @@ class Migration(unittest.TestCase):
         self.assertEqual((out["status"], OBSERVED, snapshot(p)), ("blocked", [], before))
         self.expect(p, "migrated")
 
+    def test_wrong_filename_in_real_tools_directory(self):
+        with patch.object(gate, "__file__", str(TOOLS / "check_repository.py")):
+            with self.assertRaisesRegex(ValueError, "unexpected verifier filename"):
+                gate.source_root()
+
     def test_wrong_cwd_marker(self):
         alternate = RUN / self._testMethodName
         (alternate / "tools").mkdir(parents=True)
@@ -283,7 +288,7 @@ if __name__ == "__main__":
     except (OSError, ValueError) as exc:
         print(exc, file=sys.stderr)
         raise SystemExit(2)
-    RUN = Path(tempfile.mkdtemp(prefix="m6_", dir=base))
+    RUN = Path(tempfile.mkdtemp(prefix="migration_", dir=base))
     example = fixture(RUN / "example")
     print(json.dumps({"example": example.relative_to(Path.cwd()).as_posix()}))
     sys.addaudithook(observe)

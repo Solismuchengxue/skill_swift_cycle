@@ -2,9 +2,9 @@
 
 ## 当前进度
 
-> **下一步**　将规划和 W1 记录与 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1) 的代码分开交付，再从干净的 `main` 分支开始 W2。
+> **下一步**　审阅 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1) 的工具与测试迁移差异，核对 PR 合并及 Issue 关闭后再进入 W3。
 >
-> **当前位置**　[M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W1 已完成，W2 待实施。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
+> **当前位置**　[M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W1 已完成，W2 本地验证通过，待合并。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -29,7 +29,7 @@
 | [M7 自动化与规模化验证](docs/milestones/M7_PLAN.md)<br>按次隔离验收通过 | 验证外部只读触发及多类项目回归。需要可重复的单项目检查和恢复流程 |
 | [M8 能力产品化与实际接入](docs/milestones/M8_PLAN.md) · 本仓试点通过 | 验证真实用户调用、修正和复查的收益 |
 | [M9 持续治理与自动化闭环](docs/milestones/M9_PLAN.md) · 限时试点通过 | 验证外部定时检查与真实问题闭环 |
-| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W2 待实施 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
+| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W2 本地验证通过，待合并 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
 | [M11–M14](docs/ROADMAP.md#阶段结果与退出条件) · 已规划 | 任务交接 → 目标驱动持续迭代 → GitHub 协作 → 真实项目验证 |
 
 <details>
@@ -47,7 +47,7 @@
 ## 当前里程碑 TODO
 
 - [x] **W1**　[改名前基线](docs/milestones/M10_PLAN.md#w1-改名前基线)已固定，三组回归共 73 项通过。
-- [ ] **W2**　[Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1) 已关联 [M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1)。按[五项路径对照](docs/milestones/M10_PLAN.md#w2-路径对照)迁移，保留原有保护并由用户审阅首个 PR。
+- [ ] **W2**　[Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1) 已关联 [M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1)。[五项路径迁移](docs/milestones/M10_PLAN.md#w2-路径对照)已完成本地复验，待用户审阅 PR 和决定合并。
 - [ ] **W3–W7**　按[实施顺序](docs/milestones/M10_PLAN.md#实施顺序)推进，区分本地验证与远端实测。
 
 <details>

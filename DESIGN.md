@@ -174,15 +174,16 @@ skill_swift_cycle/
 │               ├── BLUEPRINT.md / MANUAL.md / PRD.md / ROADMAP.md / SAD.md
 │               ├── adr/ADR-NNN.md   # 独立决策候选提纲
 │               └── milestones/M1_PLAN.md # 稳定编号实施计划
+├── tests/                            # 源码维护工具的回归测试
+│   ├── test_check_repository.py      # 在内存中验证正反例
+│   ├── test_project_migration.py     # 迁移、恢复和重放回归
+│   └── test_readonly_trigger.py      # 事件权限与失败隔离回归
 ├── tmp/                              # 可写任务临时工作区，Git 忽略
 └── tools/                            # 仅供源码维护
     ├── check_repository.py           # 检查源码、包清单、记录差异及草稿
-    ├── m6_project_migration.py       # 隔离迁移与单项目链接核对
-    ├── m7_readonly_trigger.py        # 按次事件的只读语法检查
-    ├── README.md                     # 命令、前提和证据边界
-    ├── test_check_repository.py      # 在内存中验证正反例
-    ├── test_m6_project_migration.py  # 迁移、恢复和重放回归
-    └── test_m7_readonly_trigger.py   # 事件权限与失败隔离回归
+    ├── project_migration.py          # 隔离迁移与单项目链接核对
+    ├── readonly_trigger.py           # 按次事件的只读语法检查
+    └── README.md                     # 命令、前提和证据边界
 ```
 
 代码树展示主要实际路径，其中正式编号计划和 tools 直接下属 Python 文件完整列出，便于定位复验入口。合并行仅为排版，不改变实体布局。新普通 docs 路径使用小写 snake_case，固定专业文档名和稳定 M 编号计划按规约保留例外；已有完整等价来源不自动改名。
@@ -239,7 +240,7 @@ skill_swift_cycle/
 | [仓库执行规则](AGENTS.md) | 当前维护、语言、权限与验证要求 | 修改本仓库前 |
 | [工程规约](docs/engineering_standard.md) | 已确认工程要求、十核心模板栏目及图示条件 | 变更 Skill 或模板 |
 | [M8 实际接入](docs/milestones/M8_PLAN.md) / [M9 定期复查](docs/milestones/M9_PLAN.md) | 真实维护是否省事，怎样验证定期触发和修后复查 | 评估候选与试点范围 |
-| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) | 如何拆分工具与测试、区分仓库和项目检查 | 查看拟迁移路径与验收条件。当前目录仍按实际检出展示 |
+| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) | 如何拆分工具与测试、区分仓库和项目检查 | 查看工具与测试路径对照、回归基线和验收条件 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |

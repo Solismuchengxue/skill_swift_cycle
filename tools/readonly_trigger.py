@@ -52,7 +52,7 @@ def event_from(raw):
 def checkout_root():
     """Only the repository tools directory may supply the runner."""
     source = Path(__file__).resolve(strict=True)
-    if source.name != "m7_readonly_trigger.py" or source.parent.name != "tools":
+    if source.name != "readonly_trigger.py" or source.parent.name != "tools":
         return None
     marker = source.with_name("check_repository.py")
     if (marker.is_symlink() or not marker.is_file()

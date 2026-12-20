@@ -2,7 +2,7 @@
 
 获准定期复查时，由外部调度器在本仓根目录运行下方第一条命令。固定解释器和源码版本，保存退出码、标准输出和标准错误。退出 0 才表示本次结构检查通过；退出 1 时核对标准错误中的具体发现，缺工具、输入无效、失权或漏跑要单独报告。调用者负责保留基线、识别重复问题与通知。维护者按授权登记、修复并复核下一次结果。仓库不附带定时服务。
 
-维护者在仓库根目录运行。[技能安装包](../skills/swift-cycle/)和使用它的项目都不需要这些工具。校验不运行示例项目，不访问外部链接，不安装依赖，不改写输入。
+维护者在仓库根目录运行。`tools/` 存放检查工具，`tests/` 存放对应的回归测试。[技能安装包](../skills/swift-cycle/)和使用它的项目都不需要这些工具。校验不运行示例项目，不访问外部链接，不安装依赖，不改写输入。
 
 ## 🧰 运行
 
@@ -10,12 +10,12 @@
 
 ```console
 python -I -B -X utf8 tools/check_repository.py
-python -I -B -X utf8 tools/test_check_repository.py
+python -I -B -X utf8 tests/test_check_repository.py
 git diff --check
 git diff --cached --check
 ```
 
-第一条命令可单独核对结构，包括 DESIGN 目录树中的正式里程碑计划和 tools 直接下属 Python 文件。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
+第一条命令可单独核对结构，包括 DESIGN 目录树中的正式里程碑计划和 tools、tests 直接下属 Python 文件。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
 
 - `--quick-validator` 指定本机可信的官方 `quick_validate.py` 路径。完整包检查需要此项，省略时明确显示未运行。
 - `--root` 指定另一份完整的 Swift Cycle 源码目录。副本没有 `.git` 时会明确标出 Git 检查不适用。
@@ -86,8 +86,8 @@ python -I -B -X utf8 tools/check_repository.py --new-todo tmp/TODO.draft.md
 2. 从源码仓库根运行以下同一命令。旧片段实际不存在，返回 1、报告缺失片段，不写入；在隔离副本把链接改成 `manual.md#options`，再次运行返回 0。维护者可换自己的单个同目录文件名、片段和预期契约，旧例不需要合成授权或证据元数据。
 
 ```console
-python -I -B -X utf8 tools/m6_project_migration.py tmp/link_example --inspect-link --require custom
-python -I -B -X utf8 tools/test_m6_project_migration.py
+python -I -B -X utf8 tools/project_migration.py tmp/link_example --inspect-link --require custom
+python -I -B -X utf8 tests/test_project_migration.py
 ```
 
 检查器只认一个独占行的本地 Markdown 链接、同目录简单文件名、小写 ASCII 片段及精确二级标题；含围栏或 HTML 等复杂文档不适用，不是通用 Markdown 渲染器。完整文档内部链接仍由本页上方维护工具检查。迁移的 `--apply` 仅是固定隔离样例合约，另外核对恢复点和写入授权；不要用于真实消费者或安装。完整边界见 [M6 计划](../docs/milestones/M6_PLAN.md)。
@@ -127,8 +127,8 @@ git diff ae679f4 a7b9dc2 -- skills/swift-cycle/SKILL.md skills/swift-cycle/refer
 
 ```powershell
 Get-Content -Raw -LiteralPath 'tmp/event.json' |
-    python -I -B -X utf8 tools/m7_readonly_trigger.py --fixtures tmp/one_shot
-python -I -B -X utf8 tools/test_m7_readonly_trigger.py
+    python -I -B -X utf8 tools/readonly_trigger.py --fixtures tmp/one_shot
+python -I -B -X utf8 tests/test_readonly_trigger.py
 ```
 
 - `not_triggered` 不打开项目；`blocked` 是权限、输入或执行条件不足，不能当通过；`complete` 再由 `verdict` 区分通过或语法失败。任一项目受阻时总退出 2，无受阻但有检查失败时总退出 1，否则为 0。逐项目结论仍保留。

@@ -10,10 +10,10 @@ import unittest
 from unittest.mock import patch
 
 
-HERE = Path(__file__).resolve().parent
-TOOL = HERE / "m7_readonly_trigger.py"
-sys.path.insert(0, str(HERE))
-import m7_readonly_trigger as gate
+TOOLS = Path(__file__).resolve().parents[1] / "tools"
+TOOL = TOOLS / "readonly_trigger.py"
+sys.path.insert(0, str(TOOLS))
+import readonly_trigger as gate
 
 PY = {"stack": "python", "read_only": True}
 JS = {"stack": "node", "read_only": True}
@@ -30,6 +30,10 @@ def snapshot(root):
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_wrong_filename_in_real_tools_directory(self):
+        with patch.object(gate, "__file__", str(TOOLS / "check_repository.py")):
+            self.assertIsNone(gate.checkout_root())
+
     def test_detached_copy_cannot_use_ancestor_marker(self):
         with patch.object(gate, "__file__", __file__):
             self.assertIsNone(gate.checkout_root())
@@ -49,7 +53,7 @@ class TriggerTests(unittest.TestCase):
         tmp = root / "tmp"
         if tmp.is_symlink() or tmp.is_junction() or not tmp.is_dir() or tmp.resolve() != tmp:
             raise RuntimeError("tests require an existing, non-linked tmp/ directory")
-        cls.root = Path(tempfile.mkdtemp(prefix="m7_", dir=tmp)) / "run"
+        cls.root = Path(tempfile.mkdtemp(prefix="trigger_", dir=tmp)) / "run"
         cls.root.mkdir()
         print(f"Fixtures retained: {cls.root.relative_to(Path.cwd())}", file=sys.stderr)
         cls.sources = {
@@ -83,7 +87,8 @@ class TriggerTests(unittest.TestCase):
         cls.nested = cls.root.parent / "child" / "tools" / TOOL.name
         cls.nested.parent.mkdir(parents=True)
         cls.nested.write_bytes(TOOL.read_bytes())
-        cls.nested_test = cls.nested.with_name(Path(__file__).name)
+        cls.nested_test = cls.nested.parents[1] / "tests" / Path(__file__).name
+        cls.nested_test.parent.mkdir()
         cls.nested_test.write_bytes(Path(__file__).read_bytes())
         (cls.root.parent / "tmp").mkdir()
         policy_path = cls.root / "policy.json"

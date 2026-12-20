@@ -63,7 +63,7 @@ def exact(parent, name):
 def source_root():
     """Anchor fixture scope to this program, never to a marker supplied in cwd."""
     source = Path(__file__).resolve(strict=True)
-    require(source.name == "m6_project_migration.py", "unexpected verifier filename")
+    require(source.name == "project_migration.py", "unexpected verifier filename")
     require(source.parent.name == "tools", "verifier must be in repository tools/")
     root = source.parents[1]
     tools = exact(root, "tools")
