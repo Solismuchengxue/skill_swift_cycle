@@ -46,4 +46,6 @@ GitHub 行为以[议题关联与关闭](https://docs.github.com/en/issues/tracki
 | 任务冲突或写入超时 | 逐条对照规则。计划与 Issue 验收条件冲突时先核实正文。创建结果不明时查原仓库和分支，保留未知，不重复创建。未在远端注入故障。 |
 | 只授权草稿 | 逐条对照规则。按原任务链接交付，不改 Issue 和里程碑。即使检查通过，也停在草稿。 |
 
-本地示例是按源码执行的核对，未验证安装后的自动加载。新增回归只检查可点击入口与书面约束。实际远端交付另核对 PR 及对应的检查记录。
+本地示例是按源码执行的核对，未验证安装后的自动加载。新增回归只检查可点击入口与书面约束。远端交付记录如下。
+
+[草稿 PR #8](https://github.com/Solismuchengxue/skill_swift_cycle/pull/8) 以本计划为唯一任务正文，目标为 `main`，未关联待关闭的 Issue，未启用自动合并。已核实首轮提交 `fa5e55d` 与远端一致，13 份文件。本地与 [GitHub Actions](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/50618706207) 各通过 109 项，官方技能格式与未结待办对照在本地通过。后续提交以各自检查记录为准。
