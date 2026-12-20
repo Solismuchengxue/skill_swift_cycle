@@ -70,7 +70,7 @@
 
 ## 当前状态与下一步
 
-**仓库检查与 CI 已复验，体检已返修，待合并与主分支复验。** [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 经两轮返修后合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已快进同步，开发分支及失效跟踪引用已清理。[M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1) 仍有后续工作包。
+**已完成。** [PR #5 新基线检查](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/50607258916)通过后合入 `main`（`9073a69`），主分支 89 项回归与官方格式、20 文件基线检查通过。两条开发分支已清理，里程碑已关闭。下一阶段见 [M11](M11_PLAN.md)。 [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 经两轮返修后合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已快进同步，开发分支及失效跟踪引用已清理。[M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1) 已结案。
 
 **W3 交付**　[PR #3](https://github.com/Solismuchengxue/skill_swift_cycle/pull/3) 已合入 `main`（`2c8eec4`）。GitHub 返回的渲染内容中，两份首页各有两组 10 项，手册各有 49 条，旧锚点保留。已同步本地主分支并清理 W3 分支。
 

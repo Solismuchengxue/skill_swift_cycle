@@ -221,6 +221,20 @@ $swift-cycle 你来接班。
 
 </details>
 
+<a id="handoff"></a>
+
+### 🔄 交接到新聊天（源码候选）
+
+确认当前加载了带[交接规则](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)的 Swift Cycle。在已保存的本地项目聊天里，单独发送下面这行。
+
+```text
+$swift-cycle handoff
+```
+
+这会授权创建一个同项目、同目录的接班聊天，默认沿用标题。接班核实来源和交接稿后，仅归档这次来源，保留历史。它再根据项目记录和原有权限继续。只想查看进度时用[只读接班](#project-setup)。
+
+若宿主没有所需能力，使用脱敏交接稿手动接续。若已派发但没有明确结果，保留原聊天并核对首次收据，不要重发命令。工具转发、引用、附加参数及其他命令不会触发交接。
+
 <a id="lint"></a>
 
 ### 🧪 Skill Lint 与回归测试
@@ -248,7 +262,7 @@ python -I -B -X utf8 tools/check_repository.py
 ## 🧰 准备条件
 
 - 在支持 Agent Skills 的工具里打开目标项目。只读了解现状时，有现成的说明和代码就可以开始。
-- 用下方命令安装前，先运行 `gh skill install --help`，确认 GitHub CLI 支持[技能安装](https://cli.github.com/manual/gh_skill_install)。技能包自身没有运行脚本或依赖包。
+- 用下方命令安装前，先运行 `gh skill install --help`，确认 GitHub CLI 支持[技能安装](https://cli.github.com/manual/gh_skill_install)。v1.9.0 无运行脚本。源码候选仅在 Windows 本地项目列表漏项时按需使用已有 Python 和 SQLite 标准库核验登记，无法核实时不创建聊天。
 
 <a id="quick-start"></a>
 <a id="快速开始"></a>
@@ -357,8 +371,10 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 
 本仓试点由外部定时器运行[仓库检查器](../tools/README.md)，维护者登记和修正问题。试点已撤销，未验证定时自动加载技能或发送通知。
 
-**进行中 · [M10 工程质量自动化](milestones/M10_PLAN.md)**<br>
+**已完成 · [M10 工程质量自动化](milestones/M10_PLAN.md)**<br>
 [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合并，校验工具放在 `tools/`，回归测试放在 `tests/`。[Skill Lint](#lint) 可在本地运行。项目检查沿用各项目已有工具。PR 工作流检查仓库结构并运行回归测试，官方格式校验在本机执行。
+
+[M11 交接命令](milestones/M11_PLAN.md)已进入源码候选，v1.9.0 尚未提供。
 
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
 

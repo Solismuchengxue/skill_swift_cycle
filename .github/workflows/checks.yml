@@ -44,7 +44,7 @@ jobs:
                       yield type(test).__module__
 
           suite = unittest.defaultTestLoader.discover("tests")
-          required = {"test_check_repository", "test_project_migration", "test_readonly_trigger"}
+          required = {"test_check_repository", "test_project_migration", "test_readonly_trigger", "test_handoff"}
           missing = required.difference(modules(suite))
           if missing:
               raise SystemExit(f"Missing test groups: {sorted(missing)}")
