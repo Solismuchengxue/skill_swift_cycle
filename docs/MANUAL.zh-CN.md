@@ -196,7 +196,7 @@ $swift-cycle 你来接班。
 
 技能加载后，以下工作随当前任务发生，无需逐项发指令。Swift Cycle 不会自行在后台巡检。只读请求始终保持只读。
 
-接班时先核对进度和经验，日常修改时只查受影响的部分，收尾时核对验收证据。
+首页的 10 项被动技能中，下面列出 3 项常用行为。展开表格可按首页名称找到其余 7 项。同一条件可以触发多项检查。
 
 - **能力复用**　新增功能或重构前，[查已有实现、调用方和测试](../skills/swift-cycle/references/document-profiles.md#代码组织与能力复用)，说明能复用或扩展什么、哪些行为必须保留。
 - **即时验证**　每完成一小步，在授权范围内先做最能检验本次风险的检查。无法运行时，说明哪些结果仍未验证。
@@ -207,15 +207,15 @@ $swift-cycle 你来接班。
 
 | 何时触发、自动做什么 | 影响与限制 |
 | :--- | :--- |
-| **可写任务、接班或恢复**<br>先单独[核对进度和经验](../skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)，通过后再读项目正文 | 先只读。历史缺失先查来源，不用空记录顶替 |
+| **开工检查**<br>可写任务、接班或恢复时，先单独[核对进度和经验](../skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)，通过后再读项目正文 | 先只读。历史缺失先查来源，不用空记录顶替 |
 | **外部发起复查 · v1.9.0**<br>外部系统明确调用技能时，[对照上次结果](../skills/swift-cycle/references/governance-boundaries.md#version-impact) | 默认只读。缺少上次结果就说明；定时、通知和跨次保存由外部系统负责 |
 | **准备写入项目**<br>创建或复用[根级临时目录](../skills/swift-cycle/references/document-profiles.md#项目根临时目录) `tmp/`，核对 Git 忽略设置 | 只读时不写入。路径冲突、已有跟踪或需要改动授权外的文件时，先报告缺口 |
 | **已开启自动维护的可写任务**<br>补齐确认从未建立的记录，已有内容只修必要缺口 | 历史未带入时先找回，沿用原跟踪策略 |
-| **实施每个工作包**<br>检查本次结果，核对受影响的说明、引用和进度 | 只同步获准且有变化的内容，经验有用才记 |
-| **发现确认缺陷或验收失败**<br>先[登记并读回](../skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)，再按授权返修、复验 | 由指定写入者登记。只读时只报告 |
-| **准备结束里程碑**<br>核对整体退出条件和必要的人工确认 | 任务勾完也要看证据，不自动发布 |
-| **日常修改**<br>做[增量检查](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)。例如只改标题时，顺带查指向它的链接 | 超出授权的关联问题只报告 |
-| **判断专业前提**<br>留意需求、代码和测试共同忽略的假设，必要时联网查证 | 提出疑问或建议，不擅自改需求 |
+| **文档同步**、**经验沉淀**<br>每个工作包完成时，检查本次结果，核对受影响的说明、引用和进度 | 只同步获准且有变化的内容，只记录可复用的经验及适用条件 |
+| **问题跟踪**<br>确认缺陷或验收失败时，先[登记并读回](../skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)，再按授权返修、复验 | 由指定写入者登记。只读时只报告 |
+| **完成条件核对**<br>里程碑结束前，核对整体退出条件和必要的人工确认 | 任务勾完也要看证据，不自动发布 |
+| **影响分析**<br>日常修改时做[增量检查](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)。例如只改标题时，顺带查指向它的链接 | 超出授权的关联问题只报告 |
+| **专业盲点检查**<br>判断专业前提时，留意需求、代码和测试共同忽略的假设，必要时联网查证 | 提出疑问或建议，不擅自改需求 |
 
 例如[音频样例](compatibility.md#m4-domain-acceptance)的测试只覆盖音高区间的两端。复核计算前提时，Agent 发现中间值仍然算错了。
 
@@ -358,7 +358,7 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 本仓试点由外部定时器运行[仓库检查器](../tools/README.md)，维护者登记和修正问题。试点已撤销，未验证定时自动加载技能或发送通知。
 
 **进行中 · [M10 工程质量自动化](milestones/M10_PLAN.md)**<br>
-[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合并，校验工具放在 `tools/`，回归测试放在 `tests/`。[Skill Lint](#lint) 可在本地运行。项目 Lint 选型和持续集成（CI）仍待实施。
+[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合并，校验工具放在 `tools/`，回归测试放在 `tests/`。[Skill Lint](#lint) 可在本地运行。项目检查沿用各项目已有工具。PR 工作流检查仓库结构并运行回归测试，官方格式校验在本机执行。
 
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
 
