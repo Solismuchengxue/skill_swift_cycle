@@ -357,7 +357,7 @@ Start with upgrade impact under [project health](#health). Once the scope is cle
 An external timer ran the [repository checker](../tools/README.md) during the trial. A maintainer logged and fixed the issue. The timer has ended. Automatic skill loading and notification delivery were not tested.
 
 **In progress · [M10 engineering quality automation](milestones/M10_PLAN.md)**<br>
-[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) separated the validation tools in `tools/` from regression tests in `tests/`. [Skill Lint](#lint) runs locally. Use each project's own checks. The proposed PR workflow runs repository checks and regressions. Run the official format validator locally.
+[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) separated the validation tools in `tools/` from regression tests in `tests/`. [Skill Lint](#lint) runs locally. Use each project's own checks. The PR workflow runs repository checks and regressions. Run the official format validator locally.
 
 [Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
 

@@ -2,7 +2,7 @@
 
 ## 当前进度
 
-> **下一步**　两份 PR 保持草稿。合并获准后先处理 #4，再确认 #5 目标为 `main` 并复验。长期使用效果随实际任务观察。
+> **下一步**　核对 #5 面向 `main` 的回归结果，合入后复验主分支。长期使用效果随实际任务观察。
 >
 > **当前位置**　[M10 工程质量自动化](docs/milestones/M10_PLAN.md) · 仓库检查与 CI 已复验，体检已返修，待合并与主分支复验。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
@@ -49,9 +49,9 @@
 - [x] **W1**　[改名前基线](docs/milestones/M10_PLAN.md#w1-改名前基线)已固定，三组回归共 73 项通过。
 - [x] **W2**　[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已同步，开发分支已清理。
 - [x] **W3**　[PR #3](https://github.com/Solismuchengxue/skill_swift_cycle/pull/3) 已合入 `main`（`2c8eec4`），双语首页和手册已交付。
-- [ ] **W4**　基线未能准确定位双语首页同时缺项、重复替代、任务错链和设计树漏列手册。已修正并复验，终审新增的图片导航、同名章节及空说明反例也已通过，待合并。
+- [x] **W4**　基线未能准确定位双语首页同时缺项、重复替代、任务错链和设计树漏列手册。已修正并复验，终审新增的图片导航、同名章节及空说明反例也已通过。[PR #4](https://github.com/Solismuchengxue/skill_swift_cycle/pull/4) 已合入 `main`（`8868e06`）。
 - [x] **W5**　项目检查复用现有工具，缺失依赖单独标明。
-- [x] **W6**　[PR #5](https://github.com/Solismuchengxue/skill_swift_cycle/pull/5) 已验证失效链接可检出、移除后 86 项回归通过。合并前需核对基线已切换至 `main`。
+- [x] **W6**　[PR #5](https://github.com/Solismuchengxue/skill_swift_cycle/pull/5) 已验证失效链接可检出、移除后 86 项回归通过。目标分支已切换至 `main`。
 - [x] **体检返修**　已复现双语手册同步缺项漏检，补充各组计数校验。两版手册均可按首页名称找到 10 项被动技能。本地回归 89/89。
 - [x] **W7**　已完成[项目体检](README.zh-CN.md#health)、返修和复验。用户决定延后评价长期效果，不阻塞当前交付。
 
