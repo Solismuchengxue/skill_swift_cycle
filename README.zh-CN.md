@@ -47,7 +47,7 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 
 **主动调用**　选中技能后，复制任务名下的示例，换成自己的文件名和需求。也可以直接用自己的话提问。
 
-**适用版本**　除标有「源码候选」的条目外，示例适用于 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0)。使用候选前，确认本次加载的是[工作树入口](skills/swift-cycle/SKILL.md)，仅打开 README 不会切换版本。初次使用可从[只读体检](#health)开始。
+**适用版本**　[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 新增四个标有 v1.9.0 的入口。使用前确认本次会话加载的版本。初次使用可从[只读体检](#health)开始。
 
 **只读** 表示仅查已有资料。**写入** 表示会改项目文件，请先确认范围。暂存、提交、推送、发布和安装仍需另行授权。
 
@@ -60,7 +60,7 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 | **单次查看**<br>`这次只读查看进度。还差什么，下一步做什么？` | **只读** · 当前阶段、未结问题和下一步 |
 | **项目接班**<br>`刚换工作树。只读检查记录是否齐全，能否继续。` | **只读** · 缺失的历史、可恢复来源和能否接续 |
 | **持续采用**<br>`在本项目 AGENTS.md 绑定 Swift Cycle，保留已有规则。` | **写入** · 合并项目指引，创建或复用根级 `tmp/`。Git 项目需要时在 `.gitignore` 补上 `/tmp/` |
-| **接入前评估 · 源码候选**<br>`先不接入。我们只借用了 TODO 模板，升级后需要调整什么？` | **只读** · 对照实际使用的模板和项目约定，[判断是否需要迁移](skills/swift-cycle/references/governance-boundaries.md#version-impact)，不建立绑定 |
+| **接入前评估 · v1.9.0**<br>`先不接入。我们只借用了 TODO 模板，升级后需要调整什么？` | **只读** · 对照实际使用的模板和项目约定，[判断是否需要迁移](skills/swift-cycle/references/governance-boundaries.md#version-impact)，不建立绑定 |
 | **正式初始化**<br>`初始化项目，复用已有文档，保留原始记录。` | **写入** · 补齐必要文档和根级 TODO、DEVLOG |
 | **自动维护记录**<br>`在本项目启用 TODO 和 DEVLOG 自动维护，沿用 Git 策略。` | **写入** · 记录维护约定，补齐符合条件的缺项，保留历史 |
 
@@ -76,7 +76,7 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 | :--- | :--- |
 | **全面体检**<br>`项目体检。只读核对八个方面，列出问题和未验证项。` | **只读** · 按[八个方面](skills/swift-cycle/references/governance-boundaries.md#project-health)给出位置、证据和影响 |
 | **指定范围**<br>`只查 README 的安装链接和对应章节，不改文件。` | **只读** · 标出失效路径、大小写或章节偏差 |
-| **升级影响 · 源码候选**<br>`从现用版本升级到这个候选，项目要改什么？保留业务需求，只读检查。` | **只读** · 按[实际依赖](skills/swift-cycle/references/governance-boundaries.md#version-impact)列出要改、可保留和缺证项，说明如何复验 |
+| **升级影响 · v1.9.0**<br>`从现用版本升级到这个候选，项目要改什么？保留业务需求，只读检查。` | **只读** · 按[实际依赖](skills/swift-cycle/references/governance-boundaries.md#version-impact)列出要改、可保留和缺证项，说明如何复验 |
 | **授权修正**<br>`全面对齐，只修 DESIGN.md 里的失效链接，复查其余问题。` | **写入** · [核实当前情况](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)，只修指定链接，列出剩余问题 |
 | **复查未结项**<br>`只读复查上次未解决的问题，逐条对照原要求。` | **只读** · 分清已解决、未解决和证据不足 |
 
@@ -133,7 +133,7 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 | **查缺补漏**<br>`只读核对文档有哪些遗漏、重复或过时之处。` | **只读** · 哪些可复用、缺什么、哪份是依据 |
 | **迁移文档架构**<br>`只按已确认的路径清单迁移文档并修正引用，保留原文。` | **写入** · 调整旧项目目录和引用，保留业务逻辑 |
 | **改写使用说明**<br>`只改 README，让新用户能找到用法、示例和预期结果。` | **写入** · 按用户任务整理首次操作和常用功能 |
-| **变更后核对 · 源码候选**<br>`只查本次新增文件是否同步到设计目录树、导读和 README 入口。` | **只读** · 分开报告失效链接和缺少的入口。需要修复时再[指定可改范围](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment) |
+| **变更后核对 · v1.9.0**<br>`只查本次新增文件是否同步到设计目录树、导读和 README 入口。` | **只读** · 分开报告失效链接和缺少的入口。需要修复时再[指定可改范围](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment) |
 | **补操作手册**<br>`按已验证的操作更新 MANUAL，写明排障和恢复条件。` | **写入** · 补充成功信号、失败处理和复查方法 |
 | **评估文档退役**<br>`只读检查旧指南能否退役，列出入链和替代入口，不删除。` | **只读** · 使用者、替代来源和必须保留的材料 |
 
@@ -171,7 +171,7 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 | 何时触发、自动做什么 | 影响与限制 |
 | :--- | :--- |
 | **可写任务、接班或恢复**<br>先单独[核对进度和经验](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)，通过后再读项目正文 | 先只读。历史缺失先查来源，不用空记录顶替 |
-| **外部发起复查 · 源码候选**<br>外部系统明确调用技能时，[对照上次结果](skills/swift-cycle/references/governance-boundaries.md#version-impact) | 默认只读。缺少上次结果就说明；定时、通知和跨次保存由外部系统负责 |
+| **外部发起复查 · v1.9.0**<br>外部系统明确调用技能时，[对照上次结果](skills/swift-cycle/references/governance-boundaries.md#version-impact) | 默认只读。缺少上次结果就说明；定时、通知和跨次保存由外部系统负责 |
 | **准备写入项目**<br>创建或复用[根级临时目录](skills/swift-cycle/references/document-profiles.md#项目根临时目录) `tmp/`，核对 Git 忽略设置 | 只读时不写入。路径冲突、已有跟踪或需要改动授权外的文件时，先报告缺口 |
 | **已开启自动维护的可写任务**<br>补齐确认从未建立的记录，已有内容只修必要缺口 | 历史未带入时先找回，沿用原跟踪策略 |
 | **实施每个工作包**<br>检查本次结果，核对受影响的说明、引用和进度 | 只同步获准且有变化的内容，经验有用才记 |
@@ -198,9 +198,9 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 
 ### 🧩 功能模块图
 
-实心节点表示 v1.8.0 提供的能力。左栏是维护者在[源码仓库](tools/README.md)运行的检查。日常项目工作、增量检查和全面体检由安装的技能提供。空心节点和虚线框表示发布时的计划。后续[源码试点](#roadmap)未计入此图。
+安装的技能可检查项目健康状况和升级影响。左栏的[维护工具](tools/README.md)在源码仓库单独运行。虚线框表示外部检查，调度与通知由调用方负责。
 
-![Swift Cycle v1.8.0 功能图，展示仓库校验、单项目工程管理与项目体检，项目迁移和定时检查列为后续计划](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle v1.9.0 功能图，区分项目治理、体检与升级评估、仓库工具及外部检查](docs/images/swift_cycle_capabilities.svg)
 
 [打开原图](docs/images/swift_cycle_capabilities.svg) · [查看概要设计](DESIGN.md#capability-map) · [开发路线](#roadmap)
 
@@ -220,7 +220,7 @@ Swift Cycle 是给个人和小团队用的 Agent Skill，一次处理一个项�
 **首次安装到 Codex 用户目录**，在 Windows PowerShell 7 的任意目录运行下方命令。已有安装请先看[更新与回退](docs/compatibility.md#codex-installation-and-rollback)，保全旧版并核对干净副本后再切换，只保留一个有效入口。
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.8.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.9.0
 ```
 
 用 `gh skill list` 核对来源，确认 `.agents/skills/swift-cycle/` 包含完整技能包。再按[官方调用说明](https://learn.chatgpt.com/docs/build-skills)选择技能，完成下方只读试用。
@@ -232,13 +232,13 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 - **[Claude Code](https://code.claude.com/docs/en/skills)**　安装后在对话中用 `/swift-cycle`。
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.8.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.9.0
 ```
 
 - **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)**　在 CLI 中用 `/swift-cycle`。
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.8.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.9.0
 ```
 
 - **手动接入**　选择明确的版本，按[手动安装说明](docs/compatibility.md#manual-installation)复制完整的 `skills/swift-cycle/`。维护本仓库时按 [AGENTS.md](AGENTS.md#swift-cycle)读取源码即可。
@@ -305,10 +305,10 @@ v1.8.0 收录了[修订后的模板](docs/compatibility.md#template-examples-202
 **[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) · 此前里程碑**<br>
 [M1 架构图](docs/milestones/M1_PLAN.md)、[M2 接班与授权](docs/milestones/M2_PLAN.md)、[M3 精简日常维护](docs/milestones/M3_PLAN.md)。查看[发布前复验](docs/compatibility.md#candidate-record-recheck)。
 
-**后续方向**<br>
+**仓库隔离验证**<br>
 [M6](docs/milestones/M6_PLAN.md) 按[项目实际影响](tools/README.md#project-version-impact)决定是否迁移；维护者可[复用本地链接检查](tools/README.md#project-link-check)。[M7](docs/milestones/M7_PLAN.md) 在不同类型的隔离项目中验证按次触发的只读检查及回归。不调度，也不随技能安装。
 
-**源码候选 · [M8](docs/milestones/M8_PLAN.md) 与 [M9](docs/milestones/M9_PLAN.md)**（未随 v1.8.0 发布）
+**[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) · [升级评估](docs/milestones/M8_PLAN.md)与[外部复查](docs/milestones/M9_PLAN.md)**
 
 从[项目体检](#health)选择升级影响。确认需要修改后，可追加「只修刚才确认的 DESIGN.md 导读缺口，运行已有检查并复查」。
 

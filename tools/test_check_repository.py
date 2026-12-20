@@ -20,16 +20,16 @@ def sample(guide, operation):
 
 
 class RepositoryTests(unittest.TestCase):
-    def test_candidate_scope_does_not_silently_become_stable(self):
-        changes = {f: (repo.ROOT / f).read_text("utf-8").replace(tag, "")
-                   for f, tag in zip(repo.GUIDES, (" · Source candidate", " · 源码候选"))}
-        self.assertIn("candidate", self.with_changes(**changes))
+    def test_release_routes_require_version_labels(self):
+        changes = {f: (repo.ROOT / f).read_text("utf-8").replace(" · v1.9.0**", "**")
+                   for f in repo.GUIDES}
+        self.assertIn("missing v1.9.0 route", self.with_changes(**changes))
 
-    def test_candidate_routes_must_survive_symmetric_edits(self):
+    def test_release_routes_must_survive_symmetric_edits(self):
         changes = {f: "\n".join(row for row in (repo.ROOT / f).read_text("utf-8").splitlines()
                                 if not (row.startswith("|") and "#version-impact" in row))
                    for f in repo.GUIDES}
-        self.assertIn("candidate", self.with_changes(**changes))
+        self.assertIn("missing v1.9.0 route", self.with_changes(**changes))
 
     def test_plan_link_outside_guide_does_not_count(self):
         text = (repo.ROOT / "DESIGN.md").read_text("utf-8")

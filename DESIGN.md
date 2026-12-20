@@ -1,6 +1,6 @@
 # Swift Cycle 概要设计
 
-> 本页以 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) 为基线。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
+> 本页以 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 为基线。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
 > 最近更新：2026-12-16
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
@@ -29,11 +29,11 @@
 
 ### 功能模块图
 
-![Swift Cycle v1.8.0 的项目工程管理、日常检查与只读体检，左栏为仓库维护工作，空心节点和虚线框为后续计划](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle v1.9.0 项目治理、体检和升级评估，左栏为仓库工具，底部为外部检查](docs/images/swift_cycle_capabilities.svg)
 
 [中文原图](docs/images/swift_cycle_capabilities.svg) · [English diagram](docs/images/swift_cycle_capabilities_en.svg) · [产品路线图](docs/ROADMAP.md#阶段结果与退出条件)
 
-图中连线表示功能归属。实心节点表示 v1.8.0 已提供的能力，空心节点和虚线框表示发布当时的计划。图中未展示下文的源码候选和本仓限时试点。左栏的 [M5 校验](docs/milestones/M5_PLAN.md#当前状态与下一步)由维护者在源码仓库运行，[写入前检查](docs/compatibility.md#m5-prewrite)需要调用方接入。
+图中连线表示功能归属，虚线框表示外部调用。升级评估根据项目实际依赖给出保留、调整和待核实项。左栏的 [M5 校验](docs/milestones/M5_PLAN.md#当前状态与下一步)由维护者在源码仓库运行，[写入前检查](docs/compatibility.md#m5-prewrite)需要调用方接入。
 
 - **项目工程管理**是当前能力。接入与接班、需求与设计、实施与验收、文档与经验围绕一个项目展开。执行每个工作包时，维护者核对直接影响并同步相关说明。
 - **项目持续治理**面向使用技能的单个项目。[M4](docs/milestones/M4_PLAN.md)在[日常增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)和[只读体检](skills/swift-cycle/references/governance-boundaries.md#project-health)中共用事实依据。[授权修正](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核对现场与权限，再复验变化及剩余项。[M6](docs/milestones/M6_PLAN.md) 核对项目版本约定、使用接口与实际影响；维护仓的[局部链接检查](tools/README.md#project-link-check)把重复断链变成可重跑门槛。反复出现的缺陷优先沿用该项目已有的工具和测试验证，保留项目例外。
@@ -45,7 +45,7 @@
 
 [M7](docs/milestones/M7_PLAN.md) 在多类本地隔离项目中检验外部按次触发、同事件重放与故障隔离。M7 未验证调度。技能仍处理单个项目。下方 UML 只展示当前技能包的实际组成。
 
-[M8](docs/milestones/M8_PLAN.md) 由源码候选解释单项目请求，复用项目检查。[M9](docs/milestones/M9_PLAN.md) 使用本地限时调度器调用仓库检查器，已验证只读检查与授权写入分离，试点已撤销。
+[M8](docs/milestones/M8_PLAN.md) 由技能解释单项目请求，复用项目检查。[M9](docs/milestones/M9_PLAN.md) 使用本地限时调度器调用仓库检查器，已验证只读检查与授权写入分离，试点已撤销。
 
 ### UML 结构图
 

@@ -1,6 +1,6 @@
 # Swift Cycle 产品路线图
 
-> 2026-12-20 · [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) 收录 [M4 项目体检与持续治理](milestones/M4_PLAN.md)和 [M5 技能自检与升级](milestones/M5_PLAN.md#当前状态与下一步)的成果。[M6](milestones/M6_PLAN.md) 隔离验收通过；[M7](milestones/M7_PLAN.md) 按次隔离验收通过；M8、M9 本仓试点通过，未发布或常驻。[当前进度与问题](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
+> [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 提供升级影响评估和外部复查指引。[M6](milestones/M6_PLAN.md) 和 [M7](milestones/M7_PLAN.md) 在隔离项目中验证维护工具。M8、M9 本仓试点通过，定时器已撤销。[当前进度与问题](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
 ## 当前方向与蓝图关联
 
@@ -10,7 +10,7 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 
 **本版交付**　[M5](milestones/M5_PLAN.md) 完成[整包复验](compatibility.md#m5-evidence-review)和[写入前专项复验](compatibility.md#m5-prewrite)。仓库工具由维护者按需运行。已有项目可保留现用版本，后续按[实际影响](milestones/M5_PLAN.md#w6)评估是否迁移。
 
-**本轮成果**　[M8](milestones/M8_PLAN.md) 用真实维护任务验证技能入口，[M9](milestones/M9_PLAN.md) 验证外部定时检查与问题回流。两阶段不预定发行版本。
+**本轮成果**　[M8](milestones/M8_PLAN.md) 用真实维护任务验证技能入口，[M9](milestones/M9_PLAN.md) 验证外部定时检查与问题回流。外部调度不随技能安装。
 
 ## 阶段结果与退出条件
 

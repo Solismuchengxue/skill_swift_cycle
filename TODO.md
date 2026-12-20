@@ -2,9 +2,9 @@
 
 ## 当前进度
 
-> **下一步**　审批 M6–M9 本地候选与独立的 v1.8.0 安装补证。长期调度、发布和安装另行决定。
+> **下一步**　收集升级评估与复查的实际使用反馈，按证据决定是否扩大试点。桌面点选、长期调度和安装更新另行安排。
 >
-> **当前位置**　M8–M9 本仓试点已完成。稳定版 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) 收录 M4–M5 成果。源码已交付至 `main`（[4d785c5](https://github.com/Solismuchengxue/skill_swift_cycle/commit/4d785c50ad1e3a64813ad4609bff8fcc90d92373)） · 2026-12-16
+> **当前位置**　[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -189,4 +189,4 @@ M4/W1 的预置故障符合预期。桌面验证独立待排期，不计入 M4 �
 
 ## 下一里程碑
 
-后续里程碑尚未确定。交付后再根据真实使用反馈决定是否扩大试点。
+后续里程碑尚未确定。根据真实使用反馈决定是否扩大试点。

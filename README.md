@@ -47,7 +47,7 @@ Swift Cycle is an Agent Skill for individuals and small teams working on one pro
 
 **Ask directly.** Select the skill, copy the prompt under a task name and substitute your own file names. You can also ask in your own words.
 
-**Version.** Except for rows marked “Source candidate”, these prompts work with [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0). For those rows, confirm the session loaded the [working tree entry](skills/swift-cycle/SKILL.md). Opening this README does not switch versions. Start with a [read-only check](#health).
+**Version** · [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) adds the four prompts marked v1.9.0. Check which version your session loaded before using them. Start with a [read-only check](#health).
 
 **Read only** uses existing evidence. **Writes** means the prompt requests project changes. Send it only if you intend those edits. Staging, committing, pushing, publishing and installing require separate permission.
 
@@ -60,7 +60,7 @@ Swift Cycle is an Agent Skill for individuals and small teams working on one pro
 | **Check progress**<br>`Review progress without editing. What remains and what comes next?` | **Read only** · Current stage, open issues and next action |
 | **Resume work**<br>`I switched worktrees. Check whether I can resume. No edits.` | **Read only** · Missing history, recovery sources and whether work can resume |
 | **Adopt the skill**<br>`Add Swift Cycle to this project's AGENTS.md. Keep existing rules.` | **Writes** · Merge project instructions, create or reuse root `tmp/` and, in Git projects, add `/tmp/` to `.gitignore` if needed |
-| **Before adoption · Source candidate**<br>`We only use the TODO template. What would an upgrade change? Do not adopt the skill.` | **Read only** · Compare the template in use with project conventions and [assess migration needs](skills/swift-cycle/references/governance-boundaries.md#version-impact) without binding the project |
+| **Before adoption · v1.9.0**<br>`We only use the TODO template. What would an upgrade change? Do not adopt the skill.` | **Read only** · Compare the template in use with project conventions and [assess migration needs](skills/swift-cycle/references/governance-boundaries.md#version-impact) without binding the project |
 | **Initialize**<br>`Initialize the project. Reuse existing docs and preserve the records.` | **Writes** · Provide the required docs and root TODO and DEVLOG |
 | **Enable record maintenance**<br>`Enable automatic TODO and DEVLOG maintenance here. Keep the Git policy.` | **Writes** · Record the choice, fill eligible gaps and preserve history |
 
@@ -76,7 +76,7 @@ New Git projects track `TODO.md` and ignore `DEVLOG.md` and root `tmp/` by defau
 | :--- | :--- |
 | **Full check**<br>`Run a read-only project health check. Flag issues and unknowns.` | **Read only** · Location, evidence and impact across [eight areas](skills/swift-cycle/references/governance-boundaries.md#project-health) |
 | **Focused check**<br>`Check only README installation links and their targets. No edits.` | **Read only** · Broken paths, case mismatches or missing sections |
-| **Upgrade impact · Source candidate**<br>`What must change if we upgrade to this candidate? Preserve business requirements. Read only.` | **Read only** · Use [actual dependencies](skills/swift-cycle/references/governance-boundaries.md#version-impact) to identify changes, what can stay, missing evidence and how to verify |
+| **Upgrade impact · v1.9.0**<br>`What must change if we upgrade to this candidate? Preserve business requirements. Read only.` | **Read only** · Use [actual dependencies](skills/swift-cycle/references/governance-boundaries.md#version-impact) to identify changes, what can stay, missing evidence and how to verify |
 | **Fix and recheck**<br>`Fix only broken links in DESIGN.md. Recheck all other findings without editing them.` | **Writes** · [Verify current files](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment), repair only those links and list open issues |
 | **Revisit findings**<br>`Review open findings against the original criteria. No edits.` | **Read only** · Resolved, still open or unverified, with evidence |
 
@@ -133,7 +133,7 @@ Asking to “align everything” gets a list of differences and their impact. Sp
 | **Review the docs**<br>`Review the docs for gaps, duplicates and outdated advice. No edits.` | **Read only** · What to reuse, what is missing and which source governs |
 | **Migrate existing docs**<br>`Move only the docs in the agreed path list. Fix links and preserve the text.` | **Writes** · Update approved paths and incoming links, leaving business logic alone |
 | **Improve onboarding**<br>`Edit only README. Show new users how to try each task and recognize success.` | **Writes** · Organize first use and common tasks around user goals |
-| **After a change · Source candidate**<br>`Check only whether new files appear in the design tree, reading guide and README navigation.` | **Read only** · Distinguish broken links from missing routes. [Specify the scope](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment) before repairs |
+| **After a change · v1.9.0**<br>`Check only whether new files appear in the design tree, reading guide and README navigation.` | **Read only** · Distinguish broken links from missing routes. [Specify the scope](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment) before repairs |
 | **Update a manual**<br>`Update MANUAL from verified steps. Include troubleshooting and recovery conditions.` | **Writes** · Add success signals, error handling and recovery checks |
 | **Review retirement**<br>`Check whether we can retire the old guide. List incoming links and replacements. No edits.` | **Read only** · Readers, replacement sources and material to preserve |
 
@@ -171,7 +171,7 @@ Once the skill is loaded, these checks run as part of the current task. A read-o
 | Trigger and action | Limits |
 | :--- | :--- |
 | **Before edits, handoff or recovery**<br>[Read progress and lessons separately](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff) before opening project content | Read first. Trace missing history before creating anything |
-| **External follow-up · Source candidate**<br>When explicitly invoked by another system, [compare with the previous result](skills/swift-cycle/references/governance-boundaries.md#version-impact) | Read only by default. Flag missing baselines. The caller handles scheduling, notifications and persistence |
+| **External follow-up · v1.9.0**<br>When explicitly invoked by another system, [compare with the previous result](skills/swift-cycle/references/governance-boundaries.md#version-impact) | Read only by default. Flag missing baselines. The caller handles scheduling, notifications and persistence |
 | **Before writing project files**<br>Create or reuse [root `tmp/`](skills/swift-cycle/references/document-profiles.md#项目根临时目录) and check Git ignore rules | Read-only tasks leave files untouched. Report path conflicts, tracked files or required edits outside the approved scope before proceeding |
 | **On authorized edits with record maintenance enabled**<br>Fill confirmed gaps or create records known never to have existed | Recover missing history first and preserve the Git policy |
 | **During each work package**<br>Verify the result and check the affected docs, links and progress | Update only what changed within scope. Save reusable lessons |
@@ -198,9 +198,9 @@ The tests missed 2100. The logic in `model.py` gives February 29 days that year,
 
 ### 🧩 Capability map
 
-Filled circles show what v1.8.0 provides. The left column covers checks that maintainers run in the [source repository](tools/README.md). The installed skill handles project work and health checks. Open circles and the dashed box show plans at release time. See [later source trials](#roadmap) for updates.
+The installed skill checks project health and upgrade impact. Maintainers run the [repository tools](tools/README.md) separately. The dashed area shows external checks. Scheduling and notifications require an external caller.
 
-![Swift Cycle v1.8.0 capability map showing repository checks, single-project workflows and health checks, with migration and scheduled checks planned](docs/images/swift_cycle_capabilities_en.svg)
+![Swift Cycle v1.9.0 covers project workflows, health and upgrade reviews alongside repository tools and external checks](docs/images/swift_cycle_capabilities_en.svg)
 
 [Open the diagram](docs/images/swift_cycle_capabilities_en.svg) · [Design overview](DESIGN.md#capability-map) · [Roadmap](#roadmap)
 
@@ -219,7 +219,7 @@ Filled circles show what v1.8.0 provides. The left column covers checks that mai
 **First install for your Codex user account** · Run this from any directory in PowerShell 7 on Windows. If you already have a copy, follow [update and rollback](docs/compatibility.md#codex-installation-and-rollback) first. Back up the old version, verify a clean copy, then switch to a single active installation.
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.8.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.9.0
 ```
 
 Use `gh skill list` to check the source. Confirm that `.agents/skills/swift-cycle/` contains the complete package. Then [select the skill](https://learn.chatgpt.com/docs/build-skills) and try the read-only example below.
@@ -231,13 +231,13 @@ Use `gh skill list` to check the source. Confirm that `.agents/skills/swift-cycl
 - **[Claude Code](https://code.claude.com/docs/en/skills)** · After installation, use `/swift-cycle` in chat.
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.8.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.9.0
 ```
 
 - **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)** · Use `/swift-cycle` in the CLI.
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.8.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.9.0
 ```
 
 - **Manual setup** · Choose a specific version and copy the complete `skills/swift-cycle/` directory following the [manual instructions](docs/compatibility.md#manual-installation). When maintaining this repository, use its source as described in [AGENTS.md](AGENTS.md#swift-cycle).
@@ -304,10 +304,10 @@ For [M5](docs/milestones/M5_PLAN.md) we reviewed [three versions](docs/compatibi
 **[v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) · Earlier milestones**<br>
 [M1 architecture diagrams](docs/milestones/M1_PLAN.md), [M2 handoffs and permissions](docs/milestones/M2_PLAN.md) and [M3 lighter daily maintenance](docs/milestones/M3_PLAN.md). See the [pre-release checks](docs/compatibility.md#candidate-record-recheck).
 
-**Later milestones**<br>
+**Repository trials**<br>
 [M6](docs/milestones/M6_PLAN.md) evaluates [actual version impact](tools/README.md#project-version-impact); try the [reusable local link check](tools/README.md#project-link-check). [M7](docs/milestones/M7_PLAN.md) tests explicit one-shot, read-only checks across isolated project types. These trials neither schedule checks nor ship with the skill.
 
-**Source candidate · [M8](docs/milestones/M8_PLAN.md) and [M9](docs/milestones/M9_PLAN.md)** (unreleased in v1.8.0)
+**[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) · [Upgrade reviews](docs/milestones/M8_PLAN.md) and [external follow-up](docs/milestones/M9_PLAN.md)**
 
 Start with upgrade impact under [project health](#health). Once the scope is clear, try “Fix only the gap we confirmed in the DESIGN.md reading guide, run existing checks and reassess.”
 

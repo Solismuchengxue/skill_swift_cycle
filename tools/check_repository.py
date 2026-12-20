@@ -257,7 +257,7 @@ def task_signature(f, page, errors):
             continue
         signatures = []
         seen = set()
-        candidate_rows = []
+        release_rows = []
         for i, row in enumerate(tables[0], 1):
             cells = [label(c).strip() for c in row]
             where = f"{name} row {i}"
@@ -278,16 +278,16 @@ def task_signature(f, page, errors):
                 if not any(n["type"] == "codespan" and n["raw"].strip() for n in walk([left])):
                     errors.append(f"{where}: expected a prompt for {title!r}, found none")
             links = tuple(n["attrs"]["url"] for n in walk(row) if n["type"] == "link")
-            if title.endswith(" · Source candidate" if f == GUIDES[0] else " · 源码候选"):
-                candidate_rows.append((mode, links))
+            if title.endswith(" · v1.9.0"):
+                release_rows.append((mode, links))
             versions = tuple(re.findall(r"M\d+|v\d+\.\d+\.\d+", title))
             signatures.append((mode, versions, links))
         if key in {"project-setup", "health", "documentation", "automatic"}:
             anchor = "bounded-alignment" if key == "documentation" else "version-impact"
             target = PACKAGE + "references/governance-boundaries.md#" + anchor
             expected = "auto" if key == "automatic" else "read"
-            if not any(mode == expected and target in links for mode, links in candidate_rows):
-                errors.append(f"{name}: missing candidate route ({expected}, #{anchor})")
+            if not any(mode == expected and target in links for mode, links in release_rows):
+                errors.append(f"{name}: missing v1.9.0 route ({expected}, #{anchor})")
         result[key] = (re.findall(r"M\d+", section[1]), signatures)
     return result
 
