@@ -2,9 +2,9 @@
 
 ## 当前进度
 
-> **下一步**　按 [M11 计划](docs/milestones/M11_PLAN.md)复核派发未决、归档拒绝和中断恢复，沿用原收据，不重发。
+> **下一步**　按 [M11 计划](docs/milestones/M11_PLAN.md)保留真实异常回执待验项，出现异常时沿原收据核验，不重发。
 >
-> **当前位置**　[M11 任务交接与连续性](docs/milestones/M11_PLAN.md) · 隔离交接与归档已通过，异常恢复待实测。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
+> **当前位置**　[M11 任务交接与连续性](docs/milestones/M11_PLAN.md) · 隔离交接与归档已通过，异常回放通过，真实故障待验。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -48,6 +48,7 @@
 ## 当前里程碑 TODO
 
 - [x] 交接规则与本机登记核验已并入源码，无旧入口或独立技能依赖。源码约束和登记库隔离回归通过。
+- [x] SC11-02 已完成两轮隔离回放，核对重复请求、归档拒绝与证据不足时的停点。
 - [ ] 复核真实派发未决、归档拒绝与异常恢复，不能用源码断言代替宿主回执。
 - [x] SC11-01 已实测同目录唯一接班、确认后归档与恢复。
 - [ ] 工程维护跟进：GitHub 提示三个 Actions 组件声明 Node.js 20、实际使用 24。评估升级并复验，不影响本次已通过的回归。

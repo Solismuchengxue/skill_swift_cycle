@@ -41,14 +41,34 @@ class HandoffSourceTests(unittest.TestCase):
         for term in ("threadId", "hostId", "projectId", "cwd", "不是自己", "不换目标"):
             self.assertIn(term, payload)
 
-    def test_interrupted_handoff_contract_travels_with_successor(self):
+    @staticmethod
+    def successor_payload():
         ref = SCRIPT.parents[1] / "references/lifecycle-and-closeout.md"
         section = ref.read_text("utf-8").split("### 接班载荷", 1)[1]
-        payload = section.split("```text", 1)[1].split("```", 1)[0]
+        return section.split("```text", 1)[1].split("```", 1)[0]
+
+    def test_interrupted_handoff_contract_travels_with_successor(self):
+        payload = self.successor_payload()
         for term in ("原派发", "不重复归档", "归档列表", "未找到", "拒绝", "未决"):
             with self.subTest(term=term):
                 self.assertIn(term, payload)
         self.assertLess(payload.index("不重复归档"), payload.index("set_thread_archived"))
+
+    def test_pending_dispatch_stays_with_original_successor(self):
+        ref = SCRIPT.parents[1] / "references/lifecycle-and-closeout.md"
+        recovery = ref.read_text("utf-8").split("### 中断后对账", 1)[1].split("### 接班载荷", 1)[0]
+        self.assertIn("重复命令沿用同一派发", recovery)
+        self.assertIn("不替它归档", recovery)
+        self.assertIn("禁止补发", recovery)
+
+    def test_archive_refusal_and_incomplete_history_stop_retries(self):
+        guards = self.successor_payload().split("set_thread_archived", 1)[0]
+        self.assertIn("记录不全不能当作未调用", guards)
+        self.assertIn("明确拒绝则停止", guards)
+        self.assertIn("即使后来列表变化也不重试或推进业务", guards)
+        self.assertIn("精确来源 ID 已归档且证据一致", guards)
+        self.assertIn("原调用结果仍标未决", guards)
+        self.assertIn("证据矛盾时暂停", guards)
 
     def test_bilingual_command_examples(self):
         root = SCRIPT.parents[3]
