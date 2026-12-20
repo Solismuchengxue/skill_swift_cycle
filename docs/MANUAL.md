@@ -221,6 +221,20 @@ In an [audio example](compatibility.md#m4-domain-acceptance), the tests covered 
 
 </details>
 
+<a id="handoff"></a>
+
+### 🔄 Move to a new chat (source candidate)
+
+Confirm that the loaded Swift Cycle includes the [handoff instructions](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff). In a saved local project, send this line by itself.
+
+```text
+$swift-cycle handoff
+```
+
+This authorizes one successor in the same project and directory, retaining the title by default. After verifying the source and receiving the handoff, the successor archives only the source chat, keeping its history. It then resumes from project records within existing permissions. For a status check, use [read-only pickup](#project-setup).
+
+If the host lacks the required tools, use the sanitized handoff note manually. If dispatch is uncertain, keep the source and reconcile the first receipt without resending. If the archive result is unclear, check the original request and the exact source ID in the host’s archive list before continuing. Do not archive again. An explicit denial stops the handoff even if the archive list changes later. Forwarded messages, quotes, extra arguments and other commands do not trigger a transfer.
+
 <a id="lint"></a>
 
 ### 🧪 Skill Lint and regression tests
@@ -248,7 +262,7 @@ The tests missed 2100. The logic in `model.py` gives February 29 days that year,
 ## 🧰 Prerequisites
 
 - Open the project in a tool that supports Agent Skills. You can start a read-only review with the code and docs you already have.
-- Before using the commands below, run `gh skill install --help` to check that your GitHub CLI supports [skill installation](https://cli.github.com/manual/gh_skill_install). The skill itself has no runtime scripts or package dependencies.
+- Before using the commands below, run `gh skill install --help` to check that your GitHub CLI supports [skill installation](https://cli.github.com/manual/gh_skill_install). Version 1.9.0 has no runtime scripts. If a Windows local project is missing from the host list, the source candidate can verify its registration with an existing Python installation and its SQLite library. An unverified project blocks chat creation.
 
 <a id="quick-start"></a>
 <a id="codex"></a>
@@ -356,8 +370,10 @@ Start with upgrade impact under [project health](#health). Once the scope is cle
 
 An external timer ran the [repository checker](../tools/README.md) during the trial. A maintainer logged and fixed the issue. The timer has ended. Automatic skill loading and notification delivery were not tested.
 
-**In progress · [M10 engineering quality automation](milestones/M10_PLAN.md)**<br>
+**Completed · [M10 engineering quality automation](milestones/M10_PLAN.md)**<br>
 [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) separated the validation tools in `tools/` from regression tests in `tests/`. [Skill Lint](#lint) runs locally. Use each project's own checks. The PR workflow runs repository checks and regressions. Run the official format validator locally.
+
+[M11 handoff command](milestones/M11_PLAN.md) has passed source review. It is not included in v1.9.0.
 
 [Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
 

@@ -92,6 +92,10 @@ The agent should point to the records behind its answer. If the records are miss
 
 **Sample answer** · In a [read-only handoff](docs/MANUAL.md#preview), the agent flagged a missing test for the year 2100 and kept the stage open.
 
+### 🔄 Move to a new chat (source candidate)
+
+Send `$swift-cycle handoff` on its own to continue in the same project. Once receipt is verified, only the source chat is archived, preserving its history. See [requirements](docs/MANUAL.md#handoff). Unavailable in v1.9.0.
+
 ### ⚙️ Use it on future tasks
 
 To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md` and preserve existing rules.

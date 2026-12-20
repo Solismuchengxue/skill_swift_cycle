@@ -15,7 +15,7 @@
 
 **设计目标：**用一个可移植的文档型 Agent Skill，支撑单项目的采用、需求调整、有限工作包、验证、文档同步和经验沉淀。小任务保持简短，复杂事实才增加独立说明。
 
-**总体方案：**规范入口 SKILL.md 保留共同约束与后台路由；六份参考按任务提供细则；十二份模板作为可选起点；宿主元数据只承载 Codex 界面及调用策略。实际执行由 Agent 宿主完成，包内没有脚本、服务或运行依赖。
+**总体方案：**规范入口 SKILL.md 保留共同约束与后台路由；六份参考按任务提供细则；十二份模板作为可选起点；宿主元数据只承载 Codex 界面及调用策略。聊天创建与归档由宿主执行。候选包仅在 Windows 本地项目列表漏项时按需使用 Python 标准库核验登记，无常驻服务。
 
 **设计范围：**单项目工程循环、意图与确认需求分离、逐包收敛、语言与图示交付、按需工具衔接，以及源码/安装/运行证据边界。不负责组织路由、容量管理、独立验收、Registry 或跨项目运行授权。
 
@@ -39,6 +39,7 @@
 
 - **项目工程管理**是当前能力。接入与接班、需求与设计、实施与验收、文档与经验围绕一个项目展开。执行每个工作包时，维护者核对直接影响并同步相关说明。
 - **项目持续治理**面向使用技能的单个项目。[M4](docs/milestones/M4_PLAN.md)在[日常增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)和[只读体检](skills/swift-cycle/references/governance-boundaries.md#project-health)中共用事实依据。[授权修正](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核对现场与权限，再复验变化及剩余项。[M6](docs/milestones/M6_PLAN.md) 核对项目版本约定、使用接口与实际影响；维护仓的[局部链接检查](tools/README.md#project-link-check)把重复断链变成可重跑门槛。反复出现的缺陷优先沿用该项目已有的工具和测试验证，保留项目例外。
+- **任务交接**　[唯一命令](skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)由技能入口判定，沿用生命周期参考处理来源与接班。复用已验证的 Windows 本地项目登记查询，包内核验器核对项目 ID 与唯一根，拒绝重复字段、字符串包装和与本机冲突的主机或项目类型。它没有聊天操作权限。普通进度恢复不触发交接。对账时分别核实操作回执和当前归档状态，记录缺失不触发重试。
 - **技能自身管理**面向 Swift Cycle 源码仓库。[M5 计划](docs/milestones/M5_PLAN.md)区分仓库校验和用户安装包。[仓库工具](tools/README.md)检查栏目、链接、双语任务和模板引用。两份首页各自核对主动和被动列表，每份手册按折叠标题核对表格行数，再逐行比较双语结构。回归测试核对首页被动技能名称与手册的对应关系。按需[比较未结事项](tools/README.md#review-evidence)，改写或减少时核对销项依据。[写入前检查](tools/README.md#before-write)从可信回执生成证据，按工程规约核对新建 TODO 草稿。工具只读，授权写入与读回由调用方负责。[五组对照](docs/compatibility.md#m5-rule-comparison)后，[W5](docs/compatibility.md#m5-rule-decisions) 保留完整技能包，精简本仓的重复核对步骤。[W6 评估](docs/milestones/M5_PLAN.md#w6)用真实事件核对读写顺序、历史恢复和授权，再对照答复与落盘内容。工具留在维护仓库，保留项目的授权边界。
 
 [技能入口](skills/swift-cycle/SKILL.md#目标与边界)提醒模型留意用户与项目共同忽略的前提，必要时联网查证。疑点沿用现有需求确认与问题处理流程，无需专用模板。见[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
@@ -159,7 +160,8 @@ skill_swift_cycle/
 │       ├── M7_PLAN.md                # 外部按次检查
 │       ├── M8_PLAN.md                # 真实维护任务接入
 │       ├── M9_PLAN.md                # 定期检查与问题复查
-│       └── M10_PLAN.md               # 工程质量自动化与首次 PR 演练
+│       ├── M10_PLAN.md               # 工程质量自动化与首次 PR 演练
+│       └── M11_PLAN.md               # 交接命令与任务连续性
 ├── skills/
 │   └── swift-cycle/                  # 唯一规范安装包
 │       ├── SKILL.md                  # 简短共享入口
@@ -171,6 +173,7 @@ skill_swift_cycle/
 │       │   ├── lifecycle-and-closeout.md # 同步、收口与退役
 │       │   ├── superpowers-bridge.md # 可选工具衔接
 │       │   └── zh-CN.md             # 表达、图示与用户交付
+│       ├── scripts/verify_local_project.py # Windows 项目列表漏项时只读核验
 │       └── templates/               # 按真实职责采用的十二份模板
 │           ├── AGENTS.md / DESIGN.md / DEVLOG.md / README.md / TODO.md
 │           └── docs/
@@ -180,6 +183,7 @@ skill_swift_cycle/
 ├── tests/                            # 源码维护工具的回归测试
 │   ├── __init__.py                   # 支持从仓库根发现测试
 │   ├── test_check_repository.py      # 在内存中验证正反例
+│   ├── test_handoff.py               # 交接边界与项目登记隔离测试
 │   ├── test_project_migration.py     # 迁移、恢复和重放回归
 │   └── test_readonly_trigger.py      # 事件权限与失败隔离回归
 ├── tmp/                              # 可写任务临时工作区，Git 忽略
@@ -204,7 +208,7 @@ skill_swift_cycle/
 
 | 对象 | 当前形态 |
 | --- | --- |
-| 可安装产物 | skills/swift-cycle/ 的二十个规范文件；包内无脚本、依赖或厂商复制版本 |
+| 可安装产物 | `skills/swift-cycle/` 源码候选含 21 个文件，含一个可选的只读核验器。v1.9.0 仍为 20 个文件 |
 | 执行位置 | 支持 Agent Skills 的宿主；具体安装路径和调用方式见兼容说明 |
 | 安装副本 | 独立真实目录；固定 Release、本地路径及源码 HEAD 各自保留身份，不由源码编辑自动更新 |
 | 外部工具 | 原生 SVG 可直接嵌入。维护 Figma 原稿或协作时核对权限。Superpowers 为可选衔接 |
@@ -245,6 +249,7 @@ skill_swift_cycle/
 | [工程规约](docs/engineering_standard.md) | 已确认工程要求、十核心模板栏目及图示条件 | 变更 Skill 或模板 |
 | [M8 实际接入](docs/milestones/M8_PLAN.md) / [M9 定期复查](docs/milestones/M9_PLAN.md) | 真实维护是否省事，怎样验证定期触发和修后复查 | 评估候选与试点范围 |
 | [M10 工程质量自动化](docs/milestones/M10_PLAN.md) | 如何拆分工具与测试、区分仓库和项目检查 | 查看工具与测试路径对照、回归基线和验收条件 |
+| [M11 任务交接与连续性](docs/milestones/M11_PLAN.md) | 如何把交接完整并入技能 | 核对命令边界、唯一接班及异常恢复 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |

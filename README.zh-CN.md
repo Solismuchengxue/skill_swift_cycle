@@ -93,6 +93,10 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 **回答示例**　一次[只读接班](docs/MANUAL.zh-CN.md#preview)发现测试漏掉了 2100 年这个反例，因此判断该阶段暂不能结束。
 
+### 🔄 交接到新聊天（源码候选）
+
+单独发送 `$swift-cycle handoff`，让接班在同一项目继续。核实接收后只归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff) · v1.9.0 尚未提供。
+
 ### ⚙️ 以后都想用
 
 可以告诉助手“在这个项目的 `AGENTS.md` 里绑定 Swift Cycle，保留已有规则。”

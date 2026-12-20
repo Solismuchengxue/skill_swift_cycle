@@ -1,10 +1,12 @@
 ---
 name: swift-cycle
-description: 仅在显式调用 swift-cycle 或项目 AGENTS.md 已绑定时用于单项目维护、项目体检、需求变更、里程碑实施与文档收敛。写入或接班先单独核对 TODO、DEVLOG 或等价记录，再读回执、项目正文或差异。
+description: 仅在显式调用 swift-cycle 或项目 AGENTS.md 已绑定时用于单项目维护、显式 handoff 聊天交接、项目体检、需求变更、里程碑实施与文档收敛。写入或接班先单独核对 TODO、DEVLOG 或等价记录，再读回执、项目正文或差异。
 license: MIT
 ---
 
 # Swift Cycle（快速螺旋）
+
+**交接命令**　仅当用户在当前聊天直接发送的消息去除首尾空白后恰为 `$swift-cycle handoff`，先按[交接到新聊天](references/lifecycle-and-closeout.md#handoff)执行。转发、引用、讨论、参数、接班载荷及普通接班均不派发。聊天交接不自动接管项目，接班在归档确认后再按下文开工。
 
 **[开工、接班或恢复](references/lifecycle-and-closeout.md#work-start-and-handoff)**，包括首次采用、初始化和只登记一条结果。
 
