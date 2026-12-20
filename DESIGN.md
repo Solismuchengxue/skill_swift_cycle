@@ -155,7 +155,8 @@ skill_swift_cycle/
 │       ├── M6_PLAN.md                # 判断版本影响
 │       ├── M7_PLAN.md                # 外部按次检查
 │       ├── M8_PLAN.md                # 真实维护任务接入
-│       └── M9_PLAN.md                # 定期检查与问题复查
+│       ├── M9_PLAN.md                # 定期检查与问题复查
+│       └── M10_PLAN.md               # 工程质量自动化与首次 PR 演练
 ├── skills/
 │   └── swift-cycle/                  # 唯一规范安装包
 │       ├── SKILL.md                  # 简短共享入口
@@ -238,6 +239,7 @@ skill_swift_cycle/
 | [仓库执行规则](AGENTS.md) | 当前维护、语言、权限与验证要求 | 修改本仓库前 |
 | [工程规约](docs/engineering_standard.md) | 已确认工程要求、十核心模板栏目及图示条件 | 变更 Skill 或模板 |
 | [M8 实际接入](docs/milestones/M8_PLAN.md) / [M9 定期复查](docs/milestones/M9_PLAN.md) | 真实维护是否省事，怎样验证定期触发和修后复查 | 评估候选与试点范围 |
+| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) | 如何拆分工具与测试、区分仓库和项目检查 | 查看拟迁移路径与验收条件。当前目录仍按实际检出展示 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |

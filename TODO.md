@@ -2,9 +2,9 @@
 
 ## 当前进度
 
-> **下一步**　收集升级评估与复查的实际使用反馈，按证据决定是否扩大试点。桌面点选和长期调度另行安排。
+> **下一步**　将规划和 W1 记录与 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1) 的代码分开交付，再从干净的 `main` 分支开始 W2。
 >
-> **当前位置**　[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
+> **当前位置**　[M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W1 已完成，W2 待实施。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -29,6 +29,8 @@
 | [M7 自动化与规模化验证](docs/milestones/M7_PLAN.md)<br>按次隔离验收通过 | 验证外部只读触发及多类项目回归。需要可重复的单项目检查和恢复流程 |
 | [M8 能力产品化与实际接入](docs/milestones/M8_PLAN.md) · 本仓试点通过 | 验证真实用户调用、修正和复查的收益 |
 | [M9 持续治理与自动化闭环](docs/milestones/M9_PLAN.md) · 限时试点通过 | 验证外部定时检查与真实问题闭环 |
+| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W2 待实施 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
+| [M11–M14](docs/ROADMAP.md#阶段结果与退出条件) · 已规划 | 任务交接 → 目标驱动持续迭代 → GitHub 协作 → 真实项目验证 |
 
 <details>
 <summary>已交付版本与复核依据</summary>
@@ -44,6 +46,13 @@
 
 ## 当前里程碑 TODO
 
+- [x] **W1**　[改名前基线](docs/milestones/M10_PLAN.md#w1-改名前基线)已固定，三组回归共 73 项通过。
+- [ ] **W2**　[Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1) 已关联 [M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1)。按[五项路径对照](docs/milestones/M10_PLAN.md#w2-路径对照)迁移，保留原有保护并由用户审阅首个 PR。
+- [ ] **W3–W7**　按[实施顺序](docs/milestones/M10_PLAN.md#实施顺序)推进，区分本地验证与远端实测。
+
+<details>
+<summary>M8–M9 试点与交付复核</summary>
+
 - [x] 交付复核的五项反例已修复并重跑。嵌套仓库、工具身份与路径大小写均已核对，双语同时移除候选标识或入口会被拦截。
 
 - [x] [双语速查](README.zh-CN.md#health)已区分稳定版和候选，维护工具复验条件及试点适用范围已同步。
@@ -58,7 +67,10 @@
 
 - [x] M8 在真实维护任务中完成候选接入、效果对照和独立复验，保留现有安装。
 
-### 交付事项
+</details>
+
+<details>
+<summary>M5 已交付事项</summary>
 
 - [x] **[M5/W6 写入前检查](docs/compatibility.md#m5-prewrite)**　运行证据、新建 TODO 各 12 次首次落盘正确。原组 30/32，表格追加问题另行修正后复验 8/8。技能包未变。
 - [x] **[M5/W6 五项修正](docs/compatibility.md#m5-evidence-review)**　工具可定位原待办遗漏，程序、输出和运行回执分开核实。修订包原五项 10/10，完整回归 150/150，新增样例 42/42。原五项已计入回归。
@@ -71,6 +83,8 @@
 - [x] **[M5/W2 工程校验](docs/compatibility.md#m5-repository-checks)**　干净输入与反例复验通过。历史行为只归属于受测候选。
 - [x] **[M5/W1 规则盘点](docs/milestones/M5_PLAN.md#w1)**　已复核来源、证据与移除风险。调试集和 W6 留出集分开保管，W1 仅复核历史回合。
 - [x] **M5 规划**　已补齐六个工作包、分组对照方法和退出条件，同步 M6、M7 的依赖与双语入口。
+
+</details>
 
 <details>
 <summary>已完成的 M4 与后续文档工作</summary>
@@ -184,9 +198,11 @@ M4/W1 的预置故障符合预期。桌面验证独立待排期，不计入 M4 �
 
 ### 里程碑完成条件
 
+- [ ] **M10**　按[退出条件](docs/milestones/M10_PLAN.md#验证与退出条件)核对功能、使用效果及真实交付证据。
+
 - [x] [M6](docs/milestones/M6_PLAN.md#验证与退出条件) 和 [M7](docs/milestones/M7_PLAN.md#验证与退出条件) 保留隔离结果，维护工具不随包安装。
 - [x] [M8](docs/milestones/M8_PLAN.md#验证与退出条件) 已复核真实维护缺口，[M9](docs/milestones/M9_PLAN.md#验证与退出条件) 已复查修正结果并撤销试点。
 
 ## 下一里程碑
 
-后续里程碑尚未确定。根据真实使用反馈决定是否扩大试点。
+M11 任务交接与连续性。沿用 M10 的检查证据，验证换聊天后能否从原停点继续。后续方向见[路线图](docs/ROADMAP.md#依赖与推进顺序)。

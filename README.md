@@ -315,6 +315,9 @@ Start with upgrade impact under [project health](#health). Once the scope is cle
 
 An external timer ran the [repository checker](tools/README.md) during the trial. A maintainer logged and fixed the issue. The timer has ended. Automatic skill loading and notification delivery were not tested.
 
+**Planned · [M10 engineering quality automation](docs/milestones/M10_PLAN.md)**<br>
+Try an issue-to-PR workflow in this repository, separate tests from tools and make [existing checks](tools/README.md) easier to find. Project linting and CI are planned work.
+
 [Full roadmap](docs/ROADMAP.md) · [Progress](TODO.md) · [Skill instructions](skills/swift-cycle/SKILL.md) · [Engineering standard](docs/engineering_standard.md)
 
 <a id="compatibility-and-boundaries"></a>
