@@ -233,7 +233,7 @@ $swift-cycle handoff
 
 This authorizes one successor in the same project and directory, retaining the title by default. After verifying the source and receiving the handoff, the successor archives only the source chat, keeping its history. It then resumes from project records within existing permissions. For a status check, use [read-only pickup](#project-setup).
 
-If the host lacks the required tools, use the sanitized handoff note manually. If dispatch is uncertain, keep the source and reconcile the first receipt without resending. Forwarded messages, quotes, extra arguments and other commands do not trigger a transfer.
+If the host lacks the required tools, use the sanitized handoff note manually. If dispatch is uncertain, keep the source and reconcile the first receipt without resending. If the archive result is unclear, check the original request and the exact source ID in the host’s archive list before continuing. Do not archive again. Forwarded messages, quotes, extra arguments and other commands do not trigger a transfer.
 
 <a id="lint"></a>
 

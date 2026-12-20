@@ -7,7 +7,7 @@
 ## 状态
 
 - 状态：维护中。
-- [M11 源码候选](milestones/M11_PLAN.md)加入显式交接与 Windows 项目登记核验。当前宿主可列出本项目，未用真实登记库补查。隔离来源拒绝了工具转发的命令，未创建接班。真实用户直发和归档另验。
+- [M11 源码候选](milestones/M11_PLAN.md)加入显式交接与 Windows 项目登记核验。当前宿主可列出本项目，未用真实登记库补查。隔离来源拒绝了工具转发的命令，未创建接班。随后用户直发命令，SC11-01 在本机创建了唯一同名接班并归档指定来源。该结果限于源码候选 `005ba16` 的正常流程。
 - 安装命令固定到 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0)。沿用[源码 27f7f67](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 的 20 文件技能包，Git 子树为 `7cbd9672153a6f44dc5dd4c665e66175f43a1a3d`。相较 v1.8.0 仅入口和治理参考变化。[本仓试用](milestones/M8_PLAN.md)与[外部定时检查](milestones/M9_PLAN.md)分别记录。
 - 两台 Windows 维护机均已通过 [v1.9.0 用户级安装与真实回合加载验收](#codex-user-installation-verification-2026-12-20)。桌面菜单点选仍待补证。
 - 历史记录见 [v1.8.0 的 Codex 用户级安装、原生发现和离线加载核对](#codex-user-installation-verification-2026-12-16)。此前的真实模型回合分别对应 [v1.7.0](#codex-user-installation-verification-2026-12-14) 和[后续固定源码 `ae679f4`](#codex-source-load-2026-12-14)。

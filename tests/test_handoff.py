@@ -41,6 +41,15 @@ class HandoffSourceTests(unittest.TestCase):
         for term in ("threadId", "hostId", "projectId", "cwd", "不是自己", "不换目标"):
             self.assertIn(term, payload)
 
+    def test_interrupted_handoff_contract_travels_with_successor(self):
+        ref = SCRIPT.parents[1] / "references/lifecycle-and-closeout.md"
+        section = ref.read_text("utf-8").split("### 接班载荷", 1)[1]
+        payload = section.split("```text", 1)[1].split("```", 1)[0]
+        for term in ("原派发", "不重复归档", "归档列表", "未找到", "拒绝", "未决"):
+            with self.subTest(term=term):
+                self.assertIn(term, payload)
+        self.assertLess(payload.index("不重复归档"), payload.index("set_thread_archived"))
+
     def test_bilingual_command_examples(self):
         root = SCRIPT.parents[3]
         for suffix in (".md", ".zh-CN.md"):
