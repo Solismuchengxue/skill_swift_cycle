@@ -2,7 +2,7 @@
 
 ## 当前进度
 
-> **下一步**　收集升级评估与复查的实际使用反馈，按证据决定是否扩大试点。桌面点选、长期调度和安装更新另行安排。
+> **下一步**　收集升级评估与复查的实际使用反馈，按证据决定是否扩大试点。桌面点选和长期调度另行安排。
 >
 > **当前位置**　[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
@@ -12,7 +12,7 @@
 
 **验证依据**　[模板修订](docs/compatibility.md#template-examples-2026-12-15)和[双语速查](docs/compatibility.md#readme-quick-reference)已分别验证。M4 实测对应当时的候选。v1.8.0 的 20 个技能文件与 [M5/W6 整包验收](docs/compatibility.md#m5-evidence-review)、[写入前专项复验](docs/compatibility.md#m5-prewrite)和[交付前复核](docs/compatibility.md#m5-delivery-review)使用的版本一致。
 
-**安装状态**　两台维护机均已升级至 v1.8.0，通过[完整包、原生发现和离线加载核对](docs/compatibility.md#codex-user-installation-verification-2026-12-16)。桌面菜单点选仍待补证。现有项目按[实际影响](docs/milestones/M5_PLAN.md#w6)判断是否迁移。
+**安装状态**　两台维护机均已升级至 v1.9.0，通过[完整包、原生发现与真实回合加载验收](docs/compatibility.md#codex-user-installation-verification-2026-12-20)。桌面菜单点选仍待补证。现有项目按[实际影响](docs/milestones/M5_PLAN.md#w6)判断是否迁移。
 
 ## 里程碑总览
 

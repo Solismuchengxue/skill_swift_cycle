@@ -225,6 +225,8 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 用 `gh skill list` 核对来源，确认 `.agents/skills/swift-cycle/` 包含完整技能包。再按[官方调用说明](https://learn.chatgpt.com/docs/build-skills)选择技能，完成下方只读试用。
 
+[Windows 双机验收](docs/compatibility.md#codex-user-installation-verification-2026-12-20)中，两台机器均在真实 Codex 回合中显式加载了 v1.9.0。本次未测试桌面菜单点选。
+
 <details>
 <summary>📦 仅安装到当前项目、使用其他工具或手动接入</summary>
 

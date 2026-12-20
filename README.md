@@ -224,6 +224,8 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 Use `gh skill list` to check the source. Confirm that `.agents/skills/swift-cycle/` contains the complete package. Then [select the skill](https://learn.chatgpt.com/docs/build-skills) and try the read-only example below.
 
+[Windows verification](docs/compatibility.md#codex-user-installation-verification-2026-12-20) · Both machines loaded v1.9.0 in a live Codex turn with the skill selected explicitly. Desktop menu selection was outside this check.
+
 <details>
 <summary>📦 Project-only installs, other tools and manual setup</summary>
 

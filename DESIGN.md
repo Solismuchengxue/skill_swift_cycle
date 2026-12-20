@@ -1,7 +1,7 @@
 # Swift Cycle 概要设计
 
 > 本页以 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 为基线。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
-> 最近更新：2026-12-16
+> 最近更新：2026-12-20
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
 <a id="swift-cycle-design"></a>
@@ -18,6 +18,8 @@
 **总体方案：**规范入口 SKILL.md 保留共同约束与后台路由；六份参考按任务提供细则；十二份模板作为可选起点；宿主元数据只承载 Codex 界面及调用策略。实际执行由 Agent 宿主完成，包内没有脚本、服务或运行依赖。
 
 **设计范围：**单项目工程循环、意图与确认需求分离、逐包收敛、语言与图示交付、按需工具衔接，以及源码/安装/运行证据边界。不负责组织路由、容量管理、独立验收、Registry 或跨项目运行授权。
+
+[v1.9.0 双机安装验收](docs/compatibility.md#codex-user-installation-verification-2026-12-20)覆盖发布包、原生发现和真实回合显式加载。桌面菜单点选单独跟踪。
 
 [v1.8.0 的技能包](docs/compatibility.md#fixed-version-delivery)在隔离 Codex 项目中完成[两轮整包验收](docs/compatibility.md#m5-evidence-review)，每轮 96 个场景。此前的[十个本地场景](docs/compatibility.md#candidate-record-recheck)与[双机用户级安装和显式加载](docs/compatibility.md#codex-user-installation-verification-2026-12-14)对应 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)，[项目级跨机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)对应 v1.6.0。各阶段成果见[路线图](docs/ROADMAP.md)。
 
