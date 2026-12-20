@@ -12,7 +12,7 @@
 
 **验证依据**　[模板修订](docs/compatibility.md#template-examples-2026-12-15)和[双语速查](docs/compatibility.md#readme-quick-reference)已分别验证。M4 实测对应当时的候选。v1.8.0 的 20 个技能文件与 [M5/W6 整包验收](docs/compatibility.md#m5-evidence-review)、[写入前专项复验](docs/compatibility.md#m5-prewrite)和[交付前复核](docs/compatibility.md#m5-delivery-review)使用的版本一致。
 
-**安装状态**　两台维护机均已升级至 v1.9.0，通过[完整包、原生发现与真实回合加载验收](docs/compatibility.md#codex-user-installation-verification-2026-12-20)。桌面菜单点选仍待补证。现有项目按[实际影响](docs/milestones/M5_PLAN.md#w6)判断是否迁移。
+**安装状态**　两台维护机曾通过 v1.9.0 的[完整包、原生发现与真实回合加载验收](docs/compatibility.md#codex-user-installation-verification-2026-12-20)。本机已切换到 [M11 合并版并实测交接](docs/compatibility.md#sc11-03)，另一台本次未核验。桌面菜单点选仍待补证。现有项目按[实际影响](docs/milestones/M5_PLAN.md#w6)判断是否迁移。
 
 ## 里程碑总览
 
@@ -59,6 +59,7 @@
 - [x] 交接规则与本机登记核验已并入源码，无旧入口或独立技能依赖。源码约束和登记库隔离回归通过。
 - [x] SC11-02 已完成两轮隔离回放，核对重复请求、归档拒绝与证据不足时的停点。
 - [x] Windows 备用核验器拒绝重复字段、字符串包装及明确与本机冲突的登记。
+- [x] [SC11-03](docs/compatibility.md#sc11-03) 已验证本机安装后的唯一交接入口、接班创建、来源归档和项目记录读取。
 - [ ] 实际使用中遇到派发未决、归档拒绝或中断恢复时，沿原收据核验并记录，不重复派发或归档。
 - [x] SC11-01 已实测同目录唯一接班、确认后归档与恢复。
 - [ ] 工程维护跟进：GitHub 提示三个 Actions 组件声明 Node.js 20、实际使用 24。评估升级并复验，不影响本次已通过的回归。

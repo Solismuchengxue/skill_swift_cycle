@@ -388,7 +388,7 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 **已完成 · [M10 工程质量自动化](milestones/M10_PLAN.md)**<br>
 [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合并，校验工具放在 `tools/`，回归测试放在 `tests/`。[Skill Lint](#lint) 可在本地运行。项目检查沿用各项目已有工具。PR 工作流检查仓库结构并运行回归测试，官方格式校验在本机执行。
 
-[M11 交接命令](milestones/M11_PLAN.md)已通过源码验收，v1.9.0 尚未提供。
+[M11 交接命令](milestones/M11_PLAN.md)已通过[本机交接实测](compatibility.md#sc11-03)，v1.9.0 尚未提供。
 
 [M12 本地测试](milestones/M12_PLAN.md)中，Codex 在同一回合内从 A 继续到 B，两项通过后停止。另一项测试中，用户修改文件并明确要求继续后，Codex 只复验了此前受阻的那一项。
 
