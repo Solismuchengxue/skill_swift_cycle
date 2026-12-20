@@ -39,6 +39,8 @@ license: MIT
 
 ## 按需加载
 
+默认本地工作。用户指定 GitHub 协作或当前任务依赖 Issue、PR、Milestone 时，补读[项目内 GitHub 协作](references/lifecycle-and-closeout.md#github-collaboration)。仅有远端地址不触发协作。
+
 “升级后这个项目要改什么？”或收到外部定期复查请求时，按[版本影响与复查](references/governance-boundaries.md#version-impact)先做单项目只读判断。
 
 项目体检默认只读。收到全面体检或限定范围的核对请求，即使只查一条引用，也先读[项目体检](references/governance-boundaries.md#project-health)这一节，再按获准范围取证。只返回结论和依据，不写记录或报告，不因检查而采用技能。

@@ -116,6 +116,7 @@ To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md
 Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks and regression tests. Official format validation stays local.
 
 - [User manual](docs/MANUAL.md) — Prompts, expected results and write permissions
+- [GitHub collaboration](docs/MANUAL.md#github-collaboration) — Optional in the source version. Keep work local or link a task to a draft PR.
 - [Design](DESIGN.md) — How the agent uses project records
 - [Roadmap](docs/ROADMAP.md) — Completed and planned work
 - [Lint and tests](tools/README.md) — Run local checks

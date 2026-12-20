@@ -19,6 +19,7 @@
 | MANUAL | 按需维护的操作与运维手册，操作步骤不等于运行授权 |
 | ADR | 独立架构决策记录：背景、决定、备选和后果 |
 | ROADMAP / milestone | 路线图 / 里程碑：阶段结果、依赖和完成判断 |
+| GitHub Issue / PR / Milestone | 议题可承载任务正文，拉取请求用于审查变更，GitHub 里程碑归组相关事项。阶段验收仍按项目计划判断 |
 | work package | 工作包：实现、必要验证和说明同步组成的小结果 |
 | adoption / document profile | 采用 / 文档档位 |
 | initialization / project records | 初始化 / 项目记录：正式初始化有效交付根级双文件；Git 默认策略、等价记录与自动维护边界见[文档职责](document-profiles.md#本地记录与初始化预检) |

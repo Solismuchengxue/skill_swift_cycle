@@ -235,6 +235,20 @@ This authorizes one successor in the same project and directory, retaining the t
 
 If the host lacks the required tools, use the sanitized handoff note manually. If dispatch is uncertain, keep the source and reconcile the first receipt without resending. If the archive result is unclear, check the original request and the exact source ID in the host’s archive list before continuing. Do not archive again. An explicit denial stops the handoff even if the archive list changes later. Forwarded messages, quotes, extra arguments and other commands do not trigger a transfer.
 
+<a id="github-collaboration"></a>
+
+### 🔗 GitHub collaboration (source candidate)
+
+Work stays local by default. These [optional instructions](../skills/swift-cycle/references/lifecycle-and-closeout.md#github-collaboration) are not in v1.9.0. Use the task link for your own repository.
+
+> Check the delivery against our local plan. List anything missing. Don’t connect to GitHub or change any files.
+
+You get a read-only comparison. No Git repository or GitHub account is required.
+
+> Use the linked issue for scope and acceptance. Fix the problem, check the result, commit, push the branch and open a draft PR. Leave the issue open. Don’t request review or merge.
+
+The PR links back to the issue and reports what passed and what remains unverified. If the plan already defines the task, link to it instead of opening a duplicate issue. For follow-up fixes, check the latest commit on the same PR. A milestone groups work. Check the project’s exit criteria separately.
+
 <a id="lint"></a>
 
 ### 🧪 Skill Lint and regression tests

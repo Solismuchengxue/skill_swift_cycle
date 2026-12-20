@@ -21,6 +21,39 @@ def sample(guide, operation):
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_github_collaboration_routes(self):
+        """Readers and the installed entry must reach the same optional guidance."""
+        fragment = "#github-collaboration"
+        target = "references/lifecycle-and-closeout.md" + fragment
+        entry = repo.Page((repo.ROOT / repo.PACKAGE / "SKILL.md").read_text("utf-8"))
+        self.assertIn(target, entry.hrefs)
+        for home, guide in zip(repo.LANDINGS, repo.GUIDES):
+            with self.subTest(guide=guide):
+                landing = repo.Page((repo.ROOT / home).read_text("utf-8"))
+                manual = repo.Page((repo.ROOT / guide).read_text("utf-8"))
+                self.assertIn(guide + fragment, landing.hrefs)
+                self.assertIn("../" + repo.PACKAGE + target, manual.hrefs)
+                self.assertIn(fragment[1:], manual.sections)
+                self.assertIn("GitHub", manual.sections[fragment[1:]][1])
+
+    def test_github_collaboration_scope(self):
+        """Guard the written boundaries only. No GitHub connection is needed."""
+        path = repo.ROOT / repo.PACKAGE / "references/lifecycle-and-closeout.md"
+        page = repo.Page(path.read_text("utf-8"))
+        self.assertIn("github-collaboration", page.section_nodes)
+        heading = page.section_nodes["github-collaboration"]
+        self.assertEqual(heading["attrs"]["level"], 2)
+        start = page.blocks.index(heading) + 1
+        section = []
+        for block in page.blocks[start:]:
+            if block["type"] == "heading" and block["attrs"]["level"] <= 2:
+                break
+            section.append(repo.label(block))
+        for term in ("默认本地", "唯一正文", "只读", "草稿 PR", "自动合并", "最新提交",
+                     "不重复", "Milestone", "关闭关键词", "既有关联"):
+            with self.subTest(term=term):
+                self.assertIn(term, "\n".join(section))
+
     def test_images_cannot_supply_manual_navigation(self):
         for home, guide in zip(repo.LANDINGS, repo.GUIDES):
             text = (repo.ROOT / home).read_text("utf-8")

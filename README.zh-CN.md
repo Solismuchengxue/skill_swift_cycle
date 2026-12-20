@@ -117,6 +117,7 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查和回归测试，官方格式校验留在本机。
 
 - [使用手册](docs/MANUAL.zh-CN.md) · 查调用示例、预期结果和写入权限
+- [GitHub 协作](docs/MANUAL.zh-CN.md#github-collaboration) · 源码版可选，支持只在本地工作或关联任务与草稿 PR
 - [设计说明](DESIGN.md) · 了解助手怎样使用项目记录
 - [路线图](docs/ROADMAP.md) · 看已完成和计划中的工作
 - [Lint 与测试](tools/README.md) · 在本地运行仓库检查
