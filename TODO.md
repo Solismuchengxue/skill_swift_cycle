@@ -2,9 +2,9 @@
 
 ## 当前进度
 
-> **下一步**　按 [M12 验证记录](docs/milestones/M12_PLAN.md#当前状态与下一步)复核草稿 PR，合并另行确认。
+> **下一步**　[PR #8](https://github.com/Solismuchengxue/skill_swift_cycle/pull/8) 保留草稿，按最新提交核对检查结果，等待合并决定。
 >
-> **当前位置**　[M12 目标驱动持续迭代](docs/milestones/M12_PLAN.md) · 本地验证通过。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
+> **当前位置**　[M13 GitHub 协作式开发](docs/milestones/M13_PLAN.md) · 已交付草稿，未合并。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -31,8 +31,9 @@
 | [M9 持续治理与自动化闭环](docs/milestones/M9_PLAN.md) · 限时试点通过 | 验证外部定时检查与真实问题闭环 |
 | [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · 已完成 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
 | [M11 任务交接与连续性](docs/milestones/M11_PLAN.md) · 源码已验收 | 完整并入交接命令，验证唯一接班和来源归档 |
-| [M12 目标驱动持续迭代](docs/milestones/M12_PLAN.md) · 本地验证通过 | 已验证持续推进、暂停、人工接管和恢复 |
-| [M13–M14](docs/ROADMAP.md#阶段结果与退出条件) · 已规划 | GitHub 协作 → 真实项目验证 |
+| [M12 目标驱动持续迭代](docs/milestones/M12_PLAN.md) · 已合入 main | 已验证持续推进、暂停、人工接管和恢复 |
+| [M13 GitHub 协作式开发](docs/milestones/M13_PLAN.md) · 草稿 PR | 保持本地可用，协作时明确任务出处、交付权限和复核依据 |
+| [M14 真实项目验证](docs/ROADMAP.md#阶段结果与退出条件) · 已规划 | 评估实际收益与维护成本 |
 
 <details>
 <summary>已交付版本与复核依据</summary>
@@ -47,6 +48,9 @@
 </details>
 
 ## 当前里程碑 TODO
+
+- [x] M13 补齐可选协作指引、双语示例和入口检查，已核对本地、返修、远端异常及授权边界。
+- [x] M13 已核对 PR #8 的 13 份文件与首轮提交 `fa5e55d`，本地和远端各 109 项通过。后续提交的检查单独核对。
 
 - [x] M12 已在隔离样例中验证首败登记、原例复验及无进展暂停。
 - [x] M12 人工接管后只复验 02，保留用户修改，未重跑 01 或 03。
@@ -223,7 +227,8 @@ M4/W1 的预置故障符合预期。桌面验证独立待排期，不计入 M4 �
 
 ### 里程碑完成条件
 
-- [x] **M12**　[连续推进与停止条件](docs/milestones/M12_PLAN.md#验证与退出条件)已在本地验证。
+- [x] **M13**　[本地核对与草稿交付](docs/milestones/M13_PLAN.md#当前状态与下一步)已完成，合并、安装与发布另计。
+- [x] **M12**　[连续推进与停止条件](docs/milestones/M12_PLAN.md#验证与退出条件)通过，[PR #7](https://github.com/Solismuchengxue/skill_swift_cycle/pull/7) 已合入 `main`（`0616b0a`）。
 - [x] **M11**　[PR #6](https://github.com/Solismuchengxue/skill_swift_cycle/pull/6) 已完成[源码验收](docs/milestones/M11_PLAN.md#当前状态与下一步)，安装与发布另计。
 - [x] **M10**　[PR #5](https://github.com/Solismuchengxue/skill_swift_cycle/pull/5) 合入 `main`（`9073a69`），主分支 89 项回归通过，已清理开发分支并关闭里程碑。
 
@@ -232,4 +237,4 @@ M4/W1 的预置故障符合预期。桌面验证独立待排期，不计入 M4 �
 
 ## 下一里程碑
 
-M13 GitHub 协作式开发。已列入[路线图](docs/ROADMAP.md#依赖与推进顺序)，尚未启动。
+M14 真实项目验证。已列入[路线图](docs/ROADMAP.md#依赖与推进顺序)，尚未启动。
