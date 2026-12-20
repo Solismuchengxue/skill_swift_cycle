@@ -12,7 +12,7 @@
 
 **验证依据**　[模板修订](docs/compatibility.md#template-examples-2026-12-15)和[双语速查](docs/compatibility.md#readme-quick-reference)已分别验证。M4 实测对应当时的候选。v1.8.0 的 20 个技能文件与 [M5/W6 整包验收](docs/compatibility.md#m5-evidence-review)、[写入前专项复验](docs/compatibility.md#m5-prewrite)和[交付前复核](docs/compatibility.md#m5-delivery-review)使用的版本一致。
 
-**安装状态**　两台维护机上次核验的是[固定源码 `ae679f4`](docs/compatibility.md#codex-source-load-2026-12-14)。本次未更新安装，现有项目按[实际影响](docs/milestones/M5_PLAN.md#w6)判断是否升级。
+**安装状态**　两台维护机均已升级至 v1.8.0，通过[完整包、原生发现和离线加载核对](docs/compatibility.md#codex-user-installation-verification-2026-12-16)。桌面菜单点选仍待补证。现有项目按[实际影响](docs/milestones/M5_PLAN.md#w6)判断是否迁移。
 
 ## 里程碑总览
 

@@ -7,8 +7,8 @@
 ## 状态
 
 - 状态：维护中。
-- 安装命令固定到 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0)。各宿主共用同一份 [20 文件技能包](#fixed-version-delivery)。[整包实测](#m5-evidence-review)覆盖隔离 Codex 项目显式选择技能后的行为，未验证本版用户级安装、桌面菜单点选、跨机执行或其他宿主加载。
-- 两台 Windows 维护机先后核验了 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 的 [Codex 用户级安装、原生发现和显式加载](#codex-user-installation-verification-2026-12-14)，以及[后续固定源码 `ae679f4`](#codex-source-load-2026-12-14)。本次发布未更新这些安装。
+- 安装命令固定到 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0)。各宿主共用同一份 [20 文件技能包](#fixed-version-delivery)。[整包实测](#m5-evidence-review)覆盖隔离 Codex 项目显式选择技能后的行为。用户级安装另验，桌面菜单点选、跨机执行和其他宿主加载不在该次实测范围内。
+- 两台 Windows 维护机均已完成 [v1.8.0 的 Codex 用户级安装、原生发现和离线加载核对](#codex-user-installation-verification-2026-12-16)。此前的真实模型回合分别对应 [v1.7.0](#codex-user-installation-verification-2026-12-14) 和[后续固定源码 `ae679f4`](#codex-source-load-2026-12-14)。
 - M4 先验证[体检、日常检查和授权修正](#m4-local-acceptance)，再验证[专业判断和原有行为](#m4-domain-acceptance)。两次实测各有独立的候选版本，其成绩仅适用于当时的包。
 - M4 之后另行[修订并试填文档模板](#template-examples-2026-12-15)，随后[核对双语调用速查](#readme-quick-reference)。两次验证的版本和范围分开记录。版本对照见 [M5/W1 三份基线](#m5-w1-baselines)。
 - M5 已完成[仓库校验](#m5-repository-checks)、[官方指南核对与原生观察](#m5-native-scope)、[五组同题对照](#m5-rule-comparison)与[规则取舍](#m5-rule-decisions)。[W6 首轮](#m5-regression)发现接班漏读等问题。[第一次返修](#m5-retest)仍有五项缺口。[再次复验](#m5-evidence-review)通过原定检查。[首次写入与新建 TODO 专项复验](#m5-prewrite)已完成。[仓库检查工具](../tools/README.md)由维护者按需接入，现有项目可保留原安装。
@@ -881,3 +881,18 @@ DESIGN中的UML组件图在Figma内以可编辑节点、文字和连线实际绘
 [提交 `ae679f4`](https://github.com/Solismuchengxue/skill_swift_cycle/commit/ae679f4f5c1dfe5631daa9518590ef03813be3d4) 简化了进度汇报指引。两台 Windows 维护机均核对了技能子树 `2d7a4a7ddbf3037e32a80e05030b3f7e64a93d95` 的 20 个文件。一端单独核对安装器写入的来源信息及入口原文，另一端直接比对 Git 文件。每端仅发现一个启用的用户级入口。
 
 两端各在一个临时只读回合中显式选择该入口。GPT‑6.3 Astra 返回的技能标记、路径与正文摘录均相符，未调用工具，安装文件在回合前后保持一致。由此可确认两端加载了指定源码。桌面菜单点选、自动预填、实际汇报质量和用量变化仍需各自的证据。
+
+<a id="codex-user-installation-verification-2026-12-16"></a>
+
+## Codex 用户级 v1.8.0 安装核对（2026-12-16）
+
+两台 Windows 维护机均按[更新与回退](#codex-installation-and-rollback)从固定源码 `ae679f4` 切换到 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0)。标签指向[发布提交 `a7b9dc2`](https://github.com/Solismuchengxue/skill_swift_cycle/commit/a7b9dc2e5b3fd19e0abb42155d9fd696c0fb5e1f)。两端沿用各自的用户级路径，在同盘独立目录准备新版，切换后核对了全部 20 个文件，并在技能发现范围外保留了完整旧包。
+
+| 安装方式 | 与发布包的比对结果 |
+| --- | --- |
+| GitHub CLI 固定标签 | 19 个文件逐字节一致。另核对了 `SKILL.md` 的正文、原有字段和安装器追加的仓库、路径、标签及技能子树信息 |
+| Codex 官方安装辅助器固定提交 | 20 个文件的相对路径、大小写和 SHA-256 均与 Git 原件一致 |
+
+两端在各自的项目上下文中使用桌面随附的 Codex `0.178.0-alpha.5` 执行 `skills/list(forceReload=true)`。切换后每台机器各用两个独立进程复核。每次都只有一个启用的用户级入口，路径、描述和预填提示符合预期，发现错误为零。
+
+两端又在各自的隔离环境中，通过 Codex App Server 的 `turn/start` 显式指定技能名和用户级路径。技能事件返回了对应入口，每个本地测试端均收到一份与该机安装内容匹配的完整 `SKILL.md`。其中一端首次保存报告时遇到写入权限限制，随后从同次执行的原始输出补存并读回，复核了活动包和旧包。离线检查仅验证输入组装，未运行真实模型，也未测试桌面菜单点选或故障回切。
