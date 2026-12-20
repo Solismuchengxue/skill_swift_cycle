@@ -177,12 +177,48 @@ class RepositoryTests(unittest.TestCase):
         changed = re.sub(r"allow_implicit_invocation:\s*false", 'allow_implicit_invocation: "false"', text)
         self.assertIn("boolean false", self.with_changes(**{f: changed}))
 
+    def test_passive_names_match_manual(self):
+        for home, guide in zip(repo.LANDINGS, repo.GUIDES):
+            def passive(path):
+                text = (repo.ROOT / path).read_text("utf-8").split('<a id="automatic">', 1)[1]
+                return re.split(r"^#{2,3} ", text, maxsplit=2, flags=re.M)[1]
+
+            names = re.findall(r"^- \*\*(.+?)\*\*", passive(home), re.M)
+            self.assertEqual(len(names), 10)
+            manual = passive(guide)
+            for name in names:
+                with self.subTest(guide=guide, name=name):
+                    self.assertIn(f"**{name}**", manual)
+
+    def test_summary_detects_parallel_row_loss(self):
+        for key in ("health", "automatic"):
+            pair = {}
+            for f in repo.GUIDES:
+                text = (repo.ROOT / f).read_text("utf-8")
+                start = text.index("| **", text.index(f'<a id="{key}">'))
+                pair[f] = text[:start] + text[text.index("\n", start) + 1:]
+            errors = self.with_changes(**pair)
+            for f in pair:
+                with self.subTest(group=key, file=f):
+                    self.assertIn(f"{f}#{key}: summary", errors)
+
+    def test_summary_missing_count_ignores_code(self):
+        f = repo.GUIDES[0]
+        text = (repo.ROOT / f).read_text("utf-8")
+        summary = next(line for line in text.splitlines() if line.startswith("<summary>"))
+        changed = text.replace(summary, "<summary>Setup</summary>\n\n```\n" + summary + "\n```")
+        self.assertIn(f"{f}#project-setup: summary", self.with_changes(**{f: changed}))
+
     def test_mirror_can_grow_or_rephrase(self):
         en, zh = repo.GUIDES
         pair = {
             en: sample(en, lambda r: r + "\n| **Illustration**<br>`Read the plan.` | **Read only** · Goal |"),
             zh: sample(zh, lambda r: r + "\n| **举例**<br>`看看已有计划。` | **只读** · 阶段目标 |"),
         }
+        self.assertIn("#project-setup: summary", self.with_changes(**pair))
+        for f in pair:
+            pair[f] = re.sub(r"\d+(?= (?:prompts|个示例))", lambda m: str(int(m[0]) + 1),
+                             pair[f], count=1)
         self.assertEqual(self.with_changes(**pair), "")
         self.assertIn("#project-setup", self.with_changes(**{en: pair[en]}))
 

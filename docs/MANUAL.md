@@ -196,7 +196,7 @@ A failed required check blocks milestone closure. Keep the issue and its accepta
 
 Once the skill is loaded, these checks run as part of the current task. A read-only request stays read-only. The skill does not run a background service.
 
-On a handoff, the agent checks project records first. Before closeout, it checks the evidence against the exit criteria.
+Three of the ten passive skills on the home page appear below. Expand the table to find the other seven by name. One trigger can activate several checks.
 
 - **Reuse** — Before adding a feature or refactoring, [check existing code, callers and tests](../skills/swift-cycle/references/document-profiles.md#代码组织与能力复用). Explain what can be reused or extended and which behavior must stay intact.
 - **Immediate verification** — After each small change, run the authorized check closest to the risk. If it cannot run, report what remains unverified.
@@ -207,15 +207,15 @@ On a handoff, the agent checks project records first. Before closeout, it checks
 
 | Trigger and action | Limits |
 | :--- | :--- |
-| **Before edits, handoff or recovery**<br>[Read progress and lessons separately](../skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff) before opening project content | Read first. Trace missing history before creating anything |
+| **Starting work**<br>Before edits, handoff or recovery, [read progress and lessons separately](../skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff) before opening project content | Read first. Trace missing history before creating anything |
 | **External follow-up · v1.9.0**<br>When explicitly invoked by another system, [compare with the previous result](../skills/swift-cycle/references/governance-boundaries.md#version-impact) | Read only by default. Flag missing baselines. The caller handles scheduling, notifications and persistence |
 | **Before writing project files**<br>Create or reuse [root `tmp/`](../skills/swift-cycle/references/document-profiles.md#项目根临时目录) and check Git ignore rules | Read-only tasks leave files untouched. Report path conflicts, tracked files or required edits outside the approved scope before proceeding |
 | **On authorized edits with record maintenance enabled**<br>Fill confirmed gaps or create records known never to have existed | Recover missing history first and preserve the Git policy |
-| **During each work package**<br>Verify the result and check the affected docs, links and progress | Update only what changed within scope. Save reusable lessons |
-| **On a confirmed defect or failed acceptance check**<br>[Record the failure and read it back](../skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral) before authorized repair and retest | Only the designated writer logs it. A read-only review just reports it |
-| **Before closing a milestone**<br>Check overall exit criteria and required human confirmation | Completed tasks still need evidence. No automatic release |
-| **During routine edits**<br>[Check direct effects](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check). Renaming a heading prompts a check of links to it | Report issues outside the authorized scope without fixing them |
-| **When an assumption matters**<br>Consider assumptions shared by requirements, code and tests. Check sources online when needed | Raise questions or suggestions without changing requirements |
+| **Documentation updates** and **Capturing lessons**<br>During each work package, verify the result and check the affected docs, links and progress | Update only what changed within scope. Save reusable lessons and when they apply |
+| **Issue tracking**<br>On a confirmed defect or failed acceptance check, [record the failure and read it back](../skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral) before authorized repair and retest | Only the designated writer logs it. A read-only review just reports it |
+| **Completion checks**<br>Before closing a milestone, check overall exit criteria and required human confirmation | Completed tasks still need evidence. No automatic release |
+| **Impact analysis**<br>During routine edits, [check direct effects](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check). Renaming a heading prompts a check of links to it | Report issues outside the authorized scope without fixing them |
+| **Hidden assumptions**<br>Consider assumptions shared by requirements, code and tests. Check sources online when needed | Raise questions or suggestions without changing requirements |
 
 In an [audio example](compatibility.md#m4-domain-acceptance), the tests covered only the endpoints. Reviewing the underlying assumption exposed a wrong value in the middle.
 

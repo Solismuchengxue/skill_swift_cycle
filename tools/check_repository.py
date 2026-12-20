@@ -79,6 +79,7 @@ class Page(HTMLParser):
         self.headings, self.links, self.ids = [], [], []
         self.anchors, self.tables, self.sections = set(), {}, {}
         self.section_nodes = {}
+        self.summaries = {}
         self.hrefs = set()
         self.blocks = PARSER(text)
         pending = []
@@ -86,6 +87,9 @@ class Page(HTMLParser):
         for t in walk(self.blocks):
             kind = t["type"]
             if kind in ("block_html", "inline_html"):
+                if kind == "block_html" and section not in self.tables:
+                    for summary in re.findall(r"<summary>(.*?)</summary>", t["raw"], re.S | re.I):
+                        self.summaries.setdefault(section, []).append(summary.strip())
                 count = len(self.ids)
                 self._hrefs = []
                 self.feed(t["raw"])
@@ -311,6 +315,15 @@ def task_signature(f, page, errors):
             errors.append(f"{name}: expected linked H3 and one populated task table, "
                           f"found {section}, {len(tables)} table(s)")
             continue
+        summaries = page.summaries.get(section, [])
+        if key == "automatic":
+            pattern = r"^(\d+) triggers?\b" if f == GUIDES[0] else r"^展开\s*(\d+)\s*种触发条件"
+        else:
+            pattern = r"(\d+)\s+prompts?$" if f == GUIDES[0] else r"(\d+)\s*个示例$"
+        count = re.search(pattern, summaries[0]) if len(summaries) == 1 else None
+        if not count or int(count[1]) != len(tables[0]):
+            declared = count[1] if count else "missing or ambiguous"
+            errors.append(f"{name}: summary count {declared}, table has {len(tables[0])} rows")
         signatures = []
         seen = set()
         release_rows = []
