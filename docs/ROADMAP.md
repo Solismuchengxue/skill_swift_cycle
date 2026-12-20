@@ -1,6 +1,6 @@
 # Swift Cycle 产品路线图
 
-> **当前阶段**　[M11 任务交接与连续性](milestones/M11_PLAN.md) · 源码已验收，尚未发布。[当前进度与问题](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
+> **当前阶段**　[M12 目标驱动持续迭代](milestones/M12_PLAN.md) · 本地验证通过。[当前进度与问题](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 提供升级影响评估和外部复查指引。[M6](milestones/M6_PLAN.md) 和 [M7](milestones/M7_PLAN.md) 在隔离项目中验证维护工具。M8、M9 本仓试点通过，定时器已撤销。
 
@@ -29,7 +29,7 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M9 持续治理与自动化闭环](milestones/M9_PLAN.md)<br>本仓限时试点通过 | 用同一候选验证外部定期触发、只读检查与结果对比、人工登记和修后自动复查。核对实际收益及试点撤销。 |
 | [M10 工程质量自动化](milestones/M10_PLAN.md)<br>已完成 | 工具按功能命名，测试独立维护。README 区分主动与被动能力。完成仓库 Lint、项目检查选型、真实 CI 和首次 Issue → PR 演练，用实际维护结果评估效果。 |
 | [M11 任务交接与连续性](milestones/M11_PLAN.md)<br>源码已验收 | 将 Agent Handoff 完整并入 Swift Cycle，以 `$swift-cycle handoff` 作为唯一交接命令，不保留旧入口、别名或独立技能依赖。验证同目录唯一接班、确认后归档、失败保留原聊天及不支持宿主时提供交接稿。 |
-| M12 目标驱动持续迭代<br>已规划 | 复用 Codex Persistent 与 Solis Dev Loop，按退出条件推进。实测首败登记、返修复验、无进展暂停、恢复和人工接管，避免重复执行。 |
+| [M12 目标驱动持续迭代](milestones/M12_PLAN.md)<br>本地验证通过 | 在 Codex Persistent 模式下，首检失败后登记、返修、复验，随后自行执行下一项，达标停止。另测无可行修法时暂停，用户接管并要求继续后只复验受阻项。 |
 | M13 GitHub 协作式开发<br>已规划 | 用 M10 实际反馈形成可选的 Issue、PR、Milestone 流程。验证本地模式可独立使用，协作模式可追溯到唯一任务正文，未授权时不推送或合并。 |
 | M14 真实项目验证<br>已规划 | 在另获授权的真实项目对照采用前后的维护成本、遗漏和重复操作。保留有效检查，收敛无收益的规则，记录不适用场景。 |
 
@@ -59,7 +59,7 @@ flowchart LR
 
 ## 风险、待决事项与调整触发
 
-- M12–M14 在前一阶段验收后再展开详细计划。Solis_Monitor 的 Rust 重写仅为 M14 候选场景，项目选择与重写范围另行决定。
+- M13–M14 在前一阶段验收后再展开详细计划。Solis_Monitor 的 Rust 重写仅为 M14 候选场景，项目选择与重写范围另行决定。
 - 多项目面板留作后续研究，先评估 GitHub Projects。Swift Cycle 只提供单项目进度，不维护跨项目状态库。
 
 - 工具能验证结构时，仍须另查实际行为。缺少有效对照、必要证据或恢复条件时，保留原有规则和现用版本。阶段验收不自动授权发布、安装或迁移。

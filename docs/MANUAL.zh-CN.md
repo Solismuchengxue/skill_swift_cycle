@@ -376,6 +376,8 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 
 [M11 交接命令](milestones/M11_PLAN.md)已通过源码验收，v1.9.0 尚未提供。
 
+[M12 本地测试](milestones/M12_PLAN.md)中，Codex 在同一回合内从 A 继续到 B，两项通过后停止。另一项测试中，用户修改文件并明确要求继续后，Codex 只复验了此前受阻的那一项。
+
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
 
 <a id="兼容性与边界"></a>

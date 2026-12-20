@@ -375,6 +375,8 @@ An external timer ran the [repository checker](../tools/README.md) during the tr
 
 [M11 handoff command](milestones/M11_PLAN.md) has passed source review. It is not included in v1.9.0.
 
+In the [M12 local tests](milestones/M12_PLAN.md), Codex moved from A to B in one turn and stopped when both passed. In a separate test, the user fixed a file and asked Codex to resume. Only the blocked check ran again.
+
 [Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
 
 <a id="compatibility-and-boundaries"></a>
