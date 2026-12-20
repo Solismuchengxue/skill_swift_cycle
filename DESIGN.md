@@ -39,7 +39,7 @@
 
 - **项目工程管理**是当前能力。接入与接班、需求与设计、实施与验收、文档与经验围绕一个项目展开。执行每个工作包时，维护者核对直接影响并同步相关说明。
 - **项目持续治理**面向使用技能的单个项目。[M4](docs/milestones/M4_PLAN.md)在[日常增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)和[只读体检](skills/swift-cycle/references/governance-boundaries.md#project-health)中共用事实依据。[授权修正](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核对现场与权限，再复验变化及剩余项。[M6](docs/milestones/M6_PLAN.md) 核对项目版本约定、使用接口与实际影响；维护仓的[局部链接检查](tools/README.md#project-link-check)把重复断链变成可重跑门槛。反复出现的缺陷优先沿用该项目已有的工具和测试验证，保留项目例外。
-- **技能自身管理**面向 Swift Cycle 源码仓库。[M5 计划](docs/milestones/M5_PLAN.md)区分仓库校验和用户安装包。[仓库工具](tools/README.md)检查栏目、链接、双语任务和模板引用。按需[比较未结事项](tools/README.md#review-evidence)，改写或减少时核对销项依据。[写入前检查](tools/README.md#before-write)从可信回执生成证据，按工程规约核对新建 TODO 草稿。工具只读，授权写入与读回由调用方负责。[五组对照](docs/compatibility.md#m5-rule-comparison)后，[W5](docs/compatibility.md#m5-rule-decisions) 保留完整技能包，精简本仓的重复核对步骤。[W6 评估](docs/milestones/M5_PLAN.md#w6)用真实事件核对读写顺序、历史恢复和授权，再对照答复与落盘内容。工具留在维护仓库，保留项目的授权边界。
+- **技能自身管理**面向 Swift Cycle 源码仓库。[M5 计划](docs/milestones/M5_PLAN.md)区分仓库校验和用户安装包。[仓库工具](tools/README.md)检查栏目、链接、双语任务和模板引用。两份首页各自核对主动和被动列表，再检查手册的章节和双语表格，避免双方同时漏掉同一项。按需[比较未结事项](tools/README.md#review-evidence)，改写或减少时核对销项依据。[写入前检查](tools/README.md#before-write)从可信回执生成证据，按工程规约核对新建 TODO 草稿。工具只读，授权写入与读回由调用方负责。[五组对照](docs/compatibility.md#m5-rule-comparison)后，[W5](docs/compatibility.md#m5-rule-decisions) 保留完整技能包，精简本仓的重复核对步骤。[W6 评估](docs/milestones/M5_PLAN.md#w6)用真实事件核对读写顺序、历史恢复和授权，再对照答复与落盘内容。工具留在维护仓库，保留项目的授权边界。
 
 [技能入口](skills/swift-cycle/SKILL.md#目标与边界)提醒模型留意用户与项目共同忽略的前提，必要时联网查证。疑点沿用现有需求确认与问题处理流程，无需专用模板。见[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
 

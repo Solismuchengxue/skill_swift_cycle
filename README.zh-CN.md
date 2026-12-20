@@ -110,7 +110,7 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 ## 📚 更多资料
 
-校验工具和测试已分目录存放，下一步计划接入 GitHub Actions。
+维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。GitHub Actions 仍在计划中。
 
 - [使用手册](docs/MANUAL.zh-CN.md) · 查调用示例、预期结果和写入权限
 - [设计说明](DESIGN.md) · 了解助手怎样使用项目记录

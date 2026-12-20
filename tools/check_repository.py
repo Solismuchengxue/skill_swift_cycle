@@ -31,6 +31,8 @@ LANDINGS = ("README.md", "README.zh-CN.md")
 GUIDES = ("docs/MANUAL.md", "docs/MANUAL.zh-CN.md")
 GROUPS = ("project-setup", "health", "requirements", "design", "planning", "implementation",
           "documentation", "experience", "delivery", "automatic")
+# Setup and handoff share a manual chapter. The last manual group is passive.
+ACTIVE_ROUTES = ("project-setup", *GROUPS[:-1])
 SCOPE = {"Read only": "read", "Writes": "write", "只读": "read", "写入": "write"}
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 PARSER = mistune.create_markdown(renderer="ast", plugins=["table", "strikethrough"])
@@ -76,6 +78,8 @@ class Page(HTMLParser):
         super().__init__()
         self.headings, self.links, self.ids = [], [], []
         self.anchors, self.tables, self.sections = set(), {}, {}
+        self.section_nodes = {}
+        self.hrefs = set()
         self.blocks = PARSER(text)
         pending = []
         section = None
@@ -87,14 +91,18 @@ class Page(HTMLParser):
                 self.feed(t["raw"])
                 if self._hrefs:
                     t["hrefs"] = self._hrefs
+                    self.hrefs.update(self._hrefs)
                 pending.extend(self.ids[count:])
             elif kind in ("link", "image"):
                 self.links.append(t["attrs"]["url"])
+                if kind == "link":
+                    self.hrefs.add(t["attrs"]["url"])
             elif kind == "heading":
                 title = label(t).strip()
                 section = (t["attrs"]["level"], title)
                 self.headings.append(section)
                 self.sections.update(dict.fromkeys(pending, section))
+                self.section_nodes.update(dict.fromkeys(pending, t))
                 pending.clear()
                 base = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
                 slug, i = base, 0
@@ -233,17 +241,59 @@ def check_profiles(pages, columns, errors):
             errors.append(f"{PROFILE}: {name} expected templates {sorted(wanted)}, got {sorted(templates)}")
 
 
+def check_homepage(f, page, guide, errors):
+    """Inspect actual top-level lists, independently of translations and code samples."""
+    for key in ("active", "automatic"):
+        where = f"{f}#{key}"
+        heading = page.section_nodes.get(key)
+        if not heading or heading["attrs"]["level"] != 2:
+            errors.append(f"{where}: expected an anchored H2")
+            continue
+        items = []
+        inside = False
+        for block in page.blocks:
+            if block["type"] == "heading":
+                inside = block is heading
+            elif inside and block["type"] == "list" and not block["attrs"]["ordered"]:
+                items.extend(block["children"])
+        if len(items) != 10:
+            errors.append(f"{where}: expected 10 entries, got {len(items)}")
+            continue
+        seen = set()
+        for i, item in enumerate(items, 1):
+            location = f"{where} item {i}"
+            first = next(iter(item.get("children", [])), {})
+            parts = first.get("children", [])
+            if not parts or parts[0]["type"] != "strong":
+                errors.append(f"{location}: expected a bold task title")
+                continue
+            title = label(parts[0]).strip()
+            if not title or title in seen:
+                errors.append(f"{location}: expected a unique task title, got {title!r}")
+            seen.add(title)
+            description = "".join(label(part) for part in parts[1:])
+            if not any(c.isalnum() for c in description):
+                errors.append(f"{location}: missing description for {title!r}")
+            if key == "active":
+                expected = guide + "#" + ACTIVE_ROUTES[i - 1]
+                links = [n["attrs"]["url"] for n in walk([parts[0]]) if n["type"] == "link"]
+                if links != [expected]:
+                    errors.append(f"{location}: expected {expected}, got {links}")
+
+
 def navigation(f, page, errors):
     if "⭐ Star History" in page.titles(2) and page.headings[-1] != (2, "⭐ Star History"):
         errors.append(f"{f}: expected Star History last, got {page.headings[-1]}")
     if f in LANDINGS:
-        for url in (GUIDES[LANDINGS.index(f)], "tools/README.md", "#active", "#automatic"):
-            if url not in page.links:
+        guide = GUIDES[LANDINGS.index(f)]
+        check_homepage(f, page, guide, errors)
+        for url in (guide, guide + "#active", guide + "#automatic", "tools/README.md", "#active", "#automatic"):
+            if url not in page.hrefs:
                 errors.append(f"{f}: missing navigation to {url}")
         return
     for key in ("automatic", "preview", "roadmap"):
         present = key in page.ids
-        link = "#" + key in page.links
+        link = "#" + key in page.hrefs
         if (present != link or (present and page.sections.get(key, (0,))[0] != 3)
                 or (not present and (key == "roadmap" or f in GUIDES))):
             errors.append(f"{f}: expected matching navigation, anchor and H3 for #{key}, "
@@ -256,7 +306,7 @@ def task_signature(f, page, errors):
         section = page.sections.get(key)
         tables = page.tables.get(section, [])
         name = f"{f}#{key}"
-        if (not section or section[0] != 3 or "#" + key not in page.links
+        if (not section or section[0] != 3 or "#" + key not in page.hrefs
                 or len(tables) != 1 or not tables[0]):
             errors.append(f"{name}: expected linked H3 and one populated task table, "
                           f"found {section}, {len(tables)} table(s)")
@@ -368,7 +418,8 @@ def check_design_tree(page, names, errors):
             parents.append(name[:-1])
         else:
             listed[("/".join(parents), name)] += 1
-    for folder, pattern in (("docs/milestones", r"M[1-9]\d*_PLAN\.md"),
+    for folder, pattern in (("docs", r"MANUAL(?:\.zh-CN)?\.md"),
+                            ("docs/milestones", r"M[1-9]\d*_PLAN\.md"),
                             ("tools", r"[^/]+\.py"),
                             ("tests", r"[^/]+\.py")):
         expected = Counter(Path(n).name for n in names
@@ -680,6 +731,7 @@ def main():
                                     tool.returncode, tool.stdout, tool.stderr)
                 print(json.dumps(proof, ensure_ascii=False, sort_keys=True))
             if tool.returncode:
+                summary += f", quick_validate failed (exit {tool.returncode})"
                 output = (tool.stdout or tool.stderr).decode("utf-8", errors="replace")
                 errors.append(f"quick_validate: expected exit 0, got {tool.returncode}: {output}")
             else:
