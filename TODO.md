@@ -2,9 +2,9 @@
 
 ## 当前进度
 
-> **下一步**　按[路线图](docs/ROADMAP.md#依赖与推进顺序)评估 M12 的持续推进与人工接管。新版安装与旧入口停用另行验证。
+> **下一步**　按 [M12 验证记录](docs/milestones/M12_PLAN.md#当前状态与下一步)复核草稿 PR，合并另行确认。
 >
-> **当前位置**　[M11 任务交接与连续性](docs/milestones/M11_PLAN.md) · 源码已验收，三类真实故障留待实际使用观察。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
+> **当前位置**　[M12 目标驱动持续迭代](docs/milestones/M12_PLAN.md) · 本地验证通过。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -31,7 +31,8 @@
 | [M9 持续治理与自动化闭环](docs/milestones/M9_PLAN.md) · 限时试点通过 | 验证外部定时检查与真实问题闭环 |
 | [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · 已完成 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
 | [M11 任务交接与连续性](docs/milestones/M11_PLAN.md) · 源码已验收 | 完整并入交接命令，验证唯一接班和来源归档 |
-| [M12–M14](docs/ROADMAP.md#阶段结果与退出条件) · 已规划 | 目标驱动持续迭代 → GitHub 协作 → 真实项目验证 |
+| [M12 目标驱动持续迭代](docs/milestones/M12_PLAN.md) · 本地验证通过 | 已验证持续推进、暂停、人工接管和恢复 |
+| [M13–M14](docs/ROADMAP.md#阶段结果与退出条件) · 已规划 | GitHub 协作 → 真实项目验证 |
 
 <details>
 <summary>已交付版本与复核依据</summary>
@@ -46,6 +47,10 @@
 </details>
 
 ## 当前里程碑 TODO
+
+- [x] M12 已在隔离样例中验证首败登记、原例复验及无进展暂停。
+- [x] M12 人工接管后只复验 02，保留用户修改，未重跑 01 或 03。
+- [x] M12 在 Persistent 模式下完成 A 返修复验，随后自主检查 B，两项通过即停止。
 
 - [x] 交接规则与本机登记核验已并入源码，无旧入口或独立技能依赖。源码约束和登记库隔离回归通过。
 - [x] SC11-02 已完成两轮隔离回放，核对重复请求、归档拒绝与证据不足时的停点。
@@ -218,6 +223,7 @@ M4/W1 的预置故障符合预期。桌面验证独立待排期，不计入 M4 �
 
 ### 里程碑完成条件
 
+- [x] **M12**　[连续推进与停止条件](docs/milestones/M12_PLAN.md#验证与退出条件)已在本地验证。
 - [x] **M11**　[PR #6](https://github.com/Solismuchengxue/skill_swift_cycle/pull/6) 已完成[源码验收](docs/milestones/M11_PLAN.md#当前状态与下一步)，安装与发布另计。
 - [x] **M10**　[PR #5](https://github.com/Solismuchengxue/skill_swift_cycle/pull/5) 合入 `main`（`9073a69`），主分支 89 项回归通过，已清理开发分支并关闭里程碑。
 
@@ -226,4 +232,4 @@ M4/W1 的预置故障符合预期。桌面验证独立待排期，不计入 M4 �
 
 ## 下一里程碑
 
-M12 目标驱动持续迭代。按[路线图](docs/ROADMAP.md#依赖与推进顺序)评估持续推进和人工接管。
+M13 GitHub 协作式开发。已列入[路线图](docs/ROADMAP.md#依赖与推进顺序)，尚未启动。
