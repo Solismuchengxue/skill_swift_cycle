@@ -70,9 +70,13 @@
 
 ## 当前状态与下一步
 
-**W1–W2 已完成，W3 已本地复验，待交付。** [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 经两轮返修后合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已快进同步，开发分支及失效跟踪引用已清理。[M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1) 仍有后续工作包。
+**W1–W3 已完成，W4 Skill Lint 待审阅。** [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 经两轮返修后合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已快进同步，开发分支及失效跟踪引用已清理。[M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1) 仍有后续工作包。
 
-**W3 入口**　[中文](../../README.zh-CN.md#features)与[英文](../../README.md#features)首页用短例区分主动与被动技能。[中文手册](../MANUAL.zh-CN.md)和[英文手册](../MANUAL.md)保留完整速查，首页直达[校验说明](../../tools/README.md)。W4 再完善校验工具。
+**W3 交付**　[PR #3](https://github.com/Solismuchengxue/skill_swift_cycle/pull/3) 已合入 `main`（`2c8eec4`）。GitHub 返回的渲染内容中，两份首页各有两组 10 项，手册各有 49 条，旧锚点保留。已同步本地主分支并清理 W3 分支。
+
+**W4 本地验证**　[检查器](../../tools/README.md)独立核对两份首页的列表和手册入口。隔离副本依次制造坏链接、目录漏列中文手册、两种语言同时少一项主动请求或被动行为，四次均定位到对应文件和原因，退出 1。每次恢复后原命令退出 0。以上各轮官方格式校验均通过。终审补测了图片冒充导航、同名章节补足缺项和空引号三种情况，修正后定向复验通过。检查不判断翻译质量与实际调用效果。
+
+**W3 入口**　[中文](../../README.zh-CN.md#features)与[英文](../../README.md#features)首页用短例区分主动与被动技能。[中文手册](../MANUAL.zh-CN.md)和[英文手册](../MANUAL.md)保留完整速查，首页直达[校验说明](../../tools/README.md)。
 
 **W3 本地复验**　以 `9f37614` 为基线，对双语手册按九类任务及触发条件逐行核对两种语言，40 条主动示例和 9 条随任务行为的原文、顺序、授权与链接均保留。Edge 本地渲染在 320、375、768、1024 像素宽度下分别收起和展开 10 组内容，展开后各见 49 行，功能图加载成功，页内导航目标齐全，页面无横向溢出。上述检查对应 71 行精简版，仓库校验器回归 36/36。
 

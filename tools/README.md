@@ -15,7 +15,7 @@ git diff --check
 git diff --cached --check
 ```
 
-第一条命令可单独核对结构，包括 DESIGN 目录树中的正式里程碑计划和 tools、tests 直接下属 Python 文件。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
+第一条命令可单独核对结构，包括 DESIGN 目录树中的双语手册、正式里程碑计划和 tools、tests 直接下属 Python 文件。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
 
 从仓库根运行全部回归测试时，先满足下方[隔离样例要求](#project-link-check)并确认 Node.js 与硬链接可用。推荐显式指定测试目录，也可以省略 `-s tests` 从仓库根发现。两种方式都应包含仓库校验、项目迁移和只读触发三组用例。核对用例数和退出码，零用例不能视为通过。
 
@@ -65,14 +65,34 @@ python -I -B -X utf8 tools/check_repository.py --new-todo tmp/TODO.draft.md
 
 ## 🔎 能查什么
 
+完整检查在仓库根目录运行，将占位路径换成本机可信的官方脚本路径。
+
+```console
+python -I -B -X utf8 tools/check_repository.py --quick-validator "<path/to/quick_validate.py>"
+```
+
+摘要中的 `quick_validate passed`、`failed` 或 `not run` 只说明官方格式检查结果。总退出码还取决于仓库检查。
+
 - **本地链接**　检查 Markdown、表格及 HTML 中的路径、大小写、图片、片段和重复显式锚点。只为通用 README 模板的已知 URL 槽位留例外。外网可达性和页面效果需另验。
 - **规约表**　对照[文档分工](../docs/engineering_standard.md#3-文档分工与引用)和[职责表、条件表](../skills/swift-cycle/references/document-profiles.md)。先按层级、同层按文件名排序。两表都要有 `tmp/`，条件表允许只列适用项。检查职责行链接的模板是否匹配，例如 PRD 误链到已存在的 SAD 也报错。图片地址不能充当跳转。
 - **模板栏目**　核对单个 H1 和标题层级。从[工程规约](../docs/engineering_standard.md#4-固定模板)取十份核心模板的 H2 顺序，同步核对本仓库的 TODO、DESIGN、路线图和正式计划。代码和教学注释中的标题不计入正文。已有项目的等价来源仍按实际职责判断。
-- **双语速查**　核对两份 README 的主动与被动技能导航、对应语言手册和工具入口。在[英文手册](../docs/MANUAL.md)和[中文手册](../docs/MANUAL.zh-CN.md)中按组和行核对示例数量、读写范围、版本标记和引用，检查自动执行、预览和开发路线导航。译文含义和相同属性的任务错配仍需人工复核。
+- **双语首页**　每份 README 独立检查主动、被动两个二级标题下的无序列表，各需 10 项，标题加粗且不重复，说明至少含一个文字或数字。同名的其他章节不参与计数。主动项标题须按顺序链接到对应语言的手册章节。另查两组导航和工具入口，图片地址不能替代链接。
+- **双语速查**　在[英文手册](../docs/MANUAL.md)和[中文手册](../docs/MANUAL.zh-CN.md)中按组和行核对示例数量、读写范围、版本标记和引用，检查自动执行、预览和开发路线导航。译文含义和相同属性的任务错配仍需人工复核。
 - **入口和版本**　核对 YAML 类型、显式调用策略、入口少于 500 行、六份参考从入口可达、统一规约六章两表。保护精确文件名及内容用 `--baseline`。
 - **记录跟踪**　检查根级 TODO 已跟踪且不忽略，DEVLOG、METHODOLOGY、tmp 已忽略且未跟踪。恢复历史与实际读写另验。
 
 `check_repository.py` 退出码为 `0` 表示所运行的结构检查通过，`1` 表示检查发现问题，`2` 表示工具缺失或命令用法有误，`3` 表示指定输入文件或目录不存在。复验时保留原例。依赖暂缺可按上述范围逐项对照磁盘文件、[核准栏目](../docs/engineering_standard.md#4-固定模板)、`git ls-files` 和 `git check-ignore --no-index`，注明未运行的检查。`tests/test_check_repository.py` 只在内存里替换输入，迁移与只读触发测试会在 `tmp/` 下创建隔离样例。
+
+### 🛠️ 定位和复验
+
+| 报错片段 | 如何处理 |
+| --- | --- |
+| `expected exact path` | 打开发生错误的文件，按提示核对相对路径和文件名大小写。 |
+| `DESIGN.md: docs missing` | 核对真实文件及目录树中的层级与文件名，正文提及不能替代目录项。 |
+| `README.md#automatic: expected 10 entries, got 9` | 对照[工程规约](../docs/engineering_standard.md)和技能正文补回遗漏的条目，同时检查另一种语言。 |
+| `README.md#active item 3` | 核对第 3 项的加粗标题和链接，项目体检应指向本语言手册的 `#health`。 |
+
+修复后使用相同命令复验，确认原错误消失且退出码为 0。检查不判断译文质量、实际页面排版或技能运行行为。
 
 ## 🧪 行为要另验
 

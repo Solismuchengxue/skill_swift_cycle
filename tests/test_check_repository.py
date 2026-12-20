@@ -1,4 +1,5 @@
 """Regression tests. Mutations substitute reads in memory, never edit the real project."""
+from io import StringIO
 from pathlib import Path
 import re
 import sys
@@ -20,6 +21,95 @@ def sample(guide, operation):
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_images_cannot_supply_manual_navigation(self):
+        for home, guide in zip(repo.LANDINGS, repo.GUIDES):
+            text = (repo.ROOT / home).read_text("utf-8")
+            url = guide + "#automatic"
+            changed = text.replace(f"({url})", f"({guide})") + f"\n![preview]({url})\n"
+            errors = []
+            repo.navigation(home, repo.Page(changed), errors)
+            self.assertIn(f"{home}: missing navigation to {url}", errors)
+
+    def test_other_section_with_same_title_cannot_supply_missing_item(self):
+        f = repo.LANDINGS[0]
+        text = (repo.ROOT / f).read_text("utf-8")
+        section = text.split('<a id="automatic">')[1]
+        heading = next(line for line in section.splitlines() if line.startswith("## "))
+        item = next(line for line in section.splitlines() if line.startswith("- **"))
+        changed = text.replace(item, "").replace("## ⭐ Star History",
+                                                f"{heading}\n\n{item}\n\n## ⭐ Star History")
+        errors = []
+        repo.navigation(f, repo.Page(changed), errors)
+        self.assertIn(f"{f}#automatic: expected 10 entries, got 9", errors)
+
+    def test_empty_quoted_prompt_is_not_a_description(self):
+        f = repo.LANDINGS[1]
+        text = (repo.ROOT / f).read_text("utf-8")
+        changed = re.sub("“[^”]+”", "“”", text, count=1)
+        errors = []
+        repo.navigation(f, repo.Page(changed), errors)
+        self.assertIn(f"{f}#active item 1: missing description", "\n".join(errors))
+
+    def test_validator_failure_is_visible_in_summary(self):
+        argv = ["check_repository.py", "--quick-validator", __file__]
+        failure = repo.subprocess.CompletedProcess([], 1, b"", b"invalid format")
+        with (patch.object(sys, "argv", argv), patch.object(sys, "stdout", StringIO()) as out,
+              patch.object(sys, "stderr", StringIO()) as err,
+              patch.object(repo, "check", return_value=([], "structure checked")),
+              patch.object(repo.subprocess, "run", return_value=failure)):
+            self.assertEqual(repo.main(), 1)
+        self.assertIn("quick_validate failed (exit 1)", out.getvalue())
+        self.assertIn("invalid format", err.getvalue())
+
+    def test_empty_homepage_entry_reports_location(self):
+        f = repo.LANDINGS[0]
+        text = (repo.ROOT / f).read_text("utf-8")
+        start = text.index("- **", text.index('<a id="automatic">'))
+        changed = text[:start] + "-" + text[text.index("\n", start):]
+        self.assertIn(f"{f}#automatic item 1", self.with_changes(**{f: changed}))
+
+    def test_missing_manual_navigation_in_both_languages(self):
+        changes = {}
+        for home, guide in zip(repo.LANDINGS, repo.GUIDES):
+            text = (repo.ROOT / home).read_text("utf-8")
+            changes[home] = text.replace(f"({guide}#automatic)", f"({guide})")
+        errors = self.with_changes(**changes)
+        for home, guide in zip(repo.LANDINGS, repo.GUIDES):
+            self.assertIn(f"{home}: missing navigation to {guide}#automatic", errors)
+
+    def test_missing_homepage_entries_in_both_languages(self):
+        for key in ("active", "automatic"):
+            with self.subTest(key=key):
+                changes = {}
+                for f in repo.LANDINGS:
+                    text = (repo.ROOT / f).read_text("utf-8")
+                    start = text.index("- **", text.index(f'<a id="{key}">'))
+                    end = text.index("\n", start)
+                    # A copy in a code example must not count as a list item.
+                    changes[f] = text[:start] + text[end + 1:] + "\n```md\n" + text[start:end] + "\n```\n"
+                errors = self.with_changes(**changes)
+                for f in changes:
+                    self.assertIn(f"{f}#{key}: expected 10 entries, got 9", errors)
+
+    def test_duplicate_passive_entry_cannot_replace_another(self):
+        f = repo.LANDINGS[1]
+        text = (repo.ROOT / f).read_text("utf-8")
+        lines = text.split('<a id="automatic">')[1].splitlines()
+        first, second = [line for line in lines if line.startswith("- **")][:2]
+        self.assertIn(f"{f}#automatic item 2", self.with_changes(**{f: text.replace(second, first)}))
+
+    def test_homepage_task_links_must_reach_the_right_section(self):
+        f = repo.LANDINGS[0]
+        text = (repo.ROOT / f).read_text("utf-8")
+        wrong = text.replace("MANUAL.md#health)", "MANUAL.md#design)")
+        self.assertIn(f"{f}#active item 3", self.with_changes(**{f: wrong}))
+
+    def test_broken_local_link_and_restored_inputs(self):
+        f = repo.LANDINGS[0]
+        text = (repo.ROOT / f).read_text("utf-8")
+        self.assertIn("docs/missing.md", self.with_changes(**{f: text + "\n[bad](docs/missing.md)\n"}))
+        self.assertEqual(self.with_changes(**{f: text}), "")
+
     def test_homepages_link_to_matching_manual(self):
         for home, guide in zip(repo.LANDINGS, repo.GUIDES):
             text = (repo.ROOT / home).read_text("utf-8").replace(f"({guide})", "(LICENSE)")
@@ -47,6 +137,7 @@ class RepositoryTests(unittest.TestCase):
         wrong = text.replace("├── docs/", "├── other/")
         self.assertIn("docs/milestones missing", self.with_changes(**{"DESIGN.md": wrong}))
         for source, wrong in (("M6_PLAN.md", "m6_PLAN.md"),
+                              ("MANUAL.zh-CN.md", "removed.md"),
                               ("readonly_trigger.py", "old_tool.py"),
                               ("test_project_migration.py", "missing_test.py")):
             with self.subTest(source=source):
