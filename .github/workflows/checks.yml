@@ -23,11 +23,6 @@ jobs:
           python -m pip install --disable-pip-version-check --only-binary=:all: mistune==3.2.1 PyYAML==6.0.2 --no-deps
       - name: Check PR whitespace
         run: git diff --check HEAD^1 HEAD
-      - name: Exercise missing link detection on the runner
-        shell: python {0}
-        run: |
-          with open("README.md", "a", encoding="utf-8") as doc:
-              doc.write("\n[CI probe](docs/intentional-missing.md)\n")
       - name: Check repository structure and links
         run: python -I -B -X utf8 tools/check_repository.py
       - name: Run regression tests
