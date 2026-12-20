@@ -387,7 +387,7 @@ An external timer ran the [repository checker](../tools/README.md) during the tr
 **Completed · [M10 engineering quality automation](milestones/M10_PLAN.md)**<br>
 [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) separated the validation tools in `tools/` from regression tests in `tests/`. [Skill Lint](#lint) runs locally. Use each project's own checks. The PR workflow runs repository checks and regressions. Run the official format validator locally.
 
-[M11 handoff command](milestones/M11_PLAN.md) has passed source review. It is not included in v1.9.0.
+[M11 handoff command](milestones/M11_PLAN.md) passed a [local handoff test](compatibility.md#sc11-03). It is not included in v1.9.0.
 
 In the [M12 local tests](milestones/M12_PLAN.md), Codex moved from A to B in one turn and stopped when both passed. In a separate test, the user fixed a file and asked Codex to resume. Only the blocked check ran again.
 
