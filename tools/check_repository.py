@@ -363,7 +363,8 @@ def check_design_tree(page, names, errors):
         else:
             listed[("/".join(parents), name)] += 1
     for folder, pattern in (("docs/milestones", r"M[1-9]\d*_PLAN\.md"),
-                            ("tools", r"[^/]+\.py")):
+                            ("tools", r"[^/]+\.py"),
+                            ("tests", r"[^/]+\.py")):
         expected = Counter(Path(n).name for n in names
                            if Path(n).parent.as_posix() == folder
                            and re.fullmatch(pattern, Path(n).name))
@@ -384,7 +385,7 @@ def check(root, baseline=None):
                               f"got {skill.get(path, 'absent')}")
     names = {p.name for p in root.iterdir() if not redirected(p) and p.is_file()
              and p.name not in ("DEVLOG.md", "METHODOLOGY.md")}
-    for tree in ("docs", "tools", "skills"):
+    for tree in ("docs", "tools", "tests", "skills"):
         names.update(files(root, tree))
     required = {*GUIDES, STANDARD, PROFILE, "AGENTS.md", "TODO.md", "DESIGN.md", "docs/ROADMAP.md",
                 PACKAGE + "SKILL.md", PACKAGE + "agents/openai.yaml"}

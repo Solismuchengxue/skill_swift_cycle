@@ -5,7 +5,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import check_repository as repo
 
 
@@ -42,7 +42,8 @@ class RepositoryTests(unittest.TestCase):
         wrong = text.replace("├── docs/", "├── other/")
         self.assertIn("docs/milestones missing", self.with_changes(**{"DESIGN.md": wrong}))
         for source, wrong in (("M6_PLAN.md", "m6_PLAN.md"),
-                              ("m7_readonly_trigger.py", "old_tool.py")):
+                              ("readonly_trigger.py", "old_tool.py"),
+                              ("test_project_migration.py", "missing_test.py")):
             with self.subTest(source=source):
                 changed = text.replace("── " + source, "── " + wrong)
                 errors = self.with_changes(**{"DESIGN.md": changed + "\n" + source})

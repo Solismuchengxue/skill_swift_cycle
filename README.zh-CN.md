@@ -316,8 +316,8 @@ v1.8.0 收录了[修订后的模板](docs/compatibility.md#template-examples-202
 
 本仓试点由外部定时器运行[仓库检查器](tools/README.md)，维护者登记和修正问题。试点已撤销，未验证定时自动加载技能或发送通知。
 
-**计划中 · [M10 工程质量自动化](docs/milestones/M10_PLAN.md)**<br>
-在本仓试走 Issue → PR 流程，分离工具与测试，让[现有校验](tools/README.md)更易查找。项目 Lint 选型和持续集成仍待实施。
+**进行中 · [M10 工程质量自动化](docs/milestones/M10_PLAN.md)**<br>
+W2 已通过本地验证，[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 待合并。[校验工具](tools/README.md)按功能命名，放在 `tools/`，对应的[回归测试](tests/)放在 `tests/`。项目 Lint 选型和持续集成（CI）仍待实施。
 
 [完整路线图](docs/ROADMAP.md) · [当前进度](TODO.md) · [技能入口](skills/swift-cycle/SKILL.md) · [工程规约](docs/engineering_standard.md)
 

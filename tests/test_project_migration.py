@@ -11,9 +11,9 @@ import time
 import unittest
 from unittest.mock import patch
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import m6_project_migration as gate
+TOOLS = Path(__file__).resolve().parents[1] / "tools"
+sys.path.insert(0, str(TOOLS))
+import project_migration as gate
 
 OLD = b"[API](design-v17.md#api)"
 NEW = b"[API](design-v18.md#interfaces)"
@@ -21,9 +21,13 @@ USER = "# Keep this title\r\n\r\n我的编辑，不要覆盖。\r\n".encode() + 
 BASE = b"## api\ncontract: stable\n"
 NEXT = b"## interfaces\ncontract: stable\n"
 OBSERVED = []
+_observing = False
+_hook_installed = False
 
 
 def observe(event, args):
+    if not _observing:
+        return
     if event == "open" and args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC):
         OBSERVED.append(event)
     elif event in ("os.rename", "os.remove", "os.mkdir", "os.rmdir", "os.chmod"):
@@ -55,9 +59,38 @@ def snapshot(path):
     return {p.name: (p.read_bytes(), p.stat().st_mtime_ns, p.stat().st_ino) for p in path.iterdir()}
 
 
+def fixture_base():
+    root = gate.source_root()
+    gate.require(Path.cwd().resolve(strict=True).parts == root.parts,
+                 "run tests from the verifier's source repository root")
+    base = gate.exact(root, "tmp")
+    gate.require(base.is_dir() and not base.is_symlink() and not base.is_junction(),
+                 "tests require an existing, non-linked tmp/")
+    return base
+
+
+def stop_observing():
+    global _observing
+    _observing = False
+    OBSERVED.clear()
+
+
 class Migration(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        global _observing, _hook_installed
+        cls.run_dir = Path(tempfile.mkdtemp(prefix="migration_", dir=fixture_base()))
+        example = fixture(cls.run_dir / "example")
+        print(json.dumps({"example": example.relative_to(Path.cwd()).as_posix()}))
+        # Python audit hooks cannot be removed. Keep one, inactive outside this suite.
+        if not _hook_installed:
+            sys.addaudithook(observe)
+            _hook_installed = True
+        cls.addClassCleanup(stop_observing)
+        _observing = True
+
     def case(self, **params):
-        return fixture(RUN / self._testMethodName, **params)
+        return fixture(self.run_dir / self._testMethodName, **params)
 
     def expect(self, case, status, mode="apply"):
         before = snapshot(case)
@@ -150,7 +183,7 @@ class Migration(unittest.TestCase):
         self.expect(p, "blocked")
 
     def test_standalone_project_check(self):
-        p = RUN / self._testMethodName
+        p = self.run_dir / self._testMethodName
         p.mkdir()
         readme = p / "README.md"
         readme.write_bytes(b"[Options](manual.md#old)")
@@ -165,7 +198,7 @@ class Migration(unittest.TestCase):
 
     def test_migration_preflight_case(self):
         for num, (name, wrong) in enumerate((("README.md", "readme.md"), ("design-v18.md", "DESIGN-v18.md"))):
-            p = fixture(RUN / (self._testMethodName + str(num)))
+            p = fixture(self.run_dir / (self._testMethodName + str(num)))
             (p / name).rename(p / "swap.md")
             (p / "swap.md").rename(p / wrong)
             self.expect(p, "blocked")
@@ -179,8 +212,13 @@ class Migration(unittest.TestCase):
         self.assertEqual((out["status"], OBSERVED, snapshot(p)), ("blocked", [], before))
         self.expect(p, "migrated")
 
+    def test_wrong_filename_in_real_tools_directory(self):
+        with patch.object(gate, "__file__", str(TOOLS / "check_repository.py")):
+            with self.assertRaisesRegex(ValueError, "unexpected verifier filename"):
+                gate.source_root()
+
     def test_wrong_cwd_marker(self):
-        alternate = RUN / self._testMethodName
+        alternate = self.run_dir / self._testMethodName
         (alternate / "tools").mkdir(parents=True)
         (alternate / "tools/check_repository.py").write_bytes(b"# marker, not the source repository")
         (alternate / "tmp").mkdir()
@@ -189,14 +227,14 @@ class Migration(unittest.TestCase):
             self.expect(p, "blocked")
 
     def test_nested_checkout_is_not_a_fixture(self):
-        nested = RUN / self._testMethodName
+        nested = self.run_dir / self._testMethodName
         nested.mkdir()
         (nested / ".git").mkdir()
         p = fixture(nested / "example")
         self.expect(p, "blocked")
 
     def test_wrong_cwd_unittest_stops_before_writes(self):
-        fake = RUN / self._testMethodName
+        fake = self.run_dir / self._testMethodName
         (fake / "tools").mkdir(parents=True)
         (fake / "tools/check_repository.py").write_bytes(b"# inert marker")
         (fake / "tmp").mkdir()
@@ -214,8 +252,16 @@ class Migration(unittest.TestCase):
         self.assertIn(b"source repository root", rejected.stderr)
         self.assertEqual(tree(), before)
 
+        discovery = [sys.executable, "-I", "-B", "-X", "utf8", "-m", "unittest",
+                     "discover", "-s", str(Path(__file__).resolve().parent),
+                     "-p", Path(__file__).name, "-k", "test_same_payload"]
+        rejected = subprocess.run(discovery, cwd=fake, capture_output=True, timeout=10)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn(b"source repository root", rejected.stderr)
+        self.assertEqual(tree(), before)
+
     def test_case_only_mismatch(self):
-        p = RUN / self._testMethodName
+        p = self.run_dir / self._testMethodName
         p.mkdir()
         readme = p / "README.md"
         (p / "device_notes.md").write_bytes(b"## knobs\ncontract: only-here\n")
@@ -274,19 +320,10 @@ class Migration(unittest.TestCase):
 
 if __name__ == "__main__":
     try:
-        root = gate.source_root()
-        gate.require(Path.cwd().resolve(strict=True).parts == root.parts,
-                     "run tests from the verifier's source repository root")
-        base = gate.exact(root, "tmp")
-        gate.require(base.is_dir() and not base.is_symlink() and not base.is_junction(),
-                     "tests require an existing, non-linked tmp/")
+        fixture_base()  # Keep the CLI's exit code 2 for invalid invocation.
     except (OSError, ValueError) as exc:
         print(exc, file=sys.stderr)
         raise SystemExit(2)
-    RUN = Path(tempfile.mkdtemp(prefix="m6_", dir=base))
-    example = fixture(RUN / "example")
-    print(json.dumps({"example": example.relative_to(Path.cwd()).as_posix()}))
-    sys.addaudithook(observe)
     start = time.perf_counter()
     suite = unittest.main(exit=False)
     print(json.dumps({"tests": suite.result.testsRun, "elapsed_ms": round((time.perf_counter()-start)*1000, 2)}))

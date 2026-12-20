@@ -2,7 +2,7 @@
 
 获准定期复查时，由外部调度器在本仓根目录运行下方第一条命令。固定解释器和源码版本，保存退出码、标准输出和标准错误。退出 0 才表示本次结构检查通过；退出 1 时核对标准错误中的具体发现，缺工具、输入无效、失权或漏跑要单独报告。调用者负责保留基线、识别重复问题与通知。维护者按授权登记、修复并复核下一次结果。仓库不附带定时服务。
 
-维护者在仓库根目录运行。[技能安装包](../skills/swift-cycle/)和使用它的项目都不需要这些工具。校验不运行示例项目，不访问外部链接，不安装依赖，不改写输入。
+维护者在仓库根目录运行。`tools/` 存放检查工具，`tests/` 存放对应的回归测试。[技能安装包](../skills/swift-cycle/)和使用它的项目都不需要这些工具。校验不运行示例项目，不访问外部链接，不安装依赖，不改写输入。
 
 ## 🧰 运行
 
@@ -10,12 +10,20 @@
 
 ```console
 python -I -B -X utf8 tools/check_repository.py
-python -I -B -X utf8 tools/test_check_repository.py
+python -I -B -X utf8 tests/test_check_repository.py
 git diff --check
 git diff --cached --check
 ```
 
-第一条命令可单独核对结构，包括 DESIGN 目录树中的正式里程碑计划和 tools 直接下属 Python 文件。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
+第一条命令可单独核对结构，包括 DESIGN 目录树中的正式里程碑计划和 tools、tests 直接下属 Python 文件。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
+
+从仓库根运行全部回归测试时，先满足下方[隔离样例要求](#project-link-check)并确认 Node.js 与硬链接可用。推荐显式指定测试目录，也可以省略 `-s tests` 从仓库根发现。两种方式都应包含仓库校验、项目迁移和只读触发三组用例。核对用例数和退出码，零用例不能视为通过。
+
+```console
+python -I -B -X utf8 -m unittest discover -s tests -v
+```
+
+自动发现负责查找并运行测试。GitHub Actions 等持续集成（CI）服务可在推送或 PR 更新后执行这条命令。当前仍由维护者本地执行，官方技能格式校验另跑。
 
 - `--quick-validator` 指定本机可信的官方 `quick_validate.py` 路径。完整包检查需要此项，省略时明确显示未运行。
 - `--root` 指定另一份完整的 Swift Cycle 源码目录。副本没有 `.git` 时会明确标出 Git 检查不适用。
@@ -64,7 +72,7 @@ python -I -B -X utf8 tools/check_repository.py --new-todo tmp/TODO.draft.md
 - **入口和版本**　核对 YAML 类型、显式调用策略、入口少于 500 行、六份参考从入口可达、统一规约六章两表。保护精确文件名及内容用 `--baseline`。
 - **记录跟踪**　检查根级 TODO 已跟踪且不忽略，DEVLOG、METHODOLOGY、tmp 已忽略且未跟踪。恢复历史与实际读写另验。
 
-`check_repository.py` 退出码为 `0` 表示所运行的结构检查通过，`1` 表示检查发现问题，`2` 表示工具缺失或命令用法有误，`3` 表示指定输入文件或目录不存在。复验时保留原例。依赖暂缺可按上述范围逐项对照磁盘文件、[核准栏目](../docs/engineering_standard.md#4-固定模板)、`git ls-files` 和 `git check-ignore --no-index`，注明未运行的检查。自动测试只在内存里替换输入。
+`check_repository.py` 退出码为 `0` 表示所运行的结构检查通过，`1` 表示检查发现问题，`2` 表示工具缺失或命令用法有误，`3` 表示指定输入文件或目录不存在。复验时保留原例。依赖暂缺可按上述范围逐项对照磁盘文件、[核准栏目](../docs/engineering_standard.md#4-固定模板)、`git ls-files` 和 `git check-ignore --no-index`，注明未运行的检查。`tests/test_check_repository.py` 只在内存里替换输入，迁移与只读触发测试会在 `tmp/` 下创建隔离样例。
 
 ## 🧪 行为要另验
 
@@ -86,8 +94,8 @@ python -I -B -X utf8 tools/check_repository.py --new-todo tmp/TODO.draft.md
 2. 从源码仓库根运行以下同一命令。旧片段实际不存在，返回 1、报告缺失片段，不写入；在隔离副本把链接改成 `manual.md#options`，再次运行返回 0。维护者可换自己的单个同目录文件名、片段和预期契约，旧例不需要合成授权或证据元数据。
 
 ```console
-python -I -B -X utf8 tools/m6_project_migration.py tmp/link_example --inspect-link --require custom
-python -I -B -X utf8 tools/test_m6_project_migration.py
+python -I -B -X utf8 tools/project_migration.py tmp/link_example --inspect-link --require custom
+python -I -B -X utf8 tests/test_project_migration.py
 ```
 
 检查器只认一个独占行的本地 Markdown 链接、同目录简单文件名、小写 ASCII 片段及精确二级标题；含围栏或 HTML 等复杂文档不适用，不是通用 Markdown 渲染器。完整文档内部链接仍由本页上方维护工具检查。迁移的 `--apply` 仅是固定隔离样例合约，另外核对恢复点和写入授权；不要用于真实消费者或安装。完整边界见 [M6 计划](../docs/milestones/M6_PLAN.md)。
@@ -127,8 +135,8 @@ git diff ae679f4 a7b9dc2 -- skills/swift-cycle/SKILL.md skills/swift-cycle/refer
 
 ```powershell
 Get-Content -Raw -LiteralPath 'tmp/event.json' |
-    python -I -B -X utf8 tools/m7_readonly_trigger.py --fixtures tmp/one_shot
-python -I -B -X utf8 tools/test_m7_readonly_trigger.py
+    python -I -B -X utf8 tools/readonly_trigger.py --fixtures tmp/one_shot
+python -I -B -X utf8 tests/test_readonly_trigger.py
 ```
 
 - `not_triggered` 不打开项目；`blocked` 是权限、输入或执行条件不足，不能当通过；`complete` 再由 `verdict` 区分通过或语法失败。任一项目受阻时总退出 2，无受阻但有检查失败时总退出 1，否则为 0。逐项目结论仍保留。
