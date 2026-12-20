@@ -163,6 +163,23 @@ class VerifyLocalProjectTests(unittest.TestCase):
         self.assertEqual(self.module.verify_project(
             self.database, PROJECT, r"\\?\UNC\SERVER\share\project")["projectId"], PROJECT)
 
+    def test_rejects_conflicting_or_wrapped_registration(self):
+        record = {"id": PROJECT, "rootPaths": [ROOT]}
+        duplicate = '{"id":"other",' + json.dumps(record)[1:]
+        cases = {
+            "duplicate identity": '{"fixture-one":' + duplicate + '}',
+            "encoded string": json.dumps({PROJECT: json.dumps(record)}),
+            "other host": json.dumps({PROJECT: dict(record, hostId="remote")}),
+            "other kind": json.dumps({PROJECT: dict(record, projectKind="remote")}),
+        }
+        for name, value in cases.items():
+            with closing(sqlite3.connect(self.database, isolation_level=None)) as db:
+                db.execute("DELETE FROM settings")
+                db.execute("INSERT INTO settings VALUES ('desktop','local-projects',?)",
+                           (value,))
+            with self.subTest(case=name), self.assertRaises(ValueError):
+                self.module.verify_project(self.database, PROJECT, ROOT)
+
     def test_invalid_registration_shape(self):
         for data in ("{}", "null", '{"id":"fixture-one","rootPaths":[false]}'):
             with closing(sqlite3.connect(self.database, isolation_level=None)) as db:

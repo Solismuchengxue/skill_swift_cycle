@@ -25,6 +25,13 @@ def canonical_windows_path(path):
     return ntpath.normcase(ntpath.normpath(path))
 
 
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Duplicate project registration field.")
+    return fields
+
+
 def verify_project(database, project_id, cwd):
     """Read a single project registration and verify the root used for creation."""
     if not project_id.strip():
@@ -33,7 +40,7 @@ def verify_project(database, project_id, cwd):
     with closing(sqlite3.connect(location, uri=True, timeout=1.0)) as connection:
         matches = connection.execute(
             """
-            SELECT entry.value
+            SELECT entry.value, entry.type
             FROM settings, json_each(settings.value) AS entry
             WHERE settings.key = 'local-projects' AND entry.key = ?
             """,
@@ -42,11 +49,14 @@ def verify_project(database, project_id, cwd):
     if len(matches) != 1:
         raise ValueError("The local desktop project registration is not unique.")
 
-    if not isinstance(matches[0][0], str):
+    value, kind = matches[0]
+    if kind != "object":
         raise ValueError("Invalid project record.")
-    project = json.loads(matches[0][0])
+    project = json.loads(value, object_pairs_hook=unique_fields)
     if not isinstance(project, dict) or project.get("id") != project_id:
         raise ValueError("The desktop project registration has a mismatched identity.")
+    if any(project.get(key, "local") != "local" for key in ("hostId", "projectKind")):
+        raise ValueError("Project registration conflicts with the local host.")
     roots = project.get("rootPaths")
     if not isinstance(roots, list) or len(roots) != 1 or not isinstance(roots[0], str):
         raise ValueError("The desktop project must have exactly one root.")
