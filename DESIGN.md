@@ -31,19 +31,21 @@
 
 ![Swift Cycle v1.8.0 的项目工程管理、日常检查与只读体检，左栏为仓库维护工作，空心节点和虚线框为后续计划](docs/images/swift_cycle_capabilities.svg)
 
-[中文原图](docs/images/swift_cycle_capabilities.svg) · [English diagram](docs/images/swift_cycle_capabilities_en.svg) · [M4–M7 路线图](docs/ROADMAP.md#阶段结果与退出条件)
+[中文原图](docs/images/swift_cycle_capabilities.svg) · [English diagram](docs/images/swift_cycle_capabilities_en.svg) · [产品路线图](docs/ROADMAP.md#阶段结果与退出条件)
 
-图中连线表示功能归属。实心节点表示 v1.8.0 已提供的能力，空心节点和虚线框表示后续计划。左栏的 [M5 校验](docs/milestones/M5_PLAN.md#当前状态与下一步)由维护者在源码仓库运行，[写入前检查](docs/compatibility.md#m5-prewrite)需要调用方接入。
+图中连线表示功能归属。实心节点表示 v1.8.0 已提供的能力，空心节点和虚线框表示发布当时的计划。图中未展示下文的源码候选和本仓限时试点。左栏的 [M5 校验](docs/milestones/M5_PLAN.md#当前状态与下一步)由维护者在源码仓库运行，[写入前检查](docs/compatibility.md#m5-prewrite)需要调用方接入。
 
 - **项目工程管理**是当前能力。接入与接班、需求与设计、实施与验收、文档与经验围绕一个项目展开。执行每个工作包时，维护者核对直接影响并同步相关说明。
-- **项目持续治理**面向使用技能的单个项目。[M4](docs/milestones/M4_PLAN.md)在[日常增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)和[只读体检](skills/swift-cycle/references/governance-boundaries.md#project-health)中共用事实依据。[授权修正](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核对现场与权限，再复验变化及剩余项。M6 计划按项目的版本约定和实际影响判断是否迁移。反复出现的缺陷优先沿用该项目已有的工具和测试验证，保留项目例外。
+- **项目持续治理**面向使用技能的单个项目。[M4](docs/milestones/M4_PLAN.md)在[日常增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)和[只读体检](skills/swift-cycle/references/governance-boundaries.md#project-health)中共用事实依据。[授权修正](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核对现场与权限，再复验变化及剩余项。[M6](docs/milestones/M6_PLAN.md) 核对项目版本约定、使用接口与实际影响；维护仓的[局部链接检查](tools/README.md#project-link-check)把重复断链变成可重跑门槛。反复出现的缺陷优先沿用该项目已有的工具和测试验证，保留项目例外。
 - **技能自身管理**面向 Swift Cycle 源码仓库。[M5 计划](docs/milestones/M5_PLAN.md)区分仓库校验和用户安装包。[仓库工具](tools/README.md)检查栏目、链接、双语任务和模板引用。按需[比较未结事项](tools/README.md#review-evidence)，改写或减少时核对销项依据。[写入前检查](tools/README.md#before-write)从可信回执生成证据，按工程规约核对新建 TODO 草稿。工具只读，授权写入与读回由调用方负责。[五组对照](docs/compatibility.md#m5-rule-comparison)后，[W5](docs/compatibility.md#m5-rule-decisions) 保留完整技能包，精简本仓的重复核对步骤。[W6 评估](docs/milestones/M5_PLAN.md#w6)用真实事件核对读写顺序、历史恢复和授权，再对照答复与落盘内容。工具留在维护仓库，保留项目的授权边界。
 
 [技能入口](skills/swift-cycle/SKILL.md#目标与边界)提醒模型留意用户与项目共同忽略的前提，必要时联网查证。疑点沿用现有需求确认与问题处理流程，无需专用模板。见[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
 
 使用技能时，可以主动请求“项目体检”或“全面对齐”。未明确修改范围时先列差异和影响。是否升级技能、发布版本、切换安装或迁移项目分别决定。
 
-M7 计划在多类隔离项目中检验重复触发、回归效果与故障隔离。外部工具按授权发起定时只读检查，技能仍处理单个项目。下方 UML 只展示当前技能包的实际组成。
+[M7](docs/milestones/M7_PLAN.md) 在多类本地隔离项目中检验外部按次触发、同事件重放与故障隔离。M7 未验证调度。技能仍处理单个项目。下方 UML 只展示当前技能包的实际组成。
+
+[M8](docs/milestones/M8_PLAN.md) 由源码候选解释单项目请求，复用项目检查。[M9](docs/milestones/M9_PLAN.md) 使用本地限时调度器调用仓库检查器，已验证只读检查与授权写入分离，试点已撤销。
 
 ### UML 结构图
 
@@ -147,7 +149,11 @@ skill_swift_cycle/
 │       ├── M2_PLAN.md                # Codex 原生能力适配计划
 │       ├── M3_PLAN.md                # 工程循环轻量化计划
 │       ├── M4_PLAN.md                # 项目体检与持续治理计划
-│       └── M5_PLAN.md                # 技能自检与升级计划
+│       ├── M5_PLAN.md                # 技能自检与升级计划
+│       ├── M6_PLAN.md                # 判断版本影响
+│       ├── M7_PLAN.md                # 外部按次检查
+│       ├── M8_PLAN.md                # 真实维护任务接入
+│       └── M9_PLAN.md                # 定期检查与问题复查
 ├── skills/
 │   └── swift-cycle/                  # 唯一规范安装包
 │       ├── SKILL.md                  # 简短共享入口
@@ -168,11 +174,15 @@ skill_swift_cycle/
 ├── tmp/                              # 可写任务临时工作区，Git 忽略
 └── tools/                            # 仅供源码维护
     ├── check_repository.py           # 检查源码、包清单、记录差异及草稿
+    ├── m6_project_migration.py       # 隔离迁移与单项目链接核对
+    ├── m7_readonly_trigger.py        # 按次事件的只读语法检查
     ├── README.md                     # 命令、前提和证据边界
-    └── test_check_repository.py      # 在内存中验证正反例
+    ├── test_check_repository.py      # 在内存中验证正反例
+    ├── test_m6_project_migration.py  # 迁移、恢复和重放回归
+    └── test_m7_readonly_trigger.py   # 事件权限与失败隔离回归
 ```
 
-代码树展示主要实际路径，合并行仅为排版，不改变实体布局。新普通 docs 路径使用小写 snake_case，固定专业文档名和稳定 M 编号计划按规约保留例外；已有完整等价来源不自动改名。
+代码树展示主要实际路径，其中正式编号计划和 tools 直接下属 Python 文件完整列出，便于定位复验入口。合并行仅为排版，不改变实体布局。新普通 docs 路径使用小写 snake_case，固定专业文档名和稳定 M 编号计划按规约保留例外；已有完整等价来源不自动改名。
 
 规范入口只链接条件参考；文档职责与格式的唯一规则在 document-profiles，同步时机在 lifecycle-and-closeout，图示操作在 zh-CN。查找能力时沿入口 → 对应参考 → 模板/既有证据定位，不按文件数量扩树。
 
@@ -225,6 +235,8 @@ skill_swift_cycle/
 | [中文入口](README.zh-CN.md) / [英文入口](README.md) | 用途、输出预览、准备、安装、首次使用、求助与开发路线 | 初次使用，或用户可见行为及阶段成果变化 |
 | [仓库执行规则](AGENTS.md) | 当前维护、语言、权限与验证要求 | 修改本仓库前 |
 | [工程规约](docs/engineering_standard.md) | 已确认工程要求、十核心模板栏目及图示条件 | 变更 Skill 或模板 |
+| [M8 实际接入](docs/milestones/M8_PLAN.md) / [M9 定期复查](docs/milestones/M9_PLAN.md) | 真实维护是否省事，怎样验证定期触发和修后复查 | 评估候选与试点范围 |
+| [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |
 | [M1 绘图选型](docs/milestones/M1_PLAN.md) / [M2 宿主适配](docs/milestones/M2_PLAN.md) / [M3 工程循环轻量化](docs/milestones/M3_PLAN.md) | 已完成阶段的取舍、验证范围和限制 | 复用基线或检查行为是否退化 |

@@ -257,6 +257,7 @@ def task_signature(f, page, errors):
             continue
         signatures = []
         seen = set()
+        candidate_rows = []
         for i, row in enumerate(tables[0], 1):
             cells = [label(c).strip() for c in row]
             where = f"{name} row {i}"
@@ -277,8 +278,16 @@ def task_signature(f, page, errors):
                 if not any(n["type"] == "codespan" and n["raw"].strip() for n in walk([left])):
                     errors.append(f"{where}: expected a prompt for {title!r}, found none")
             links = tuple(n["attrs"]["url"] for n in walk(row) if n["type"] == "link")
+            if title.endswith(" · Source candidate" if f == GUIDES[0] else " · 源码候选"):
+                candidate_rows.append((mode, links))
             versions = tuple(re.findall(r"M\d+|v\d+\.\d+\.\d+", title))
             signatures.append((mode, versions, links))
+        if key in {"project-setup", "health", "documentation", "automatic"}:
+            anchor = "bounded-alignment" if key == "documentation" else "version-impact"
+            target = PACKAGE + "references/governance-boundaries.md#" + anchor
+            expected = "auto" if key == "automatic" else "read"
+            if not any(mode == expected and target in links for mode, links in candidate_rows):
+                errors.append(f"{name}: missing candidate route ({expected}, #{anchor})")
         result[key] = (re.findall(r"M\d+", section[1]), signatures)
     return result
 
@@ -330,6 +339,41 @@ def check_git(root, errors):
     return "checked"
 
 
+def check_design_tree(page, names, errors):
+    """Check maintained inventories only, not template examples or prose."""
+    trees = [b["raw"] for b in page.blocks if b["type"] == "block_code"
+             and b["raw"].startswith("skill_swift_cycle/\n")]
+    if len(trees) != 1:
+        errors.append("DESIGN.md: expected one repository tree")
+        return
+    parents = []
+    listed = Counter()
+    for line in trees[0].splitlines():
+        row = re.fullmatch(r"((?:│   |    )*)[├└]── (.+)", line)
+        if not row:
+            continue
+        depth = len(row[1]) // 4
+        del parents[depth:]
+        name = re.split(r"\s+#", row[2], maxsplit=1)[0].rstrip()
+        if depth != len(parents):
+            errors.append(f"DESIGN.md: missing parent for {name}")
+            continue
+        if name.endswith("/"):
+            parents.append(name[:-1])
+        else:
+            listed[("/".join(parents), name)] += 1
+    for folder, pattern in (("docs/milestones", r"M[1-9]\d*_PLAN\.md"),
+                            ("tools", r"[^/]+\.py")):
+        expected = Counter(Path(n).name for n in names
+                           if Path(n).parent.as_posix() == folder
+                           and re.fullmatch(pattern, Path(n).name))
+        actual = Counter({name: count for (parent, name), count in listed.items()
+                          if parent == folder and re.fullmatch(pattern, name)})
+        if expected != actual:
+            errors.append(f"DESIGN.md: {folder} missing {sorted(expected - actual)}, "
+                          f"extra or repeated {sorted(actual - expected)}")
+
+
 def check(root, baseline=None):
     errors = []
     skill = manifest(root)
@@ -369,6 +413,13 @@ def check(root, baseline=None):
             previous = level
         if f in GUIDES or f == TEMPLATES + "README.md":
             navigation(f, page, errors)
+    check_design_tree(pages["DESIGN.md"], names, errors)
+    # A valid link elsewhere does not make a plan accessible from the reading guide.
+    guide = pages["DESIGN.md"].tables.get((2, "设计文档导读"), [])
+    routes = set(linked_paths("DESIGN.md", [cell for table in guide for row in table for cell in row]))
+    plans = {f for f in pages if f.startswith("docs/milestones/")}
+    if plans - routes:
+        errors.append(f"DESIGN.md: missing plan routes in reading guide {sorted(plans - routes)}")
     columns = template_columns(pages[STANDARD])
     if len(columns) != 10 or not all(columns.values()):
         errors.append(f"{STANDARD}: expected ten nonempty core outlines, got {list(columns)}")

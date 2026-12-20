@@ -1,5 +1,7 @@
 # 源码仓库校验
 
+获准定期复查时，由外部调度器在本仓根目录运行下方第一条命令。固定解释器和源码版本，保存退出码、标准输出和标准错误。退出 0 才表示本次结构检查通过；退出 1 时核对标准错误中的具体发现，缺工具、输入无效、失权或漏跑要单独报告。调用者负责保留基线、识别重复问题与通知。维护者按授权登记、修复并复核下一次结果。仓库不附带定时服务。
+
 维护者在仓库根目录运行。[技能安装包](../skills/swift-cycle/)和使用它的项目都不需要这些工具。校验不运行示例项目，不访问外部链接，不安装依赖，不改写输入。
 
 ## 🧰 运行
@@ -13,7 +15,7 @@ git diff --check
 git diff --cached --check
 ```
 
-第一条命令可单独核对结构。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
+第一条命令可单独核对结构，包括 DESIGN 目录树中的正式里程碑计划和 tools 直接下属 Python 文件。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
 
 - `--quick-validator` 指定本机可信的官方 `quick_validate.py` 路径。完整包检查需要此项，省略时明确显示未运行。
 - `--root` 指定另一份完整的 Swift Cycle 源码目录。副本没有 `.git` 时会明确标出 Git 检查不适用。
@@ -69,3 +71,65 @@ python -I -B -X utf8 tools/check_repository.py --new-todo tmp/TODO.draft.md
 文件路径正确仍可能写错职责。把提醒改成同义句、放进注释或追加相反指令，结构也可能合法。需要[行为对照](../docs/milestones/M5_PLAN.md#w4)判断效果。可写或接班样例要先确认适用的记录入口，以工具实际返回的记录内容、候选首次读取、失败登记和读回事件断定顺序，再核对前后文件和写入范围。缺少原始事件时只报告能确认的部分。
 
 [核算读取量](../docs/compatibility.md#m5-rule-decisions)时按同题分开记入口、首次选读和重复读取。写入后的读回、补读未返回的部分及版本变化后的重查，不能当作可省的重读。
+
+<a id="project-link-check"></a>
+
+## 🔗 M6 复用一条项目检查
+
+**M6、M7 共用前提**　使用 Python 3.12 或更新版本。从源码根运行原名工具，先准备可写、未跟踪且未重定向的根级 `tmp/`。只使用本仓创建的独立样例，逐层按实际大小写指定路径，不穿过嵌套仓库或 `AGENTS.override.md`。测试自行创建并保留样例。单次检查不要求安装技能。
+
+对两种命令，0 表示本次没有检查失败或受阻，仍需读具体状态。1 表示检查失败或迁移后已恢复，2 表示受阻或参数无效。M6 另有 3 表示恢复失败，须先核实现场。测试程序本身按测试框架报告成败。
+
+先比较项目**实际引用**和目标版本中**实际使用的接口**，不要按版本号或未引用的模板批量迁移。下面的本地检查把反复出现的“文档移动后仍指向旧片段”变成可复跑的门槛。
+
+1. 在 `tmp/link_example/` 准备隔离副本：`README.md` 中把需验收的链接单独放一行，如 `[Options](manual.md#startup)`。同目录的 `manual.md` 已把该节改为 `## options`，且节内有唯一一行 `contract: custom`。
+2. 从源码仓库根运行以下同一命令。旧片段实际不存在，返回 1、报告缺失片段，不写入；在隔离副本把链接改成 `manual.md#options`，再次运行返回 0。维护者可换自己的单个同目录文件名、片段和预期契约，旧例不需要合成授权或证据元数据。
+
+```console
+python -I -B -X utf8 tools/m6_project_migration.py tmp/link_example --inspect-link --require custom
+python -I -B -X utf8 tools/test_m6_project_migration.py
+```
+
+检查器只认一个独占行的本地 Markdown 链接、同目录简单文件名、小写 ASCII 片段及精确二级标题；含围栏或 HTML 等复杂文档不适用，不是通用 Markdown 渲染器。完整文档内部链接仍由本页上方维护工具检查。迁移的 `--apply` 仅是固定隔离样例合约，另外核对恢复点和写入授权；不要用于真实消费者或安装。完整边界见 [M6 计划](../docs/milestones/M6_PLAN.md)。
+
+<a id="project-version-impact"></a>
+
+### 按真实版本差异判断是否迁移
+
+1. **找起点。** 从目标项目自己的 AGENTS、安装或当次加载回执，确认它实际加载的提交／完整包摘要、用到的工作流和已有检查。仅看到标签、文件夹或旧日志不作版本证据。
+2. **只比有关差异。** 在有这两个本地对象的源码仓，用 Git 只读命令列出技能包及维护工具的变化；再读跟本项目有关的文件，不复制模板，不据名单改项目。下例是已复查的旧固定源码与 v1.8.0 发布提交；把参数换成项目实际加载版本和拟采用提交。缺对象或缺回执就记未核实，不按名称猜。
+
+```console
+git rev-parse ae679f4 a7b9dc2
+git diff --name-status ae679f4 a7b9dc2 -- skills/swift-cycle tools/
+git diff ae679f4 a7b9dc2 -- skills/swift-cycle/SKILL.md skills/swift-cycle/references/lifecycle-and-closeout.md
+```
+
+| 实际使用场景 | 已核实差异与判断 |
+| --- | --- |
+| 已使用与 v1.8.0 相同的完整包 | 源码交付提交 `4d785c5` 与发布提交 `a7b9dc2` 的技能子树相同。名称变了但生效包内容相同，且外部约定未变，就保留现状。 |
+| 只碰到维护仓校验工具的变化 | 新的未结待办核对、回执生成和新中文 TODO 检查在维护仓工具里。如果项目没有显式调用这些入口，不自动迁移或引入工具。 |
+| 项目实际用读写接班、授权审查或证据引用 | 旧固定源码也要求独立读账；新入口把回执纳入读账后处理，并要求核对摘要所对应的当前对象。用项目既有接班任务做“先读双账、缺档停、旧摘要不冒充当前”的前后对照，已满足则零改；有不兼容才另列最小授权和恢复点。 |
+| 项目只借用一个模板或保留等价正文 | 只验证实际依赖的栏目、跳转、解析程序或接口。仍能用就保留原结构；有冲突、加载来源未知、无权限或无恢复点就停止受影响部分。 |
+
+[上面的链接检查](#project-link-check)只复现一类接口错误，不证明 Swift Cycle 某个真实版本移动过这个演示文件，也不能替代实际加载和授权证据。[M5/W6 的适用范围](../docs/milestones/M5_PLAN.md#w6)记录完整原则。
+
+
+<a id="one-shot-readonly-check"></a>
+
+## 🧪 M7 外部按次只读检查
+
+先满足[共用前提](#project-link-check)。JavaScript 检查需要 PATH 中可用、位于仓库外的 Node.js，运行 `node --version` 确认。完整测试还需文件系统和当前执行权限支持创建硬链接。若在构造样例时遇到拒绝访问，记录环境受阻和实际运行数，不将未执行的检查计为产品失败或通过。单次事件无需主动创建硬链接。
+
+从源码仓库根运行维护工具，不从目标项目启动。运行包只接受标准输入里的一份事件 JSON，只有 `regression` 触发。外围系统未来可按授权定期发送同样事件，但本工具不注册、保存或调度任何任务。
+
+隔离夹具放在 `tmp/one_shot/`：受信位置的 `policy.json` 由维护者定义，分别把项目名映射到 `{"stack":"python","read_only":true}` 或 `{"stack":"node","read_only":true}`。样例源文件分别放在 `projects/<名称>/main.py`、`projects/<名称>/index.mjs`，事件只引用项目名，不提供路径或命令。示例 `event.json` 的内容是 `{"event":"regression","projects":["py","js"]}`。
+
+```powershell
+Get-Content -Raw -LiteralPath 'tmp/event.json' |
+    python -I -B -X utf8 tools/m7_readonly_trigger.py --fixtures tmp/one_shot
+python -I -B -X utf8 tools/test_m7_readonly_trigger.py
+```
+
+- `not_triggered` 不打开项目；`blocked` 是权限、输入或执行条件不足，不能当通过；`complete` 再由 `verdict` 区分通过或语法失败。任一项目受阻时总退出 2，无受阻但有检查失败时总退出 1，否则为 0。逐项目结论仍保留。
+- Python 编译源码但不执行，Node 用 `--check`，不加载应用、安装依赖或把输出写进隔离消费者。只支持当前这两个固定检查类型；M7 未验证应用运行、定时触发或长期维护成本。M9 的限时试点另用仓库检查器。见 [M7 计划](../docs/milestones/M7_PLAN.md)。

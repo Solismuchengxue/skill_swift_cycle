@@ -20,6 +20,41 @@ def sample(guide, operation):
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_candidate_scope_does_not_silently_become_stable(self):
+        changes = {f: (repo.ROOT / f).read_text("utf-8").replace(tag, "")
+                   for f, tag in zip(repo.GUIDES, (" · Source candidate", " · 源码候选"))}
+        self.assertIn("candidate", self.with_changes(**changes))
+
+    def test_candidate_routes_must_survive_symmetric_edits(self):
+        changes = {f: "\n".join(row for row in (repo.ROOT / f).read_text("utf-8").splitlines()
+                                if not (row.startswith("|") and "#version-impact" in row))
+                   for f in repo.GUIDES}
+        self.assertIn("candidate", self.with_changes(**changes))
+
+    def test_plan_link_outside_guide_does_not_count(self):
+        text = (repo.ROOT / "DESIGN.md").read_text("utf-8")
+        start, guide = text.split("## 设计文档导读", 1)
+        changed = start + "## 设计文档导读" + guide.replace("M8_PLAN.md", "M7_PLAN.md")
+        self.assertIn("missing plan routes", self.with_changes(**{"DESIGN.md": changed}))
+
+    def test_design_inventory(self):
+        text = (repo.ROOT / "DESIGN.md").read_text("utf-8")
+        wrong = text.replace("├── docs/", "├── other/")
+        self.assertIn("docs/milestones missing", self.with_changes(**{"DESIGN.md": wrong}))
+        for source, wrong in (("M6_PLAN.md", "m6_PLAN.md"),
+                              ("m7_readonly_trigger.py", "old_tool.py")):
+            with self.subTest(source=source):
+                changed = text.replace("── " + source, "── " + wrong)
+                errors = self.with_changes(**{"DESIGN.md": changed + "\n" + source})
+                self.assertIn(source, errors)
+
+    def test_design_tool_with_spaces(self):
+        tree = "~~~text\nskill_swift_cycle/\n└── tools/\n    └── with space.py  # check\n~~~"
+        for source, count in ((tree, 0), (tree.replace("with space.py", "missing"), 1)):
+            errors = []
+            repo.check_design_tree(repo.Page(source), {"tools/with space.py"}, errors)
+            self.assertEqual(len(errors), count)
+
     def with_changes(self, **changes):
         read = Path.read_text
 
