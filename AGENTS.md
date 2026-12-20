@@ -26,7 +26,7 @@
 - 项目名、仓库名和项目根目录名中的单词使用`_`分隔；除所选项目名自身的大小写外，不另加强制大小写规则。
 - 标准规定的 Skill 标识、包目录和调用名保持为`swift-cycle`；Agent Skills 名称不允许下划线。
 - 外部语法限制作为明确例外处理，不因此改变仓库命名规则。
-- 固定专业文档名属于明确的文件名例外：docs/PRD.md、docs/SAD.md、docs/BLUEPRINT.md、docs/ROADMAP.md、docs/MANUAL.md，以及采用稳定正整数 N 的 docs/milestones/M{N}_PLAN.md。其他普通 docs 文件及多词目录保持小写 snake_case；未获迁移授权时，保留已有完整等价来源。
+- 固定专业文档名属于明确的文件名例外：docs/PRD.md、docs/SAD.md、docs/BLUEPRINT.md、docs/ROADMAP.md、docs/MANUAL.md、对应的中文手册 docs/MANUAL.zh-CN.md，以及采用稳定正整数 N 的 docs/milestones/M{N}_PLAN.md。其他普通 docs 文件及多词目录保持小写 snake_case；未获迁移授权时，保留已有完整等价来源。
 
 <a id="change-rules"></a>
 

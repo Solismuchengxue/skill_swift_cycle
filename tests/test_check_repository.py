@@ -20,6 +20,11 @@ def sample(guide, operation):
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_homepages_link_to_matching_manual(self):
+        for home, guide in zip(repo.LANDINGS, repo.GUIDES):
+            text = (repo.ROOT / home).read_text("utf-8").replace(f"({guide})", "(LICENSE)")
+            self.assertIn(f"{home}: missing navigation to {guide}", self.with_changes(**{home: text}))
+
     def test_release_routes_require_version_labels(self):
         changes = {f: (repo.ROOT / f).read_text("utf-8").replace(" · v1.9.0**", "**")
                    for f in repo.GUIDES}

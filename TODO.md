@@ -2,9 +2,9 @@
 
 ## 当前进度
 
-> **下一步**　审阅 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1) 的工具与测试迁移差异，核对 PR 合并及 Issue 关闭后再进入 W3。
+> **下一步**　复核 W3 返修后的双语入口和手册，准备独立分支交付。W3 交付后进入 W4。
 >
-> **当前位置**　[M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W1 已完成，W2 本地验证通过，待合并。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
+> **当前位置**　[M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W1–W2 已完成，W3 双语 README 已本地复验，待交付。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 收录升级影响评估与外部复查指引。[M6–M9 源码](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 已交付至 `main`。M9 限时试点已撤销。
 
 **整体目标：**让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -29,7 +29,7 @@
 | [M7 自动化与规模化验证](docs/milestones/M7_PLAN.md)<br>按次隔离验收通过 | 验证外部只读触发及多类项目回归。需要可重复的单项目检查和恢复流程 |
 | [M8 能力产品化与实际接入](docs/milestones/M8_PLAN.md) · 本仓试点通过 | 验证真实用户调用、修正和复查的收益 |
 | [M9 持续治理与自动化闭环](docs/milestones/M9_PLAN.md) · 限时试点通过 | 验证外部定时检查与真实问题闭环 |
-| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W2 本地验证通过，待合并 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
+| [M10 工程质量自动化](docs/milestones/M10_PLAN.md) · W3 双语 README 已本地复验，待交付 | 工具与测试分离、README 入口、Lint 和持续集成，试走首个 Issue → PR |
 | [M11–M14](docs/ROADMAP.md#阶段结果与退出条件) · 已规划 | 任务交接 → 目标驱动持续迭代 → GitHub 协作 → 真实项目验证 |
 
 <details>
@@ -47,15 +47,16 @@
 ## 当前里程碑 TODO
 
 - [x] **W1**　[改名前基线](docs/milestones/M10_PLAN.md#w1-改名前基线)已固定，三组回归共 73 项通过。
-- [ ] **W2**　[Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1) 已关联 [M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1)。[五项路径迁移](docs/milestones/M10_PLAN.md#w2-路径对照)已完成本地复验，待用户审阅 PR 和决定合并。
-- [ ] **W3–W7**　按[实施顺序](docs/milestones/M10_PLAN.md#实施顺序)推进，区分本地验证与远端实测。
+- [x] **W2**　[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已同步，开发分支已清理。
+- [ ] **W3**　核对[中文](README.zh-CN.md#features)和[英文](README.md#features)入口。[手册](docs/MANUAL.zh-CN.md)保留 40 个主动示例和 9 种随任务行为。功能图说明、手册对应关系、旧链接和预览已返修并本地复验，待交付。
+- [ ] **W4–W7**　按[实施顺序](docs/milestones/M10_PLAN.md#实施顺序)推进，区分本地验证与远端实测。W4 补查双语首页主动、被动列表缺项。
 
 <details>
 <summary>M8–M9 试点与交付复核</summary>
 
 - [x] 交付复核的五项反例已修复并重跑。嵌套仓库、工具身份与路径大小写均已核对，双语同时移除候选标识或入口会被拦截。
 
-- [x] [双语速查](README.zh-CN.md#health)已区分稳定版和候选，维护工具复验条件及试点适用范围已同步。
+- [x] [双语速查](docs/MANUAL.zh-CN.md#health)已区分稳定版和候选，维护工具复验条件及试点适用范围已同步。
 
 - [x] M9 导读表缺 M6–M9 链接，初次观察器误读标准错误。修正后自动发现，补齐后连续三次通过，试点已撤销。
 
@@ -89,7 +90,7 @@
 <details>
 <summary>已完成的 M4 与后续文档工作</summary>
 
-- [x] **全部功能与调用速查**　[中文](README.zh-CN.md#features)和[英文](README.md#features)已按九类任务列出可直接发送的请求、结果与读写范围，另列[自动执行条件](README.zh-CN.md#automatic)。已核对版本、导航、窄屏展示和通用模板的可选项。
+- [x] **全部功能与调用速查**　[中文](docs/MANUAL.zh-CN.md#features)和[英文](docs/MANUAL.md#features)已按九类任务列出可直接发送的请求、结果与读写范围，另列[自动执行条件](docs/MANUAL.zh-CN.md#automatic)。已核对版本、导航、窄屏展示和通用模板的可选项。
 - [x] **文档模板**　[十份核心模板与两份可选提纲](skills/swift-cycle/templates/)已在同一项目示例中试填。核对了任务入口、需求与验收、当前行动、延期安排和经验复用。
 - [x] **初版调用示例**　最初用 12 种任务说明正式版用法，分别展示 M4 体检和项目设置。后续扩充见上方速查。
 - [x] **规划文档**　[功能模块图](DESIGN.md#capability-map)、[路线图](docs/ROADMAP.md)和 [M4 计划](docs/milestones/M4_PLAN.md)已同步，两份 README 均可查看对应语言的图和原稿。
@@ -110,7 +111,7 @@
 
 ### 已发现问题
 
-- [x] [PR #2 审查意见](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2#discussion_r4991481182)　已修复迁移测试初始化和根目录漏测。脚本直跑、指定 tests 发现、根目录发现均通过同一组 75 项，错误工作目录在创建样例前被拒绝。待用户复核。
+- [x] [PR #2 审查意见](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2#discussion_r4991481182)　已修复迁移测试初始化和根目录漏测。脚本直跑、指定 tests 发现、根目录发现均通过同一组 75 项，错误工作目录在创建样例前被拒绝。用户已复核并解决对话。
 
 - [x] [M6 隔离迁移](docs/milestones/M6_PLAN.md#本轮实测与返修)已复验基线、大小写、恢复与写入范围。首败和版本差异留在计划及原始回执。
 - [x] [M7 外部按次检查](docs/milestones/M7_PLAN.md#本轮实测误报与维护成本)已复验运行根、观察器和权限隔离。与 M9 的仓库定时检查分开记录。
