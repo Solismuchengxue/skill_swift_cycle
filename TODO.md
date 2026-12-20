@@ -110,6 +110,8 @@
 
 ### 已发现问题
 
+- [x] [PR #2 审查意见](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2#discussion_r4991481182)　已修复迁移测试初始化和根目录漏测。脚本直跑、指定 tests 发现、根目录发现均通过同一组 75 项，错误工作目录在创建样例前被拒绝。待用户复核。
+
 - [x] [M6 隔离迁移](docs/milestones/M6_PLAN.md#本轮实测与返修)已复验基线、大小写、恢复与写入范围。首败和版本差异留在计划及原始回执。
 - [x] [M7 外部按次检查](docs/milestones/M7_PLAN.md#本轮实测误报与维护成本)已复验运行根、观察器和权限隔离。与 M9 的仓库定时检查分开记录。
 

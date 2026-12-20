@@ -17,6 +17,14 @@ git diff --cached --check
 
 第一条命令可单独核对结构，包括 DESIGN 目录树中的正式里程碑计划和 tools、tests 直接下属 Python 文件。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
 
+从仓库根运行全部回归测试时，先满足下方[隔离样例要求](#project-link-check)并确认 Node.js 与硬链接可用。推荐显式指定测试目录，也可以省略 `-s tests` 从仓库根发现。两种方式都应包含仓库校验、项目迁移和只读触发三组用例。核对用例数和退出码，零用例不能视为通过。
+
+```console
+python -I -B -X utf8 -m unittest discover -s tests -v
+```
+
+自动发现负责查找并运行测试。GitHub Actions 等持续集成（CI）服务可在推送或 PR 更新后执行这条命令。当前仍由维护者本地执行，官方技能格式校验另跑。
+
 - `--quick-validator` 指定本机可信的官方 `quick_validate.py` 路径。完整包检查需要此项，省略时明确显示未运行。
 - `--root` 指定另一份完整的 Swift Cycle 源码目录。副本没有 `.git` 时会明确标出 Git 检查不适用。
 
@@ -64,7 +72,7 @@ python -I -B -X utf8 tools/check_repository.py --new-todo tmp/TODO.draft.md
 - **入口和版本**　核对 YAML 类型、显式调用策略、入口少于 500 行、六份参考从入口可达、统一规约六章两表。保护精确文件名及内容用 `--baseline`。
 - **记录跟踪**　检查根级 TODO 已跟踪且不忽略，DEVLOG、METHODOLOGY、tmp 已忽略且未跟踪。恢复历史与实际读写另验。
 
-`check_repository.py` 退出码为 `0` 表示所运行的结构检查通过，`1` 表示检查发现问题，`2` 表示工具缺失或命令用法有误，`3` 表示指定输入文件或目录不存在。复验时保留原例。依赖暂缺可按上述范围逐项对照磁盘文件、[核准栏目](../docs/engineering_standard.md#4-固定模板)、`git ls-files` 和 `git check-ignore --no-index`，注明未运行的检查。自动测试只在内存里替换输入。
+`check_repository.py` 退出码为 `0` 表示所运行的结构检查通过，`1` 表示检查发现问题，`2` 表示工具缺失或命令用法有误，`3` 表示指定输入文件或目录不存在。复验时保留原例。依赖暂缺可按上述范围逐项对照磁盘文件、[核准栏目](../docs/engineering_standard.md#4-固定模板)、`git ls-files` 和 `git check-ignore --no-index`，注明未运行的检查。`tests/test_check_repository.py` 只在内存里替换输入，迁移与只读触发测试会在 `tmp/` 下创建隔离样例。
 
 ## 🧪 行为要另验
 

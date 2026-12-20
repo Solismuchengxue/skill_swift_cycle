@@ -175,6 +175,7 @@ skill_swift_cycle/
 │               ├── adr/ADR-NNN.md   # 独立决策候选提纲
 │               └── milestones/M1_PLAN.md # 稳定编号实施计划
 ├── tests/                            # 源码维护工具的回归测试
+│   ├── __init__.py                   # 支持从仓库根发现测试
 │   ├── test_check_repository.py      # 在内存中验证正反例
 │   ├── test_project_migration.py     # 迁移、恢复和重放回归
 │   └── test_readonly_trigger.py      # 事件权限与失败隔离回归
