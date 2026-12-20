@@ -24,7 +24,7 @@
 | `tools/`、`tests/` | 工具按功能命名，测试与实现分开 | 只读检查、隔离迁移、拒绝越界与恢复行为 |
 | 双语 README、DESIGN、工程规约 | 同步用户入口、实际目录与验证说明 | 保留可复制示例、双语导航和版本差异 |
 | Project Lint 试验 | 用项目原有检查验证增量价值，决定是否需要随包工具 | 不默认安装依赖或执行不受信任的项目命令 |
-| 拟建 `.github/workflows/` | 在 PR 上运行可复现的检查 | 最小只读权限，免用个人凭据或付费模型 |
+| `.github/workflows/checks.yml` | 在 PR 上运行可复现的检查 | 最小只读权限，免用个人凭据或付费模型 |
 
 ## 实施顺序
 
@@ -70,11 +70,19 @@
 
 ## 当前状态与下一步
 
-**W1–W3 已完成，W4 Skill Lint 待审阅。** [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 经两轮返修后合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已快进同步，开发分支及失效跟踪引用已清理。[M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1) 仍有后续工作包。
+**仓库检查与 CI 已复验，待真实试用和合并。** [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 经两轮返修后合入 `main`（`9f37614`），自动关闭 [Issue #1](https://github.com/Solismuchengxue/skill_swift_cycle/issues/1)。本地已快进同步，开发分支及失效跟踪引用已清理。[M10](https://github.com/Solismuchengxue/skill_swift_cycle/milestone/1) 仍有后续工作包。
 
 **W3 交付**　[PR #3](https://github.com/Solismuchengxue/skill_swift_cycle/pull/3) 已合入 `main`（`2c8eec4`）。GitHub 返回的渲染内容中，两份首页各有两组 10 项，手册各有 49 条，旧锚点保留。已同步本地主分支并清理 W3 分支。
 
 **W4 本地验证**　[检查器](../../tools/README.md)独立核对两份首页的列表和手册入口。隔离副本依次制造坏链接、目录漏列中文手册、两种语言同时少一项主动请求或被动行为，四次均定位到对应文件和原因，退出 1。每次恢复后原命令退出 0。以上各轮官方格式校验均通过。终审补测了图片冒充导航、同名章节补足缺项和空引号三种情况，修正后定向复验通过。检查不判断翻译质量与实际调用效果。
+
+**项目检查选型**　本仓沿用 Git 空白检查、结构检查和三组回归，未找到独立类型检查配置。隔离项目最初只声明用 `STATUS.md` 记录进度与经验，只读盘点未增补文件。加入检查说明后，按其中的命令核对缩进和单元测试，缺少的 mypy 未安装、未运行。
+
+缩进检查通过时，单元测试仍检出了多算 1 的错误。修正后测试通过，已有链接检查又定位到手册中不存在的 `#startup`。改为实际的 `#options` 后复验通过，修复样例未见误报。三种检查在此样例单次各耗时约 0.09–0.13 秒。保留项目原有命令，按影响补查链接，不向技能包加入通用脚本。
+
+**远端验证**　[草稿 PR #5](https://github.com/Solismuchengxue/skill_swift_cycle/pull/5) 基于 [PR #4](https://github.com/Solismuchengxue/skill_swift_cycle/pull/4) 的分支。[首轮 a655002](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/50604306613) 仅在运行器的 README 副本中加入失效链接，结构检查指出 `docs/intentional-missing.md` 并退出 1，后续回归未运行。[复验 5492512](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/50604423090) 只撤去注入步骤，空白检查、结构检查和三组回归通过（86 项，测试耗时 16.914 秒）。官方格式校验仅在本机执行。
+
+**使用效果待验**　改名前共 73 项回归，当前 86 项。保留双语入口检查与独立测试目录。按用户反馈缩短首页，保留两组各 10 项与手册导航。首次 PR 的返修记录可供 M13 参考。仍需使用者从首页发起一次实际检查，记录定位、复验、耗时和反馈。M11 可沿用提交号、运行链接和未验事项接续。
 
 **W3 入口**　[中文](../../README.zh-CN.md#features)与[英文](../../README.md#features)首页用短例区分主动与被动技能。[中文手册](../MANUAL.zh-CN.md)和[英文手册](../MANUAL.md)保留完整速查，首页直达[校验说明](../../tools/README.md)。
 

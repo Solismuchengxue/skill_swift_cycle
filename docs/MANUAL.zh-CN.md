@@ -358,7 +358,7 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 本仓试点由外部定时器运行[仓库检查器](../tools/README.md)，维护者登记和修正问题。试点已撤销，未验证定时自动加载技能或发送通知。
 
 **进行中 · [M10 工程质量自动化](milestones/M10_PLAN.md)**<br>
-[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合并，校验工具放在 `tools/`，回归测试放在 `tests/`。[Skill Lint](#lint) 可在本地运行。项目 Lint 选型和持续集成（CI）仍待实施。
+[PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合并，校验工具放在 `tools/`，回归测试放在 `tests/`。[Skill Lint](#lint) 可在本地运行。项目检查沿用各项目已有工具。候选 PR 工作流检查仓库结构并运行回归测试，官方格式校验在本机执行。
 
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
 

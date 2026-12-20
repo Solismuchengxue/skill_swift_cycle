@@ -395,6 +395,8 @@ flowchart LR
 
 单项目检查沿用[体检判据](../skills/swift-cycle/references/governance-boundaries.md#project-health)。全面体检覆盖八个维度，指定范围只核对相关事实。按授权范围查项目指引、有效记录和相关用户入口，尊重既有布局。只读发现回传给负责人，不产生项目改动或额外报告文件。
 
+本仓 PR 的自动检查范围见[仓库校验](../tools/README.md)。核对运行对应的提交、步骤和测试数，跳过、取消或未触发的检查均不计为通过。官方格式校验单独保留本机结果。
+
 日常任务只核对[直接影响](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)。即使锚点未变，改标题也查直接引用它的入口，区分既有断链与本次影响。相同事实沿用全面检查的判断，不读无关模块。
 
 [授权修正](../skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核实项目、版本、现状和权限，保留用户后续选择。按原依据复验改动和未结项。只准新增时保留原文。重放时同时核对写入事件和文件差异，内容未变就不写。

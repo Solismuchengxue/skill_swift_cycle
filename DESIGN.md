@@ -130,6 +130,7 @@ flowchart LR
 
 ```text
 skill_swift_cycle/
+├── .github/workflows/checks.yml       # PR 结构、空白与回归检查
 ├── AGENTS.md                         # 本仓库执行规则与源码自用绑定
 ├── DESIGN.md                         # 概要设计、UML 与详细文档导读
 ├── DEVLOG.md                         # 本地维护经验；忽略
