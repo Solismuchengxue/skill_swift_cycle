@@ -31,7 +31,7 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M11 任务交接与连续性](milestones/M11_PLAN.md)<br>源码已验收 | 将 Agent Handoff 完整并入 Swift Cycle，以 `$swift-cycle handoff` 作为唯一交接命令，不保留旧入口、别名或独立技能依赖。验证同目录唯一接班、确认后归档、失败保留原聊天及不支持宿主时提供交接稿。 |
 | [M12 目标驱动持续迭代](milestones/M12_PLAN.md)<br>已合入 main | 在 Codex Persistent 模式下，首检失败后登记、返修、复验，随后自行执行下一项，达标停止。另测无可行修法时暂停，用户接管并要求继续后只复验受阻项。 |
 | [M13 GitHub 协作式开发](milestones/M13_PLAN.md)<br>已合入 main | 本地任务无须 GitHub。按需关联 Issue、PR 和 Milestone，保留唯一任务正文，按当前提交复核，交付止于获准步骤。 |
-| [M14 真实项目验证](milestones/M14_PLAN.md)<br>交付验收通过 | 七轮复盘后追加菜单交接修复，共调整 11 项规约，补充 4 项示例。已核对独立分支、[本机安装和两种交接](compatibility.md#handoff-menu)。按[退出条件](milestones/M14_PLAN.md#验证与退出条件)评估实际收益仍缺同项目维护成本对照。 |
+| [M14 真实项目验证](milestones/M14_PLAN.md)<br>交付验收通过 | 七轮复盘后追加菜单交接修复，共调整 11 项规约，补充 4 项示例。[两台维护机均已更新](compatibility.md#handoff-menu)，第一台完成两种交接实测。按[退出条件](milestones/M14_PLAN.md#验证与退出条件)评估实际收益仍缺同项目维护成本对照。 |
 
 ## 依赖与推进顺序
 

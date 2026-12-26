@@ -231,7 +231,7 @@ Confirm that the loaded Swift Cycle includes the [handoff instructions](../skill
 $swift-cycle handoff
 ```
 
-With the M14 source candidate, you can also select Swift Cycle from the skill menu and type one space followed by `handoff`. Send nothing else. If the host records a link, both chats must verify its target against the original host’s trusted skill entry. If verification fails, keep the original chat and check dispatch history before doing anything else. [Version limits](compatibility.md#handoff-menu)
+If you installed Swift Cycle from the M14 source, you can also select Swift Cycle from the skill menu and type one space followed by `handoff`. Send nothing else. If the host records a link, both chats must verify its target against the original host’s trusted skill entry. If verification fails, keep the original chat and check dispatch history before doing anything else. [Version limits](compatibility.md#handoff-menu)
 
 This authorizes one successor in the same project and directory, retaining the title by default. After verifying the source and receiving the handoff, the successor archives only the source chat, keeping its history. It then resumes from project records within existing permissions. For a status check, use [read-only pickup](#project-setup).
 
@@ -374,7 +374,7 @@ For help, open a [GitHub issue](https://github.com/Solismuchengxue/skill_swift_c
 | Can I hand off a chat? | [M11](milestones/M11_PLAN.md) was tested with plain text on [one machine](compatibility.md#sc11-03). For the skill menu, check the [M14 installation and test results](compatibility.md#handoff-menu). Confirm the loaded copy includes the [command](#handoff). v1.9.0 lacks it. |
 | When does work resume or stop? | [M12](milestones/M12_PLAN.md) tested working to a stop condition in one turn and retrying only a blocked check after user intervention. Automatic wake-up across turns remains unverified. |
 | Do I need GitHub? | Local work remains the default. [M13](milestones/M13_PLAN.md) added [optional collaboration](#github-collaboration) to the source tree. v1.9.0 lacks this guidance. |
-| What is still under evaluation? | The [M14 candidate](milestones/M14_PLAN.md#current-candidates) is installed on one test machine. Its impact on real projects is unverified. Check which version your project loads. |
+| What is still under evaluation? | We tested [both handoff methods](compatibility.md#handoff-menu) on one machine. We have yet to measure how the [M14 changes](milestones/M14_PLAN.md#current-candidates) affect maintenance work in real projects. Check which version your project loads. |
 
 [Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
 

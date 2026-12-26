@@ -101,7 +101,7 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 $swift-cycle handoff
 ```
 
-M14 候选也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`。接班核实接收后仅归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff) · v1.9.0 尚未提供。
+安装 M14 源码版后，也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`。接班核实接收后仅归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff) · v1.9.0 尚未提供。
 
 ### ⚙️ 以后都想用
 
@@ -123,7 +123,7 @@ M14 候选也可从技能菜单选择 Swift Cycle，再输入一个空格和 `ha
 
 [开发路线](docs/ROADMAP.md) · [当前进度](TODO.md) · [版本与安装验证](docs/compatibility.md#status)
 
-[M14 源码候选](docs/milestones/M14_PLAN.md#current-candidates)在状态变化时回查原待办，按需要提供界面预览或可试用的原型。这些调整尚未发布，v1.9.0 不含本轮改动。
+[M14 源码版](docs/milestones/M14_PLAN.md#current-candidates)在状态变化时回查原待办，按需要提供界面预览或可试用的原型。这些调整尚未发布，v1.9.0 不含本轮改动。
 
 维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查和回归测试，官方格式校验留在本机。
 

@@ -231,7 +231,7 @@ $swift-cycle 你来接班。
 $swift-cycle handoff
 ```
 
-使用 M14 源码候选时，也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`，不要附加其他内容。如果宿主将技能名记录为链接，两端都须对照来源宿主的可信技能入口核实目标。核实不了就保留原聊天，先查派发记录。[版本限制](compatibility.md#handoff-menu)
+安装 M14 源码版后，也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`，不要附加其他内容。如果宿主将技能名记录为链接，两端都须对照来源宿主的可信技能入口核实目标。核实不了就保留原聊天，先查派发记录。[版本限制](compatibility.md#handoff-menu)
 
 这会授权创建一个同项目、同目录的接班聊天，默认沿用标题。接班核实来源和交接稿后，仅归档这次来源，保留历史。它再根据项目记录和原有权限继续。只想查看进度时用[只读接班](#project-setup)。
 
@@ -375,7 +375,7 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 | 能否用命令交接 | [M11](milestones/M11_PLAN.md) 已在[一台维护机](compatibility.md#sc11-03)实测纯文本交接。菜单形式见 [M14 安装及实测记录](compatibility.md#handoff-menu)。先确认实际加载的包包含[交接命令](#handoff)。v1.9.0 不含此命令。 |
 | 任务何时继续、何时停止 | [M12](milestones/M12_PLAN.md) 验证了同一回合连续执行到达标，以及用户接管后只复验受阻项。跨回合自动唤醒未验证。 |
 | 是否必须使用 GitHub | [M13](milestones/M13_PLAN.md) 的[可选协作](#github-collaboration)已合入源码，默认仍可本地工作。v1.9.0 不含这套指引。 |
-| 哪些改进尚在评估 | [M14 候选](milestones/M14_PLAN.md#current-candidates)已安装到一台维护机，真实项目效果未验证。使用前核对项目实际加载的版本。 |
+| 哪些改进尚在评估 | 已在一台维护机上实测[两种交接方式](compatibility.md#handoff-menu)。[M14 调整](milestones/M14_PLAN.md#current-candidates)对真实项目维护成本的影响仍待验证。使用前核对项目实际加载的版本。 |
 
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
 

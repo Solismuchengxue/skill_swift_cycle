@@ -4,11 +4,11 @@
 
 > **[M14 真实项目验证](docs/milestones/M14_PLAN.md) · 交付验收通过**　七轮复盘后停止主动观察。追加交接修复后[共 15 项](docs/milestones/M14_PLAN.md#current-candidates)，P1 有 10 项，P2 有 5 项。
 >
-> **已验范围**　[六组情境](docs/milestones/M14_PLAN.md#candidate-validation)覆盖 15 项。结构、官方格式和 112 项回归通过。已核对远端提交、[本机安装和两种独立交接](docs/compatibility.md#handoff-menu)。实际维护收益未验证。
+> **已验范围**　[六组情境](docs/milestones/M14_PLAN.md#candidate-validation)覆盖 15 项。结构、官方格式和 112 项回归通过。已核对远端提交、[两台维护机的安装与首台的两种交接实测](docs/compatibility.md#handoff-menu)。实际维护收益未验证。
 
 **整体目标**　让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
-**当前交付**　[公开版 v1.9.0](docs/compatibility.md#codex-user-installation-verification-2026-12-20)不含交接。M12、M13 已合入源码。M14 在独立分支，尚未合并或发布。另一台维护机上次核验的是 M11 合并版 `22291be`，本轮未更新。
+**当前交付**　M14 源码及检查结果见 [PR #10](https://github.com/Solismuchengxue/skill_swift_cycle/pull/10)。两台维护机均使用 `0eea64f` 的技能包。[公开版 v1.9.0](docs/compatibility.md#codex-user-installation-verification-2026-12-20) 不含交接。
 
 ## 里程碑总览
 
@@ -43,7 +43,8 @@
 - [x] 首批调整 10 项规约、补充 4 项示例，追加第 15 项交接修复后共 11 项规约、4 项示例。覆盖原待办、过期指引和接手入口。
 - [x] 复核[目录职责](docs/milestones/M14_PLAN.md#directory-scope)与[资源分发](docs/milestones/M14_PLAN.md#assets-scope)、[文档交接](docs/milestones/M14_PLAN.md#document-alignment)、[界面表达](docs/milestones/M14_PLAN.md#adaptive-visuals)与真实操作边界，运行仓库检查。
 - [x] 推送源码 `0eea64f`，在一台维护机核验 21 个文件、安装来源、原生发现和真实回合加载。
-- [x] **纯文本与菜单交接实测**　两组各创建一个接班，确认接收后仅归档对应测试来源，再独立读取项目记录。带反引号的消息未派发，菜单链接中的重复分隔符未阻止交接。原失败聊天保留。
+- [x] **纯文本与菜单交接实测**　两组各创建一个接班，确认接收后仅归档对应测试来源，再独立读取项目记录。带反引号的消息未派发，菜单链接中的重复分隔符未阻止交接。实测结束后按另行授权归档两个测试接班，保留原失败聊天。
+- [x] **第二台维护机**　已核对新旧包各 21 个文件、恢复点和两次原生发现。仅首台实测了聊天交接。
 
 ### 里程碑完成条件
 
@@ -70,7 +71,7 @@
 
 ### 阻塞与待确认
 
-两种交接形式均已验证。消息和加载回执无法还原桌面点选过程或预填显示。异常恢复另核。隔离故障回退演练已取消，未执行。保留[更新与回退指引](docs/compatibility.md#codex-installation-and-rollback)及已核对的旧包。
+消息和加载回执无法还原桌面点选过程或预填显示。异常恢复另核。隔离故障回退演练已取消，未执行。保留[更新与回退指引](docs/compatibility.md#codex-installation-and-rollback)及已核对的旧包。
 
 ## 下一里程碑
 

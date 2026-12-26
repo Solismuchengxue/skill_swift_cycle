@@ -100,7 +100,7 @@ In a saved local project, send this line without backticks.
 $swift-cycle handoff
 ```
 
-On the M14 candidate, you can also select Swift Cycle from the skill menu and add one space and `handoff`. The new chat verifies receipt before archiving only the original. [Requirements](docs/MANUAL.md#handoff) · Unavailable in v1.9.0.
+If you installed Swift Cycle from the M14 source, you can also select Swift Cycle from the skill menu and add one space and `handoff`. The new chat verifies receipt before archiving only the original. [Requirements](docs/MANUAL.md#handoff) · Unavailable in v1.9.0.
 
 ### ⚙️ Use it on future tasks
 
