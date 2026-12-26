@@ -61,6 +61,7 @@ class HandoffSourceTests(unittest.TestCase):
                      forms[1].replace("<入口>", entry + "?v=1"),
                      menu.replace("SKILL.md", "../SKILL.md"), menu.replace("SKILL.md", "SKILL.md#x"),
                      menu + " now", "> " + menu, "`" + menu + "`", menu + "\n" + menu,
+                     "`$swift-cycle handoff`  \n",
                      "$swift-cycle  handoff", "$swift-cycle handoff now", "handoff"):
             self.assertFalse(matches(text), text)
 
@@ -144,7 +145,7 @@ class HandoffSourceTests(unittest.TestCase):
             guide = "docs/MANUAL" + suffix
             home = (root / ("README" + suffix)).read_text("utf-8")
             self.assertIn(guide + "#handoff", home)
-            self.assertIn("$swift-cycle handoff", home)
+            self.assertIn("\n$swift-cycle handoff\n", home)
             manual = (root / guide).read_text("utf-8")
             self.assertIn("\n$swift-cycle handoff\n", manual)
             menu = "技能菜单" if suffix == ".zh-CN.md" else "skill menu"

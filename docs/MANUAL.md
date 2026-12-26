@@ -225,7 +225,7 @@ In an [audio example](compatibility.md#m4-domain-acceptance), the tests covered 
 
 ### 🔄 Move to a new chat (source version)
 
-Confirm that the loaded Swift Cycle includes the [handoff instructions](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff). In a saved local project, send this line by itself.
+Confirm that the loaded Swift Cycle includes the [handoff instructions](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff). In a saved local project, send this line by itself without backticks.
 
 ```text
 $swift-cycle handoff

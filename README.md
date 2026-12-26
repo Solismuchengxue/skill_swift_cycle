@@ -94,7 +94,13 @@ The agent should point to the records behind its answer. If the records are miss
 
 ### 🔄 Move to a new chat (source version)
 
-Send `$swift-cycle handoff` by itself. The M14 source candidate also accepts Swift Cycle from the skill menu followed by a space and `handoff`. Only the original chat is archived after receipt is verified. [Requirements](docs/MANUAL.md#handoff) · Unavailable in v1.9.0.
+In a saved local project, send this line without backticks.
+
+```text
+$swift-cycle handoff
+```
+
+On the M14 candidate, you can also select Swift Cycle from the skill menu and add one space and `handoff`. The new chat verifies receipt before archiving only the original. [Requirements](docs/MANUAL.md#handoff) · Unavailable in v1.9.0.
 
 ### ⚙️ Use it on future tasks
 

@@ -95,7 +95,13 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 ### 🔄 交接到新聊天（源码版）
 
-单独发送 `$swift-cycle handoff`。M14 源码候选也接受从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`。接班核实接收后仅归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff) · v1.9.0 尚未提供。
+在已保存的本地项目中单独发送这一行，不带反引号。
+
+```text
+$swift-cycle handoff
+```
+
+M14 候选也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`。接班核实接收后仅归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff) · v1.9.0 尚未提供。
 
 ### ⚙️ 以后都想用
 

@@ -225,7 +225,7 @@ $swift-cycle 你来接班。
 
 ### 🔄 交接到新聊天（源码版）
 
-确认当前加载了带[交接规则](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)的 Swift Cycle。在已保存的本地项目聊天里，单独发送下面这行。
+确认当前加载了带[交接规则](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)的 Swift Cycle。在已保存的本地项目聊天里，单独发送下面这行，不带反引号。
 
 ```text
 $swift-cycle handoff
