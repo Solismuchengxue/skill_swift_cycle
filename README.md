@@ -2,7 +2,7 @@
 
 Swift Cycle helps a coding agent pick up an existing project, track changes and check what’s ready to deliver.
 
-[简体中文](README.zh-CN.md) · [Active skills](#active) · [Passive skills](#automatic) · [Install](#quick-start) · [Manual](docs/MANUAL.md)
+[简体中文](README.zh-CN.md) · [Active skills](#active) · [Passive skills](#automatic) · [Install](#quick-start) · [Manual](docs/MANUAL.md) · [Sample answer](#preview) · [Roadmap](docs/ROADMAP.md)
 
 <a id="why-swift-cycle"></a>
 <a id="loop-engineering"></a>
@@ -65,7 +65,7 @@ These steps run only during a task, never in the background. Read-only requests 
 
 ## 🚀 Install and try it
 
-For Codex on Windows, use PowerShell 7 with a GitHub CLI that supports `gh skill install`.
+For a fresh install of v1.9.0 in Codex on Windows, use PowerShell 7 and a GitHub CLI that supports `gh skill install`. If you already have a copy, check the [update and rollback steps](docs/compatibility.md#codex-installation-and-rollback) first.
 
 ```powershell
 gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.9.0
@@ -92,9 +92,15 @@ The agent should point to the records behind its answer. If the records are miss
 
 **Sample answer** · In a [read-only handoff](docs/MANUAL.md#preview), the agent flagged a missing test for the year 2100 and kept the stage open.
 
-### 🔄 Move to a new chat (source candidate)
+### 🔄 Move to a new chat (source version)
 
-Send `$swift-cycle handoff` on its own to continue in the same project. Once receipt is verified, only the source chat is archived, preserving its history. See [requirements](docs/MANUAL.md#handoff). Unavailable in v1.9.0.
+In a saved local project, send this line without backticks.
+
+```text
+$swift-cycle handoff
+```
+
+If you installed Swift Cycle from the M14 source, you can also select Swift Cycle from the skill menu and add one space and `handoff`. The new chat verifies receipt before archiving only the original. [Requirements](docs/MANUAL.md#handoff) · Unavailable in v1.9.0.
 
 ### ⚙️ Use it on future tasks
 
@@ -108,17 +114,21 @@ To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md
 [Common questions](docs/MANUAL.md#help) · [Compatibility and limits](docs/MANUAL.md#compatibility-and-boundaries)
 
 <a id="repository-layout"></a>
-<a id="roadmap"></a>
 <a id="lint"></a>
 
 ## 📚 Further reading
+
+<a id="roadmap"></a>
+
+[Roadmap](docs/ROADMAP.md) · [Current work](TODO.md) · [Version and installation checks](docs/compatibility.md#status)
+
+The [unreleased M14 changes](docs/milestones/M14_PLAN.md#current-candidates) trace status updates back to the original task and distinguish a visual preview from a prototype you can try. They are not included in v1.9.0.
 
 Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks and regression tests. Official format validation stays local.
 
 - [User manual](docs/MANUAL.md) — Prompts, expected results and write permissions
 - [GitHub collaboration](docs/MANUAL.md#github-collaboration) — Optional in the source version. Keep work local or link a task to a draft PR.
 - [Design](DESIGN.md) — How the agent uses project records
-- [Roadmap](docs/ROADMAP.md) — Completed and planned work
 - [Lint and tests](tools/README.md) — Run local checks
 
 <a id="license"></a>

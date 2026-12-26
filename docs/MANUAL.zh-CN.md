@@ -223,13 +223,15 @@ $swift-cycle 你来接班。
 
 <a id="handoff"></a>
 
-### 🔄 交接到新聊天（源码候选）
+### 🔄 交接到新聊天（源码版）
 
-确认当前加载了带[交接规则](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)的 Swift Cycle。在已保存的本地项目聊天里，单独发送下面这行。
+确认当前加载了带[交接规则](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)的 Swift Cycle。在已保存的本地项目聊天里，单独发送下面这行，不带反引号。
 
 ```text
 $swift-cycle handoff
 ```
+
+安装 M14 源码版后，也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`，不要附加其他内容。如果宿主将技能名记录为链接，两端都须对照来源宿主的可信技能入口核实目标。核实不了就保留原聊天，先查派发记录。[版本限制](compatibility.md#handoff-menu)
 
 这会授权创建一个同项目、同目录的接班聊天，默认沿用标题。接班核实来源和交接稿后，仅归档这次来源，保留历史。它再根据项目记录和原有权限继续。只想查看进度时用[只读接班](#project-setup)。
 
@@ -237,7 +239,7 @@ $swift-cycle handoff
 
 <a id="github-collaboration"></a>
 
-### 🔗 GitHub 协作（源码候选）
+### 🔗 GitHub 协作（源码版）
 
 默认只在本地工作。v1.9.0 尚未包含这套[可选协作指引](../skills/swift-cycle/references/lifecycle-and-closeout.md#github-collaboration)。使用第二个示例时请附上本仓任务链接。
 
@@ -276,7 +278,7 @@ python -I -B -X utf8 tools/check_repository.py
 ## 🧰 准备条件
 
 - 在支持 Agent Skills 的工具里打开目标项目。只读了解现状时，有现成的说明和代码就可以开始。
-- 用下方命令安装前，先运行 `gh skill install --help`，确认 GitHub CLI 支持[技能安装](https://cli.github.com/manual/gh_skill_install)。v1.9.0 无运行脚本。源码候选仅在 Windows 本地项目列表漏项时按需使用已有 Python 和 SQLite 标准库核验登记，无法核实时不创建聊天。
+- 用下方命令安装前，先运行 `gh skill install --help`，确认 GitHub CLI 支持[技能安装](https://cli.github.com/manual/gh_skill_install)。v1.9.0 无运行脚本。源码版仅在 Windows 本地项目列表漏项时按需使用已有 Python 和 SQLite 标准库核验登记，无法核实时不创建聊天。
 
 <a id="quick-start"></a>
 <a id="快速开始"></a>
@@ -367,6 +369,25 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 
 ### 🗺️ 开发路线
 
+| 想了解什么 | 查看哪里 |
+| --- | --- |
+| 安装命令提供的功能 | [v1.9.0 双机验证](compatibility.md#codex-user-installation-verification-2026-12-20)涵盖显式加载。该版本提供升级影响评估与外部复查指引。 |
+| 能否用命令交接 | [M11](milestones/M11_PLAN.md) 已在[一台维护机](compatibility.md#sc11-03)实测纯文本交接。菜单形式见 [M14 安装及实测记录](compatibility.md#handoff-menu)。先确认实际加载的包包含[交接命令](#handoff)。v1.9.0 不含此命令。 |
+| 任务何时继续、何时停止 | [M12](milestones/M12_PLAN.md) 验证了同一回合连续执行到达标，以及用户接管后只复验受阻项。跨回合自动唤醒未验证。 |
+| 是否必须使用 GitHub | [M13](milestones/M13_PLAN.md) 的[可选协作](#github-collaboration)已合入源码，默认仍可本地工作。v1.9.0 不含这套指引。 |
+| 哪些改进尚在评估 | 已在一台维护机上实测[两种交接方式](compatibility.md#handoff-menu)。[M14 调整](milestones/M14_PLAN.md#current-candidates)对真实项目维护成本的影响仍待验证。使用前核对项目实际加载的版本。 |
+
+[完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
+
+**[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) · [升级评估](milestones/M8_PLAN.md)与[外部复查](milestones/M9_PLAN.md)**
+
+从[项目体检](#health)选择升级影响。确认需要修改后，可追加「只修刚才确认的 DESIGN.md 导读缺口，运行已有检查并复查」。
+
+本仓试点由外部定时器运行[仓库检查器](../tools/README.md)，维护者登记和修正问题。试点已撤销，未验证定时自动加载技能或发送通知。
+
+<details>
+<summary>早期版本与维护工具的验收记录</summary>
+
 **[v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) · 项目体检与持续治理**<br>
 [M4](milestones/M4_PLAN.md) 增加只读体检、日常增量检查和限定范围的授权修正。查看[验收样例](milestones/M4_PLAN.md#w1-验收基线)和[跨领域实测](compatibility.md#m4-domain-acceptance)。
 
@@ -379,20 +400,10 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 **仓库隔离验证**<br>
 [M6](milestones/M6_PLAN.md) 按[项目实际影响](../tools/README.md#project-version-impact)决定是否迁移；维护者可[复用本地链接检查](../tools/README.md#project-link-check)。[M7](milestones/M7_PLAN.md) 在不同类型的隔离项目中验证按次触发的只读检查及回归。不调度，也不随技能安装。
 
-**[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) · [升级评估](milestones/M8_PLAN.md)与[外部复查](milestones/M9_PLAN.md)**
-
-从[项目体检](#health)选择升级影响。确认需要修改后，可追加「只修刚才确认的 DESIGN.md 导读缺口，运行已有检查并复查」。
-
-本仓试点由外部定时器运行[仓库检查器](../tools/README.md)，维护者登记和修正问题。试点已撤销，未验证定时自动加载技能或发送通知。
-
 **已完成 · [M10 工程质量自动化](milestones/M10_PLAN.md)**<br>
 [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) 已合并，校验工具放在 `tools/`，回归测试放在 `tests/`。[Skill Lint](#lint) 可在本地运行。项目检查沿用各项目已有工具。PR 工作流检查仓库结构并运行回归测试，官方格式校验在本机执行。
 
-[M11 交接命令](milestones/M11_PLAN.md)已通过[本机交接实测](compatibility.md#sc11-03)，v1.9.0 尚未提供。
-
-[M12 本地测试](milestones/M12_PLAN.md)中，Codex 在同一回合内从 A 继续到 B，两项通过后停止。另一项测试中，用户修改文件并明确要求继续后，Codex 只复验了此前受阻的那一项。
-
-[完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
+</details>
 
 <a id="兼容性与边界"></a>
 <a id="许可证"></a>
@@ -400,5 +411,5 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 ## 📄 限制与许可
 
 - 仅处理获准的单个项目。采用技能不授权提交、推送、发布、部署、安装、付费、访问凭据或删除文件。临时材料集中在根级 `tmp/`，清理前仍须确认用途和权限。
-- [两台 Windows 主机的 Codex 实测](compatibility.md#codex-user-installation-verification-2026-12-14)覆盖显式指定路径后的加载。桌面菜单实际点选、Claude Code 和 Copilot CLI 安装尚未验证。更多信息见[兼容记录](compatibility.md)。
+- [v1.9.0 双机实测](compatibility.md#codex-user-installation-verification-2026-12-20)覆盖 Windows 上的显式加载。桌面菜单点选、Claude Code 与 Copilot CLI 安装仍未验证。见[兼容性与证据](compatibility.md#status)。
 - [MIT License](../LICENSE)

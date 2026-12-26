@@ -1,6 +1,6 @@
 # Solis 中文项目工程规约
 
-2026-12-14 本地源码已纳入按需读取、工程问题判定、按事实变化同步及原生 SVG 选型，见 [M3 回归](compatibility.md#m3-local-regression)。工作树历史恢复与初始化授权的后续核对见[交付审查后复验](compatibility.md#candidate-record-recheck)。发布与安装事实由 [compatibility.md](compatibility.md#fixed-version-delivery) 分别维护。
+[版本与安装范围](compatibility.md#status)分列[公开版 v1.9.0](compatibility.md#codex-user-installation-verification-2026-12-20)与 [M11 交接实测](compatibility.md#sc11-03)。核对工作树恢复、初始化授权与按需加载时，参看 [M3 回归](compatibility.md#m3-local-regression)和[交付审查后复验](compatibility.md#candidate-record-recheck)。
 
 规约基准 r29｜2026-10-13。用户已批准由 Swift Cycle 源仓库承载并实施升级，D60 部长已验收当时的本地源码。当时未验证真实跨项目采用、Figma 实际绘制导出及完整 Superpowers 执行。
 
@@ -141,7 +141,7 @@ docs 首页与 ADR 索引按实际查找需要直接组织说明和链接，不�
 
 **从第一次操作组织内容**　有可用入口时，首屏用一个安全的短例连接任务、操作和可见结果，写明必要前提。首次使用补足复现步骤，日常使用给出后续任务和故障线索。速查写法见[README 展示](../skills/swift-cycle/references/document-profiles.md#readme-展示)。
 
-**本仓库的使用说明**　[首页](../README.zh-CN.md)用短例区分主动与被动技能。[手册](MANUAL.zh-CN.md#active)　按项目接入、项目体检、需求管理、设计管理、项目规划、开发实施、文档治理、经验管理、验收交付组织主动请求。选中技能后能直接使用每句话，看到预期结果、写入范围和适用版本。[被动技能](MANUAL.zh-CN.md#automatic)单列触发条件和授权边界。两份首页各有 10 项主动请求和 10 项随任务行为，每项使用加粗短标题和说明。主动请求按手册顺序链接到对应章节，初始化和接班共用项目接入章节。这九类不限定其他项目的分类。
+**本仓库的使用说明**　[首页](../README.zh-CN.md)用短例区分主动与被动技能，首屏可直达[回答示例](../README.zh-CN.md#preview)和[路线图](ROADMAP.md)。[手册](MANUAL.zh-CN.md#active)按项目接入、项目体检、需求管理、设计管理、项目规划、开发实施、文档治理、经验管理、验收交付组织主动请求。选中技能后能直接使用每句话，看到预期结果、写入范围和适用版本。[被动技能](MANUAL.zh-CN.md#automatic)单列触发条件和授权边界。两份首页各有 10 项主动请求和 10 项随任务行为，每项使用加粗短标题和说明。主动请求按手册顺序链接到对应章节，初始化和接班共用项目接入章节。这九类不限定其他项目的分类。
 
 **预览与开发路线导航**
 
