@@ -371,10 +371,10 @@ For help, open a [GitHub issue](https://github.com/Solismuchengxue/skill_swift_c
 | Question | Where to check |
 | --- | --- |
 | What do the install commands provide? | [v1.9.0](compatibility.md#codex-user-installation-verification-2026-12-20) includes upgrade reviews and external follow-up guidance. Two Windows machines loaded it by explicit selection. |
-| Can I hand off a chat? | [M11](milestones/M11_PLAN.md) merged into the source tree. The [local test](compatibility.md#sc11-03) used `22291be`. Check that the loaded copy includes the [handoff command](#handoff). v1.9.0 lacks it. |
+| Can I hand off a chat? | [M11](milestones/M11_PLAN.md) was tested with plain text on [one machine](compatibility.md#sc11-03). For the skill menu, check the [M14 installation and test results](compatibility.md#handoff-menu). Confirm the loaded copy includes the [command](#handoff). v1.9.0 lacks it. |
 | When does work resume or stop? | [M12](milestones/M12_PLAN.md) tested working to a stop condition in one turn and retrying only a blocked check after user intervention. Automatic wake-up across turns remains unverified. |
 | Do I need GitHub? | Local work remains the default. [M13](milestones/M13_PLAN.md) added [optional collaboration](#github-collaboration) to the source tree. v1.9.0 lacks this guidance. |
-| What is still under evaluation? | The [M14 changes](milestones/M14_PLAN.md#current-candidates) are in the local source candidate. Their impact on real projects is unverified. Check which version your project loads. |
+| What is still under evaluation? | The [M14 candidate](milestones/M14_PLAN.md#current-candidates) is installed on one test machine. Its impact on real projects is unverified. Check which version your project loads. |
 
 [Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
 

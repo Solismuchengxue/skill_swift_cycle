@@ -372,10 +372,10 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 | 想了解什么 | 查看哪里 |
 | --- | --- |
 | 安装命令提供的功能 | [v1.9.0 双机验证](compatibility.md#codex-user-installation-verification-2026-12-20)涵盖显式加载。该版本提供升级影响评估与外部复查指引。 |
-| 能否用命令交接 | [M11](milestones/M11_PLAN.md) 已合入源码，[本机验证](compatibility.md#sc11-03)使用 `22291be`。先确认实际加载的包包含[交接命令](#handoff)。v1.9.0 不含此命令。 |
+| 能否用命令交接 | [M11](milestones/M11_PLAN.md) 已在[一台维护机](compatibility.md#sc11-03)实测纯文本交接。菜单形式见 [M14 安装及实测记录](compatibility.md#handoff-menu)。先确认实际加载的包包含[交接命令](#handoff)。v1.9.0 不含此命令。 |
 | 任务何时继续、何时停止 | [M12](milestones/M12_PLAN.md) 验证了同一回合连续执行到达标，以及用户接管后只复验受阻项。跨回合自动唤醒未验证。 |
 | 是否必须使用 GitHub | [M13](milestones/M13_PLAN.md) 的[可选协作](#github-collaboration)已合入源码，默认仍可本地工作。v1.9.0 不含这套指引。 |
-| 哪些改进尚在评估 | [M14 调整](milestones/M14_PLAN.md#current-candidates)已进入本地源码候选，真实项目效果未验证。使用前核对项目实际加载的版本。 |
+| 哪些改进尚在评估 | [M14 候选](milestones/M14_PLAN.md#current-candidates)已安装到一台维护机，真实项目效果未验证。使用前核对项目实际加载的版本。 |
 
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
 
