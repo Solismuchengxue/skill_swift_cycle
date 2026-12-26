@@ -2,7 +2,7 @@
 
 Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的进度干活，弄清哪些改动已经验证、哪些还得再看。
 
-[English](README.md) · [主动技能](#active) · [被动技能](#automatic) · [安装](#quick-start) · [使用手册](docs/MANUAL.zh-CN.md)
+[English](README.md) · [主动技能](#active) · [被动技能](#automatic) · [安装](#quick-start) · [使用手册](docs/MANUAL.zh-CN.md) · [回答示例](#preview) · [路线图](docs/ROADMAP.md)
 
 <a id="为什么需要-swift-cycle"></a>
 <a id="loop-engineering"></a>
@@ -66,7 +66,7 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🚀 安装和试用
 
-在 Windows 上给 Codex 安装，使用 PowerShell 7，需有支持 `gh skill install` 的 GitHub CLI。
+在 Windows 上首次安装 v1.9.0，使用 PowerShell 7 和支持 `gh skill install` 的 GitHub CLI。已有安装请先看[更新与回退](docs/compatibility.md#codex-installation-and-rollback)。
 
 ```powershell
 gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.9.0
@@ -93,9 +93,9 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 **回答示例**　一次[只读接班](docs/MANUAL.zh-CN.md#preview)发现测试漏掉了 2100 年这个反例，因此判断该阶段暂不能结束。
 
-### 🔄 交接到新聊天（源码候选）
+### 🔄 交接到新聊天（源码版）
 
-单独发送 `$swift-cycle handoff`，让接班在同一项目继续。核实接收后只归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff) · v1.9.0 尚未提供。
+单独发送 `$swift-cycle handoff`。M14 源码候选也接受从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`。接班核实接收后仅归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff) · v1.9.0 尚未提供。
 
 ### ⚙️ 以后都想用
 
@@ -109,17 +109,21 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 [常见问题](docs/MANUAL.zh-CN.md#help) · [兼容性与限制](docs/MANUAL.zh-CN.md#兼容性与边界)
 
 <a id="仓库结构"></a>
-<a id="roadmap"></a>
 <a id="lint"></a>
 
 ## 📚 更多资料
+
+<a id="roadmap"></a>
+
+[开发路线](docs/ROADMAP.md) · [当前进度](TODO.md) · [版本与安装验证](docs/compatibility.md#status)
+
+[M14 源码候选](docs/milestones/M14_PLAN.md#current-candidates)在状态变化时回查原待办，按需要提供界面预览或可试用的原型。这些调整尚未发布，v1.9.0 不含本轮改动。
 
 维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查和回归测试，官方格式校验留在本机。
 
 - [使用手册](docs/MANUAL.zh-CN.md) · 查调用示例、预期结果和写入权限
 - [GitHub 协作](docs/MANUAL.zh-CN.md#github-collaboration) · 源码版可选，支持只在本地工作或关联任务与草稿 PR
 - [设计说明](DESIGN.md) · 了解助手怎样使用项目记录
-- [路线图](docs/ROADMAP.md) · 看已完成和计划中的工作
 - [Lint 与测试](tools/README.md) · 在本地运行仓库检查
 
 <a id="许可证"></a>

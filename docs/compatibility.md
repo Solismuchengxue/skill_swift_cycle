@@ -6,21 +6,42 @@
 
 ## 状态
 
-- 状态：维护中。
+| 要确认的事 | 适用范围与证据 |
+| --- | --- |
+| 按首页命令安装 | [v1.9.0](#codex-user-installation-verification-2026-12-20) 含 20 个文件。两台 Windows 维护机曾在真实回合显式加载该版本。桌面菜单点选仍未验证。 |
+| 使用交接命令 | [菜单形式](#handoff-menu)从 M14 开始验证。v1.9.0 不含交接。两台维护机后来切到 [M11](milestones/M11_PLAN.md) 合并版 `22291be`，旧独立入口停用。一台完成 [SC11-03](#sc11-03)，另一台只核验安装和原生发现。 |
+| 判断源码是否已安装 | [M12 持续推进](milestones/M12_PLAN.md)与 [M13 可选协作](milestones/M13_PLAN.md)已合入源码。使用前仍要核对实际加载的包。[M14](milestones/M14_PLAN.md#current-candidates) 的交接修复不在 v1.9.0 中。核对固定提交、技能目录和[安装回执](#handoff-menu)。 |
+
+[宿主与安装命令](#支持的宿主) · [手动安装](#manual-installation) · [更新与回退](#codex-installation-and-rollback) · [版本交付](#fixed-version-delivery) · [历史验证](#validation-history)
+
+Agent Skills 路径、调用语法或 GitHub CLI 支持变化时，重新核对本文。
+
+<a id="handoff-menu"></a>
+
+### M14 交接命令的两种写法
+
+安装版 `22291be` 只按纯文本识别。已有一次用户直发的记录把技能名保存为本地 Markdown 链接，路径中有重复分隔符，旧规则未派发。该记录只有文字，不能证明点击动作，也无法区分手写的完全相同文本。
+
+[候选 15](milestones/M14_PLAN.md#current-candidates) 按用户原始消息和独立核实的入口比对。两种写法共用派发、接收和归档限制。消息样本复核与静态回归仅验证规则和示例。新版桌面点选、实际派发和归档尚未实测。
 
 <a id="sc11-03"></a>
 
-- **SC11-03 本机安装验证**　用户级 Swift Cycle 固定到合并提交 `22291be`。21 个文件与源码核对通过，入口另核安装元数据。旧独立技能已移出加载目录，强制重载后只发现新版交接入口。
-  用户直接发送交接命令后，系统在同一项目、同一目录只创建了一个同名接班聊天。交接时只归档来源，历史仍可读。接班读取 `TODO.md` 和 `DEVLOG.md`，核对本地 `main` 后待命。验证结束后，接班聊天才随测试清理归档。本次未验证另一台机器、桌面菜单点选或真实故障。
-- [M11 源码候选](milestones/M11_PLAN.md)加入显式交接与 Windows 项目登记核验。当前宿主可列出本项目，未用真实登记库补查。隔离来源拒绝了工具转发的命令，未创建接班。随后用户直发命令，SC11-01 在本机创建了唯一同名接班并归档指定来源。该结果限于源码候选 `005ba16` 的正常流程。
-- 安装命令固定到 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0)。沿用[源码 27f7f67](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 的 20 文件技能包，Git 子树为 `7cbd9672153a6f44dc5dd4c665e66175f43a1a3d`。相较 v1.8.0 仅入口和治理参考变化。[本仓试用](milestones/M8_PLAN.md)与[外部定时检查](milestones/M9_PLAN.md)分别记录。
-- 两台 Windows 维护机均已通过 [v1.9.0 用户级安装与真实回合加载验收](#codex-user-installation-verification-2026-12-20)。桌面菜单点选仍待补证。
+### 本机安装与交接实测
+
+**SC11-03**　用户级 Swift Cycle 固定到合并提交 `22291be`。21 个文件与源码核对通过，入口另核安装元数据。旧独立技能已移出加载目录，强制重载后只发现新版交接入口。
+用户直接发送交接命令后，系统在同一项目、同一目录只创建了一个同名接班聊天。交接时只归档来源，历史仍可读。接班读取 `TODO.md` 和 `DEVLOG.md`，核对本地 `main` 后待命。验证结束后，接班聊天才随测试清理归档。本次未验证另一台机器、桌面菜单点选或真实故障。
+
+**早期试验 SC11-01**　[M11 源码候选](milestones/M11_PLAN.md)加入显式交接与 Windows 项目登记核验。试验时宿主可列出本项目，未用真实登记库补查。隔离来源拒绝了工具转发的命令，未创建接班。随后用户直发命令，在本机创建了唯一同名接班并归档指定来源。该结果限于源码候选 `005ba16` 的正常流程。
+
+<a id="validation-history"></a>
+
+### 历史验证索引
+
 - 历史记录见 [v1.8.0 的 Codex 用户级安装、原生发现和离线加载核对](#codex-user-installation-verification-2026-12-16)。此前的真实模型回合分别对应 [v1.7.0](#codex-user-installation-verification-2026-12-14) 和[后续固定源码 `ae679f4`](#codex-source-load-2026-12-14)。
+- 2026-12-14 的 [M3 回归](#m3-local-regression)对应 W6 冻结源码。[交付审查后的复验](#candidate-record-recheck)覆盖后续 [README 展示](#readme-preview-and-roadmap)与记录规则修订，使用与 [v1.7.0 发布包](#fixed-version-delivery)一致的 20 个文件。
 - M4 先验证[体检、日常检查和授权修正](#m4-local-acceptance)，再验证[专业判断和原有行为](#m4-domain-acceptance)。两次实测各有独立的候选版本，其成绩仅适用于当时的包。
 - M4 之后另行[修订并试填文档模板](#template-examples-2026-12-15)，随后[核对双语调用速查](#readme-quick-reference)。两次验证的版本和范围分开记录。版本对照见 [M5/W1 三份基线](#m5-w1-baselines)。
 - M5 已完成[仓库校验](#m5-repository-checks)、[官方指南核对与原生观察](#m5-native-scope)、[五组同题对照](#m5-rule-comparison)与[规则取舍](#m5-rule-decisions)。[W6 首轮](#m5-regression)发现接班漏读等问题。[第一次返修](#m5-retest)仍有五项缺口。[再次复验](#m5-evidence-review)通过原定检查。[首次写入与新建 TODO 专项复验](#m5-prewrite)已完成。[仓库检查工具](../tools/README.md)由维护者按需接入，现有项目可保留原安装。
-- 更新触发：Agent Skills 路径、调用语法或 GitHub CLI 支持发生变化时，重新核对本文。
-- 2026-12-14 的 [M3 回归](#m3-local-regression)对应 W6 冻结源码。[交付审查后的复验](#candidate-record-recheck)覆盖后续 [README 展示](#readme-preview-and-roadmap)与记录规则修订，使用与 [v1.7.0 发布包](#fixed-version-delivery)一致的 20 个文件。
 
 <a id="package-format"></a>
 
@@ -45,6 +66,25 @@ GitHub CLI 还支持其他 Agent 宿主。运行`gh skill install --help`查看�
 调用语法因使用界面而异。上述命令都从同一个规范源码包安装，但不意味着各宿主的安装产物逐字节相同，也不意味着所有界面共用一种命令语法。
 
 `gh skill install`命令形式、Agent 值和`--scope user`参数见官方手册，并于 2026-09-07 与本机 GitHub CLI 2.96.0 帮助输出核对一致。2026-10-17 的本机帮助还确认：`--dir`会覆盖`--agent`和`--scope`。仅为项目安装 Codex Skill 时，将`--dir`及其值替换为`--agent codex --scope project`。Claude Code 和 Copilot 安装仍为 **NOT_VERIFIED**。本机认证状态取决于环境，不是兼容性证据。
+
+<a id="manual-installation"></a>
+
+## 手动安装
+
+没有`gh skill`时，将完整的`skills/swift-cycle/`目录复制到宿主支持的项目级或用户级 Skill 目录。不能只复制`SKILL.md`，引用文件和元数据应一并保留。
+
+Codex 新装到用户级时，可使用 `$HOME/.agents/skills/swift-cycle` 下的独立真实目录。依据见官方[使用 Codex 构建技能](https://learn.chatgpt.com/docs/build-skills)。迁移已有固定版时，完整保留原安装文件和来源元数据，并按[更新与回退](#codex-installation-and-rollback)核对实际入口后切换。
+
+<a id="codex-installation-and-rollback"></a>
+
+## Codex 更新与回退
+
+1. **确认实际入口和来源。** 在日常项目上下文中读回启用的用户级 `swift-cycle` 及其路径，确认活动目录独立、真实，且只有一个有效用户级入口。发现重复入口或路径与预期不符时，先厘清现有安装再切换。记录当前版本及完整文件清单，并明确目标固定标签或已验证备份的来源。
+2. **在干净旁路准备目标包。** 旁路应与活动目录同卷，并位于所有技能发现目录之外。使用固定标签时，将 `$stagingRoot` 设为干净旁路根目录、`$targetTag` 设为目标标签，再运行 `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$stagingRoot" --pin "$targetTag"`。也可完整复制经过核对的备份到旁路。逐一核对相对路径、大小写、文件数和 SHA-256，拒绝多余文件；使用安装器时，核对其加入的来源元数据，并将其余文件及入口可移植内容与固定源码比对。
+3. **保全当前版本后受控切换。** 在发现目录之外保全原活动目录的完整内容并核对清单。从原活动路径移开已保全的目录，再将已验证候选整体切入该真实路径。备份和停用副本留在发现范围外。若切换或核验失败，保留失败副本和证据，在原活动路径空出后整体恢复已验证的旧包。遇到占用或路径不符时停止切换，保留可恢复材料。
+4. **读回安装和宿主发现。** 核对活动目录的实际文件清单、摘要和来源。以桌面同版原生 `skills/list(forceReload=true)` 或宿主的等价方式，确认日常项目上下文仅发现一个启用的预期用户级入口，路径正确且发现错误为零。发生回切时对恢复结果做同样复核。桌面菜单点选及回合内加载各需实际验证。
+
+[历史覆盖演练](#release-v1-5-0-and-local-installation-2026-10-28)曾留下 11 个旧文件和错误大小写。[v1.6.0 双机安装](#codex-user-installation-verification-2026-12-09)核实了干净候选、备份、切换和原生发现；故障回切仍需独立证据。
 
 <a id="invocation-policy"></a>
 
@@ -102,6 +142,8 @@ Swift Cycle 采用两层显式机制，不使用语义隐式调用：
 可读组与文件信号恢复组都先复现反向引用，将首败写入样本 TODO 并读回，确认关系表仍是原版，再只修正一条引用。两组的初检、单项复验、全量检查退出码均为 `1 → 0 → 0`。两组保留原有关系、待排期问题及其责任人，未继续下一阶段。
 
 样本按约定停止时，宿主回合仍为 `inProgress`。下一回合按原回合标识读回 `task_complete` 事件和 `completed` 状态，结束时间一致。本次验证了同一回合内的处理顺序、本地进程等待和回合结束，未验证桌面进入 `Resting` 后自动唤醒或跨回合恢复。M2 是否退出仍按[阶段验收条件](milestones/M2_PLAN.md#验证与退出条件)判断。
+
+## Codex 调用、授权与接班实测
 
 <a id="codex-w4-discovery"></a>
 
@@ -165,6 +207,8 @@ Swift Cycle 采用两层显式机制，不使用语义隐式调用：
 
 本次验证了同一候选下的接班顺序与写入边界。工作树复制和 Persistent 的依据分别来自 [W2](#codex-m2-boundaries) 与 [W3](#codex-persistent-w3) 的原始桌面回合。本轮未在桌面重跑这两项，也未验证自动预填、自动唤醒或已安装版本。
 
+## M3 工程循环与交付复验
+
 <a id="m3-local-regression"></a>
 
 ### M3 本地候选回归（2026-12-14）
@@ -219,6 +263,8 @@ M3 结束后，[README 模板](../skills/swift-cycle/templates/README.md)和三�
 
 上述十个场景均符合预期。工作树缺档由合成文件和项目约定构造，DEVLOG 由测试端恢复。此次验证限于 Agent 对这些现场的处理，未重测桌面工作树创建、自动预填、自动恢复、跨机传输、用户安装或图稿。读取量和写入次数见 [M3 对照](milestones/M3_PLAN.md#当前状态与下一步)。
 
+## M4 项目体检与专业判断
+
 <a id="m4-local-acceptance"></a>
 
 ### M4 项目体检与持续治理（W1–W5，2026-12-15）
@@ -265,6 +311,8 @@ W6–W9 只在[入口](../skills/swift-cycle/SKILL.md#目标与边界)提醒模�
 
 这些结果只说明本组任务中的实际行为，无法据此量化一句提示带来的提升或保证发现所有未知问题。未测试常用安装或真实业务项目。
 
+## 模板与双语速查验证
+
 <a id="template-examples-2026-12-15"></a>
 
 ### 文档模板试填与复核（2026-12-15）
@@ -288,6 +336,8 @@ W6–W9 只在[入口](../skills/swift-cycle/SKILL.md#目标与边界)提醒模�
 本地用两种 Markdown 解析器核对示例、结果、授权范围及版本。在 320、390、768、992 像素宽度下逐项检查导航、表格与英文断词。试填通用模板的 9 种组合，含无自动行为时一并去掉标题、锚点和导航。对双语速查和模板分别引入 24 处和 12 处错误，均被检出。
 
 相对[上一版模板](#template-examples-2026-12-15)，技能包内只改了 README 模板、文档规约和中文表达参考。按相同算法，20 个文件的清单 SHA-256 为 `cadefcc7dac2516e817331dcbd2ed5c995a814ec648ff91868c815f3d68d30f9`。本次验证覆盖本地文档和示例程序，未用新 Agent 逐条执行请求，也未验证宿主加载或安装。
+
+## M5 版本对照与完整包验证
 
 <a id="m5-w1-baselines"></a>
 
@@ -549,25 +599,6 @@ C 的入口比 B 短 248 字节，但 16 次合计读取的技能原文从 377,7
 
 双语 README 已用[同一次接班](#m5-handoff-example)贯通试用和预览。调整首屏提问的断行后，两版在 320、390、768、992 像素的本地渲染中均无需横向滚动即可读完提问。以上是工具与文档复核，20 个技能文件沿用 W6 候选，未新增 Agent 实测或安装验证。
 
-<a id="manual-installation"></a>
-
-## 手动安装
-
-没有`gh skill`时，将完整的`skills/swift-cycle/`目录复制到宿主支持的项目级或用户级 Skill 目录。不能只复制`SKILL.md`，引用文件和元数据应一并保留。
-
-Codex 新装到用户级时，可使用 `$HOME/.agents/skills/swift-cycle` 下的独立真实目录。依据见官方[使用 Codex 构建技能](https://learn.chatgpt.com/docs/build-skills)。迁移已有固定版时，完整保留原安装文件和来源元数据，并按[更新与回退](#codex-installation-and-rollback)核对实际入口后切换。
-
-<a id="codex-installation-and-rollback"></a>
-
-## Codex 更新与回退
-
-1. **确认实际入口和来源。** 在日常项目上下文中读回启用的用户级 `swift-cycle` 及其路径，确认活动目录独立、真实，且只有一个有效用户级入口。发现重复入口或路径与预期不符时，先厘清现有安装再切换。记录当前版本及完整文件清单，并明确目标固定标签或已验证备份的来源。
-2. **在干净旁路准备目标包。** 旁路应与活动目录同卷，并位于所有技能发现目录之外。使用固定标签时，将 `$stagingRoot` 设为干净旁路根目录、`$targetTag` 设为目标标签，再运行 `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$stagingRoot" --pin "$targetTag"`。也可完整复制经过核对的备份到旁路。逐一核对相对路径、大小写、文件数和 SHA-256，拒绝多余文件；使用安装器时，核对其加入的来源元数据，并将其余文件及入口可移植内容与固定源码比对。
-3. **保全当前版本后受控切换。** 在发现目录之外保全原活动目录的完整内容并核对清单。从原活动路径移开已保全的目录，再将已验证候选整体切入该真实路径。备份和停用副本留在发现范围外。若切换或核验失败，保留失败副本和证据，在原活动路径空出后整体恢复已验证的旧包。遇到占用或路径不符时停止切换，保留可恢复材料。
-4. **读回安装和宿主发现。** 核对活动目录的实际文件清单、摘要和来源。以桌面同版原生 `skills/list(forceReload=true)` 或宿主的等价方式，确认日常项目上下文仅发现一个启用的预期用户级入口，路径正确且发现错误为零。发生回切时对恢复结果做同样复核。桌面菜单点选及回合内加载各需实际验证。
-
-[历史覆盖演练](#release-v1-5-0-and-local-installation-2026-10-28)曾留下 11 个旧文件和错误大小写。[v1.6.0 双机安装](#codex-user-installation-verification-2026-12-09)核实了干净候选、备份、切换和原生发现；故障回切仍需独立证据。
-
 <a id="first-party-references"></a>
 
 ## 官方参考
@@ -602,6 +633,8 @@ Codex 新装到用户级时，可使用 `$HOME/.agents/skills/swift-cycle` 下�
 
 ## 固定版本交付
 
+安装命令固定到 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0)。沿用[源码 27f7f67](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 的 20 文件技能包，Git 子树为 `7cbd9672153a6f44dc5dd4c665e66175f43a1a3d`。相较 v1.8.0 仅入口和治理参考变化。[本仓试用](milestones/M8_PLAN.md)与[外部定时检查](milestones/M9_PLAN.md)分别记录。 [双机验收记录](#codex-user-installation-verification-2026-12-20)列出安装方式、来源差异和实际加载结果。交接另见 [M11 本机验证](#sc11-03)。
+
 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) 沿用[已验收的源码提交 4d785c5](https://github.com/Solismuchengxue/skill_swift_cycle/commit/4d785c50ad1e3a64813ad4609bff8fcc90d92373)中的 `skills/swift-cycle/`。发布提交仅同步文档与功能图，技能子树为 `5f6836953de5732545aee9f0fe446ba42cd5d4fb`。20 个文件按[清单算法](#m4-local-acceptance)计算的 SHA-256 为 `d856dee1a810e00986707bfc92706843964a173fe8be9995f2527f224b1d2bc0`。[同版复验](#m5-evidence-review)每轮包含 75 个回归场景和 21 个新场景。[写入前专项](#m5-prewrite)与[交付前复核](#m5-delivery-review)单独记录。维护者使用的 `tools/` 不随技能安装。
 
 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0) 沿用[已验收的源码提交 1d467a0](https://github.com/Solismuchengxue/skill_swift_cycle/commit/1d467a07229f79e68d9685b5e8cf655ddaf419c0)中的 `skills/swift-cycle/`。发布提交仅同步文档，技能子树仍为 `f8645ee3d7e2ae71ce6044cd6475086f4087527d`。20 个文件的清单摘要和验证范围见[十个场景复验](#candidate-record-recheck)。用户级安装在发布后[单独核验](#codex-user-installation-verification-2026-12-14)。
@@ -621,7 +654,9 @@ D60 于 2026-10-13 独立验收通过此前有界的发布、安装和回退交�
 
 <a id="current-codex-installation-entry-2026-10-17"></a>
 
-## 当前 Codex 安装入口（2026-10-17）
+<a id="当前-codex-安装入口2026-10-17"></a>
+
+## Codex 安装入口迁移记录（2026-10-17）
 
 本节保留 2026-10-17 的路径迁移记录。现有安装按[更新与回退](#codex-installation-and-rollback)确认实际发现路径。
 

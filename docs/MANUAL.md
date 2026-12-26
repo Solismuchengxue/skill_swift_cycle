@@ -223,7 +223,7 @@ In an [audio example](compatibility.md#m4-domain-acceptance), the tests covered 
 
 <a id="handoff"></a>
 
-### 🔄 Move to a new chat (source candidate)
+### 🔄 Move to a new chat (source version)
 
 Confirm that the loaded Swift Cycle includes the [handoff instructions](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff). In a saved local project, send this line by itself.
 
@@ -231,13 +231,15 @@ Confirm that the loaded Swift Cycle includes the [handoff instructions](../skill
 $swift-cycle handoff
 ```
 
+With the M14 source candidate, you can also select Swift Cycle from the skill menu and type one space followed by `handoff`. Send nothing else. If the host records a link, both chats must verify its target against the original host’s trusted skill entry. If verification fails, keep the original chat and check dispatch history before doing anything else. [Version limits](compatibility.md#handoff-menu)
+
 This authorizes one successor in the same project and directory, retaining the title by default. After verifying the source and receiving the handoff, the successor archives only the source chat, keeping its history. It then resumes from project records within existing permissions. For a status check, use [read-only pickup](#project-setup).
 
 If the host lacks the required tools, use the sanitized handoff note manually. If dispatch is uncertain, keep the source and reconcile the first receipt without resending. If the archive result is unclear, check the original request and the exact source ID in the host’s archive list before continuing. Do not archive again. An explicit denial stops the handoff even if the archive list changes later. Forwarded messages, quotes, extra arguments and other commands do not trigger a transfer.
 
 <a id="github-collaboration"></a>
 
-### 🔗 GitHub collaboration (source candidate)
+### 🔗 GitHub collaboration (source version)
 
 Work stays local by default. These [optional instructions](../skills/swift-cycle/references/lifecycle-and-closeout.md#github-collaboration) are not in v1.9.0. Use the task link for your own repository.
 
@@ -276,7 +278,7 @@ The tests missed 2100. The logic in `model.py` gives February 29 days that year,
 ## 🧰 Prerequisites
 
 - Open the project in a tool that supports Agent Skills. You can start a read-only review with the code and docs you already have.
-- Before using the commands below, run `gh skill install --help` to check that your GitHub CLI supports [skill installation](https://cli.github.com/manual/gh_skill_install). Version 1.9.0 has no runtime scripts. If a Windows local project is missing from the host list, the source candidate can verify its registration with an existing Python installation and its SQLite library. An unverified project blocks chat creation.
+- Before using the commands below, run `gh skill install --help` to check that your GitHub CLI supports [skill installation](https://cli.github.com/manual/gh_skill_install). Version 1.9.0 has no runtime scripts. If a Windows local project is missing from the host list, the source version can verify its registration with an existing Python installation and its SQLite library. An unverified project blocks chat creation.
 
 <a id="quick-start"></a>
 <a id="codex"></a>
@@ -366,6 +368,25 @@ For help, open a [GitHub issue](https://github.com/Solismuchengxue/skill_swift_c
 
 ### 🗺️ Development roadmap
 
+| Question | Where to check |
+| --- | --- |
+| What do the install commands provide? | [v1.9.0](compatibility.md#codex-user-installation-verification-2026-12-20) includes upgrade reviews and external follow-up guidance. Two Windows machines loaded it by explicit selection. |
+| Can I hand off a chat? | [M11](milestones/M11_PLAN.md) merged into the source tree. The [local test](compatibility.md#sc11-03) used `22291be`. Check that the loaded copy includes the [handoff command](#handoff). v1.9.0 lacks it. |
+| When does work resume or stop? | [M12](milestones/M12_PLAN.md) tested working to a stop condition in one turn and retrying only a blocked check after user intervention. Automatic wake-up across turns remains unverified. |
+| Do I need GitHub? | Local work remains the default. [M13](milestones/M13_PLAN.md) added [optional collaboration](#github-collaboration) to the source tree. v1.9.0 lacks this guidance. |
+| What is still under evaluation? | The [M14 changes](milestones/M14_PLAN.md#current-candidates) are in the local source candidate. Their impact on real projects is unverified. Check which version your project loads. |
+
+[Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
+
+**[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) · [Upgrade reviews](milestones/M8_PLAN.md) and [external follow-up](milestones/M9_PLAN.md)**
+
+Start with upgrade impact under [project health](#health). Once the scope is clear, try “Fix only the gap we confirmed in the DESIGN.md reading guide, run existing checks and reassess.”
+
+An external timer ran the [repository checker](../tools/README.md) during the trial. A maintainer logged and fixed the issue. The timer has ended. Automatic skill loading and notification delivery were not tested.
+
+<details>
+<summary>Earlier releases and repository checks</summary>
+
 **[v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) · Project health**<br>
 [M4](milestones/M4_PLAN.md) adds read-only project reviews, incremental checks during edits and repairs limited to the scope you approve. See the [test cases](milestones/M4_PLAN.md#w1-验收基线) and [cross-domain results](compatibility.md#m4-domain-acceptance).
 
@@ -378,20 +399,10 @@ For [M5](milestones/M5_PLAN.md) we reviewed [three versions](compatibility.md#m5
 **Repository trials**<br>
 [M6](milestones/M6_PLAN.md) evaluates [actual version impact](../tools/README.md#project-version-impact); try the [reusable local link check](../tools/README.md#project-link-check). [M7](milestones/M7_PLAN.md) tests explicit one-shot, read-only checks across isolated project types. These trials neither schedule checks nor ship with the skill.
 
-**[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) · [Upgrade reviews](milestones/M8_PLAN.md) and [external follow-up](milestones/M9_PLAN.md)**
-
-Start with upgrade impact under [project health](#health). Once the scope is clear, try “Fix only the gap we confirmed in the DESIGN.md reading guide, run existing checks and reassess.”
-
-An external timer ran the [repository checker](../tools/README.md) during the trial. A maintainer logged and fixed the issue. The timer has ended. Automatic skill loading and notification delivery were not tested.
-
 **Completed · [M10 engineering quality automation](milestones/M10_PLAN.md)**<br>
 [PR #2](https://github.com/Solismuchengxue/skill_swift_cycle/pull/2) separated the validation tools in `tools/` from regression tests in `tests/`. [Skill Lint](#lint) runs locally. Use each project's own checks. The PR workflow runs repository checks and regressions. Run the official format validator locally.
 
-[M11 handoff command](milestones/M11_PLAN.md) passed a [local handoff test](compatibility.md#sc11-03). It is not included in v1.9.0.
-
-In the [M12 local tests](milestones/M12_PLAN.md), Codex moved from A to B in one turn and stopped when both passed. In a separate test, the user fixed a file and asked Codex to resume. Only the blocked check ran again.
-
-[Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
+</details>
 
 <a id="compatibility-and-boundaries"></a>
 <a id="license"></a>
@@ -399,5 +410,5 @@ In the [M12 local tests](milestones/M12_PLAN.md), Codex moved from A to B in one
 ## 📄 Limits and license
 
 - Swift Cycle works on one authorized project. Adoption grants no permission to commit, push, publish, deploy, install, incur charges, access credentials or delete files. Temporary work goes in root `tmp/`. Check ownership and permissions before cleanup.
-- [Codex tests on two Windows machines](compatibility.md#codex-user-installation-verification-2026-12-14) covered loading by explicit path. Desktop menu selection and installation in Claude Code or Copilot CLI remain unverified. See [compatibility and evidence](compatibility.md).
+- [Two Windows machines loaded v1.9.0](compatibility.md#codex-user-installation-verification-2026-12-20) by explicit selection. Desktop menu selection and installation in Claude Code or Copilot CLI remain unverified. See [compatibility and evidence](compatibility.md#status).
 - [MIT License](../LICENSE)
