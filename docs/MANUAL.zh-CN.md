@@ -376,6 +376,7 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 | 任务何时继续、何时停止 | [M12](milestones/M12_PLAN.md) 验证了同一回合连续执行到达标，以及用户接管后只复验受阻项。跨回合自动唤醒未验证。 |
 | 是否必须使用 GitHub | [M13](milestones/M13_PLAN.md) 的[可选协作](#github-collaboration)已合入源码，默认仍可本地工作。v1.9.0 不含这套指引。 |
 | 哪些改进尚在评估 | 已在一台维护机上实测[两种交接方式](compatibility.md#handoff-menu)。[M14 调整](milestones/M14_PLAN.md#current-candidates)对真实项目维护成本的影响仍待验证。使用前核对项目实际加载的版本。 |
+| 只问进度需要读完整项目吗 | [M15 本仓试点](milestones/M15_PLAN.md)只核对当前进度和直接证据。转为修改、接班或恢复时重新独立读完两类记录。同一工作包内仅复用能核实未变化的完整检查，写后仍要读回。见[本仓实测范围](milestones/M15_PLAN.md#w9-second)。 |
 
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
 
