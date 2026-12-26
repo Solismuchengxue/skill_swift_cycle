@@ -124,6 +124,8 @@ To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md
 
 The [unreleased M14 changes](docs/milestones/M14_PLAN.md#current-candidates) trace status updates back to the original task and distinguish a visual preview from a prototype you can try. They are not included in v1.9.0.
 
+The [M15 pilot in this repository](docs/milestones/M15_PLAN.md) limits status checks to current notes and supporting evidence. Edits, handoffs and resumptions still require a full review of project records. [Trial results](docs/milestones/M15_PLAN.md#w9-second) cover this repository only.
+
 Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks and regression tests. Official format validation stays local.
 
 - [User manual](docs/MANUAL.md) — Prompts, expected results and write permissions

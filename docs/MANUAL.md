@@ -375,6 +375,7 @@ For help, open a [GitHub issue](https://github.com/Solismuchengxue/skill_swift_c
 | When does work resume or stop? | [M12](milestones/M12_PLAN.md) tested working to a stop condition in one turn and retrying only a blocked check after user intervention. Automatic wake-up across turns remains unverified. |
 | Do I need GitHub? | Local work remains the default. [M13](milestones/M13_PLAN.md) added [optional collaboration](#github-collaboration) to the source tree. v1.9.0 lacks this guidance. |
 | What is still under evaluation? | We tested [both handoff methods](compatibility.md#handoff-menu) on one machine. We have yet to measure how the [M14 changes](milestones/M14_PLAN.md#current-candidates) affect maintenance work in real projects. Check which version your project loads. |
+| How much does a status check read? | The [M15 repository pilot](milestones/M15_PLAN.md) checks current notes and direct evidence. Editing, taking over or resuming work requires a separate full read of both records. Within a work package, reuse a complete check only if you can verify nothing relevant changed. Always read back writes. See [what the pilot measured](milestones/M15_PLAN.md#w9-second). |
 
 [Full roadmap](ROADMAP.md) · [Progress](../TODO.md) · [Skill instructions](../skills/swift-cycle/SKILL.md) · [Engineering standard](engineering_standard.md)
 
