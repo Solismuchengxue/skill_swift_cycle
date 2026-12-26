@@ -20,6 +20,91 @@ def sample(guide, operation):
     return text[:row] + operation(text[row:end]) + text[end:]
 
 
+class LifecycleTests(unittest.TestCase):
+    """Check what the two required sections expose, not agent compliance."""
+
+    @classmethod
+    def setUpClass(cls):
+        package = repo.ROOT / repo.PACKAGE
+        cls.entry = repo.Page((package / "SKILL.md").read_text("utf-8"))
+        page = repo.Page((package / "references/lifecycle-and-closeout.md").read_text("utf-8"))
+        cls.sections = {}
+        section = None
+        for block in page.blocks:
+            if block["type"] == "heading" and block["attrs"]["level"] <= 2:
+                section = repo.label(block)
+                cls.sections[section] = []
+            elif section and block["type"] == "list":
+                cls.sections[section].extend(repo.label(item) for item in block["children"])
+            elif section and block["type"] == "paragraph":
+                cls.sections[section].append(repo.label(block))
+
+    def require_together(self, section, *terms):
+        self.assertTrue(any(all(term in block for term in terms)
+                            for block in self.sections[section]), (section, terms))
+
+    def test_long_records_before_work(self):
+        self.assertIn("references/lifecycle-and-closeout.md#work-start-and-handoff", self.entry.hrefs)
+        self.require_together("每包同步与轻巡", "独立只读核对", "逐段", "正文", "阻塞", "位置", "补读")
+
+    def test_status_reconciliation_on_progress(self):
+        self.require_together("每包同步与轻巡", "进度", "同一事项", "版本", "范围", "原项",
+                              "只读", "仅准追加", "取消授权", "冻结")
+
+    def test_evidence_scope_at_closeout(self):
+        self.require_together("完成判断", "脚本", "依赖", "本机", "独立检出", "异机", "复算")
+
+    def test_version_reuse_in_normal_work(self):
+        self.require_together("每包同步与轻巡", "同一执行者", "同包", "绑定", "入口", "参考文件",
+                              "摘要", "新增", "版本号")
+
+
+class AdoptionTests(unittest.TestCase):
+    """Check shipped guidance and visible template order, not runtime loading."""
+
+    package = repo.ROOT / repo.PACKAGE
+
+    def section_blocks(self, page, title):
+        active = False
+        for block in page.blocks:
+            if block["type"] == "heading" and block["attrs"]["level"] <= 2:
+                if active:
+                    break
+                active = repo.label(block) == title
+            elif active and block["type"] not in ("blank_line", "block_html"):
+                yield block
+
+    def test_binding_example_reaches_project_template(self):
+        contract = (self.package / "references/adoption-and-routing.md").read_text("utf-8")
+        template = (self.package / "templates/AGENTS.md").read_text("utf-8")
+        blocks = list(self.section_blocks(repo.Page(contract), "AGENTS 持久绑定合同"))
+        examples = [b["raw"] for b in blocks if b["type"] == "block_code"
+                    and b.get("attrs", {}).get("info") == "markdown"]
+        self.assertEqual(len(examples), 1)
+        paragraphs = [p for p in examples[0].split("\n\n") if "$swift-cycle" in p]
+        self.assertEqual(len(paragraphs), 1)
+        paragraph = paragraphs[0]
+        self.assertIn(paragraph, template)
+        for term in ("来源", "版本", "同包"):
+            self.assertIn(term, paragraph)
+        section = "\n".join(repo.label(b) for b in blocks if b["type"] == "paragraph")
+        for term in ("固定版本", "唯一", "元数据", "正文", "暂停"):
+            self.assertIn(term, section)
+
+    def test_current_progress_leads_with_result_and_limits(self):
+        text = (self.package / "templates/TODO.md").read_text("utf-8")
+        page = repo.Page(text)
+        titles = [title for level, title in page.headings if level == 2]
+        self.assertEqual(titles, ["当前进度", "里程碑总览", "当前里程碑 TODO", "下一里程碑"])
+        first = next(self.section_blocks(page, "当前进度"), None)
+        self.assertIsNotNone(first)
+        self.assertEqual(first["type"], "block_quote")
+        rows = [repo.label(b) for b in first["children"] if b["type"] == "paragraph"]
+        self.assertEqual(len(rows), 3)
+        for row, title in zip(rows, ("当前结果", "未验范围", "下一步")):
+            self.assertTrue(row.startswith(title), row)
+
+
 class RepositoryTests(unittest.TestCase):
     def test_github_collaboration_routes(self):
         """Readers and the installed entry must reach the same optional guidance."""

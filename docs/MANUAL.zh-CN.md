@@ -377,6 +377,9 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 | 是否必须使用 GitHub | [M13](milestones/M13_PLAN.md) 的[可选协作](#github-collaboration)已合入源码，默认仍可本地工作。v1.9.0 不含这套指引。 |
 | 哪些改进尚在评估 | 已在一台维护机上实测[两种交接方式](compatibility.md#handoff-menu)。[M14 调整](milestones/M14_PLAN.md#current-candidates)对真实项目维护成本的影响仍待验证。使用前核对项目实际加载的版本。 |
 | 只问进度需要读完整项目吗 | [M15 本仓试点](milestones/M15_PLAN.md)只核对当前进度和直接证据。转为修改、接班或恢复时重新独立读完两类记录。同一工作包内仅复用能核实未变化的完整检查，写后仍要读回。见[本仓实测范围](milestones/M15_PLAN.md#w9-second)。 |
+| 为什么报告写着通过，接手时还要核对？ | [M15 源码版](milestones/M15_PLAN.md#usage-candidates)会补读长记录中被截掉的限制，核对旧待办还有哪些有效。例如本机复算已通过，脚本却没随项目交付，就保留接收方复核的缺口。 |
+| 版本核对能沿用吗？ | 同一执行者在同一工作包内确认项目规则、来源、入口和相关文件未变后可以沿用。仅版本号相同不够。来源冲突时暂停相关工作，见[绑定合同](../skills/swift-cycle/references/adoption-and-routing.md#agents-持久绑定合同)。 |
+| 取消的验收怎么写？ | [进度首段](../skills/swift-cycle/templates/TODO.md)先给结果、未验范围和下一步。例如“G 已交付。异机验收已取消，该环境仍未验证。下一步核对导出文件。”旧证据留在原处。 |
 
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
 
