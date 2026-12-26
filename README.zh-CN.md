@@ -125,7 +125,7 @@ $swift-cycle handoff
 
 [M14 源码版](docs/milestones/M14_PLAN.md#current-candidates)在状态变化时回查原待办，按需要提供界面预览或可试用的原型。这些调整尚未发布，v1.9.0 不含本轮改动。
 
-[M15 本仓试点](docs/milestones/M15_PLAN.md)按问题选择读取范围。查进度只看当前记录和相关证据，开始修改、接班或恢复时仍完整核对记录。[对照结果](docs/milestones/M15_PLAN.md#w9-second)仅适用于本仓试点。
+[M15 试点](docs/milestones/M15_PLAN.md)把当前结果、未验范围和下一步放在进度开头。修改、接班或恢复前仍须完整读取两类记录。[五项源码调整](docs/milestones/M15_PLAN.md#usage-candidates)尚未纳入[用量对照](docs/milestones/M15_PLAN.md#w9-second)。
 
 维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查和回归测试，官方格式校验留在本机。
 

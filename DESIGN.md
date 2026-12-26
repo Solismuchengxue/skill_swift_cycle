@@ -84,7 +84,7 @@
 | 意图与需求分开 | BLUEPRINT 构想不自动成为实施承诺 | 复用完整现有意图来源，确认行为归 PRD 或等价依据；新项目默认 docs/BLUEPRINT.md |
 | 初始化与本地记录 | 正式初始化须有效交付根级 TODO/DEVLOG，既有项目按策略维护 | 初始化或自动维护时只补确认从未建立的缺项，保留有效记录，按需原位修复。见[本地记录预检](skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检) |
 | 临时材料集中 | 可写任务必须有根级 tmp/；只读不创建 | Git 精确忽略 /tmp/，可控输出仅按工具/子进程重定向；保留已有内容，不改全局环境或授予清理权限 |
-| 项目进度与经验 | 当前阶段、未解决问题和适用经验在候选首次读取前可定位 | [开工与接班](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)先独立只读核对两类记录，推进时按事件同步 |
+| 项目进度与经验 | 当前阶段、未解决问题和适用经验在候选首次读取前可定位 | [开工与接班](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)先独立读完两类记录，覆盖正文限制。进度变化时[核对同一事项](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)的现行结论与剩余条件 |
 | 项目体检与持续治理 | 选择日常或全面检查范围，复核已授权修正及剩余问题 | [技能入口](skills/swift-cycle/SKILL.md#按需加载)选择范围，[治理参考](skills/swift-cycle/references/governance-boundaries.md#project-health)按事实归类。复用现有来源，不新增扫描服务、台账或模板。见 [M4 验收](docs/milestones/M4_PLAN.md#w1-验收基线) |
 | 每包收敛 | 结果、验证和说明同时完成 | [按变化同步](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)，保留首败、复验与延期责任。明确工作包按章节读取参考，范围变化时补读 |
 | 语言与展示 | 会话语言和文件语言分别解析 | 文件优先用户明确要求，再用既有主语言或项目语言，保留精确技术标识。[README](skills/swift-cycle/references/document-profiles.md#readme-展示) 用 Emoji 导航，直达功能、预览和路线。其他模板不继承此风格 |
@@ -121,7 +121,7 @@ flowchart LR
 | 项目维护 | 用户目标、既有文件与真实状态 → 最小修改、验证和相应说明 | 权限来自当前任务，不来自模板、TODO 或 Skill 本身 |
 | 模板采用 | 已确认职责与文件语言 → 真实项目内容 | 不保留教学占位，不复制已有完整等价正文 |
 | 安装器 | 固定来源或本地源码 → 独立安装副本及来源元数据 | 元数据属于部署状态，不能写回规范源码 |
-| 证据交付 | 直接观察与相关检查 → 有边界的结论/必要摘要 | 审查快照交付后冻结；源码、产物、运行和消费者证据不跨层转移 |
+| 证据交付 | 直接观察与相关检查 → 有边界的结论/必要摘要 | 审查快照交付后冻结，各层证据独立。[完成判断](skills/swift-cycle/references/lifecycle-and-closeout.md#完成判断)区分本机可查、独立检出复核与异机恢复 |
 
 规范包与根级 TODO.md 纳入本仓库版本管理。TODO 共享当前进度、问题和后续安排，DEVLOG.md 与 tmp/ 保留在本地。新 Git 项目采用这一默认策略，既有项目沿用已确认的记录和 Git 策略。长期事实写回对应共享正文，换工作树或跨机接班还需核对本地经验和未提交进度。历史缺失时先恢复并独立读回，来源不明时暂停相关工作。
 
@@ -258,7 +258,7 @@ skill_swift_cycle/
 | [M12 目标驱动持续迭代](docs/milestones/M12_PLAN.md) | 何时继续、暂停或交回用户 | 核对首败、复验和恢复证据 |
 | [M13 GitHub 协作式开发](docs/milestones/M13_PLAN.md) | 任务正文在哪里，当前可以交付到哪一步 | 核对授权、提交、审查和实际合并状态 |
 | [M14 真实项目验证](docs/milestones/M14_PLAN.md) | 状态变化时能否从原待办查到已验版本与剩余条件 | [11 项规约调整与 4 项示例](docs/milestones/M14_PLAN.md#current-candidates)含[菜单交接](docs/compatibility.md#handoff-menu)，真实收益按同项目历史另评 |
-| [M15 轻量化与上下文治理](docs/milestones/M15_PLAN.md) | 哪些内容能复用，何时需读回原文 | 项目指引负责分流，技能入口限定读取范围，[开工规则](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)核对记录和失效条件 |
+| [M15 轻量化与上下文治理](docs/milestones/M15_PLAN.md) | 哪些检查可复用，如何判断当前进度 | [绑定合同](skills/swift-cycle/references/adoption-and-routing.md#agents-持久绑定合同)限定来源，[开工规则](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)限定复用条件，[进度模板](skills/swift-cycle/templates/TODO.md)把结果、未验范围和下一步放在首段 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |
