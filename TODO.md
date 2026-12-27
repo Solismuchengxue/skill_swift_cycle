@@ -2,11 +2,11 @@
 
 ## 当前进度
 
-> **当前结果**　[M16 工程治理自动化与质量防退化](docs/milestones/M16_PLAN.md)本仓试点通过。128 项回归通过，技能包未改动。
+> **当前结果**　[M16 本仓试点](docs/milestones/M16_PLAN.md)已通过 [PR #13 首轮 Windows 检查](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52050011256)。128 项回归通过，技能包未改动。
 >
-> **未验范围**　远端 PR 工作流和跨项目效果未验。[M15 整体验收](docs/milestones/M15_PLAN.md#m15-acceptance)仍缺自主执行和完整开发收益证据。
+> **未验范围**　人工复核警告仅用隔离样例验证，跨项目效果未验。[M15 整体验收](docs/milestones/M15_PLAN.md#m15-acceptance)仍缺自主执行和完整开发收益证据。
 >
-> **下一步**　在下一次本仓 PR 核对增量检查结果及告警可读性。
+> **下一步**　合并前核对 [PR #13](https://github.com/Solismuchengxue/skill_swift_cycle/pull/13) 最新提交、检查摘要及待办变化。
 
 **整体目标**　让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
@@ -51,6 +51,7 @@
 - [x] 用历史提交、不同项目样例和故障输入验收分级结果，不扩大到其他项目。
 - [x] **M16 首验**　七项预期在原版均报错，六项缺比较入口，一项缺命令参数。原例复验通过，扩展至 10 项。
 - [x] **反向基线**　以 HEAD 对照较早的 d5a1036 得到预期的未验证和退出码 2，但 Git 未提供原因，需说明祖先关系。 已补充提示，原例复验通过。
+- [x] **PR #13 首轮**　[Windows 检查](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52050011256)通过，结果只在长 JSON 末尾，待办减少缺少独立提醒。已补摘要，四种结果的退出码与提醒在本地复验通过。
 
 ### M15 实际使用跟进
 
