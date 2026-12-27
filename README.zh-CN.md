@@ -22,22 +22,34 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 <a id="active"></a>
 
-## 🎯 主动技能 · 你可以让它做什么
+## 🎯 主动技能 · 聊天命令
 
-选中 Swift Cycle，直接说出你的需求。单次使用无需绑定项目。
+**M18 候选源码** · 在聊天中发送一条命令，按需在后面加对象和限制。v1.9.0 请用[自然语言示例](docs/MANUAL.zh-CN.md#active)。
 
-- **[项目初始化](docs/MANUAL.zh-CN.md#project-setup)**<a id="project-setup"></a>　“帮我初始化项目，复用已有文档，保留原始记录。”
-- **[项目接班](docs/MANUAL.zh-CN.md#project-setup)**　“看看上次做到哪一步，告诉我从哪里接着做。”
-- **[项目体检](docs/MANUAL.zh-CN.md#health)**<a id="health"></a>　“只读检查项目，列出过时的说明和失效的链接。”
-- **[需求管理](docs/MANUAL.zh-CN.md#requirements)**<a id="requirements"></a>　“帮我理清这次需求变更会影响哪些功能和验收标准。”
-- **[设计管理](docs/MANUAL.zh-CN.md#design)**<a id="design"></a>　“画出模块之间的依赖关系，看看这次重构该从哪里入手。”
-- **[项目规划](docs/MANUAL.zh-CN.md#planning)**<a id="planning"></a>　“把下个里程碑拆成能逐步验收的任务，排好先后顺序。”
-- **[开发实施](docs/MANUAL.zh-CN.md#implementation)**<a id="implementation"></a>　“按已确认的计划继续开发，每完成一步就验证一次。”
-- **[文档治理](docs/MANUAL.zh-CN.md#documentation)**<a id="documentation"></a>　“把几处重复的安装说明合到一处，其他地方改用链接。”
-- **[经验管理](docs/MANUAL.zh-CN.md#experience)**<a id="experience"></a>　“从这次排查中提炼出下次可以复用的检查步骤。”
-- **[验收交付](docs/MANUAL.zh-CN.md#delivery)**<a id="delivery"></a>　“对照验收标准，列出已通过的项目和交付前还需确认的事项。”
+**只读查询**
 
-[查看完整调用示例和写入范围](docs/MANUAL.zh-CN.md#active)
+- **[`$swift-cycle help`](docs/MANUAL.zh-CN.md#readonly-commands)**　查看命令和权限。加 `handoff` 只解释交接。
+- **[`$swift-cycle status`](docs/MANUAL.zh-CN.md#project-setup)**<a id="project-setup"></a>　查看进度、阻塞和下一步。
+- **[`$swift-cycle health`](docs/MANUAL.zh-CN.md#health)**<a id="health"></a>　从八个方面体检项目，列出缺口。
+- **[`$swift-cycle review`](docs/MANUAL.zh-CN.md#health)**　审查指定对象，例如 `README.md`。
+- **[`$swift-cycle upgrade`](docs/MANUAL.zh-CN.md#readonly-commands)**　比较版本影响，不安装。
+- **[`$swift-cycle cleanup`](docs/MANUAL.zh-CN.md#documentation)**<a id="documentation"></a>　列出整理建议，不移动或删除文件。
+- **[`$swift-cycle accept`](docs/MANUAL.zh-CN.md#delivery)**<a id="delivery"></a>　对照验收证据，不代签或销项。
+
+**默认给草案，明确要求才写入**
+
+- **[`$swift-cycle requirements`](docs/MANUAL.zh-CN.md#requirements)**<a id="requirements"></a>　澄清需求、影响和验收条件。
+- **[`$swift-cycle design`](docs/MANUAL.zh-CN.md#design)**<a id="design"></a>　比较设计方案，按需展示界面。
+- **[`$swift-cycle plan`](docs/MANUAL.zh-CN.md#planning)**<a id="planning"></a>　拟定里程碑、依赖和实施顺序。
+- **[`$swift-cycle docs`](docs/MANUAL.zh-CN.md#documentation)**　检查文档并提出修订建议。
+- **[`$swift-cycle lessons`](docs/MANUAL.zh-CN.md#experience)**<a id="experience"></a>　提炼有证据支持的经验。
+
+**可修改项目或聊天**
+
+- **[`$swift-cycle init`](docs/MANUAL.zh-CN.md#project-setup)**　补齐必要文档和记录，不绑定。
+- **[`$swift-cycle adopt`](docs/MANUAL.zh-CN.md#project-setup)**　将持续采用规则融入项目指引，不初始化。
+- **[`$swift-cycle implement`](docs/MANUAL.zh-CN.md#implementation)**<a id="implementation"></a>　按已确认的范围实施、验证和返修。
+- **[`$swift-cycle handoff`](docs/MANUAL.zh-CN.md#handoff)**　单独发送，创建接班聊天，确认接收后归档原聊天。
 
 <a id="工作方式"></a>
 <a id="共享事实与本地执行"></a>
@@ -58,6 +70,17 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 - **经验沉淀**　遇到值得复用的做法，记下适用条件和采用理由。
 - **持续推进**　目标、范围和授权不变时，继续下一项，遇到需要你取舍的变化再停下来确认。
 - **完成条件核对**　收尾时，对照验收条件核查结果、验证证据和必要的人工确认。
+
+**专项检查 · M18 候选源码**
+
+- **临时材料与恢复**　写前检查临时目录，清理前核实恢复条件。
+- **绑定与记录保护**　接入时保留原规则，缺档先追查历史。
+- **方案与视觉表达**　需要取舍时给对照，要试操作时给交互样例。
+- **外部复查与工具协作**　收到复查请求时核对上次结果，不自行安排巡检。
+- **长期代码命名**　为长期维护的模块和测试按职责命名。
+- **技术债检查**　含代码的里程碑收尾时检查补丁和重复实现。
+- **启动入口检查**　启动方式变化时核对调用方、打包和回退。
+- **常驻规则与账本检查**　交接阶段检查失效指令和重复记录。
 
 <a id="治理边界"></a>
 
