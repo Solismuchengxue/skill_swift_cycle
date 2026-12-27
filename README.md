@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/brand/logo_dark.svg">
+  <img src="docs/images/brand/logo_light.svg" width="96" height="96" alt="Swift Cycle spiral logo">
+</picture>
+
 # Swift Cycle
 
 Swift Cycle helps a coding agent pick up an existing project, track changes and check what’s ready to deliver.
@@ -126,7 +131,7 @@ The [unreleased M14 changes](docs/milestones/M14_PLAN.md#current-candidates) tra
 
 The [M15 pilot](docs/milestones/M15_PLAN.md) starts a status update with the result, what remains unverified and the next step. Before editing, taking over or resuming work, read both project records in full. The [five source changes](docs/milestones/M15_PLAN.md#usage-candidates) came after the [usage comparison](docs/milestones/M15_PLAN.md#w9-second).
 
-The [M17 source changes](docs/milestones/M17_PLAN.md#adaptation) follow project-specific records, trace open tasks through edits and check each acceptance claim against evidence for the relevant version and scope. If later work depends on temporary files, [check their location and references](docs/milestones/M17_PLAN.md#field-materials) before closing the task. Snapshot tools remain optional.
+The [M17 source changes](docs/milestones/M17_PLAN.md#adaptation) follow project-specific records, trace open tasks through edits and check each acceptance claim against evidence for the relevant version and scope. If later work depends on temporary files, [check their location and references](docs/milestones/M17_PLAN.md#field-materials) before closing the task. [Maintenance checks](docs/milestones/M17_PLAN.md#field-candidates) cover naming, launch paths, leftover code and stale instructions. Snapshot tools remain optional.
 
 Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks, regression tests and a [documentation comparison](tools/README.md#incremental) against the first parent. Official format validation stays local.
 

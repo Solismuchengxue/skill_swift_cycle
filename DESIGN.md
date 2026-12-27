@@ -147,6 +147,7 @@ skill_swift_cycle/
 │   ├── MANUAL.zh-CN.md               # 中文使用手册与调用速查
 │   ├── ROADMAP.md                    # 里程碑结果、依赖与退出条件
 │   ├── images/
+│   │   ├── brand/                   # 主标、紧凑图标和单色标志，light 用于浅底，dark 用于深底
 │   │   ├── swift_cycle_components.png # 组件图预览
 │   │   ├── swift_cycle_components.svg # Figma 组件图导出
 │   │   ├── swift_cycle_capabilities.svg # 中文功能模块图，原生 SVG
@@ -262,7 +263,7 @@ skill_swift_cycle/
 | [M14 真实项目验证](docs/milestones/M14_PLAN.md) | 状态变化时能否从原待办查到已验版本与剩余条件 | [11 项规约调整与 4 项示例](docs/milestones/M14_PLAN.md#current-candidates)含[菜单交接](docs/compatibility.md#handoff-menu)，真实收益按同项目历史另评 |
 | [M15 轻量化与上下文治理](docs/milestones/M15_PLAN.md) | 哪些检查可复用，如何判断当前进度 | [绑定合同](skills/swift-cycle/references/adoption-and-routing.md#agents-持久绑定合同)限定来源，[开工规则](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)限定复用条件，[进度模板](skills/swift-cycle/templates/TODO.md)把结果、未验范围和下一步放在首段 |
 | [M16 工程治理自动化与质量防退化](docs/milestones/M16_PLAN.md) | 哪些文档问题由本次变更引入 | [校验器](tools/check_repository.py)比较提交与候选，复用链接解析、计划导读和待办提取。[隔离测试](tests/test_check_repository.py)核对分级与反例。仅维护工具依赖 Git，使用项目无需接入 |
-| [M17 自适应工程治理与自动化检查](docs/milestones/M17_PLAN.md) | 哪些判断可以跨项目复用 | [日常核对](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)按实际入口追踪状态与待办，[验收](skills/swift-cycle/references/lifecycle-and-closeout.md#完成判断)逐项核证，涉及[材料归位](skills/swift-cycle/references/document-profiles.md#临时材料与回收)时核实原件和引用。[隔离复核](tools/README.md#snapshot-review)和[按需复核](tools/README.md#impact-review)只用于本仓试验 |
+| [M17 自适应工程治理与自动化检查](docs/milestones/M17_PLAN.md) | 哪些判断可以跨项目复用 | [日常核对](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)按实际入口追踪状态与待办，[验收](skills/swift-cycle/references/lifecycle-and-closeout.md#完成判断)逐项核证，涉及[材料归位](skills/swift-cycle/references/document-profiles.md#临时材料与回收)时核实原件和引用。[隔离复核](tools/README.md#snapshot-review)和[按需复核](tools/README.md#impact-review)只用于本仓试验。[长期维护](docs/milestones/M17_PLAN.md#field-candidates)沿用代码组织、阶段整理与完成判断 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |

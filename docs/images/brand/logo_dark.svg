@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 -54 512 512" width="1024" height="1024" role="img" aria-labelledby="title">
+  <title id="title">Swift Cycle — logo for dark backgrounds</title>
+  <defs>
+    <linearGradient id="helix" gradientUnits="userSpaceOnUse" x1="245" y1="52" x2="390" y2="346">
+      <stop stop-color="#50ffe1"/>
+      <stop offset=".35" stop-color="#25e6c7"/>
+      <stop offset=".72" stop-color="#10ae9d"/>
+      <stop offset="1" stop-color="#35d2b9"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#helix)" d="M446 118 C504 43 416 19 334 47 C251 75 204 148 300 170 C373 188 472 183 493 245 C517 318 399 405 277 405 C191 405 127 369 141 308 C150 268 203 246 284 238 L335 248 C268 260 222 295 235 322 C253 360 364 366 460 319 C453 244 274 235 200 196 C116 152 150 78 226 35 C304 -9 437 -8 475 40 C493 63 485 94 446 118 Z"/>
+</svg>

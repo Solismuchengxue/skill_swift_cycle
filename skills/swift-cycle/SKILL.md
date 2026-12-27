@@ -54,7 +54,7 @@ license: MIT
 | --- | --- |
 | 结构、目录导航、文档职责与本地记录格式 | [项目结构与文档规约](references/document-profiles.md)对应章节 |
 | 接收新需求、组织阶段和工作包、整理记录 | [需求与持续收敛](references/lifecycle-and-closeout.md) |
-| 新增重要能力、职责/依赖变化或重构 | [代码组织与能力复用](references/document-profiles.md#代码组织与能力复用) |
+| 长期代码命名、启动入口变更、重要能力新增、职责或依赖变化、重构 | [代码组织与能力复用](references/document-profiles.md#代码组织与能力复用) |
 | 术语、图示、界面、用户上手或复杂交付 | [表达与用户交付](references/zh-CN.md) |
 | 跨交付层、多提交、知识晋升或独立证据 | [治理边界](references/governance-boundaries.md) |
 | 已采用 Superpowers，需要衔接编号计划 | [本地衔接条件](references/superpowers-bridge.md) |
@@ -79,7 +79,7 @@ license: MIT
 2. 返修、补证沿用原计划。新增里程碑先核对[独立成果](references/adoption-and-routing.md#内部阶段识别)。复杂阶段按依赖分包。需要详细计划时只维护一份 docs/milestones/M{N}_PLAN.md，TODO 链接当前包。
 3. 最小变更后立即按风险检查。内部试探不逐次记账。确认缺陷、约定检查失败或交付受阻，先按[问题登记与延期](references/lifecycle-and-closeout.md#problem-recording-and-deferral)单独登记读回，再返修或明确阻塞。仅准新增时保留全部原文及旧状态。
 4. 开始、进展、问题和阻塞更新 TODO 原栏目。状态变化按版本、时点和范围回查同一事项的计划与现行入口。**原待办改写或移位也要逐项追踪，有完成证据或取消授权才关闭。** DEVLOG 只记有效经验。无变化不写，写后单独读回记录，目录和 Git 状态另查。
-5. 首次采用、结构或入口变化、阶段交接按[读者任务](references/document-profiles.md#模板与栏目约定)走查说明。阶段结束或方案替换时[收起过期步骤](references/document-profiles.md#有界整理)。逐项核对结果、必要检查与说明，证据齐备才完成本包。里程碑另核对总体条件与必要人工确认，不能靠任务全勾选。
+5. 首次采用、结构或入口变化、阶段交接按[读者任务](references/document-profiles.md#模板与栏目约定)走查说明。阶段结束或方案替换时[收起过期步骤](references/document-profiles.md#有界整理)。逐项核对结果、必要检查与说明，证据齐备才完成本包。里程碑按[完成判断](references/lifecycle-and-closeout.md#完成判断)核对总体条件、本期代码遗留和必要人工确认。
 6. 在不变的授权内继续下一项。正常修正、文档同步和工具选择不逐包请批；用户明确停止则立即停下。
 
 ## 图示、验证与交付

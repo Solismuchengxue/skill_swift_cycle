@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/brand/logo_dark.svg">
+  <img src="docs/images/brand/logo_light.svg" width="96" height="96" alt="Swift Cycle 螺旋标志">
+</picture>
+
 # Swift Cycle（快速螺旋）
 
 Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的进度干活，弄清哪些改动已经验证、哪些还得再看。
@@ -127,7 +132,7 @@ $swift-cycle handoff
 
 [M15 试点](docs/milestones/M15_PLAN.md)把当前结果、未验范围和下一步放在进度开头。修改、接班或恢复前仍须完整读取两类记录。[五项源码调整](docs/milestones/M15_PLAN.md#usage-candidates)尚未纳入[用量对照](docs/milestones/M15_PLAN.md#w9-second)。
 
-[M17 源码调整](docs/milestones/M17_PLAN.md#adaptation)沿用项目约定的记录入口，追踪改写后的待办，按版本和范围逐项核对验收结论。后续工作依赖临时文件时，收尾前[核对保管位置与引用](docs/milestones/M17_PLAN.md#field-materials)。快照工具仍可选。
+[M17 源码调整](docs/milestones/M17_PLAN.md#adaptation)沿用项目约定的记录入口，追踪改写后的待办，按版本和范围逐项核对验收结论。后续工作依赖临时文件时，收尾前[核对保管位置与引用](docs/milestones/M17_PLAN.md#field-materials)。[长期维护检查](docs/milestones/M17_PLAN.md#field-candidates)涵盖命名、启动路径、遗留代码和过期指令。快照工具仍可选。
 
 维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查、回归测试和[文档增量对照](tools/README.md#incremental)，官方格式校验留在本机。
 
