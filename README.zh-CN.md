@@ -107,7 +107,7 @@ $swift-cycle handoff
 
 可以告诉助手“在这个项目的 `AGENTS.md` 里绑定 Swift Cycle，保留已有规则。”
 
-持续采用、初始化项目、自动维护进度和经验记录，可以[分别设置](docs/MANUAL.zh-CN.md#project-setup)。安装后不会自动开启这三项。
+持续采用、初始化项目、自动维护进度和经验记录，可以[分别设置](docs/MANUAL.zh-CN.md#project-setup)。安装后不会自动开启这三项。 [已有项目接入](docs/milestones/M17_PLAN.md#field-binding)时，在原有条款中补缺，保留项目例外。
 
 <a id="兼容性与边界"></a>
 <a id="help"></a>
@@ -127,7 +127,7 @@ $swift-cycle handoff
 
 [M15 试点](docs/milestones/M15_PLAN.md)把当前结果、未验范围和下一步放在进度开头。修改、接班或恢复前仍须完整读取两类记录。[五项源码调整](docs/milestones/M15_PLAN.md#usage-candidates)尚未纳入[用量对照](docs/milestones/M15_PLAN.md#w9-second)。
 
-[M17 源码调整](docs/milestones/M17_PLAN.md#adaptation)沿用项目约定的记录入口，追踪改写后的待办，按版本和范围逐项核对验收结论。快照工具仍可选。
+[M17 源码调整](docs/milestones/M17_PLAN.md#adaptation)沿用项目约定的记录入口，追踪改写后的待办，按版本和范围逐项核对验收结论。后续工作依赖临时文件时，收尾前[核对保管位置与引用](docs/milestones/M17_PLAN.md#field-materials)。快照工具仍可选。
 
 维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查、回归测试和[文档增量对照](tools/README.md#incremental)，官方格式校验留在本机。
 

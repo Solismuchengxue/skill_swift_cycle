@@ -43,6 +43,15 @@ class LifecycleTests(unittest.TestCase):
         self.assertTrue(any(all(term in block for term in terms)
                             for block in self.sections[section]), (section, terms))
 
+    def test_temporary_materials_revisited_when_dependencies_change(self):
+        self.require_together("完成判断", "临时", "后续依赖", "原址", "引用", "未结")
+
+    def test_cleanup_outcome_keeps_distinct_measures(self):
+        text = (repo.ROOT / repo.PACKAGE / "references/document-profiles.md").read_text("utf-8")
+        section = text.split("### 临时材料与回收", 1)[1].split("\n##", 1)[0]
+        for terms in (("嵌套仓库", "硬链接", "重建"), ("归位", "回收站", "实际释放", "净变化")):
+            self.assertTrue(any(all(term in line for term in terms) for line in section.splitlines()), terms)
+
     def test_long_records_before_work(self):
         self.assertIn("references/lifecycle-and-closeout.md#work-start-and-handoff", self.entry.hrefs)
         self.require_together("每包同步与轻巡", "独立只读核对", "逐段", "正文", "阻塞", "位置", "补读")
@@ -86,6 +95,26 @@ class AdoptionTests(unittest.TestCase):
             elif active and block["type"] not in ("blank_line", "block_html"):
                 yield block
 
+    def test_binding_example_does_not_supply_a_second_document(self):
+        path = self.package / "references/adoption-and-routing.md"
+        blocks = self.section_blocks(repo.Page(path.read_text("utf-8")), "AGENTS 持久绑定合同")
+        example, = [b["raw"] for b in blocks if b["type"] == "block_code"]
+        self.assertFalse(repo.Page(example).headings)
+        self.assertEqual(example.count("$swift-cycle"), 1)
+
+    def test_binding_review_covers_existing_rules_and_reapplication(self):
+        path = self.package / "references/adoption-and-routing.md"
+        blocks = self.section_blocks(repo.Page(path.read_text("utf-8")), "AGENTS 持久绑定合同")
+        guidance = [repo.label(b) for b in blocks if b["type"] == "paragraph"]
+        for terms in (("主语言", "原位", "例外"), ("逐项", "权限", "再次采用", "不改写")):
+            self.assertTrue(any(all(term in line for term in terms) for line in guidance), terms)
+
+    def test_template_distinguishes_new_files_from_existing_instructions(self):
+        template = (self.package / "templates/AGENTS.md").read_text("utf-8")
+        notes = [b["raw"] for b in repo.Page(template).blocks if b["type"] == "block_html"]
+        self.assertTrue(any(all(term in note for term in ("已有文件", "按职责", "不追加"))
+                            for note in notes))
+
     def test_binding_example_reaches_project_template(self):
         contract = (self.package / "references/adoption-and-routing.md").read_text("utf-8")
         template = (self.package / "templates/AGENTS.md").read_text("utf-8")
@@ -96,7 +125,14 @@ class AdoptionTests(unittest.TestCase):
         paragraphs = [p for p in examples[0].split("\n\n") if "$swift-cycle" in p]
         self.assertEqual(len(paragraphs), 1)
         paragraph = paragraphs[0]
-        self.assertIn(paragraph, template)
+        self.assertEqual(template.count(paragraph), 1)
+        self.assertEqual(template.count("$swift-cycle"), 1)
+        setup = template.split("## 适用范围与权威", 1)[1].split("\n## ", 1)[0]
+        work = template.split("## 工作与同步规则", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(paragraph, setup)
+        records, = [p for p in examples[0].split("\n\n") if "DEVLOG.md" in p]
+        self.assertIn(records, work)
+        self.assertNotIn(records, setup)
         for term in ("来源", "版本", "同包"):
             self.assertIn(term, paragraph)
         section = "\n".join(repo.label(b) for b in blocks if b["type"] == "paragraph")

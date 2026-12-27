@@ -106,7 +106,7 @@ If you installed Swift Cycle from the M14 source, you can also select Swift Cycl
 
 To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md` and preserve existing rules.
 
-[Project setup](docs/MANUAL.md#project-setup) explains how to adopt the skill, initialize project files and enable automatic maintenance of progress notes and lessons. You can choose each separately. Installation alone enables none of them.
+[Project setup](docs/MANUAL.md#project-setup) explains how to adopt the skill, initialize project files and enable automatic maintenance of progress notes and lessons. You can choose each separately. Installation alone enables none of them. When [adopting in an existing project](docs/milestones/M17_PLAN.md#field-binding), update the relevant instructions in place and keep project-specific exceptions.
 
 <a id="compatibility-and-boundaries"></a>
 <a id="help"></a>
@@ -126,7 +126,7 @@ The [unreleased M14 changes](docs/milestones/M14_PLAN.md#current-candidates) tra
 
 The [M15 pilot](docs/milestones/M15_PLAN.md) starts a status update with the result, what remains unverified and the next step. Before editing, taking over or resuming work, read both project records in full. The [five source changes](docs/milestones/M15_PLAN.md#usage-candidates) came after the [usage comparison](docs/milestones/M15_PLAN.md#w9-second).
 
-The [M17 source changes](docs/milestones/M17_PLAN.md#adaptation) follow project-specific records, trace open tasks through edits and check each acceptance claim against evidence for the relevant version and scope. Snapshot tools remain optional.
+The [M17 source changes](docs/milestones/M17_PLAN.md#adaptation) follow project-specific records, trace open tasks through edits and check each acceptance claim against evidence for the relevant version and scope. If later work depends on temporary files, [check their location and references](docs/milestones/M17_PLAN.md#field-materials) before closing the task. Snapshot tools remain optional.
 
 Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks, regression tests and a [documentation comparison](tools/README.md#incremental) against the first parent. Official format validation stays local.
 
