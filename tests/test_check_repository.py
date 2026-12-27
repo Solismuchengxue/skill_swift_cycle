@@ -96,6 +96,7 @@ class LifecycleTests(unittest.TestCase):
     def test_version_reuse_in_normal_work(self):
         self.require_together("每包同步与轻巡", "同一执行者", "同包", "绑定", "入口", "参考文件",
                               "摘要", "新增", "版本号")
+        self.require_together("每包同步与轻巡", "接班", "重读入口", "同版参考", "独立读完两类记录")
 
 
 class AdoptionTests(unittest.TestCase):
@@ -127,6 +128,24 @@ class AdoptionTests(unittest.TestCase):
         for terms in (("主语言", "原位", "例外"), ("逐项", "权限", "再次采用", "不改写")):
             self.assertTrue(any(all(term in line for term in terms) for line in guidance), terms)
 
+    def test_routine_read_and_install_audit_have_distinct_scopes(self):
+        path = self.package / "references/adoption-and-routing.md"
+        blocks = self.section_blocks(repo.Page(path.read_text("utf-8")), "AGENTS 持久绑定合同")
+        rules = [repo.label(b) for b in blocks if b["type"] == "paragraph"]
+        for terms in (("日常", "不遍历整包", "不重算 Git 树", "更新后重读"),
+                      ("安装方", "完整核验", "基线", "文件集合", "实际内容", "元数据"),
+                      ("固定版本", "仓内源码", "唯一入口", "暂停", "不绕过")):
+            self.assertTrue(any(all(term in rule for term in terms) for rule in rules), terms)
+
+    def test_entry_distinguishes_unlisted_from_disabled(self):
+        # These safeguards must be visible without loading the adoption guide.
+        entry = (self.package / "SKILL.md").read_text("utf-8")
+        rules = [repo.label(b) for b in repo.Page(entry).blocks if b["type"] == "paragraph"]
+        for terms in (("清单未列出", "已确认", "绑定路径"),
+                      ("明确禁用", "固定版本不符", "暂停", "不绕过"),
+                      ("新聊天", "更新后重读", "同包", "未变")):
+            self.assertTrue(any(all(term in rule for term in terms) for rule in rules), terms)
+
     def test_template_distinguishes_new_files_from_existing_instructions(self):
         template = (self.package / "templates/AGENTS.md").read_text("utf-8")
         notes = [b["raw"] for b in repo.Page(template).blocks if b["type"] == "block_html"]
@@ -140,6 +159,8 @@ class AdoptionTests(unittest.TestCase):
         examples = [b["raw"] for b in blocks if b["type"] == "block_code"
                     and b.get("attrs", {}).get("info") == "markdown"]
         self.assertEqual(len(examples), 1)
+        self.assertNotIn("自动维护", examples[0])
+        self.assertNotIn("Git 树", examples[0])
         paragraphs = [p for p in examples[0].split("\n\n") if "$swift-cycle" in p]
         self.assertEqual(len(paragraphs), 1)
         paragraph = paragraphs[0]
@@ -151,7 +172,7 @@ class AdoptionTests(unittest.TestCase):
         records, = [p for p in examples[0].split("\n\n") if "DEVLOG.md" in p]
         self.assertIn(records, work)
         self.assertNotIn(records, setup)
-        for term in ("来源", "版本", "同包"):
+        for term in ("来源", "版本", "同包", "{{可信入口路径}}", "更新后重读", "明确禁用"):
             self.assertIn(term, paragraph)
         section = "\n".join(repo.label(b) for b in blocks if b["type"] == "paragraph")
         for term in ("固定版本", "唯一", "元数据", "正文", "暂停"):

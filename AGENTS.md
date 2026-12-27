@@ -16,8 +16,8 @@
 
 ### Swift Cycle
 
-- 持续采用仓内源码，不以安装副本代替。问答用已知信息，查进度看当前记录与直接证据。显式调用、维护或专项审查读技能入口，按需读参考。只读核查不写入、不运行项目程序。
-- 写入、接班或恢复按序执行，不混读、不并行。核对授权、规范和路径，读完[技能入口](skills/swift-cycle/SKILL.md) → 单独只读根级 `TODO.md` 与 `DEVLOG.md` 全文 → 通过后才查正文、差异及返回忽略规则或链接状态的工具。缺档查历史，恢复、补建或修复后独立重读。复用限[同包条件](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)。
+- 本仓使用 [Swift Cycle 源码](skills/swift-cycle/SKILL.md)。显式调用、维护、接班或专项审查时直接读此入口和所需参考，更新后重读。入口失效或明确禁用时暂停，不切换到安装副本。
+- 写入、接班或恢复按[开工顺序](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)，单独读完根级 TODO.md 与 DEVLOG.md，再查正文、差异和忽略规则。只读核查不写入、不运行项目程序。
 - Git 跟踪 TODO.md，DEVLOG.md、METHODOLOGY.md 和 tmp/ 留本地。写前确认根级 tmp/ 可用且 /tmp/ 忽略生效。可控临时文件放其中，不擅清理。仅用工具或子进程设置减少 C 盘写入，不改全局环境或缓存。只读不创建。不得重建或搬迁 .superpowers/、docs/superpowers/ 及其内容。
 - 编辑前读规范入口及 README.md、DESIGN.md、兼容性说明相关段落。链接先查来源与目标锚点，证据不足再扩读。保留用户修改，逐项追溯请求。同步受影响说明、设计及原待办。首败先登记读回再返修。问题归入 TODO 当前里程碑栏，保留四个二级标题。DEVLOG 简记有效经验。
 
