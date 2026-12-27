@@ -178,6 +178,35 @@ class AdoptionTests(unittest.TestCase):
         for term in ("固定版本", "唯一", "元数据", "正文", "暂停"):
             self.assertIn(term, section)
 
+    def test_entry_requires_complete_input_before_reuse(self):
+        page = repo.Page((self.package / "SKILL.md").read_text("utf-8"))
+        rules = [repo.label(b) for b in page.blocks if b["type"] == "paragraph"]
+        for terms in (("完整读取当前入口", "截断补齐", "筛选行或摘要不能替代正文"),
+                      ("已明确实施", "开工检查", "仅查进度", "不为待命通读历史")):
+            self.assertTrue(any(all(t in r for t in terms) for r in rules), terms)
+
+    def test_work_start_orders_reference_before_records_and_content(self):
+        entry = (self.package / "SKILL.md").read_text("utf-8")
+        step, = [line for line in entry.splitlines() if line.startswith("可写任务、接班或恢复")]
+        self.assertLess(step.index("先读下述同版参考"), step.index("单独只读"))
+        self.assertLess(step.index("DEVLOG.md"), step.index("才读业务正文"))
+
+    def test_binding_example_exposes_reload_before_opening_skill(self):
+        text = (self.package / "templates/AGENTS.md").read_text("utf-8")
+        binding, = [line for line in text.splitlines() if "$swift-cycle" in line]
+        for term in ("读完入口", "新聊天", "新包", "只读转写", "更新后重读",
+                     "同包核实未变", "日常不验整包", "冲突", "明确禁用"):
+            self.assertIn(term, binding)
+
+    def test_install_identity_is_not_a_project_pin(self):
+        path = self.package / "references/adoption-and-routing.md"
+        blocks = self.section_blocks(repo.Page(path.read_text("utf-8")), "AGENTS 持久绑定合同")
+        rules = [repo.label(b) for b in blocks if b["type"] == "paragraph"]
+        for terms in (("安装元数据", "只标识本次安装", "固定版本", "指定工作树"),
+                      ("日常", "不逐文件比对", "更严要求"),
+                      ("安装方", "整包审计", "完整性疑点", "授权")):
+            self.assertTrue(any(all(t in r for t in terms) for r in rules), terms)
+
     def test_current_progress_leads_with_result_and_limits(self):
         text = (self.package / "templates/TODO.md").read_text("utf-8")
         page = repo.Page(text)
