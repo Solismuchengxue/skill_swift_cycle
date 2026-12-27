@@ -54,6 +54,18 @@ class LifecycleTests(unittest.TestCase):
     def test_evidence_scope_at_closeout(self):
         self.require_together("完成判断", "脚本", "依赖", "本机", "独立检出", "异机", "复算")
 
+    def test_locate_project_records(self):
+        self.require_together("每包同步与轻巡", "定位入口", "项目指引", "等价记录", "文件名", "存档")
+
+    def test_compare_status_at_the_right_time(self):
+        self.require_together("每包同步与轻巡", "同一事项", "版本", "时点", "范围", "冻结")
+
+    def test_trace_changed_tasks(self):
+        self.require_together("每包同步与轻巡", "改写", "移动", "重复", "正文", "去向", "未结")
+
+    def test_check_claims_individually(self):
+        self.require_together("完成判断", "逐项", "验收条件", "证据", "版本", "范围", "未验证")
+
     def test_version_reuse_in_normal_work(self):
         self.require_together("每包同步与轻巡", "同一执行者", "同包", "绑定", "入口", "参考文件",
                               "摘要", "新增", "版本号")
@@ -103,6 +115,270 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(len(rows), 3)
         for row, title in zip(rows, ("当前结果", "未验范围", "下一步")):
             self.assertTrue(row.startswith(title), row)
+
+
+class AdaptiveTests(unittest.TestCase):
+    def review(self, before, after, **options):
+        return repo.review_snapshot(before, after, **options)
+
+    def test_minimal_and_design_without_required_layout(self):
+        self.assertEqual(self.review({}, {"README.md": "# Hello"})["profile"], "minimal")
+        result = self.review({}, {"docs/PRD.md": "# Scope", "DESIGN.md": "# Design"})
+        self.assertEqual((result["profile"], result["status"]), ("design", "pass"))
+
+    def test_nonstandard_task_paths_and_ambiguous_sources(self):
+        path = "handoff/records/TODO.md"
+        old = {path: "- [ ] private"}
+        result = self.review(old, {path: "- [x] private"})
+        self.assertEqual((result["tasks"], result["status"]), ({"checked": 1}, "review"))
+        self.assertNotIn("private", str(result))
+        both = {**old, "TODO.md": "- [ ] live"}
+        self.assertEqual(self.review(both, both)["status"], "unverified")
+        self.assertEqual(self.review(both, both, ledger="TODO.md")["status"], "pass")
+        self.assertEqual(self.review(old, {})["status"], "unverified")
+
+    def test_duplicates_existing_closure_and_rewrite(self):
+        old = {"TODO.md": "- [ ] A\n- [ ] A\n- [x] A\n- [ ] T-3 repair\n- [ ] Lost"}
+        new = {"TODO.md": "- [x] A\n- [x] A\n- [ ] T-3 retry\n- [ ] Other"}
+        self.assertEqual(self.review(old, new)["tasks"], {"checked": 1, "rewritten": 1, "missing": 2})
+
+    def test_moved_task_is_not_lost(self):
+        a = {"TODO.md": "- [ ] **A**\n- [ ] B"}
+        b = {"records/TODO.md": "- [ ] B\n- [ ] A"}
+        self.assertEqual(self.review(a, b)["tasks"], {})
+
+    def test_routes_deduplicate_and_follow_cycles(self):
+        files = {"ROADMAP.md": "[one](M1_PLAN.md)", "M1_PLAN.md": "[two](M2_PLAN.md#ok)",
+                 "M2_PLAN.md": "# Ok\n[one](M1_PLAN.md)", "M3_PLAN.md": "# Lost"}
+        r = self.review({}, files)
+        self.assertEqual(r["profile"], "milestones")
+        self.assertEqual(r["routes"], {"M1_PLAN.md": 1, "M2_PLAN.md": 2, "M3_PLAN.md": None})
+        self.assertEqual(r["issues"], [("unreachable", "M3_PLAN.md")])
+        self.assertEqual(self.review(files, files)["status"], "pass")
+        changed = {**files, "M2_PLAN.md": "# Renamed"}
+        self.assertIn(("unreachable", "M2_PLAN.md"), self.review(files, changed)["issues"])
+
+    def test_no_navigation_source_and_explicit_alias(self):
+        docs = {"guide.md": "[one](phases/one.md)", "phases/one.md": "# One"}
+        self.assertEqual(self.review({}, docs, plans=["phases/one.md"])["status"], "unverified")
+        r = self.review({}, docs, plans=["phases/one.md"], index="guide.md")
+        self.assertEqual(r["routes"], {"phases/one.md": 1})
+
+    def test_stale_commit_claim_only_with_context(self):
+        current = {"docs/PRD.md": "**当前修订未提交、未推送。**"}
+        self.assertIn(("commit-claim", "docs/PRD.md"), self.review({}, current, committed=True)["issues"])
+        self.assertFalse(self.review({}, current)["issues"])
+        for text in ("> 当前修订未提交", "历史记录：当时未提交", "~~~\n当前修订未提交\n~~~"):
+            self.assertFalse(self.review({}, {"a.md": text}, committed=True)["issues"])
+
+    def test_same_subject_status_comparison(self):
+        docs = {"now.md": "D08 已确认", "plan.md": "D08 等待确认"}
+        r = self.review({}, docs)
+        self.assertIn(("status-conflict", "D08"), r["issues"])
+        self.assertFalse(self.review({}, {**docs, "plan.md": "D09 等待确认"})["issues"])
+
+    def test_scope_is_checked_per_criterion(self):
+        docs = {"review.md": "# Offline", "plan.md": "# Plan"}
+        criteria = {"AC-1": {"source": "plan.md", "required": ["offline", "live"],
+                             "claimed": ["offline", "live"], "evidence": {"offline": "review.md#offline"}}}
+        r = self.review({}, docs, criteria=criteria)
+        self.assertIn(("unsupported-claim", "AC-1/live"), r["issues"])
+        criteria["AC-1"]["claimed"] = ["offline"]
+        self.assertEqual(self.review({}, docs, criteria=criteria)["gaps"], ["AC-1/live"])
+        criteria["AC-1"]["evidence"]["offline"] = "review.md#unknown"
+        self.assertEqual(self.review({}, docs, criteria=criteria)["status"], "unverified")
+
+    def test_unknown_scope_or_missing_input_cannot_pass(self):
+        self.assertEqual(self.review({}, {})["status"], "unverified")
+        self.assertEqual(self.review({}, {"a.md": "# A"}, criteria={"AC-1": {}})["status"], "unverified")
+        self.assertEqual(self.review({}, {"TODO.md": "待办见外部系统"})["status"], "unverified")
+
+
+    def test_many_plans_and_duplicate_inbound_links(self):
+        plans = [f"M{i}_PLAN.md" for i in range(1, 93)]
+        docs = {p: "# Plan" for p in plans}
+        docs["ROADMAP.md"] = "\n".join(f"[a]({p}) [b]({p})" for p in plans[:79])
+        for i in range(79, 82):
+            docs[plans[i-1]] += f"\n[next]({plans[i]})"
+        result = self.review({}, docs)
+        self.assertEqual(len(result["issues"]), 10)
+        self.assertEqual(result["routes"][plans[81]], 4)
+
+    def test_plan_removed_and_index_withdrawn(self):
+        old = {"README.md": "# Start", "ROADMAP.md": "[x](M1_PLAN.md)", "M1_PLAN.md": "# M1"}
+        self.assertIn(("plan-removed", "M1_PLAN.md"), self.review(old, {"README.md": "# Start"})["issues"])
+        self.assertEqual(self.review(old, {"M1_PLAN.md": "# M1"})["status"], "unverified")
+
+    def test_samples_are_not_current_status(self):
+        for sample in ("\x60当前修订未提交\x60", "当前修订未提交时应提示", "D08 已确认前不得执行"):
+            docs = {"sample.md": sample, "live.md": "D08 待确认"}
+            self.assertFalse(self.review({}, docs, committed=True)["issues"], sample)
+
+    def test_reused_ids_are_not_rewrites(self):
+        old = {"TODO.md": "- [ ] T-3 First\n- [ ] T-3 Second"}
+        new = {"TODO.md": "- [ ] T-3 Third\n- [ ] T-3 Second"}
+        self.assertEqual(self.review(old, new)["tasks"], {"missing": 1})
+
+    def test_version_and_scope_cannot_substitute_for_each_other(self):
+        docs = {"e.md": "# Offline", "plan.md": "# Goal"}
+        ac = {"source": "plan.md", "required": ["offline"], "claimed": ["offline", "release"],
+              "evidence": {"offline": "e.md#offline"}, "version": "r2", "verified": {"offline": "r1"}}
+        r = self.review({}, docs, criteria={"AC-2": ac})
+        self.assertIn(("outside-scope", "AC-2/release"), r["issues"])
+        self.assertIn(("version-mismatch", "AC-2/offline"), r["issues"])
+        ac["verified"] = {}
+        self.assertEqual(self.review({}, docs, criteria={"AC-2": ac})["status"], "unverified")
+
+    def test_broken_or_unreadable_context(self):
+        self.assertEqual(self.review({}, {"README.md": "# Demo", "TODO.md": None})["status"], "unverified")
+        self.assertEqual(self.review({}, {"README.md": "# Demo"}, criteria=["AC-1"])["status"], "unverified")
+        docs = {"README.md": "[link](http://[broken)", "M1_PLAN.md": "# Demo"}
+        self.assertEqual(self.review({}, docs)["status"], "unverified")
+
+    def test_unmapped_checks_are_visible(self):
+        result = self.review({}, {"README.md": "# Notes"})
+        self.assertEqual(set(result["skipped"]), {"navigation", "tasks", "acceptance", "commit-claim"})
+
+    def test_review_preserves_findings_when_one_input_is_unknown(self):
+        base = {"work/TODO.md": "- [ ] QA-1 Preview", "docs/ROADMAP.md": "[go](M2_PLAN.md)",
+                "docs/M2_PLAN.md": "D12 待确认", "decision.md": "D12 待确认"}
+        current = {**base, "work/TODO.md": "- [x] QA-1 Preview",
+                   "decision.md": "D12 已确认", "docs/ROADMAP.md": "# Index"}
+        result = self.review(base, current, criteria={"AC-3": {}})
+        self.assertEqual(result["status"], "unverified")
+        self.assertEqual(result["tasks"], {"checked": 1})
+        self.assertEqual(result["issues"], [("status-conflict", "D12"), ("unreachable", "docs/M2_PLAN.md")])
+        self.assertEqual(result["unverified"], ["AC-3"])
+
+    def test_removed_map_falls_back_to_readme_only_for_current_snapshot(self):
+        plan = "M2_PLAN.md"
+        after = {"README.md": "# Start", plan: "# Plan"}
+        before = {**after, "ROADMAP.md": "[plan](M2_PLAN.md)"}
+        self.assertIn(("unreachable", plan), self.review(before, after)["issues"])
+        result = self.review({plan: "# Plan"}, after)
+        self.assertIn("navigation-baseline", result["unverified"])
+        self.assertFalse(result["issues"])
+
+    def test_index_change_does_not_hide_loss_or_invent_new_loss(self):
+        plan = "M1_PLAN.md"
+        for previous, lost in (("[plan](M1_PLAN.md)", True), ("# Start", False)):
+            before = {"README.md": previous, plan: "# Plan"}
+            after = {**before, "ROADMAP.md": "# Map"}
+            for impact in (False, True):
+                result = self.review(before, after, impact=impact)
+                self.assertEqual(("unreachable", plan) in result["issues"], lost)
+
+    def test_explicit_ledger_cannot_borrow_an_unrelated_baseline(self):
+        old = {"TODO.md": "- [ ] Same"}
+        new = {**old, "team/tasks.md": "- [x] Same"}
+        result = self.review(old, new, ledger="team/tasks.md")
+        self.assertIn("task-baseline", result["unverified"])
+        self.assertFalse(result["tasks"])
+
+    def test_empty_criteria_do_not_imply_acceptance_coverage(self):
+        result = self.review({}, {"plan.md": "# Plan"}, criteria={})
+        self.assertIn("criteria", result["unverified"])
+
+    def test_valid_scoped_evidence_and_replay(self):
+        files = {"plan.md": "# Goals", "proof.md": "# Rendered"}
+        criteria = {"AC-5": {"source": "plan.md", "required": ["preview"], "claimed": ["preview"],
+                             "evidence": {"preview": "proof.md#rendered"}, "version": "v3",
+                             "verified": {"preview": "v3"}}}
+        r = self.review(files, files, criteria=criteria)
+        self.assertEqual((r["status"], r["gaps"]), ("pass", []))
+        self.assertNotIn("acceptance", r["skipped"])
+
+class ImpactTests(unittest.TestCase):
+    def compare(self, before, after, **opts):
+        full = repo.review_snapshot(before, after, **opts)
+        delta = repo.review_snapshot(before, after, impact=True, **opts)
+        self.assertEqual({k: v for k, v in delta.items() if k != "work"},
+                         {k: v for k, v in full.items() if k != "work"})
+        return full["work"], delta["work"]
+
+    def test_design_entry_replacement_is_one_review(self):
+        old = {"DESIGN.md": "# System", "docs/blueprint.md": "# Intent"}
+        new = {"README.md": "# App", "docs/architecture.md": "# Architecture"}
+        self.assertEqual(repo.review_snapshot(old, new)["issues"], [("entry-change", "design")])
+        self.compare(old, new)
+
+    def test_unchanged_skips_status_and_does_not_echo_content(self):
+        docs = {"README.md": "private测试", "docs/notes.md": "notes"}
+        a, b = self.compare(docs, docs)
+        self.assertEqual(b["page_bytes"], 0)
+        self.assertEqual(a["page_bytes"], 2 * len("private测试notes".encode()))
+        self.assertNotIn("private", str(b))
+
+    def test_non_status_change_limits_parsing(self):
+        base = {"a.md": "# Old", "b.md": "# Keep", "c.md": "# Stable"}
+        a, b = self.compare(base, {**base, "a.md": "# Now"})
+        self.assertEqual(b["pages"], 1)
+        self.assertLess(b["page_bytes"], a["page_bytes"])
+
+    def test_confirmation_rechecks_unchanged_counterpart(self):
+        base = {"a.md": "D01 待确认", "b.md": "D01 待确认"}
+        end = {**base, "a.md": "D01 已确认"}
+        self.compare(base, end)
+        self.assertIn(("status-conflict", "D01"), repo.review_snapshot(base, end, impact=True)["issues"])
+
+    def test_unchanged_target_and_broken_navigation(self):
+        base = {"README.md": "[go](guide.md)", "guide.md": "[one](M1_PLAN.md#ok)", "M1_PLAN.md": "# Ok"}
+        self.compare(base, {**base, "guide.md": "# Gone"})
+        self.compare(base, {**base, "M1_PLAN.md": "# New"})
+
+    def test_revision_outside_documents_rechecks_evidence(self):
+        files = {"plan.md": "# Plan", "e.md": "# Evidence"}
+        row = {"source": "plan.md", "required": ["a"], "claimed": ["a"], "version": "2",
+               "verified": {"a": "1"}, "evidence": {"a": "e.md#evidence"}}
+        self.compare(files, files, criteria={"AC": row})
+        self.assertIn(("version-mismatch", "AC/a"),
+                      repo.review_snapshot(files, files, impact=True, criteria={"AC": row})["issues"])
+
+    def test_no_change_does_not_conceal_unknown_ledger(self):
+        docs = {"TODO.md": "状态：待复核"}
+        a, b = self.compare(docs, docs)
+        self.assertEqual(b["task_bytes"] * 2, a["task_bytes"])
+        self.assertEqual(repo.review_snapshot(docs, docs, impact=True)["status"], "unverified")
+
+    def test_summary_retains_review_and_unknown_without_claiming_savings(self):
+        old = {"TODO.md": "- [ ] private"}
+        report = repo.review_snapshot(old, {"TODO.md": "- [x] private"}, criteria={"AC": {}})
+        summary = repo.review_summary(report)
+        self.assertEqual(summary["status"], "unverified")
+        self.assertEqual(summary["tasks"], {"checked": 1})
+        self.assertEqual(summary["unverified"], ["AC"])
+        self.assertNotIn("private", str(summary))
+
+
+    def test_payload_measurement_keeps_unknown_token_counts(self):
+        report = repo.review_snapshot({}, {"说明.md": "# 说明"}, criteria={"要求": {}})
+        cost = repo.review_cost(report)
+        self.assertIsNone(cost["summary"]["offline_tokens"])
+        seen = []
+        def fixture(payload):
+            seen.append(payload)
+            return 17
+        self.assertEqual(repo.review_cost(report, tokenizer=fixture)["summary"]["offline_tokens"], 17)
+        self.assertEqual(cost["summary"]["utf8_bytes"], len(seen[1].encode()))
+        self.assertIn("要求", seen[1])
+        self.assertNotIn("work", seen[0])
+        with self.assertRaises(ValueError):
+            repo.review_cost(report, tokenizer=lambda _: -1)
+
+    def test_context_identity_and_content_are_invalidated_separately(self):
+        docs = {"ROADMAP.md": "[M1](M1_PLAN.md)", "M1_PLAN.md": "# Plan", "other.md": "# Notes"}
+        self.compare(docs, docs, index="other.md")
+        self.compare(docs, {**docs, "M1_PLAN.md": "当前版本未提交。"}, committed=True)
+        self.compare(docs, {**docs, "notes.md": None})
+        self.compare(docs, {**docs, "M1_PLAN.md": "# Changed"})
+
+    def test_summary_never_hides_review_items(self):
+        old = {"DESIGN.md": "# Old", "a.md": "D1 已确认", "b.md": "D1 已确认"}
+        new = {"a.md": "D1 待确认", "b.md": "D1 已确认"}
+        report = repo.review_snapshot(old, new, impact=True)
+        summary = repo.review_summary(report)
+        self.assertEqual(summary["issues"], [("entry-change", "design"), ("status-conflict", "D1")])
+        self.assertEqual(summary["conflicts"], {"D1": ["a.md", "b.md"]})
 
 
 class IncrementalTests(unittest.TestCase):

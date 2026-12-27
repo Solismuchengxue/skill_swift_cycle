@@ -1,6 +1,7 @@
 """Read-only checks for the Swift Cycle source repository, never for an adopted project."""
 import argparse
 from collections import Counter
+from collections.abc import Mapping
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -706,7 +707,7 @@ def body_text(node, *, allow_quotes=False):
     return inline(node)
 
 
-def pending_text(text):
+def pending_text(text, *, checked=None):
     """Count open task labels. Keep visible prose separately for explicitly named items."""
     tasks, lines = Counter(), []
 
@@ -720,6 +721,10 @@ def pending_text(text):
                     if title:
                         tasks[title] += 1
                     visit(parts)
+                elif checked is not None:
+                    title = " ".join(" ".join(body_text(n) for n in parts).split())
+                    if title:
+                        checked[title] += 1
                 visit(n for n in children if n["type"] == "list")
             elif kind in ("paragraph", "block_text", "table_cell"):
                 lines.append(" ".join(body_text(node).split()))
@@ -728,6 +733,280 @@ def pending_text(text):
 
     visit(TASKS(text))
     return tasks, lines
+
+
+def _entry(pages, override, default, unknown):
+    if override is not None:
+        if override in pages:
+            return override
+        unknown.add(default)
+        return None
+    hits = [p for p in pages if posixpath.basename(p).casefold() == default.casefold()]
+    if len(hits) > 1:
+        unknown.add(default)
+    elif hits:
+        return hits[0]
+    return None
+
+
+def _routes(pages, start, plans, unknown):
+    """Shortest navigation depth, ignoring images, invalid fragments and external URLs."""
+    depth = {start: 0}
+    queue = [start]
+    for source in queue:
+        for href in pages[source].hrefs:
+            try:
+                link = urlsplit(href)
+                if link.netloc:
+                    # Mistune percent-encodes brackets in authority components.
+                    urlsplit("//" + unquote(link.netloc))
+            except ValueError:
+                unknown.add(source)
+                continue
+            if link.scheme or link.netloc or not link.path:
+                continue
+            dest = resolve_path(source, link.path)
+            if dest not in pages or dest in depth:
+                continue
+            if link.fragment and unquote(link.fragment) not in pages[dest].anchors:
+                continue
+            depth[dest] = depth[source] + 1
+            queue.append(dest)
+    return {p: depth.get(p) for p in sorted(plans)}
+
+
+def _task_delta(before, after, unknown, impact, work):
+    old_done, done = Counter(), Counter()
+    old = pending_text(before, checked=old_done)[0]
+    work["task_bytes"] = len(before.encode())
+    if impact and before == after:
+        if not (old or old_done):
+            unknown.add("task-format")
+        return {}
+    new = pending_text(after, checked=done)[0]
+    work["task_bytes"] += len(after.encode())
+    if not (old or new or old_done or done):
+        unknown.add("task-format")
+    lost, gained = old - new, new - old
+    closed = lost & (done - old_done)
+
+    def ids(labels):
+        return Counter(m[0] for s in labels.elements()
+                       if (m := re.match(r"[A-Z]+-?\d+(?=\s|[:：])", s)))
+
+    # Only a unique stable identifier supports a rewrite hint. Never guess from similarity.
+    changed = 0
+    old_ids, new_ids = ids(old + old_done), ids(new + done)
+    for key, count in (ids(lost - closed) & ids(gained)).items():
+        if old_ids[key] == new_ids[key] == 1:
+            changed += count
+    counts = dict(checked=closed.total(), rewritten=changed,
+                  missing=lost.total() - closed.total() - changed)
+    return {k: v for k, v in counts.items() if v}
+
+
+def _status_signals(pages, committed, changed, impact):
+    claims, stale = {}, set()
+    # A changed confirmation can conflict with an unchanged page. Expand only then.
+    for path in sorted(pages, key=lambda p: p not in changed):
+        if impact and path not in changed and not claims:
+            break
+        page = pages[path]
+        for node in page.blocks:
+            if node["type"] not in ("paragraph", "list", "table"):
+                continue
+            for part in walk([node]):
+                if part["type"] not in ("paragraph", "block_text", "table_cell"):
+                    continue
+                text = body_text(part).strip()
+                if any(t["type"] == "codespan" and t["raw"].strip() == text for t in walk([part])):
+                    continue
+                if committed and re.match(r"^(当前修订|本次修订|当前版本)未提交(?=$|[，。、；,.;\s])", text):
+                    stale.add(path)
+                match = re.match(r"^([A-Z]+-?\d+)\s*[:：]?\s*(已确认|等待确认|待确认)(?=$|[，。、；,.;\s])", text)
+                if match:
+                    claims.setdefault(match[1], {}).setdefault(match[2] == "已确认", set()).add(path)
+    return stale, {key: sorted(states[True] | states[False])
+                   for key, states in claims.items()
+                   if len(states) == 2 and changed.intersection(states[True] | states[False])}
+
+
+def _review_scopes(pages, criteria, issues, unknown):
+    """Scope labels are supplied by the reviewer. Existence never certifies the evidence."""
+    gaps = []
+    if not isinstance(criteria, dict) or not criteria or not all(
+            isinstance(k, str) and k.strip() for k in criteria):
+        unknown.add("criteria")
+        return gaps
+    for key, row in criteria.items():
+        if not isinstance(row, dict) or not isinstance(row.get("source"), str) or row["source"] not in pages:
+            unknown.add(key)
+            continue
+        required, claimed, evidence = (row.get(k) for k in ("required", "claimed", "evidence"))
+        if not required or not isinstance(evidence, dict) or not all(
+                isinstance(group, list) and all(isinstance(s, str) and s.strip() for s in group)
+                for group in (required, claimed)):
+            unknown.add(key)
+            continue
+        version, verified = row.get("version"), row.get("verified", {})
+        if not isinstance(verified, dict) or (("version" in row or verified) and
+                                              (not isinstance(version, str) or not version.strip())):
+            unknown.add(key)
+            continue
+        for scope in sorted(set(required) | set(claimed)):
+            item = f"{key}/{scope}"
+            if scope in claimed and scope not in required:
+                issues.add(("outside-scope", item))
+            if scope not in evidence:
+                gaps.append(item)
+                if scope in claimed:
+                    issues.add(("unsupported-claim", item))
+                continue
+            ref = evidence[scope]
+            if not isinstance(ref, str):
+                unknown.add(item)
+                continue
+            name, _, anchor = ref.partition("#")
+            if name not in pages or not anchor or anchor not in pages[name].anchors:
+                unknown.add(item)
+            elif version:
+                actual = verified.get(scope)
+                if not isinstance(actual, str) or not actual.strip():
+                    unknown.add(item)
+                elif actual != version:
+                    issues.add(("version-mismatch", item))
+    return sorted(gaps)
+
+
+class _ReviewPages(Mapping):
+    """Parse only accessed pages. The cache lives for one comparison."""
+    def __init__(self, snapshot, cache, work):
+        self.docs = {p: t for p, t in snapshot.items() if p.lower().endswith(".md") and isinstance(t, str)}
+        self.cache = cache
+        self.work = work
+
+    def __iter__(self):
+        return iter(self.docs)
+
+    def __len__(self):
+        return len(self.docs)
+
+    def __contains__(self, path):
+        return path in self.docs
+
+    def __getitem__(self, path):
+        text = self.docs[path]
+        key = (path, text)
+        if key not in self.cache:
+            self.cache[key] = Page(text)
+            self.work["pages"] += 1
+            self.work["page_bytes"] += len(text.encode())
+        return self.cache[key]
+
+
+def review_summary(report):
+    """Compact projection for a reviewer. Keep every warning and evidence gap."""
+    compact = {k: v for k, v in report.items() if k not in ("routes", "work") and v}
+    compact["route_count"] = len(report["routes"])
+    compact["unreachable_count"] = sum(d is None for d in report["routes"].values())
+    return compact
+
+
+def review_cost(report, *, tokenizer=None):
+    """Measure the two JSON payloads, never infer usage from bytes or parser work."""
+    full = {k: v for k, v in report.items() if k != "work"}
+    result = {}
+    for key, value in (("full", full), ("summary", review_summary(report))):
+        payload = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        tokens = None
+        if tokenizer is not None:
+            tokens = tokenizer(payload)
+            if type(tokens) is not int or tokens < 0:
+                raise ValueError("expected a non-negative offline token count")
+        result[key] = dict(utf8_bytes=len(payload.encode()), offline_tokens=tokens)
+    return result
+
+
+def review_snapshot(before, after, *, ledger=None, index=None, plans=None, committed=False,
+                    criteria=None, impact=False):
+    """Isolated review of two in-memory Markdown mappings. No I/O or CI enforcement."""
+    unknown, issues = set(), set()
+    skipped = []
+    if criteria is None:
+        skipped.append("acceptance")
+    if not committed:
+        skipped.append("commit-claim")
+    for snapshot in (before, after):
+        unknown.update(p for p, text in snapshot.items() if p.lower().endswith(".md")
+                       and (not isinstance(text, str) or not text.strip()))
+    work = dict(pages=0, page_bytes=0, task_bytes=0)
+    old = _ReviewPages(before, {}, work)
+    new = _ReviewPages(after, old.cache if impact else {}, work)
+    if not impact:
+        for pages in (old, new):
+            for path in pages:
+                pages[path]
+    changed = {p for p in new if before.get(p) != after[p]}
+    if not new:
+        unknown.add("documents")
+
+    def plan_paths(pages):
+        return {p for p in pages if re.fullmatch(r"M[1-9]\d*_PLAN\.md", posixpath.basename(p))}
+
+    def design_paths(pages):
+        return {p for p in pages if posixpath.basename(p).lower() in ("prd.md", "design.md", "blueprint.md")}
+
+    def navigation_start(pages):
+        start = _entry(pages, index, "ROADMAP.md", unknown)
+        if not start and index is None and "ROADMAP.md" not in unknown:
+            return _entry(pages, None, "README.md", unknown)
+        return start
+
+    selected = set(plans) if plans is not None else plan_paths(new)
+    if plans is None:
+        issues.update(("plan-removed", p) for p in plan_paths(old) - after.keys())
+
+    design = design_paths(new)
+    if design_paths(old) - after.keys():
+        issues.add(("entry-change", "design"))
+    profile = "milestones" if selected else "design" if design else "minimal"
+    routes = {}
+    if selected:
+        unknown.update(selected - new.keys())
+        start = navigation_start(new)
+        if not start:
+            unknown.add("navigation")
+        else:
+            routes = _routes(new, start, selected & new.keys(), unknown)
+            shared = selected & old.keys()
+            prior_start = navigation_start(old) if shared else None
+            previous = _routes(old, prior_start, shared, unknown) if prior_start else {}
+            if shared and not prior_start:
+                unknown.add("navigation-baseline")
+            issues.update(("unreachable", p) for p, depth in routes.items()
+                          if depth is None and (p not in shared or previous.get(p) is not None))
+
+    else:
+        skipped.append("navigation")
+
+    current = _entry(new, ledger, "TODO.md", unknown)
+    prior = _entry(old, ledger, "TODO.md", unknown) if ledger is None or ledger in old else None
+    tasks = {}
+    if prior and current:
+        tasks = _task_delta(before[prior], after[current], unknown, impact, work)
+    elif prior or current:
+        unknown.add("task-baseline")
+    elif "TODO.md" not in unknown:
+        skipped.append("tasks")
+
+    stale, conflicts = _status_signals(new, committed, changed, impact)
+    issues.update(("commit-claim", p) for p in stale & changed)
+    issues.update(("status-conflict", key) for key in conflicts)
+    gaps = [] if criteria is None else _review_scopes(new, criteria, issues, unknown)
+    status = "unverified" if unknown else "review" if issues or tasks or gaps else "pass"
+    return dict(work=work, status=status, profile=profile, ledger=current, routes=routes, tasks=tasks,
+                skipped=skipped, conflicts=conflicts, issues=sorted(issues), gaps=gaps,
+                unverified=sorted(unknown))
 
 
 def todo_changes(before, after, keep=()):
