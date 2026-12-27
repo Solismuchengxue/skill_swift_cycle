@@ -127,7 +127,7 @@ $swift-cycle handoff
 
 [M15 试点](docs/milestones/M15_PLAN.md)把当前结果、未验范围和下一步放在进度开头。修改、接班或恢复前仍须完整读取两类记录。[五项源码调整](docs/milestones/M15_PLAN.md#usage-candidates)尚未纳入[用量对照](docs/milestones/M15_PLAN.md#w9-second)。
 
-维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查和回归测试，官方格式校验留在本机。
+维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查、回归测试和[文档增量对照](tools/README.md#incremental)，官方格式校验留在本机。
 
 - [使用手册](docs/MANUAL.zh-CN.md) · 查调用示例、预期结果和写入权限
 - [GitHub 协作](docs/MANUAL.zh-CN.md#github-collaboration) · 源码版可选，支持只在本地工作或关联任务与草稿 PR

@@ -105,6 +105,92 @@ class AdoptionTests(unittest.TestCase):
             self.assertTrue(row.startswith(title), row)
 
 
+class IncrementalTests(unittest.TestCase):
+    def compare(self, old, new):
+        return repo.compare_documents(old, new)
+
+    def test_same_total_does_not_hide_substitution(self):
+        old = {"README.md": "# Demo\n[old](a.md) [old](a.md)"}
+        new = {"README.md": "# Demo\n[old](a.md) [new](b.md)"}
+        result = self.compare(old, new)
+        self.assertEqual(result["status"], "block")
+        self.assertEqual([sum(result[k].values()) for k in ("added", "existing", "removed")], [1, 1, 1])
+        self.assertIn("b.md", next(iter(result["added"])))
+
+    def test_duplicate_and_reintroduced_link(self):
+        one = {"README.md": "# Demo\n[one](bad.md)"}
+        two = {"README.md": "# Demo\n[two](bad.md) [two](bad.md)"}
+        self.assertEqual(self.compare(two, one)["status"], "pass")
+        self.assertEqual(self.compare(one, two)["status"], "block")
+        self.assertFalse(self.compare(one, one)["checked"])
+
+    def test_indirect_regression_with_unchanged_caller(self):
+        old = {"docs/a.md": "# Page\n[x](b.md#part)", "docs/b.md": "# Part",
+               "docs/unrelated.md": "# Other\n[x](old.md)"}
+        for target in ({"docs/b.md": "# Renamed"}, {}):
+            result = self.compare(old, {"docs/a.md": old["docs/a.md"],
+                                        "docs/unrelated.md": old["docs/unrelated.md"], **target})
+            self.assertEqual(result["checked"], ["docs/a.md", "docs/b.md"])
+            self.assertIn("docs/a.md", next(iter(result["added"])))
+
+    def test_document_site_deleted_asset_and_escaped_path(self):
+        old = {"README.md": "# Site\n![x](docs/a%20b.png)", "docs/a b.png": None}
+        self.assertEqual(self.compare(old, {"README.md": old["README.md"]})["status"], "block")
+
+    def test_plan_routes_and_optional_planning(self):
+        small = {"README.md": "# Small"}
+        self.assertEqual(self.compare({}, small)["status"], "pass")
+        plan = "docs/milestones/M1_PLAN.md"
+        new = {**small, plan: "# M1 计划"}
+        self.assertEqual(len(self.compare(small, new)["added"]), 2)
+        new["docs/ROADMAP.md"] = "# Stages\n[M1](milestones/M1_PLAN.md)"
+        new["DESIGN.md"] = "# Design\n## 设计文档导读\n\n| Plan |\n| --- |\n| [M1](" + plan + ") |"
+        self.assertEqual(self.compare(small, new)["status"], "pass")
+        mismatch = self.compare(new, {**new, plan: "# M2 计划"})
+        self.assertIn("expected H1 starting with M1", next(iter(mismatch["added"])))
+        self.assertEqual(self.compare(new, {**new, "DESIGN.md": "# Design\n[M1](" + plan + ")"})["status"], "block")
+        self.assertEqual(self.compare(new, {**new, "docs/milestones/milestone_2_plan.md": "# Plan"})["status"], "block")
+
+    def test_task_removal_needs_review_without_disclosing_task(self):
+        old = {"TODO.md": "# Tasks\n- [ ] private\n- [ ] private"}
+        result = self.compare(old, {"TODO.md": "# Tasks\n- [ ] private"})
+        self.assertEqual((result["status"], result["review_count"]), ("warn", 1))
+        self.assertNotIn("private", str(result))
+        self.assertEqual(self.compare(old, {})["status"], "block")
+
+    def test_working_snapshot_excludes_ignored_assets(self):
+        entries = ["TODO.md", "DESIGN.md", "docs/ROADMAP.md", repo.PACKAGE + "SKILL.md"]
+        oid = b"1" * 40
+        tree = b"".join(b"100644 blob " + oid + b"\t" + f.encode() + b"\0" for f in entries)
+        blobs = (oid + b" blob 0\n\n") * len(entries)
+        replies = [str(repo.ROOT).encode(), oid, oid, b"", tree, blobs, b"", b"README.md\0docs/ok.png\0"]
+        with patch.object(repo.subprocess, "run") as run, patch.object(repo, "files", return_value=[
+                "docs/ok.png", "docs/ignored.png"]), patch.object(repo, "compare_documents") as compare:
+            run.side_effect = [repo.subprocess.CompletedProcess([], 0, stdout=data) for data in replies]
+            compare.return_value = {}
+            repo.change_report(repo.ROOT, "HEAD", None)
+            self.assertEqual(set(compare.call_args.args[1]), {"README.md", "docs/ok.png"})
+
+    def test_cli_levels(self):
+        for status, code in (("block", 1), ("warn", 0), ("pass", 0)):
+            with patch.object(sys, "argv", ["check", "--changes-from", "HEAD"]), patch("sys.stdout", StringIO()), \
+                    patch.object(repo, "change_report", return_value={"status": status}):
+                self.assertEqual(repo.main(), code)
+
+    def test_reverse_baseline_explains_missing_ancestry(self):
+        reply = repo.subprocess.CompletedProcess
+        with patch.object(repo.subprocess, "run", side_effect=[
+                reply([], 0, stdout=str(repo.ROOT).encode()), reply([], 0, stdout=b"b" * 40),
+                reply([], 0, stdout=b"a" * 40), reply([], 1, stderr=b"")]):
+            with self.assertRaisesRegex(ValueError, "ancestor"):
+                repo.change_report(repo.ROOT, "HEAD", "HEAD^1")
+
+    def test_missing_base_is_unverified(self):
+        with patch.object(sys, "argv", ["check", "--changes-from", "0" * 40]), patch("sys.stdout", new_callable=StringIO) as out:
+            self.assertEqual(repo.main(), 2)
+            self.assertIn('"unverified"', out.getvalue())
+
+
 class RepositoryTests(unittest.TestCase):
     def test_github_collaboration_routes(self):
         """Readers and the installed entry must reach the same optional guidance."""

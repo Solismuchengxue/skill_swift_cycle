@@ -126,7 +126,7 @@ The [unreleased M14 changes](docs/milestones/M14_PLAN.md#current-candidates) tra
 
 The [M15 pilot](docs/milestones/M15_PLAN.md) starts a status update with the result, what remains unverified and the next step. Before editing, taking over or resuming work, read both project records in full. The [five source changes](docs/milestones/M15_PLAN.md#usage-candidates) came after the [usage comparison](docs/milestones/M15_PLAN.md#w9-second).
 
-Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks and regression tests. Official format validation stays local.
+Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks, regression tests and a [documentation comparison](tools/README.md#incremental) against the first parent. Official format validation stays local.
 
 - [User manual](docs/MANUAL.md) — Prompts, expected results and write permissions
 - [GitHub collaboration](docs/MANUAL.md#github-collaboration) — Optional in the source version. Keep work local or link a task to a draft PR.

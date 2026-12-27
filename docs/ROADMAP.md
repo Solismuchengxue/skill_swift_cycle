@@ -1,6 +1,6 @@
 # Swift Cycle 产品路线图
 
-> **当前阶段**　[M15 轻量化与上下文治理](milestones/M15_PLAN.md) · 实际使用验证中。[五项改进](milestones/M15_PLAN.md#usage-candidates)已完成源码调整和离线复验，实际效果待验证。[整体验收](milestones/M15_PLAN.md#m15-acceptance)仍缺自主执行及完整开发收益证据。[当前进度与问题](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
+> **当前阶段**　[M16 工程治理自动化与质量防退化](milestones/M16_PLAN.md) · 本仓试点通过。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 提供升级影响评估和外部复查指引。[M6](milestones/M6_PLAN.md) 和 [M7](milestones/M7_PLAN.md) 在隔离项目中验证维护工具。M8、M9 本仓试点通过，定时器已撤销。
 
@@ -33,6 +33,7 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M13 GitHub 协作式开发](milestones/M13_PLAN.md)<br>已合入 main | 本地任务无须 GitHub。按需关联 Issue、PR 和 Milestone，保留唯一任务正文，按当前提交复核，交付止于获准步骤。 |
 | [M14 真实项目验证](milestones/M14_PLAN.md)<br>交付验收通过 | 七轮复盘后追加菜单交接修复，共调整 11 项规约，补充 4 项示例。[两台维护机均已更新](compatibility.md#handoff-menu)，第一台完成两种交接实测。按[退出条件](milestones/M14_PLAN.md#验证与退出条件)评估实际收益仍缺同项目维护成本对照。 |
 | [M15 轻量化与上下文治理](milestones/M15_PLAN.md)<br>实际使用验证中 | 缩短常驻指引，避免重复读账。按[退出条件](milestones/M15_PLAN.md#验证与退出条件)核对保护行为和同任务新增输入，暂不扩大采用范围。 |
+| [M16 工程治理自动化与质量防退化](milestones/M16_PLAN.md)<br>本仓试点通过 | 按已审提交检查增量，新增问题不能被旧问题减少抵消。按[退出条件](milestones/M16_PLAN.md#验证与退出条件)核对误报、漏报和未验输入。 |
 
 ## 依赖与推进顺序
 
@@ -42,6 +43,7 @@ flowchart LR
     B --> C["M10<br/>工程质量自动化"] --> D["M11<br/>任务交接"]
     D --> E["M12<br/>持续迭代"] --> F["M13<br/>可选 GitHub 协作"]
     F --> G["M14<br/>真实项目验证"] --> H["M15<br/>上下文治理"]
+    H --> I["M16<br/>治理自动化"]
 
     style A fill:#dcfce7,stroke:#16a34a,color:#166534
     style B fill:#dcfce7,stroke:#16a34a,color:#166534
@@ -58,6 +60,7 @@ flowchart LR
 - **M10 → M11 → M12**　先让检查结果在换聊天后能定位和复验，再让宿主持续推进。定期巡检由外部任务按授权触发，不新增常驻服务或固定多角色编排。
 - **M12 → M13 → M14**　任务恢复可靠后再接入可选的远端状态。默认手动交付，自动提审和自动合并分别授权。按隔离需要选用 Worktree。
 - **M14 → M15**　保留交接和状态追溯要求。用本仓可比任务检验读取成本，已授权项目的反馈用于识别实际使用问题。
+- **M15 → M16**　复用已交付的记录保护与文档检查能力。M16 独立验证工具判断，不能据此关闭 M15 的真实使用缺口。
 
 ## 风险、待决事项与调整触发
 
