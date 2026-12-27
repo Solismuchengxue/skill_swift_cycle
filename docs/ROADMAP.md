@@ -1,6 +1,6 @@
 # Swift Cycle 产品路线图
 
-> **当前阶段**　[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，实际使用未验。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
+> **当前阶段**　[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，进入[实际使用验证](milestones/M17_PLAN.md#field-binding)。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 提供升级影响评估和外部复查指引。[M6](milestones/M6_PLAN.md) 和 [M7](milestones/M7_PLAN.md) 在隔离项目中验证维护工具。M8、M9 本仓试点通过，定时器已撤销。
 
@@ -34,7 +34,7 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M14 真实项目验证](milestones/M14_PLAN.md)<br>交付验收通过 | 七轮复盘后追加菜单交接修复，共调整 11 项规约，补充 4 项示例。[两台维护机均已更新](compatibility.md#handoff-menu)，第一台完成两种交接实测。按[退出条件](milestones/M14_PLAN.md#验证与退出条件)评估实际收益仍缺同项目维护成本对照。 |
 | [M15 轻量化与上下文治理](milestones/M15_PLAN.md)<br>实际使用验证中 | 缩短常驻指引，避免重复读账。按[退出条件](milestones/M15_PLAN.md#验证与退出条件)核对保护行为和同任务新增输入，暂不扩大采用范围。 |
 | [M16 工程治理自动化与质量防退化](milestones/M16_PLAN.md)<br>本仓试点通过 | 按已审提交检查增量，新增问题不能被旧问题减少抵消。按[退出条件](milestones/M16_PLAN.md#验证与退出条件)核对误报、漏报和未验输入。 |
-| [M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md)<br>本仓验收通过 | [8 组提交回放](milestones/M17_PLAN.md#样本与结果)后，用[五项 P1 样例](milestones/M17_PLAN.md#p1)核对适用条件，再做[独立盲测与 P2 对照](milestones/M17_PLAN.md#p2)。[四项判断](milestones/M17_PLAN.md#adaptation)进入技能，工具保持可选。 |
+| [M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md)<br>实际使用验证中 | [8 组提交回放](milestones/M17_PLAN.md#样本与结果)后，用[五项 P1 样例](milestones/M17_PLAN.md#p1)核对适用条件，再做[独立盲测与 P2 对照](milestones/M17_PLAN.md#p2)。[四项判断](milestones/M17_PLAN.md#adaptation)进入技能，工具保持可选。 |
 
 ## 依赖与推进顺序
 
