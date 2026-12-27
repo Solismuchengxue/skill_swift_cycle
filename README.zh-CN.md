@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/brand/logo_dark.svg">
+  <img src="docs/images/brand/logo_light.svg" width="96" height="96" alt="Swift Cycle 螺旋标志">
+</picture>
+
 # Swift Cycle（快速螺旋）
 
 Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的进度干活，弄清哪些改动已经验证、哪些还得再看。

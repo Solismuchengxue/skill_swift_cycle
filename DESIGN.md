@@ -147,6 +147,7 @@ skill_swift_cycle/
 │   ├── MANUAL.zh-CN.md               # 中文使用手册与调用速查
 │   ├── ROADMAP.md                    # 里程碑结果、依赖与退出条件
 │   ├── images/
+│   │   ├── brand/                   # 主标、紧凑图标和单色标志，light 用于浅底，dark 用于深底
 │   │   ├── swift_cycle_components.png # 组件图预览
 │   │   ├── swift_cycle_components.svg # Figma 组件图导出
 │   │   ├── swift_cycle_capabilities.svg # 中文功能模块图，原生 SVG

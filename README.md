@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/brand/logo_dark.svg">
+  <img src="docs/images/brand/logo_light.svg" width="96" height="96" alt="Swift Cycle spiral logo">
+</picture>
+
 # Swift Cycle
 
 Swift Cycle helps a coding agent pick up an existing project, track changes and check what’s ready to deliver.
