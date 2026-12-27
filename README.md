@@ -136,6 +136,8 @@ To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md
 
 [Project setup](docs/MANUAL.md#project-setup) explains how to adopt the skill, initialize project files and enable automatic maintenance of progress notes and lessons. You can choose each separately. Installation alone enables none of them. When [adopting in an existing project](docs/milestones/M17_PLAN.md#field-binding), update the relevant instructions in place and keep project-specific exceptions.
 
+In the [M19 repository pilot](docs/milestones/M19_PLAN.md), the installer verifies the package on install and update. Bound projects read the rules they need and reload them in a new chat or after an update.
+
 <a id="compatibility-and-boundaries"></a>
 <a id="help"></a>
 

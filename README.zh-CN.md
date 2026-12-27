@@ -137,6 +137,8 @@ $swift-cycle handoff
 
 持续采用、初始化项目、自动维护进度和经验记录，可以[分别设置](docs/MANUAL.zh-CN.md#project-setup)。安装后不会自动开启这三项。 [已有项目接入](docs/milestones/M17_PLAN.md#field-binding)时，在原有条款中补缺，保留项目例外。
 
+[M19 本仓试点](docs/milestones/M19_PLAN.md)由安装方在安装和更新时验包。已绑定项目按需读规则，新聊天或更新后重读。
+
 <a id="兼容性与边界"></a>
 <a id="help"></a>
 
