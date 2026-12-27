@@ -55,6 +55,42 @@ python -I -B -X utf8 tools/check_repository.py --changes-from 'HEAD^1' --to HEAD
 
 相同诊断按出现次数比较。即使增量允许保留旧问题，原全量检查仍可拦截。PR 取合并结果的第一父提交作基线，前序检查失败时此步骤可能未运行。 成功运行后在日志中附加摘要。未结待办减少时另发工作流警告，不输出任务正文。
 
+<a id="snapshot-review"></a>
+## 隔离样例复核
+
+在仓库根目录运行 `python -I -B -X utf8 tests/test_check_repository.py AdaptiveTests`。这是本仓的开发试验，不扫描工作区、不启动使用项目。原全量和增量命令不调用此入口。
+
+[review_snapshot](check_repository.py) 接收变更前后两份内存字典，键为仓库相对路径，值为 Markdown 正文。传入范围须可比，排除无关存档。缺少基线时不可用空字典冒充，空字典仅表示已知的空起点。
+
+| 输入 | 判读方式 |
+| --- | --- |
+| `ledger` | 默认找唯一 TODO.md，可指定两版都使用的路径。指定路径缺旧版时标明缺基线，不借用其他 TODO。按任务文字和次数扣除已有勾选。唯一编号支持改写提示，无编号的改写可能显示为消失 |
+| `index`、`plans` | 两版分别优先找唯一 ROADMAP.md，缺少时尝试 README.md。默认识别 M 加正整数的计划名，可指定入口和目标路径列表。只沿已提供页面内的有效相对链接查最短距离。已有计划缺旧入口时标未验证，不推断新增断路 |
+| `committed=True` | 仅用于已核实的提交快照。识别变更页起句中的“当前修订未提交”等表述。同编号的“已确认”和“待确认”冲突单独提示 |
+| `criteria` | 由审查者按事项提供计划页 source、要求 required、声称通过 claimed、按范围映射的 evidence（页面路径加锚点）。有版本约束时附 version 和逐范围 verified。省略时跳过，显式空清单标未验证。仅校对引用、范围和版本标签 |
+
+`routes` 中空距离表示未找到路径。仅新增或从可达变成不可达时提醒。重复引用不重复计数。`tasks` 只返回数量，`checked` 不能证明已验收。`issues` 和 `gaps` 需人工复核，`unverified` 列出证据不足的项，`skipped` 列出未启用的检查。`pass` 仅表示所查范围无新增提示。不要据此自动销项、发布或阻断合并。
+
+<a id="impact-review"></a>
+### 按变更复核与开销对照
+
+`python -I -B -X utf8 tests/test_check_repository.py AdaptiveTests ImpactTests` 同时运行两组样例。使用同一组完整内存快照调用以下接口。可选参数、版本与验收范围须保持相同。
+
+```python
+full = review_snapshot(before, after, committed=True)
+delta = review_snapshot(before, after, committed=True, impact=True)
+assert {k: v for k, v in full.items() if k != "work"} == {
+    k: v for k, v in delta.items() if k != "work"
+}
+summary = review_summary(delta)
+cost = review_cost(delta)
+```
+
+- 仅在两版均为已核验的提交时使用上述提交标记。输入范围变化会制造虚假的入口移除提示。设计入口减少时只提醒一次，需核对是否有等价替代。
+- 默认完整解析。按需模式先查变化页，出现确认状态时扩查其他页。导航仍检查引用链，验收仍按本次参数核对，正文相同的待办仍检查格式。同次复核内只复用路径和内容都相同的页面，不跨请求缓存。
+- `work` 分开统计页面解析次数、页面和任务解析器接收的 UTF-8 字节。两类解析可能重叠。仍需提供完整输入，不将解析量当作磁盘读取量。
+- 摘要保留问题、范围缺口和未验证项，省略路径距离表。排查路线时查看完整报告。`review_cost` 按紧凑 JSON 分别计算报告与摘要字节，不含工作统计。可传入可信本地分词计数函数 `tokenizer`；未提供时 `offline_tokens` 为 `None`。离线计数不能代表模型实际用量、缓存或费用。
+
 <a id="review-evidence"></a>
 
 ## 🧾 复查进度与运行证据
