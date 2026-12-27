@@ -43,6 +43,24 @@ class LifecycleTests(unittest.TestCase):
         self.assertTrue(any(all(term in block for term in terms)
                             for block in self.sections[section]), (section, terms))
 
+    def test_milestone_code_review_limits(self):
+        self.require_together("完成判断", "本期有代码变更", "补丁", "基线", "应用顺序", "可重建")
+        self.require_together("完成判断", "重复实现", "动态注册", "外部入口", "疑点", "不据此删除")
+
+    def test_maintenance_rules_keep_exceptions_with_triggers(self):
+        profiles = (repo.ROOT / repo.PACKAGE / "references/document-profiles.md").read_text("utf-8")
+        cases = [
+            ("代码组织与能力复用", ("按职责命名", "迁移", "保留阶段编号", "固定引用")),
+            ("代码组织与能力复用", ("启动入口", "打包", "回退", "各有入口", "外部调用方", "用户入口验证", "已退役")),
+            ("有界整理", ("常驻指令", "授权边界", "未结项", "首败", "恢复条件", "省略必读内容", "同包条件")),
+        ]
+        for heading, terms in cases:
+            with self.subTest(heading=heading, terms=terms):
+                marker = re.search(r"^#{2,3} " + re.escape(heading) + "$", profiles, re.MULTILINE)
+                self.assertIsNotNone(marker)
+                section = profiles[marker.end():].split("\n##", 1)[0]
+                self.assertTrue(any(all(term in p for term in terms) for p in section.split("\n\n")))
+
     def test_temporary_materials_revisited_when_dependencies_change(self):
         self.require_together("完成判断", "临时", "后续依赖", "原址", "引用", "未结")
 
