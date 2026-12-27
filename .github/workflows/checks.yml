@@ -51,3 +51,20 @@ jobs:
           result = unittest.TextTestRunner(verbosity=2).run(suite)
           if not result.wasSuccessful() or result.skipped:
               raise SystemExit("Failed or skipped tests")
+      - name: Compare documentation with the first parent
+        shell: python -I -B -X utf8 {0}
+        run: |
+          import json
+          import subprocess
+          import sys
+
+          result = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", "tools/check_repository.py",
+                                   "--changes-from", "HEAD^1", "--to", "HEAD"], stdout=subprocess.PIPE)
+          print(result.stdout.decode("utf-8"), end="")
+          if result.returncode:
+              raise SystemExit(result.returncode)
+          report = json.loads(result.stdout)
+          print(f"Documentation {report['status']}: {len(report['changed'])} changed paths, "
+                f"{len(report['checked'])} affected documents, {report['review_count']} tasks to review")
+          if report["review_count"]:
+              print("::warning::Review removed or rewritten open tasks in TODO.md before merging.")

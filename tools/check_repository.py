@@ -445,6 +445,151 @@ def check_design_tree(page, names, errors):
                           f"extra or repeated {sorted(actual - expected)}")
 
 
+def plan_routes(page):
+    guide = page.tables.get((2, "设计文档导读"), [])
+    return set(linked_paths("DESIGN.md", [cell for table in guide for row in table for cell in row]))
+
+
+def compare_documents(before, after):
+    """Index both snapshots once. Check only changed documents and direct inbound links."""
+    changed = {f for f in before.keys() | after.keys()
+               if f not in before or f not in after or before[f] != after[f]}
+    plans = "docs/milestones/"
+    indexes = ("DESIGN.md", "docs/ROADMAP.md")
+    affected = {f for f in changed if f.lower().endswith(".md")}
+    cache = {}
+    snapshots = []
+    for fileset in (before, after):
+        paths = set(fileset) | {p.as_posix() for f in fileset for p in Path(f).parents}
+        pages = {}
+        for f, text in fileset.items():
+            if text is None or not changed:
+                continue  # Non-Markdown asset: only existence matters.
+            if (f, text) not in cache:
+                cache[f, text] = Page(FRONTMATTER.sub("", text) if f == PACKAGE + "SKILL.md" else text)
+            pages[f] = cache[f, text]
+        snapshots.append((paths, pages))
+    targets = changed | (snapshots[0][0] ^ snapshots[1][0])
+    for (f, _), page in cache.items():
+        for url in page.links:
+            part = urlsplit(url)
+            if not part.scheme and not part.netloc and part.path and resolve_path(f, part.path) in targets:
+                affected.add(f)
+                break
+        if f.startswith(plans) and changed.intersection(indexes):
+            affected.add(f)
+
+    def findings(paths, pages):
+        errors = []
+        for f in sorted(affected.intersection(pages)):
+            page = pages[f]
+            check_links(f, page, pages, paths, errors)
+            if f.startswith(plans):
+                match = re.fullmatch(r"docs/milestones/(M[1-9][0-9]*)_PLAN\.md", f)
+                if not match:
+                    errors.append(f"{f}: expected M<number>_PLAN.md")
+                elif not page.titles(1) or page.titles(1)[0].split()[:1] != [match[1]]:
+                    errors.append(f"{f}: expected H1 starting with {match[1]}")
+        selected = {f for f in affected.intersection(pages) if f.startswith(plans)}
+        if selected:
+            design, road = indexes
+            for index, routes in ((design, plan_routes(pages[design]) if design in pages else set()),
+                                  (road, set(linked_paths(road, pages[road].blocks)) if road in pages else set())):
+                errors.extend(f"{index}: missing plan route {f}" for f in sorted(selected - routes))
+        return Counter(errors)
+
+    old, new = (findings(*pair) for pair in snapshots)
+    for f in (*LANDINGS, *indexes, "TODO.md", PACKAGE + "SKILL.md"):
+        if f in before and f not in after:
+            new[f"{f}: required entry removed"] += 1
+    review = 0
+    if "TODO.md" in changed:
+        pending, current = (pending_text(s.get("TODO.md", ""))[0] for s in (before, after))
+        review = (pending - current).total()
+    return dict(status="block" if new - old else "warn" if review else "pass",
+                changed=sorted(changed), checked=sorted(affected), review_count=review,
+                added=new - old, existing=new & old, removed=old - new)
+
+
+def change_report(root, base, target):
+    """Read Git objects as data. Never check out or run a candidate."""
+    def git(*args, data=None):
+        result = subprocess.run(["git", "--no-optional-locks", "--no-replace-objects", "--no-lazy-fetch", *args],
+                                cwd=root, input=data, capture_output=True)
+        if args[0] == "merge-base" and result.returncode == 1:
+            raise ValueError("baseline is not a known ancestor of the candidate; check commit order and history depth")
+        if result.returncode:
+            raise ValueError(f"git {args[0]} failed: {result.stderr.decode('utf-8', 'replace').strip()}")
+        return result.stdout
+
+    def resolve(ref):
+        if not re.fullmatch(r"(?:HEAD|[0-9a-fA-F]{7,64})(?:[~^][0-9]+)*", ref):
+            raise ValueError("expected HEAD or a commit ID, optionally followed by ~N or ^N")
+        return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
+
+    def in_scope(path):
+        if "/" not in path:
+            return path not in ("DEVLOG.md", "METHODOLOGY.md", ".git")
+        return path.partition("/")[0] in ("skills", "tests", "tools", "docs")
+
+    def decode(raw):
+        if b"\0" in raw:
+            raise ValueError("binary Markdown")
+        return raw.decode("utf-8").replace("\r\n", "\n")
+
+    def committed(commit):
+        from io import BytesIO
+        names, ids = {}, {}
+        for row in git("ls-tree", "-rz", commit).split(b"\0"):
+            if not row:
+                continue
+            meta, raw = row.split(b"\t", 1)
+            path = raw.decode("utf-8")
+            if not in_scope(path):
+                continue
+            if not meta.startswith(b"100"):
+                raise ValueError(f"unsupported Git entry: {path}")
+            names[path] = None
+            if path.lower().endswith(".md"):
+                ids[path] = meta.split()[2]
+        stream = BytesIO(git("cat-file", "--batch", data=b"".join(oid + b"\n" for oid in ids.values())))
+        for path, oid in ids.items():
+            found, kind, size = stream.readline().split()
+            if found != oid or kind != b"blob":
+                raise ValueError(f"missing blob: {path}")
+            names[path] = decode(stream.read(int(size)))
+            if stream.read(1) != b"\n":
+                raise ValueError(f"incomplete blob: {path}")
+        return names
+
+    def working():
+        if git("ls-files", "-u", "-z"):
+            raise ValueError("unmerged index")
+        names = {}
+        for path in root.iterdir():
+            if path.name in ("docs", "tools", "tests", "skills"):
+                names.update(dict.fromkeys(files(root, path.name)))
+            elif in_scope(path.name) and path.is_file() and not redirected(path):
+                names[path.name] = None
+        listed = git("ls-files", "--cached", "--others", "--exclude-standard", "-z")
+        allowed = set(listed.decode("utf-8").split("\0"))
+        names = {path: None for path in names if path in allowed}
+        for path in names:
+            if path.lower().endswith(".md"):
+                names[path] = decode((root / path).read_bytes())
+        return names
+
+    if Path(git("rev-parse", "--show-toplevel").decode().strip()).resolve() != root:
+        raise ValueError("expected the Git root")
+    start, end = resolve(base), resolve(target if target is not None else "HEAD")
+    git("merge-base", "--is-ancestor", start, end)
+    old = committed(start)
+    if not {"TODO.md", "DESIGN.md", "docs/ROADMAP.md", PACKAGE + "SKILL.md"} <= old.keys():
+        raise ValueError("not a Swift Cycle baseline")
+    new = committed(end) if target is not None else working()
+    return dict(base=start, candidate=end if target is not None else "worktree", **compare_documents(old, new))
+
+
 def check(root, baseline=None):
     errors = []
     skill = manifest(root)
@@ -486,8 +631,8 @@ def check(root, baseline=None):
             navigation(f, page, errors)
     check_design_tree(pages["DESIGN.md"], names, errors)
     # A valid link elsewhere does not make a plan accessible from the reading guide.
-    guide = pages["DESIGN.md"].tables.get((2, "设计文档导读"), [])
-    routes = set(linked_paths("DESIGN.md", [cell for table in guide for row in table for cell in row]))
+    routes = plan_routes(pages["DESIGN.md"])
+
     plans = {f for f in pages if f.startswith("docs/milestones/")}
     if plans - routes:
         errors.append(f"DESIGN.md: missing plan routes in reading guide {sorted(plans - routes)}")
@@ -680,6 +825,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, default=ROOT)
     mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--changes-from", metavar="BASE", help="compare Markdown with a trusted Git commit")
+    cli.add_argument("--to", metavar="COMMIT", help="compare a committed candidate instead of the working tree")
     mode.add_argument("--baseline", type=Path, help="compare package paths and SHA-256 with a trusted JSON manifest")
     mode.add_argument("--print-manifest", action="store_true", help="print the package manifest only")
     mode.add_argument("--prepare-evidence", nargs=2, type=Path, metavar=("RECEIPT", "NOTE"),
@@ -698,6 +845,18 @@ def main():
         print("TOOL: Python 3.12+ required", file=sys.stderr)
         return 2
     root = args.root.resolve()
+    if args.to is not None and args.changes_from is None:
+        cli.error("--to requires --changes-from")
+    if args.changes_from is not None:
+        if args.quick_validator or args.todo_before:
+            cli.error("Run the full repository check separately")
+        try:
+            report = change_report(root, args.changes_from, args.to)
+        except (OSError, ValueError, RecursionError) as exc:
+            print(json.dumps(dict(status="unverified", reason=str(exc))))
+            return 2
+        print(json.dumps(report, sort_keys=True))
+        return int(report["status"] == "block")
     try:
         if (args.print_manifest or args.prepare_evidence or args.new_todo) and (args.quick_validator or args.todo_before):
             cli.error("Output and draft modes cannot run repository checks")
