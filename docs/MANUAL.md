@@ -10,6 +10,35 @@
 
 ### 💬 Active skills
 
+<a id="readonly-commands"></a>
+
+**Read-only commands · M18 source candidate only**  Send one line or select Swift Cycle in the skill menu, type a space, then the command and its target.
+
+- `$swift-cycle help` — List commands and their limits.
+- `$swift-cycle status` — Check progress, blockers and next steps.
+- `$swift-cycle health` — Check all eight areas and report gaps.
+- `$swift-cycle review README.md` — Review only README.md.
+- `$swift-cycle upgrade v1.9.0` — Assess differences against v1.9.0 without installing it.
+
+Ambiguous targets prompt a question. These queries do not run the project or write files. `$swift-cycle help handoff` only explains usage. Sending `$swift-cycle handoff` alone starts a [chat transfer](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff). The receiving chat can archive the source after confirming receipt.
+
+<a id="task-commands"></a>
+
+**Task commands · M18 source candidate only**  Send one at a time. `init`, `adopt` and `implement` can change files. Append “read only” to preview.
+
+- `$swift-cycle init` — Initialize this project without binding it.
+- `$swift-cycle adopt` — Bind the project without initializing it.
+- `$swift-cycle requirements bulk import` — Draft requirements and acceptance examples.
+- `$swift-cycle design import page` — Propose a page layout.
+- `$swift-cycle plan import feature` — Propose stages without starting development.
+- `$swift-cycle docs README.md` — Suggest revisions.
+- `$swift-cycle lessons recent troubleshooting` — Extract reusable lessons.
+- `$swift-cycle implement agreed import checks` — Implement and verify within the approved scope.
+- `$swift-cycle cleanup project folders` — Suggest cleanup without moving or deleting anything.
+- `$swift-cycle accept current stage` — Assess evidence without signing off or closing tasks.
+
+Requirements, design, planning, documentation and lessons produce drafts until you specify what to write. Neither initialization nor adoption enables automatic record keeping. Cleanup and acceptance always stay read-only.
+
 <a id="first-task"></a>
 
 Open a project with progress notes and a recent test report. Try a read-only handoff.
@@ -196,7 +225,7 @@ A failed required check blocks milestone closure. Keep the issue and its accepta
 
 Once the skill is loaded, these checks run as part of the current task. A read-only request stays read-only. The skill does not run a background service.
 
-Three of the ten passive skills on the home page appear below. Expand the table to find the other seven by name. One trigger can activate several checks.
+Three common checks appear below. Expand the table for other triggers.
 
 - **Reuse** — Before adding a feature or refactoring, [check existing code, callers and tests](../skills/swift-cycle/references/document-profiles.md#代码组织与能力复用). Explain what can be reused or extended and which behavior must stay intact.
 - **Immediate verification** — After each small change, run the authorized check closest to the risk. If it cannot run, report what remains unverified.
@@ -220,6 +249,17 @@ Three of the ten passive skills on the home page appear below. Expand the table 
 In an [audio example](compatibility.md#m4-domain-acceptance), the tests covered only the endpoints. Reviewing the underlying assumption exposed a wrong value in the middle.
 
 </details>
+
+**Task-specific checks · M18 source candidate**
+
+- **Temporary files and recovery** — Check scratch space before writing and recovery options before cleanup.
+- **Binding and record protection** — Preserve project rules and trace missing records before rebuilding.
+- **Visual explanations** — Compare alternatives and provide an interactive example when requested.
+- **External reviews and tools** — Compare prior findings on request without scheduling checks.
+- **Durable names** — Name long-lived modules and tests by responsibility.
+- **Technical debt** — Check patches and duplication when closing a code milestone.
+- **Startup checks** — Check callers, packaging and rollback when startup changes.
+- **Instructions and records** — Look for stale instructions and duplicate records at handover.
 
 <a id="handoff"></a>
 

@@ -22,22 +22,34 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 <a id="active"></a>
 
-## 🎯 Active skills · What you can ask for
+## 🎯 Active skills · Chat commands
 
-Select Swift Cycle and describe the task. You can try it once without adopting it for the project.
+**M18 source candidate** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
 
-- **[Project setup](docs/MANUAL.md#project-setup)**<a id="project-setup"></a> — “Initialize this project, reuse the existing docs and preserve past records.”
-- **[Project handoff](docs/MANUAL.md#project-setup)** — “Check where we left off and tell me where to resume.”
-- **[Project health](docs/MANUAL.md#health)**<a id="health"></a> — “List outdated instructions and broken links without changing any files.”
-- **[Requirements](docs/MANUAL.md#requirements)**<a id="requirements"></a> — “Which features and acceptance criteria would this change affect?”
-- **[Design](docs/MANUAL.md#design)**<a id="design"></a> — “Map the module dependencies and suggest where to start this refactor.”
-- **[Planning](docs/MANUAL.md#planning)**<a id="planning"></a> — “Break the next milestone into tasks I can verify separately and put them in order.”
-- **[Implementation](docs/MANUAL.md#implementation)**<a id="implementation"></a> — “Continue with the agreed plan and verify each step as you go.”
-- **[Documentation](docs/MANUAL.md#documentation)**<a id="documentation"></a> — “Consolidate the installation instructions and link to them from the other pages.”
-- **[Lessons learned](docs/MANUAL.md#experience)**<a id="experience"></a> — “Turn this investigation into a set of checks we can reuse next time.”
-- **[Acceptance and delivery](docs/MANUAL.md#delivery)**<a id="delivery"></a> — “Compare the results with the acceptance criteria and flag anything still open before delivery.”
+**Read-only checks**
 
-[See all prompts and what each one can change](docs/MANUAL.md#active)
+- **[`$swift-cycle help`](docs/MANUAL.md#readonly-commands)** — List commands and permissions. Add `handoff` for help without transferring.
+- **[`$swift-cycle status`](docs/MANUAL.md#project-setup)**<a id="project-setup"></a> — Check progress, blockers and next steps.
+- **[`$swift-cycle health`](docs/MANUAL.md#health)**<a id="health"></a> — Check eight areas for gaps across the project.
+- **[`$swift-cycle review`](docs/MANUAL.md#health)** — Review a target such as `README.md`.
+- **[`$swift-cycle upgrade`](docs/MANUAL.md#readonly-commands)** — Assess a version change without installing it.
+- **[`$swift-cycle cleanup`](docs/MANUAL.md#documentation)**<a id="documentation"></a> — Propose cleanup without moving or deleting files.
+- **[`$swift-cycle accept`](docs/MANUAL.md#delivery)**<a id="delivery"></a> — Check evidence without signing off or closing tasks.
+
+**Drafts unless you request edits**
+
+- **[`$swift-cycle requirements`](docs/MANUAL.md#requirements)**<a id="requirements"></a> — Clarify requirements, impact and acceptance criteria.
+- **[`$swift-cycle design`](docs/MANUAL.md#design)**<a id="design"></a> — Compare designs and preview interfaces when useful.
+- **[`$swift-cycle plan`](docs/MANUAL.md#planning)**<a id="planning"></a> — Draft milestones, dependencies and sequencing.
+- **[`$swift-cycle docs`](docs/MANUAL.md#documentation)** — Find documentation gaps and suggest edits.
+- **[`$swift-cycle lessons`](docs/MANUAL.md#experience)**<a id="experience"></a> — Extract lessons supported by evidence.
+
+**Can change files or chats**
+
+- **[`$swift-cycle init`](docs/MANUAL.md#project-setup)** — Initialize missing essentials without binding the project.
+- **[`$swift-cycle adopt`](docs/MANUAL.md#project-setup)** — Integrate ongoing use into project instructions without initialization.
+- **[`$swift-cycle implement`](docs/MANUAL.md#implementation)**<a id="implementation"></a> — Implement, verify and fix within the agreed scope.
+- **[`$swift-cycle handoff`](docs/MANUAL.md#handoff)** — Send alone to create a successor chat. The source is archived after confirmed receipt.
 
 <a id="how-it-works"></a>
 <a id="shared-truth-and-local-execution"></a>
@@ -58,6 +70,17 @@ With Swift Cycle loaded, the agent applies the checks that fit the current task.
 - **Capturing lessons** — Record when a useful approach applies and why it worked.
 - **Continuing work** — Keep going while the goal, scope and permissions hold, pausing when a change calls for your decision.
 - **Completion checks** — Check results, supporting evidence and any required human confirmation against the acceptance criteria.
+
+**Targeted checks · M18 source candidate**
+
+- **Temporary files and recovery** — Check scratch space before writing and recovery options before cleanup.
+- **Binding and record protection** — Preserve project rules and trace missing records before rebuilding.
+- **Visual explanations** — Compare alternatives and provide an interactive example when requested.
+- **External reviews and tools** — Compare prior findings on request without scheduling checks.
+- **Durable names** — Name long-lived modules and tests by responsibility.
+- **Technical debt** — Check patches and duplication when closing a code milestone.
+- **Startup checks** — Check callers, packaging and rollback when startup changes.
+- **Instructions and records** — Look for stale instructions and duplicate records at handover.
 
 <a id="governance-boundaries"></a>
 

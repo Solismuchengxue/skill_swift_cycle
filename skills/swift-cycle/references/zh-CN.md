@@ -2,6 +2,10 @@
 
 “只读接班”在当前聊天恢复进度。“交接到新聊天”由用户单独发送 `$swift-cycle handoff` 触发。纯文本和技能菜单形式按[同一规则](lifecycle-and-closeout.md#handoff)核对。分别报告已派发、已接收和来源已归档，未确认的步骤保留原状态。
 
+[只读命令](../SKILL.md#readonly-commands)中的 `status` 只查进度，`review` 只查指定对象，`health` 默认全面体检，`upgrade` 只评估升级影响，`help` 只说明用法。
+
+[任务命令](../SKILL.md#task-commands)按实际权限说明结果。区分初始化与持续采用、草案与已写入、清理建议与已删除、验收判断与正式批准。[被动技能](../SKILL.md#passive)随任务触发。
+
 按任务选读术语、图示、界面、用户上手或复杂交付的相关部分。文档职责、栏目和维护时机分别见[统一规约](document-profiles.md)与[持续收敛](lifecycle-and-closeout.md)。
 
 ## 语言与术语

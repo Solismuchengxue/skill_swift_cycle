@@ -40,7 +40,7 @@
 - **项目工程管理**是当前能力。接入与接班、需求与设计、实施与验收、文档与经验围绕一个项目展开。执行每个工作包时，维护者核对直接影响并同步相关说明。
 - **项目持续治理**面向使用技能的单个项目。[M4](docs/milestones/M4_PLAN.md)在[日常增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)和[只读体检](skills/swift-cycle/references/governance-boundaries.md#project-health)中共用事实依据。[授权修正](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核对现场与权限，再复验变化及剩余项。[M6](docs/milestones/M6_PLAN.md) 核对项目版本约定、使用接口与实际影响；维护仓的[局部链接检查](tools/README.md#project-link-check)把重复断链变成可重跑门槛。反复出现的缺陷优先沿用该项目已有的工具和测试验证，保留项目例外。
 - **GitHub 协作**　[可选流程](skills/swift-cycle/references/lifecycle-and-closeout.md#github-collaboration)复用本地记录。按项目约定选定一份任务正文，TODO 定位进度，PR 关联验证与差异，Milestone 聚合事项。宿主提供远端读写能力，技能不保存凭据、不引入后台同步或第二套账本。
-- **任务交接**　[唯一命令](skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)有纯文本与技能菜单两种写法。两端核对同一回合原始用户消息，菜单目标须匹配宿主独立确认的技能入口。两种写法共用派发记录。复用已验证的 Windows 本地项目登记查询，包内核验器核对项目 ID 与唯一根，拒绝重复字段、字符串包装和与本机冲突的主机或项目类型。它没有聊天操作权限。普通进度恢复不触发交接。对账时分别核实操作回执和当前归档状态，记录缺失不触发重试。
+- **任务交接**　[交接专用命令](skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)有纯文本与技能菜单两种写法。两端核对同一回合原始用户消息，菜单目标须匹配宿主独立确认的技能入口。两种写法共用派发记录。复用已验证的 Windows 本地项目登记查询，包内核验器核对项目 ID 与唯一根，拒绝重复字段、字符串包装和与本机冲突的主机或项目类型。它没有聊天操作权限。普通进度恢复不触发交接。对账时分别核实操作回执和当前归档状态，记录缺失不触发重试。
 - **技能自身管理**面向 Swift Cycle 源码仓库。[M5 计划](docs/milestones/M5_PLAN.md)区分仓库校验和用户安装包。[仓库工具](tools/README.md)检查栏目、链接、双语任务和模板引用。两份首页各自核对主动和被动列表，每份手册按折叠标题核对表格行数，再逐行比较双语结构。回归测试核对首页被动技能名称与手册的对应关系。按需[比较未结事项](tools/README.md#review-evidence)，改写或减少时核对销项依据。[写入前检查](tools/README.md#before-write)从可信回执生成证据，按工程规约核对新建 TODO 草稿。工具只读，授权写入与读回由调用方负责。[五组对照](docs/compatibility.md#m5-rule-comparison)后，[W5](docs/compatibility.md#m5-rule-decisions) 保留完整技能包，精简本仓的重复核对步骤。[W6 评估](docs/milestones/M5_PLAN.md#w6)用真实事件核对读写顺序、历史恢复和授权，再对照答复与落盘内容。工具留在维护仓库，保留项目的授权边界。
 
 [技能入口](skills/swift-cycle/SKILL.md#目标与边界)提醒模型留意用户与项目共同忽略的前提，必要时联网查证。疑点沿用现有需求确认与问题处理流程，无需专用模板。见[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
@@ -169,7 +169,8 @@ skill_swift_cycle/
 │       ├── M14_PLAN.md               # 七轮复盘、源码调整与效果验证范围
 │       ├── M15_PLAN.md               # 本仓读取范围、行为保护和用量对照
 │       ├── M16_PLAN.md               # 增量治理和本仓防退化试点
-│       └── M17_PLAN.md               # 跨项目历史回放和适用条件
+│       ├── M17_PLAN.md               # 跨项目历史回放和适用条件
+│       └── M18_PLAN.md               # 聊天命令与被动触发边界
 ├── skills/
 │   └── swift-cycle/                  # 唯一规范安装包
 │       ├── SKILL.md                  # 简短共享入口
@@ -264,6 +265,7 @@ skill_swift_cycle/
 | [M15 轻量化与上下文治理](docs/milestones/M15_PLAN.md) | 哪些检查可复用，如何判断当前进度 | [绑定合同](skills/swift-cycle/references/adoption-and-routing.md#agents-持久绑定合同)限定来源，[开工规则](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)限定复用条件，[进度模板](skills/swift-cycle/templates/TODO.md)把结果、未验范围和下一步放在首段 |
 | [M16 工程治理自动化与质量防退化](docs/milestones/M16_PLAN.md) | 哪些文档问题由本次变更引入 | [校验器](tools/check_repository.py)比较提交与候选，复用链接解析、计划导读和待办提取。[隔离测试](tests/test_check_repository.py)核对分级与反例。仅维护工具依赖 Git，使用项目无需接入 |
 | [M17 自适应工程治理与自动化检查](docs/milestones/M17_PLAN.md) | 哪些判断可以跨项目复用 | [日常核对](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)按实际入口追踪状态与待办，[验收](skills/swift-cycle/references/lifecycle-and-closeout.md#完成判断)逐项核证，涉及[材料归位](skills/swift-cycle/references/document-profiles.md#临时材料与回收)时核实原件和引用。[隔离复核](tools/README.md#snapshot-review)和[按需复核](tools/README.md#impact-review)只用于本仓试验。[长期维护](docs/milestones/M17_PLAN.md#field-candidates)沿用代码组织、阶段整理与完成判断 |
+| [M18 命令化与能力体系重构](docs/milestones/M18_PLAN.md) | 如何区分主动调用、自然语言任务与被动触发 | [五条只读命令](skills/swift-cycle/SKILL.md#readonly-commands)与[十条任务命令](skills/swift-cycle/SKILL.md#task-commands)共用[条件触发规则](skills/swift-cycle/SKILL.md#passive)，按[调用约定](docs/milestones/M18_PLAN.md#commands)区分查询与执行，保留交接专用条件。 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |

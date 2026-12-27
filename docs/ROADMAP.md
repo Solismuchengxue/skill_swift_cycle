@@ -1,6 +1,6 @@
 # Swift Cycle 产品路线图
 
-> **当前阶段**　[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，进入[实际使用验证](milestones/M17_PLAN.md#field-binding)。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
+> **当前阶段**　[M18 命令化与能力体系重构](milestones/M18_PLAN.md)已通过 W4 源码和隔离聊天抽验，本机候选的纯文本与原生菜单帮助查询均通过。[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，进入[实际使用验证](milestones/M17_PLAN.md#field-binding)。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 提供升级影响评估和外部复查指引。[M6](milestones/M6_PLAN.md) 和 [M7](milestones/M7_PLAN.md) 在隔离项目中验证维护工具。M8、M9 本仓试点通过，定时器已撤销。
 
@@ -35,6 +35,7 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M15 轻量化与上下文治理](milestones/M15_PLAN.md)<br>实际使用验证中 | 缩短常驻指引，避免重复读账。按[退出条件](milestones/M15_PLAN.md#验证与退出条件)核对保护行为和同任务新增输入，暂不扩大采用范围。 |
 | [M16 工程治理自动化与质量防退化](milestones/M16_PLAN.md)<br>本仓试点通过 | 按已审提交检查增量，新增问题不能被旧问题减少抵消。按[退出条件](milestones/M16_PLAN.md#验证与退出条件)核对误报、漏报和未验输入。 |
 | [M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md)<br>实际使用验证中 | [8 组提交回放](milestones/M17_PLAN.md#样本与结果)后，用[五项 P1 样例](milestones/M17_PLAN.md#p1)核对适用条件，再做[独立盲测与 P2 对照](milestones/M17_PLAN.md#p2)。[四项判断](milestones/M17_PLAN.md#adaptation)进入技能，工具保持可选。 |
+| [M18 命令化与能力体系重构](milestones/M18_PLAN.md)<br>W4 本机抽验通过 | [主动命令](milestones/M18_PLAN.md#commands)逐项验证调用和写入边界，[被动技能](milestones/M18_PLAN.md#passive)覆盖触发与不触发场景，保留自然语言任务与交接保护。 |
 
 ## 依赖与推进顺序
 
@@ -46,6 +47,7 @@ flowchart LR
     F --> G["M14<br/>真实项目验证"] --> H["M15<br/>上下文治理"]
     H --> I["M16<br/>治理自动化"]
     I --> J["M17<br/>自适应检查"]
+    J --> K["M18<br/>命令化与能力体系"]
 
     style A fill:#dcfce7,stroke:#16a34a,color:#166534
     style B fill:#dcfce7,stroke:#16a34a,color:#166534
@@ -64,6 +66,7 @@ flowchart LR
 - **M14 → M15**　保留交接和状态追溯要求。用本仓可比任务检验读取成本，已授权项目的反馈用于识别实际使用问题。
 - **M15 → M16**　复用已交付的记录保护与文档检查能力。M16 独立验证工具判断，不能据此关闭 M15 的真实使用缺口。
 - **M16 → M17**　先回放真实历史。试点成功不代表使用项目必须采用本仓工具。
+- **M17 → M18**　复用已确认的任务规则，区分用户直接调用的命令与任务中的条件检查。
 
 ## 风险、待决事项与调整触发
 

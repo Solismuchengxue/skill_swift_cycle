@@ -574,12 +574,13 @@ class RepositoryTests(unittest.TestCase):
                                                 f"{heading}\n\n{item}\n\n## ⭐ Star History")
         errors = []
         repo.navigation(f, repo.Page(changed), errors)
-        self.assertIn(f"{f}#automatic: expected 10 entries, got 9", errors)
+        self.assertIn(f"{f}#automatic: expected 18 entries, got 17", errors)
 
-    def test_empty_quoted_prompt_is_not_a_description(self):
+    def test_empty_command_description(self):
         f = repo.LANDINGS[1]
         text = (repo.ROOT / f).read_text("utf-8")
-        changed = re.sub("“[^”]+”", "“”", text, count=1)
+        item = next(line for line in text.splitlines() if line.startswith("- **[`$swift-cycle help`"))
+        changed = text.replace(item, item[:item.rindex("**") + 2])
         errors = []
         repo.navigation(f, repo.Page(changed), errors)
         self.assertIn(f"{f}#active item 1: missing description", "\n".join(errors))
@@ -623,7 +624,8 @@ class RepositoryTests(unittest.TestCase):
                     changes[f] = text[:start] + text[end + 1:] + "\n```md\n" + text[start:end] + "\n```\n"
                 errors = self.with_changes(**changes)
                 for f in changes:
-                    self.assertIn(f"{f}#{key}: expected 10 entries, got 9", errors)
+                    count = 16 if key == "active" else 18
+                    self.assertIn(f"{f}#{key}: expected {count} entries, got {count - 1}", errors)
 
     def test_duplicate_passive_entry_cannot_replace_another(self):
         f = repo.LANDINGS[1]
@@ -631,6 +633,12 @@ class RepositoryTests(unittest.TestCase):
         lines = text.split('<a id="automatic">')[1].splitlines()
         first, second = [line for line in lines if line.startswith("- **")][:2]
         self.assertIn(f"{f}#automatic item 2", self.with_changes(**{f: text.replace(second, first)}))
+
+    def test_wrong_command_with_valid_link(self):
+        f = repo.LANDINGS[0]
+        text = (repo.ROOT / f).read_text("utf-8")
+        changed = text.replace("`$swift-cycle health`", "`$swift-cycle healing`")
+        self.assertIn("#active item 3: expected $swift-cycle health", self.with_changes(**{f: changed}))
 
     def test_homepage_task_links_must_reach_the_right_section(self):
         f = repo.LANDINGS[0]
@@ -718,7 +726,7 @@ class RepositoryTests(unittest.TestCase):
                 return re.split(r"^#{2,3} ", text, maxsplit=2, flags=re.M)[1]
 
             names = re.findall(r"^- \*\*(.+?)\*\*", passive(home), re.M)
-            self.assertEqual(len(names), 10)
+            self.assertEqual(len(names), 18)
             manual = passive(guide)
             for name in names:
                 with self.subTest(guide=guide, name=name):

@@ -32,8 +32,26 @@ LANDINGS = ("README.md", "README.zh-CN.md")
 GUIDES = ("docs/MANUAL.md", "docs/MANUAL.zh-CN.md")
 GROUPS = ("project-setup", "health", "requirements", "design", "planning", "implementation",
           "documentation", "experience", "delivery", "automatic")
-# Setup and handoff share a manual chapter. The last manual group is passive.
-ACTIVE_ROUTES = ("project-setup", *GROUPS[:-1])
+# Ordered chat commands and their reader-facing manual sections.
+ACTIVE_ROUTES = (
+    ("help", "readonly-commands"),
+    ("status", "project-setup"),
+    ("health", "health"),
+    ("review", "health"),
+    ("upgrade", "readonly-commands"),
+    ("cleanup", "documentation"),
+    ("accept", "delivery"),
+    ("requirements", "requirements"),
+    ("design", "design"),
+    ("plan", "planning"),
+    ("docs", "documentation"),
+    ("lessons", "experience"),
+    ("init", "project-setup"),
+    ("adopt", "project-setup"),
+    ("implement", "implementation"),
+    ("handoff", "handoff"),
+)
+PASSIVE_COUNT = 18
 SCOPE = {"Read only": "read", "Writes": "write", "只读": "read", "写入": "write"}
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 PARSER = mistune.create_markdown(renderer="ast", plugins=["table", "strikethrough"])
@@ -261,8 +279,9 @@ def check_homepage(f, page, guide, errors):
                 inside = block is heading
             elif inside and block["type"] == "list" and not block["attrs"]["ordered"]:
                 items.extend(block["children"])
-        if len(items) != 10:
-            errors.append(f"{where}: expected 10 entries, got {len(items)}")
+        count = len(ACTIVE_ROUTES) if key == "active" else PASSIVE_COUNT
+        if len(items) != count:
+            errors.append(f"{where}: expected {count} entries, got {len(items)}")
             continue
         seen = set()
         for i, item in enumerate(items, 1):
@@ -280,7 +299,10 @@ def check_homepage(f, page, guide, errors):
             if not any(c.isalnum() for c in description):
                 errors.append(f"{location}: missing description for {title!r}")
             if key == "active":
-                expected = guide + "#" + ACTIVE_ROUTES[i - 1]
+                command, route = ACTIVE_ROUTES[i - 1]
+                expected = guide + "#" + route
+                if title != f"$swift-cycle {command}":
+                    errors.append(f"{location}: expected $swift-cycle {command}, got {title!r}")
                 links = [n["attrs"]["url"] for n in walk([parts[0]]) if n["type"] == "link"]
                 if links != [expected]:
                     errors.append(f"{location}: expected {expected}, got {links}")

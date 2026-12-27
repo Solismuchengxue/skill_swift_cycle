@@ -10,6 +10,35 @@
 
 ### 💬 主动技能
 
+<a id="readonly-commands"></a>
+
+**只读命令 · 仅 M18 候选源码**　直接发送一条，或在技能菜单选中 Swift Cycle 后空一格，输入命令词及对象。
+
+- `$swift-cycle help` — 列出命令和使用边界。
+- `$swift-cycle status` — 查看进度、阻塞和下一步。
+- `$swift-cycle health` — 全面体检，列出问题和未验证项。
+- `$swift-cycle review README.md` — 仅审查 README.md。
+- `$swift-cycle upgrade v1.9.0` — 评估与 v1.9.0 的差异，不安装。
+
+对象不明确时先询问。只返回答复，不运行项目或修改文件。`$swift-cycle help handoff` 仅解释用法。单独发送 `$swift-cycle handoff` 会启动[聊天交接](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)，接班方确认接收后可归档原聊天。
+
+<a id="task-commands"></a>
+
+**任务命令 · 仅 M18 候选源码**　请按需单独发送。`init`、`adopt` 和 `implement` 可写入项目，试用时可加“只读”。
+
+- `$swift-cycle init` — 初始化当前项目，不绑定。
+- `$swift-cycle adopt` — 持续采用，不初始化。
+- `$swift-cycle requirements 批量导入` — 草拟需求与验收样例。
+- `$swift-cycle design 导入页面` — 给出页面方案。
+- `$swift-cycle plan 导入功能` — 拟定实施阶段，不开发。
+- `$swift-cycle docs README.md` — 给出修订建议。
+- `$swift-cycle lessons 本次排障` — 提炼可复用经验。
+- `$swift-cycle implement 已确认的导入校验` — 在授权内实现并验证。
+- `$swift-cycle cleanup 项目目录` — 只列整理方案，不移动或删除。
+- `$swift-cycle accept 当前阶段` — 核对实证，不代签或销项。
+
+需求、设计、计划、文档和经验默认给草案。明确指定写入范围后才落盘。初始化和持续采用均不自动开启记账。清理与验收始终只读。
+
 <a id="first-task"></a>
 
 打开一个有进度和验收记录的项目，先问问这一步能否收尾。
@@ -196,7 +225,7 @@ $swift-cycle 你来接班。
 
 技能加载后，以下工作随当前任务发生，无需逐项发指令。Swift Cycle 不会自行在后台巡检。只读请求始终保持只读。
 
-首页的 10 项被动技能中，下面列出 3 项常用行为。展开表格可按首页名称找到其余 7 项。同一条件可以触发多项检查。
+以下先列三种常用行为，展开表格可查其他触发条件。
 
 - **能力复用**　新增功能或重构前，[查已有实现、调用方和测试](../skills/swift-cycle/references/document-profiles.md#代码组织与能力复用)，说明能复用或扩展什么、哪些行为必须保留。
 - **即时验证**　每完成一小步，在授权范围内先做最能检验本次风险的检查。无法运行时，说明哪些结果仍未验证。
@@ -220,6 +249,17 @@ $swift-cycle 你来接班。
 例如[音频样例](compatibility.md#m4-domain-acceptance)的测试只覆盖音高区间的两端。复核计算前提时，Agent 发现中间值仍然算错了。
 
 </details>
+
+**按任务选择的专项检查 · M18 候选源码**
+
+- **临时材料与恢复**　写前检查临时目录，清理前核实恢复条件。
+- **绑定与记录保护**　接入时保留原规则，缺档先追查历史。
+- **方案与视觉表达**　需要取舍时给对照，要试操作时给交互样例。
+- **外部复查与工具协作**　收到复查请求时核对上次结果，不自行安排巡检。
+- **长期代码命名**　为长期维护的模块和测试按职责命名。
+- **技术债检查**　含代码的里程碑收尾时检查补丁和重复实现。
+- **启动入口检查**　启动方式变化时核对调用方、打包和回退。
+- **常驻规则与账本检查**　交接阶段检查失效指令和重复记录。
 
 <a id="handoff"></a>
 

@@ -11,6 +11,7 @@
 | 按首页命令安装 | [v1.9.0](#codex-user-installation-verification-2026-12-20) 含 20 个文件。两台 Windows 维护机曾在真实回合显式加载该版本。当时未验证桌面点选。 |
 | 使用交接命令 | v1.9.0 不含交接。两台维护机均已从 [M11](milestones/M11_PLAN.md) `22291be` 更新到 [M14 源码版](#handoff-menu)，旧独立入口保持停用。第一台完成了 [SC11-03](#sc11-03) 和两种交接实测，第二台核验了安装和原生发现。 |
 | 判断源码是否已安装 | [M12 持续推进](milestones/M12_PLAN.md)与 [M13 可选协作](milestones/M13_PLAN.md)已合入源码。使用前仍要核对实际加载的包。[M14](milestones/M14_PLAN.md#current-candidates) 的交接修复不在 v1.9.0 中。核对固定提交、技能目录和[安装回执](#handoff-menu)。 |
+| 查询 M18 命令 | [五条查询](../skills/swift-cycle/SKILL.md#readonly-commands)和[十条任务命令](../skills/swift-cycle/SKILL.md#task-commands)仅见于 M18 候选源码。[本机帮助查询](milestones/M18_PLAN.md#w4-check)已核对纯文本和菜单点选。使用前须确认加载该入口，旧安装和 v1.9.0 不适用。 |
 
 [宿主与安装命令](#支持的宿主) · [手动安装](#manual-installation) · [更新与回退](#codex-installation-and-rollback) · [版本交付](#fixed-version-delivery) · [历史验证](#validation-history)
 
