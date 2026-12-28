@@ -1005,6 +1005,50 @@ class EvidenceTests(unittest.TestCase):
                 repo.run_receipt(tag, ["check.py"], program_hash, 0, b"", b"")
 
 
+class EntryTests(unittest.TestCase):
+    def test_unpublished_skill_without_preview(self):
+        for title in ("首次使用", "First use"):
+            page = repo.Page(f"## {title}\n\n仅有源码。选中技能，询问进度，核对引用。\n")
+            self.assertTrue(repo.has_entry_section(page))
+            self.assertFalse(list(repo.entry_findings(page)))
+
+    def findings(self, text):
+        return list(repo.entry_findings(repo.Page(text)))
+
+    def test_first_use_includes_subheadings_and_stops_at_peer(self):
+        text = ("## 第一次使用\n\n~~~powershell\n$py = 'D:\\Private\\python.exe'\n"
+                "& $py tests/verify_host.py\n~~~\n### 样例\n\n~~~\ncat tests/fixtures/demo.json\n~~~\n"
+                "## 维护者\n\n~~~\npython tests/verify_tools.py\n~~~")
+        self.assertEqual(self.findings(text), ["machine-specific path in first use",
+                                               "maintenance example in first use",
+                                               "maintenance example in first use"])
+
+    def test_portable_paths_and_ordinary_use(self):
+        text = "## Quick start\n\n~~~sh\npython -m demo\ncat $HOME/.config/demo\n~~~\n"
+        self.assertFalse(self.findings(text))
+        self.assertEqual(len(self.findings(text + "See /Users/demo/bin/tool")), 1)
+
+    def test_correct_targets_and_descriptive_labels(self):
+        self.assertFalse(self.findings("[run.py](scripts/run.py#main) [guide](docs/help.md) "
+                                       "[demo.py](https://example.org/)"))
+
+    def test_existing_file_can_be_wrong_target(self):
+        self.assertEqual(self.findings("[host.py](references/host.md)"),
+                         ["file label differs from local target: host.py"])
+
+    def test_example_headings_do_not_activate_checks(self):
+        page = repo.Page("<!-- ## 第一次使用 -->\n\n~~~\n## First use\n~~~\n")
+        self.assertFalse(repo.has_entry_section(page))
+
+    def test_draft_cli_distinguishes_no_coverage(self):
+        for body, code in (("## Other", 2), ("## First use\n\nSelect the skill", 0),
+                           ("## 第一次使用\n\n~~~\npython tests/verify.py\n~~~", 1)):
+            with self.subTest(body=body), patch.object(sys, "argv", ["check", "--check-entry", "draft.md"]), \
+                    patch.object(Path, "read_text", return_value=body), patch("sys.stdout", StringIO()), \
+                    patch("sys.stderr", StringIO()):
+                self.assertEqual(repo.main(), code)
+
+
 class DraftTests(unittest.TestCase):
     def setUp(self):
         self.proof = repo.run_receipt("case-7", ["check.py"], "a" * 64, 1, b"raw\r\n", b"err\n")

@@ -97,7 +97,8 @@ license: MIT
 | 结构、目录导航、文档职责与本地记录格式 | [项目结构与文档规约](references/document-profiles.md)对应章节 |
 | 接收新需求、组织阶段和工作包、整理记录 | [需求与持续收敛](references/lifecycle-and-closeout.md) |
 | 长期代码命名、启动入口变更、重要能力新增、职责或依赖变化、重构 | [代码组织与能力复用](references/document-profiles.md#代码组织与能力复用) |
-| 术语、图示、界面、用户上手或复杂交付 | [表达与用户交付](references/zh-CN.md) |
+| 术语、图示、界面或复杂交付 | [表达与用户交付](references/zh-CN.md) |
+| 用户入口、安装方式、首次任务或版本可用性变化 | 按[首次使用验收](references/zh-CN.md#first-use-review)走查受影响的 README，含只改实现的情况 |
 | 跨交付层、多提交、知识晋升或独立证据 | [治理边界](references/governance-boundaries.md) |
 | 已采用 Superpowers，需要衔接编号计划 | [本地衔接条件](references/superpowers-bridge.md) |
 

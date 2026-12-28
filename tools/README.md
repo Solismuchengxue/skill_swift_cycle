@@ -113,6 +113,10 @@ python -I -B -X utf8 tools/check_repository.py --todo-before tmp/TODO.before.md 
 
 ## 📝 写入前检查
 
+用 `python -I -B -X utf8 tools/check_repository.py --check-entry README.md` 筛查单份可信草稿。只解析指定文件，不跟随链接。识别“第一次使用”“安装和试用”“Quick start”等标题及子节，提示代码中的测试脚本、样例输入和正文或代码里的机器路径。全文比对常见脚本、文档和配置文件的纯文件名链接与本地目标。测试类产品或有意别名需人工判断。本仓两份首页也在整仓校验中执行这些检查。
+
+退出 1 表示有待核信号，2 表示输入异常或未识别首次使用标题。退出 0 仍需[按用户任务核验](../skills/swift-cycle/references/zh-CN.md#first-use-review)。不覆盖 HTML、任意标题、所有命令或版本真伪。使用项目无需安装本仓工具。
+
 下列命令各自只处理一份草稿，不运行整仓校验，也不会写入项目。输入使用 UTF-8。
 
 ```console
