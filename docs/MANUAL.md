@@ -483,5 +483,5 @@ For [M5](milestones/M5_PLAN.md) we reviewed [three versions](compatibility.md#m5
 ## 📄 Limits and license
 
 - Swift Cycle works on one authorized project. Adoption grants no permission to commit, push, publish, deploy, install, incur charges, access credentials or delete files. Temporary work goes in root `tmp/`. Check ownership and permissions before cleanup.
-- [Two Windows machines loaded v1.9.0](compatibility.md#codex-user-installation-verification-2026-12-20) by explicit selection. Desktop menu selection and installation in Claude Code or Copilot CLI remain unverified. See [compatibility and evidence](compatibility.md#status).
+- [Two Windows machines loaded v2.0.0](compatibility.md#codex-user-installation-verification-2026-12-29) by explicit selection. Desktop menu selection and installation in Claude Code or Copilot CLI remain unverified. See [compatibility and evidence](compatibility.md#status).
 - [MIT License](../LICENSE)
