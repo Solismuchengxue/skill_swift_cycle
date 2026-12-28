@@ -1,6 +1,10 @@
 # Swift Cycle 产品路线图
 
-> **当前阶段**　[M21 首次使用验收](milestones/M21_PLAN.md)核对用户从首页完成首个任务的路径。[M20 技能加载与上下文效率](milestones/M20_PLAN.md)已随 PR #19 合入 `main`，双机安装通过，实际项目收益待验证。[M19 按需加载与精简绑定](milestones/M19_PLAN.md)本仓源码及本机候选隔离聊天抽验通过。[M18 命令化与能力体系重构](milestones/M18_PLAN.md)已通过 W4 源码和隔离聊天抽验，本机候选的纯文本与原生菜单帮助查询均通过。[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，进入[实际使用验证](milestones/M17_PLAN.md#field-binding)。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
+<a id="cycle-2"></a>
+
+> **Swift Cycle 2.0**　按[已确认需求](engineering_standard.md#cycle-2)进入 [M26](milestones/M26_PLAN.md)。统一入口，普通开发直接使用宿主，严格核验与可选外发按需调用本地程序。进度与未决项见 [TODO](../TODO.md)。
+
+> **前序基线**　[M21 首次使用验收](milestones/M21_PLAN.md)核对用户从首页完成首个任务的路径。[M20 技能加载与上下文效率](milestones/M20_PLAN.md)已随 PR #19 合入 `main`，双机安装通过，实际项目收益待验证。[M19 按需加载与精简绑定](milestones/M19_PLAN.md)本仓源码及本机候选隔离聊天抽验通过。[M18 命令化与能力体系重构](milestones/M18_PLAN.md)已通过 W4 源码和隔离聊天抽验，本机候选的纯文本与原生菜单帮助查询均通过。[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，进入[实际使用验证](milestones/M17_PLAN.md#field-binding)。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 提供升级影响评估和外部复查指引。[M6](milestones/M6_PLAN.md) 和 [M7](milestones/M7_PLAN.md) 在隔离项目中验证维护工具。M8、M9 本仓试点通过，定时器已撤销。
 
@@ -39,6 +43,11 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M19 按需加载与精简绑定](milestones/M19_PLAN.md) | 安装方验包，项目按需读取。以本仓源码、绑定试填和异常场景复验为准。 |
 | [M20 技能加载与上下文效率](milestones/M20_PLAN.md) | 以历史记录和离线反例核对入口完整性、任务切换、版本来源与读取范围。 |
 | [M21 首次使用验收](milestones/M21_PLAN.md) | 区分用户操作和维护者复验，核对实际版本与链接目标。 |
+| [M22 合并范围与职责](milestones/M22_PLAN.md) | 四个旧入口逐一明确保留、替代、取消和退役条件，锁定历史与使用方风险。 |
+| [M23 开发推进与协作](milestones/M23_PLAN.md) | 三种实施范围在正确边界返回，重点审查固定对象。可独立任务交给宿主，缺人、禁派与缺证不得误签。 |
+| [M24 证据与交接](milestones/M24_PLAN.md) | 在无 Python 的安装包中验证同版、首败与返修，原交接正反例保持有效。 |
+| [M25 独立 API](milestones/M25_PLAN.md) | 两种协议共享授权与限额，关闭零请求，超时重启不重发。离线与真实账户证据分开。 |
+| [M26 集成与退役](milestones/M26_PLAN.md) | 复测单技能和旧任务。按主机、版本和使用方验收安装、协作、成本、实际切换及恢复，逐一退出旧入口。 |
 
 ## 依赖与推进顺序
 
@@ -54,6 +63,8 @@ flowchart LR
     K --> L["M19<br/>按需加载与精简绑定"]
     L --> M["M20<br/>技能加载与上下文效率"]
     M --> N["M21<br/>首次使用验收"]
+    N --> O["M22<br/>范围与职责"] --> P["M23<br/>宿主协作"]
+    P --> Q["M24<br/>证据与交接"] --> R["M25<br/>独立 API"] --> S["M26<br/>集成与退役"]
 
     style A fill:#dcfce7,stroke:#16a34a,color:#166534
     style B fill:#dcfce7,stroke:#16a34a,color:#166534
@@ -76,6 +87,7 @@ flowchart LR
 - **M18 → M19**　保持显式调用，把安装验收与日常使用分开。
 - **M19 → M20**　区分日常确认与整包审计，明确新任务重读和同包复用条件。
 - **M20 → M21**　只在用户入口或使用条件变化时补查首次任务，不给普通问答增加检查。
+- **M22 → M26**　先定职责再验证范围与停止条件。用同一候选核验规则约束独测和外部意见，最后对照旧使用场景。M15、M17、M21 保留的现场观察不随版本号关闭。
 
 ## 风险、待决事项与调整触发
 

@@ -1,7 +1,7 @@
 # Swift Cycle 概要设计
 
-> 功能图和命令对应 `main` 的 M20 源码。公开稳定版以 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 为基线。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
-> 最近更新：2026-12-27
+> 功能图和命令对应 Swift Cycle 2.0。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
+> 最近更新：2026-12-29
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
 <a id="swift-cycle-design"></a>
@@ -13,11 +13,27 @@
 
 ## 设计概要
 
-**设计目标：**用一个可移植的文档型 Agent Skill，支撑单项目的采用、需求调整、有限工作包、验证、文档同步和经验沉淀。小任务保持简短，复杂事实才增加独立说明。
+**设计目标：**用一个可移植的Agent Skill，支撑单项目的采用、需求调整、有限工作包、验证、文档同步和经验沉淀。小任务保持简短，复杂事实才增加独立说明。
 
-**总体方案：**规范入口 SKILL.md 保留共同约束与后台路由；六份参考按任务提供细则；十二份模板作为可选起点；宿主元数据只承载 Codex 界面及调用策略。聊天创建与归档由宿主执行。候选包仅在 Windows 本地项目列表漏项时按需使用 Python 标准库核验登记，无常驻服务。
+**安装包**　入口定义授权和结束点。九份按需参考、十二份可选模板及宿主元数据辅助使用。Node.js 模块仅在需要固定证据、核对 Windows 登记或执行明确批准的独立请求时使用。无后台服务。
 
 **设计范围：**单项目工程循环、意图与确认需求分离、逐包收敛、语言与图示交付、按需工具衔接，以及源码/安装/运行证据边界。不负责组织路由、容量管理、独立验收、Registry 或跨项目运行授权。
+
+<a id="cycle-2"></a>
+
+### 单入口与职责
+
+[2.0 需求](docs/engineering_standard.md#cycle-2)按职责集成。入口只识别任务、范围、只读限制与停止点。按需加载参考。项目 AGENTS、已有验收工具和两类记录继续有效，外部意见无权修改它们。
+
+| 判断 | 谁执行 | 输出与停止条件 |
+| --- | --- | --- |
+| 做到哪里 | 负责人按单包、里程碑或总目标判定 | 复用计划和 TODO。范围内继续，用户叫停或缺少授权时停止相关动作 |
+| 谁能并行 | 宿主根据实际权限派发 | 分开写入范围和验证角色，必要时用 Git 工作树。无法隔离则串行，不能省必需独测 |
+| 证据是否仍适用 | 先用项目检查，需要固定对象时调用 Node.js | 对明确输入复算摘要。返回缺项、失败或可复核的结果，负责人判断语义和签收条件 |
+| 是否外发 | 负责人确认授权，独立请求由 Node.js 发出 | 接受限定材料与预算。发送前预留，未决阻止重发，回执仅作证据 |
+| 如何恢复 | 负责人重核当前工作区和原任务 | 只恢复未完成部分。核对首败、受影响范围与未决请求，不重建任务数据库 |
+
+例如，同一阶段可由两人分别改前端与文档，负责人集成后固定交付物。若上游接口再变，原验证者须重测相关页面。只改 TODO 且它不是交付物或输入时，沿用同版证据。缺设备读数时，代码审查通过仍不满足设备验收。
 
 [v1.9.0 双机安装验收](docs/compatibility.md#codex-user-installation-verification-2026-12-20)覆盖发布包、原生发现和真实回合显式加载。桌面菜单点选单独跟踪。
 
@@ -31,7 +47,7 @@
 
 ### 功能模块图
 
-![Swift Cycle M20 项目循环与返修、交接路径](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle 2.0 项目循环与返修、交接路径](docs/images/swift_cycle_capabilities.svg)
 
 [中文原图](docs/images/swift_cycle_capabilities.svg) · [English diagram](docs/images/swift_cycle_capabilities_en.svg) · [产品路线图](docs/ROADMAP.md#阶段结果与退出条件)
 
@@ -55,20 +71,22 @@
 
 ### UML 结构图
 
-![Swift Cycle UML 组件结构](docs/images/swift_cycle_components.png)
+![Swift Cycle 2.0 组件结构与外部依赖](docs/images/swift_cycle_architecture.svg)
 
-[可编辑 Figma 原稿](https://www.figma.com/design/pnJ9uf3FwITsv4ElFYMwTN?node-id=3-2) · [SVG 导出](docs/images/swift_cycle_components.svg)
+[2.0 原生 SVG 图源](docs/images/swift_cycle_architecture.svg) · 旧版组件图保留 [Figma 原稿](https://www.figma.com/design/pnJ9uf3FwITsv4ElFYMwTN?node-id=3-2)、[SVG 导出](docs/images/swift_cycle_components.svg)和 [PNG 预览](docs/images/swift_cycle_components.png)。
 
-图中组件是 Markdown 与元数据组成，不是独立后台服务。虚线箭头表示读取/依赖，实线表示项目内文档同步；外部宿主和目标项目不属于可安装包。
+虚线从使用方指向依赖项。技能入口按需指引宿主运行模块。各模块共用 [strict-json.mjs](skills/swift-cycle/scripts/strict-json.mjs) 严格解析输入。宿主、目标项目和独立 API 服务位于包外。
 
 ### 模块职责
 
 | 组成 | 负责什么 | 依赖与实现位置 |
 | --- | --- | --- |
 | 规范入口 | 明确调用边界、采用检测、最小路由、有限工作包和验证原则 | [SKILL.md](skills/swift-cycle/SKILL.md)，按需链接参考 |
-| 条件参考 | 分别维护采用、文档职责、治理、同步收口、可选工具及表达细则 | [references/](skills/swift-cycle/references/)；完整规则各有唯一位置 |
+| 条件参考 | 分别维护采用、文档职责、治理、[实施分工与审查](skills/swift-cycle/references/development.md)、同步收口、可选工具及表达细则 | [references/](skills/swift-cycle/references/)；完整规则各有唯一位置 |
 | 可选模板 | 十份核心模板与 MANUAL、ADR 两份可选提纲，按[文档职责](skills/swift-cycle/references/document-profiles.md#文档职责与按需选择)选用 | [templates/](skills/swift-cycle/templates/) 提供可改写的 Markdown。双花括号和注释提示要回答的问题，无需模板引擎。见[试填与验证范围](docs/compatibility.md#template-examples-2026-12-15) |
 | 宿主元数据 | Codex 显示信息、默认提示词及关闭系统层隐式调用 | [agents/openai.yaml](skills/swift-cycle/agents/openai.yaml) |
+| 按需核验 | 分别核对[交付候选](skills/swift-cycle/references/verification.md)和[Windows 登记](skills/swift-cycle/references/lifecycle-and-closeout.md#handoff) | Node.js 原生 ESM，文件摘要和判据分开绑定，共用严格 JSON 解析。登记工具用 `node:sqlite` 仅查既有本地 ID，无法确认就停止相关交接 |
+| 独立 API | [检查配置和用量](skills/swift-cycle/references/api.md)，逐请求审核材料、预算和匿名管道凭据 | [请求模块](skills/swift-cycle/scripts/api.mjs)复用同版核验和原生 fetch。[费用模块](skills/swift-cycle/scripts/api-usage.mjs)在项目外的受限目录预留额度并记录回执，未决拒绝续发。没有通用任务状态库 |
 | 维护仓库 | 用户入口、概要设计、工程规约、兼容证据和本地行动 | 本页、双语 README、[AGENTS](AGENTS.md)及 docs/；不全量装入 Skill |
 
 新增能力、职责/依赖变化或重构时，先有界检索已有实现、调用者与测试，说明复用/扩展/新建理由；重构用相关回归保留行为。导航只维护受影响能力，不建第二份能力台账。
@@ -115,7 +133,7 @@ flowchart LR
 
 ## 接口与数据概览
 
-本项目没有 HTTP API、数据库或独立运行服务。主要接口是可移植 Skill 目录、Markdown 链接及宿主的加载/安装约定。
+本包不提供常驻服务或任务数据库。宿主读取规范目录，按需调用 Node.js 模块。独立请求由可信父进程按[调用约定](skills/swift-cycle/references/api.md)发起。
 
 | 交互 | 输入 → 输出 | 归属与边界 |
 | --- | --- | --- |
@@ -123,6 +141,8 @@ flowchart LR
 | 项目维护 | 用户目标、既有文件与真实状态 → 最小修改、验证和相应说明 | 权限来自当前任务，不来自模板、TODO 或 Skill 本身 |
 | 模板采用 | 已确认职责与文件语言 → 真实项目内容 | 不保留教学占位，不复制已有完整等价正文 |
 | 安装器 | 固定来源或本地源码 → 独立安装副本及来源元数据 | 元数据属于部署状态，不能写回规范源码 |
+| 实施与审查 | 目标或比较对象 → 包、阶段或总体验收，以及剩余缺口 | [执行路径](skills/swift-cycle/references/development.md)复用宿主会话、现有检查和原计划。只在必需角色就绪后执行同版独测 |
+| 可选程序 | [核验输入](skills/swift-cycle/references/verification.md) → 有范围的证据结果，或明确批准的材料 → [外部意见和用量](skills/swift-cycle/references/api.md) | Windows 登记仅在宿主漏项时只读。独立通道默认关闭，不接管会话、验收或密钥存储 |
 | 证据交付 | 直接观察与相关检查 → 有边界的结论/必要摘要 | 审查快照交付后冻结，各层证据独立。[完成判断](skills/swift-cycle/references/lifecycle-and-closeout.md#完成判断)区分本机可查、独立检出复核与异机恢复 |
 
 规范包与根级 TODO.md 纳入本仓库版本管理。TODO 共享当前进度、问题和后续安排，DEVLOG.md 与 tmp/ 保留在本地。新 Git 项目采用这一默认策略，既有项目沿用已确认的记录和 Git 策略。长期事实写回对应共享正文，换工作树或跨机接班还需核对本地经验和未提交进度。历史缺失时先恢复并独立读回，来源不明时暂停相关工作。
@@ -150,7 +170,8 @@ skill_swift_cycle/
 │   ├── ROADMAP.md                    # 里程碑结果、依赖与退出条件
 │   ├── images/
 │   │   ├── brand/                   # 主标、紧凑图标和单色标志，light 用于浅底，dark 用于深底
-│   │   ├── swift_cycle_components.png # 组件图预览
+│   │   ├── swift_cycle_architecture.svg # 2.0 UML 组件图，原生 SVG
+│   │   ├── swift_cycle_components.png # 旧版组件图预览
 │   │   ├── swift_cycle_components.svg # Figma 组件图导出
 │   │   ├── swift_cycle_capabilities.svg # 中文功能模块图，原生 SVG
 │   │   └── swift_cycle_capabilities_en.svg # 英文功能模块图，原生 SVG
@@ -175,19 +196,32 @@ skill_swift_cycle/
 │       ├── M18_PLAN.md               # 聊天命令与被动触发边界
 │       ├── M19_PLAN.md               # 按需加载与精简绑定
 │       ├── M20_PLAN.md               # 技能加载与上下文效率
-│       └── M21_PLAN.md               # 首次使用验收
+│       ├── M21_PLAN.md               # 首次使用验收
+│       ├── M22_PLAN.md               # 单仓合并、行为保留与退役前置
+│       ├── M23_PLAN.md               # 实施范围、停止点与原生协作
+│       ├── M24_PLAN.md               # 同版核验、返修与交接后备
+│       ├── M25_PLAN.md               # 独立请求与费用边界
+│       └── M26_PLAN.md               # 联合验收、双机切换与恢复
 ├── skills/
 │   └── swift-cycle/                  # 唯一规范安装包
 │       ├── SKILL.md                  # 简短共享入口
 │       ├── agents/openai.yaml        # Codex 元数据与明确调用策略
 │       ├── references/
 │       │   ├── adoption-and-routing.md # 采用与后台路由
+│       │   ├── api.md                # 请求与费用边界
+│       │   ├── development.md        # 实施范围、原生协作与重点审查
 │       │   ├── document-profiles.md  # 职责、模板、命名、复用与回收
 │       │   ├── governance-boundaries.md # 治理与独立证据
 │       │   ├── lifecycle-and-closeout.md # 同步、GitHub 协作、收口与退役
 │       │   ├── superpowers-bridge.md # 可选工具衔接
+│       │   ├── verification.md       # 候选与复验收据
 │       │   └── zh-CN.md             # 表达、图示与用户交付
-│       ├── scripts/verify_local_project.py # Windows 项目列表漏项时只读核验
+│       ├── scripts/                  # 按需调用 Node.js 内置模块
+│       │   ├── api.mjs               # 受控请求与逐项意见
+│       │   ├── api-usage.mjs         # 预留、去重、用量与估算
+│       │   ├── strict-json.mjs        # 验证 JSON 并拒绝重复字段
+│       │   ├── verify-local-project.mjs # Windows 项目登记后备
+│       │   └── verify.mjs             # 候选、判据、观察和返修
 │       └── templates/               # 按真实职责采用的十二份模板
 │           ├── AGENTS.md / DESIGN.md / DEVLOG.md / README.md / TODO.md
 │           └── docs/
@@ -197,9 +231,13 @@ skill_swift_cycle/
 ├── tests/                            # 源码维护工具的回归测试
 │   ├── __init__.py                   # 支持从仓库根发现测试
 │   ├── test_check_repository.py      # 在内存中验证正反例
-│   ├── test_handoff.py               # 交接边界与项目登记隔离测试
+│   ├── test_handoff.py               # 交接消息与身份边界
 │   ├── test_project_migration.py     # 迁移、恢复和重放回归
-│   └── test_readonly_trigger.py      # 事件权限与失败隔离回归
+│   ├── test_readonly_trigger.py      # 事件权限与失败隔离回归
+│   ├── api.test.mjs                   # 离线双协议、异常与跨进程预算
+│   ├── handoff.test.mjs               # 登记与命令行隔离测试
+│   ├── verify.test.mjs                # 证据与首败反例
+│   └── workspace.mjs                  # 受限临时目录
 ├── tmp/                              # 可写任务临时工作区，Git 忽略
 └── tools/                            # 仅供源码维护
     ├── check_repository.py           # 检查源码、包清单、记录差异及草稿
@@ -208,7 +246,7 @@ skill_swift_cycle/
     └── README.md                     # 命令、前提和证据边界
 ```
 
-代码树展示主要实际路径，其中正式编号计划和 tools 直接下属 Python 文件完整列出，便于定位复验入口。合并行仅为排版，不改变实体布局。新普通 docs 路径使用小写 snake_case，固定专业文档名和稳定 M 编号计划按规约保留例外；已有完整等价来源不自动改名。
+代码树展示主要实际路径，其中正式编号计划、维护工具、测试及安装脚本完整列出，便于定位复验入口。合并行仅为排版，不改变实体布局。新普通 docs 路径使用小写 snake_case，固定专业文档名和稳定 M 编号计划按规约保留例外；已有完整等价来源不自动改名。
 
 规范入口只链接条件参考；文档职责与格式的唯一规则在 document-profiles，同步时机在 lifecycle-and-closeout，图示操作在 zh-CN。查找能力时沿入口 → 对应参考 → 模板/既有证据定位，不按文件数量扩树。
 
@@ -222,7 +260,7 @@ skill_swift_cycle/
 
 | 对象 | 当前形态 |
 | --- | --- |
-| 可安装产物 | `skills/swift-cycle/` 源码候选含 21 个文件，含一个可选的只读核验器。v1.9.0 仍为 20 个文件 |
+| 可安装产物 | `skills/swift-cycle/`，仅安装一个入口。基础治理无需运行脚本，按需程序使用 Node.js 24 LTS 或兼容版本，无 npm 运行依赖 |
 | 执行位置 | 支持 Agent Skills 的宿主；具体安装路径和调用方式见兼容说明 |
 | 安装副本 | 独立真实目录；固定 Release、本地路径及源码 HEAD 各自保留身份，不由源码编辑自动更新 |
 | 外部工具 | 原生 SVG 可直接嵌入。维护 Figma 原稿或协作时核对权限。Superpowers 为可选衔接 |
@@ -274,6 +312,11 @@ skill_swift_cycle/
 | [M19 按需加载与精简绑定](docs/milestones/M19_PLAN.md) | 项目何时需要验包 | 安装方在更新时完整核验。项目按[绑定来源](skills/swift-cycle/references/adoption-and-routing.md#agents-持久绑定合同)读取，更新后重读，冲突时暂停。本仓直接使用工作树源码。 |
 | [M20 技能加载与上下文效率](docs/milestones/M20_PLAN.md) | 何时重新加载 | [开工顺序](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)区分待命查询、同包续做和新授权。筛选结果不能证明读完入口。 |
 | [M21 首次使用验收](docs/milestones/M21_PLAN.md) | 新用户能否完成任务 | [上手规约](skills/swift-cycle/references/zh-CN.md#first-use-review)决定何时走查，复用 [Markdown 解析器](tools/check_repository.py)筛查路径、测试命令和文件名链接。技能不依赖本仓工具。 [入口正文比对](tools/README.md#复核技能入口读取)只检查指定的返回片段，不检索聊天。 |
+| [M22 合并范围与职责](docs/milestones/M22_PLAN.md) | 旧功能如何接续 | [单入口与职责](#cycle-2)及旧消费者的切换前提，保留有独立价值的行为样例。 |
+| [M23 开发推进与协作](docs/milestones/M23_PLAN.md) | 谁做、何时返回 | 核对三种推进范围、独测、权限和审查对象 |
+| [M24 证据与交接](docs/milestones/M24_PLAN.md) | 怎样核对版本和原例 | 对照原始失败、路径、独测身份及交接登记 |
+| [M25 独立 API](docs/milestones/M25_PLAN.md) | 何时可外发 | 两种协议共享授权，超时、拒答和异常恢复 |
+| [M26 集成与退役](docs/milestones/M26_PLAN.md) | 发布和切换达到哪一层 | 按源码、实际协作、安装、发现及恢复分别核对 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |

@@ -1,6 +1,6 @@
 interface:
   display_name: "Swift Cycle / 快速螺旋"
-  short_description: "一次采用，持续维护单项目的轻量工程循环"
+  short_description: "从需求、按包实施和多 Agent 协作到项目验收"
   default_prompt: "请先读完 $swift-cycle 的 SKILL.md，按本次授权处理项目。可写任务先独立核对 TODO、DEVLOG 或等价记录，通过后再另行读取 README、源码或差异。"
 
 policy:

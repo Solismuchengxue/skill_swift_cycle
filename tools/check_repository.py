@@ -31,6 +31,7 @@ PROFILE = PACKAGE + "references/document-profiles.md"
 STANDARD = "docs/engineering_standard.md"
 LANDINGS = ("README.md", "README.zh-CN.md")
 GUIDES = ("docs/MANUAL.md", "docs/MANUAL.zh-CN.md")
+RELEASE = "v2.0.0"
 GROUPS = ("project-setup", "health", "requirements", "design", "planning", "implementation",
           "documentation", "experience", "delivery", "automatic")
 # Ordered chat commands and their reader-facing manual sections.
@@ -51,8 +52,14 @@ ACTIVE_ROUTES = (
     ("adopt", "project-setup"),
     ("implement", "implementation"),
     ("handoff", "handoff"),
+    ("api", "api-commands"),
+    ("usage", "api-commands"),
 )
 PASSIVE_COUNT = 18
+REFERENCES = {
+    "adoption-and-routing", "api", "development", "document-profiles", "governance-boundaries",
+    "lifecycle-and-closeout", "superpowers-bridge", "verification", "zh-CN",
+}
 SCOPE = {"Read only": "read", "Writes": "write", "只读": "read", "写入": "write"}
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 PARSER = mistune.create_markdown(renderer="ast", plugins=["table", "strikethrough"])
@@ -227,8 +234,9 @@ def check_profiles(pages, columns, errors):
     prefix = PACKAGE + "references/"
     references = {p for p in pages if p.startswith(prefix)}
     linked = references.intersection(linked_paths(entry, pages[entry].blocks))
-    if len(references) != 6 or linked != references:
-        errors.append(f"{entry}: expected six linked references, found {len(references)}, "
+    required = {prefix + name + ".md" for name in REFERENCES}
+    if references != required or linked != references:
+        errors.append(f"{entry}: expected reference set, differences {sorted(required ^ references)}, "
                       f"unlinked {sorted(references - linked)}")
 
     # The guide is optional in a user project. ADR decisions have a separate outline.
@@ -358,8 +366,8 @@ def check_capability_map(root, names, pages, home, passive, errors):
     for doc in ([home] if suffix else [home, "DESIGN.md"]):
         maps = [n for n in walk(pages[doc].blocks) if n["type"] == "image"
                 and "swift_cycle_capabilities" in n["attrs"]["url"]]
-        if len(maps) != 1 or maps[0]["attrs"]["url"] != path or "M20" not in label(maps[0]).split():
-            errors.append(f"{doc}: expected M20 capability map {path}")
+        if len(maps) != 1 or maps[0]["attrs"]["url"] != path or "2.0" not in label(maps[0]).split():
+            errors.append(f"{doc}: expected 2.0 capability map {path}")
     if path not in names:
         errors.append(f"{path}: missing capability map")
         return
@@ -372,7 +380,7 @@ def check_capability_map(root, names, pages, home, passive, errors):
     if svg.tag != ns + "svg":
         errors.append(f"{path}: expected SVG root")
         return
-    for key, token in (("source", "M20"), ("stable", "v1.9.0")):
+    for key, token in (("source", str(len(ACTIVE_ROUTES))), ("stable", RELEASE)):
         nodes = svg.findall(f"{ns}text[@id='{key}']")
         if len(nodes) != 1 or token not in (nodes[0].text or "").split():
             errors.append(f"{path}: expected {key} label with {token}")
@@ -555,7 +563,8 @@ def check_design_tree(page, names, errors):
     for folder, pattern in (("docs", r"MANUAL(?:\.zh-CN)?\.md"),
                             ("docs/milestones", r"M[1-9]\d*_PLAN\.md"),
                             ("tools", r"[^/]+\.py"),
-                            ("tests", r"[^/]+\.py")):
+                            ("tests", r"[^/]+\.(?:py|mjs)"),
+                            (PACKAGE + "scripts", r"[^/]+\.mjs")):
         expected = Counter(Path(n).name for n in names
                            if Path(n).parent.as_posix() == folder
                            and re.fullmatch(pattern, Path(n).name))
@@ -714,6 +723,12 @@ def change_report(root, base, target):
 def check(root, baseline=None):
     errors = []
     skill = manifest(root)
+    modules = {"scripts/api.mjs", "scripts/api-usage.mjs",
+               "scripts/strict-json.mjs", "scripts/verify.mjs", "scripts/verify-local-project.mjs"}
+    runtime = {p for p in skill if p.startswith("scripts/") or
+               (p != "agents/openai.yaml" and not p.endswith(".md"))}
+    if runtime != modules:
+        errors.append(f"{PACKAGE}unexpected runtime inventory: {sorted(runtime ^ modules)}")
     if baseline is not None:
         for path in sorted(skill.keys() | baseline.keys()):
             if baseline.get(path) != skill.get(path):

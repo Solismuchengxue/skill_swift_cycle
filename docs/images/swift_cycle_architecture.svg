@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title description">
+  <title id="title">Swift Cycle 2.0 组件依赖</title>
+  <desc id="description">宿主读取技能入口并操作目标项目。按需使用项目登记、证据核验与独立请求模块。独立请求依赖核验、预算和逐次批准，默认关闭。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 11 6 1 11" fill="none" stroke="#385d75" stroke-width="1.8"/>
+    </marker>
+    <style>
+      text { font: 16px "Segoe UI", "Microsoft YaHei", sans-serif; text-anchor: middle; fill: #385d75 }
+      .label { font-weight: 650; font-size: 20px; fill: #102e46 }
+      .name { font-weight: 650; font-size: 19px; fill: #086459 }
+      .box { fill: white; stroke: #208a81; stroke-width: 1.6 }
+      .external .box { fill: #f2f6fc; stroke: #58759c }
+      .arrow { fill: none; stroke: #385d75; stroke-width: 2; stroke-dasharray: 7 5; marker-end: url(#arrow) }
+    </style>
+  </defs>
+  <rect width="960" height="640" fill="#fff"/>
+  <g id="package">
+    <path d="M22 62V18H254L273 36V62H608V613H22V62H273" fill="#effaf7" stroke="#208a81" stroke-width="2"/>
+    <text x="145" y="46" class="name">«package» swift-cycle</text>
+    <text x="819" y="46" class="label">外部系统</text>
+  </g>
+  <g id="dependencies">
+    <path class="arrow" d="M705 156H564"/>
+    <text x="656" y="142">加载</text>
+    <path class="arrow" d="M340 156H271"/>
+    <text x="305" y="142">引用</text>
+    <path class="arrow" d="M158 207V285"/>
+    <text x="218" y="251">交接后备</text>
+    <path class="arrow" d="M452 207V285"/>
+    <text x="494" y="251">按需</text>
+    <path class="arrow" d="M819 207V285"/>
+    <text x="864" y="251">执行</text>
+    <path class="arrow" d="M564 336H705"/>
+    <text x="656" y="322">核对材料</text>
+    <path class="arrow" d="M340 186H305V480H340"/>
+    <text x="248" y="430">显式启用</text>
+    <path class="arrow" d="M452 465V387"/>
+    <text x="411" y="430">复核</text>
+    <path class="arrow" d="M340 516H271"/>
+    <text x="305" y="502">预留</text>
+    <path class="arrow" d="M564 544H705"/>
+    <text x="656" y="530">逐次批准</text>
+  </g>
+  <g id="docs" class="internal" transform="translate(159 156)">
+    <rect class="box" x="-112" y="-51" width="224" height="102" rx="5"/>
+    <text y="-25">«artifact»</text>
+    <text y="6" class="label">参考与模板</text>
+    <text y="33">9 份参考 · 12 份模板</text>
+  </g>
+  <g id="entry" class="internal" transform="translate(452 156)">
+    <rect class="box" x="-112" y="-51" width="224" height="102" rx="5"/>
+    <text y="-25">«artifact»</text>
+    <text y="6" class="label">SKILL.md</text>
+    <text y="33">任务识别与授权范围</text>
+  </g>
+  <g id="host" class="external" transform="translate(819 156)">
+    <rect class="box" x="-112" y="-51" width="224" height="102" rx="5"/>
+    <text y="-25">«component»</text>
+    <text y="6" class="label">宿主 Harness</text>
+    <text y="33">会话与原生协作</text>
+  </g>
+  <g id="registration" class="internal" transform="translate(159 336)">
+    <rect class="box" x="-112" y="-51" width="224" height="102" rx="5"/>
+    <text y="-25">«component»</text>
+    <text y="6" class="label">Windows 登记核对</text>
+    <text y="33">verify-local-project.mjs</text>
+  </g>
+  <g id="validation" class="internal" transform="translate(452 336)">
+    <rect class="box" x="-112" y="-51" width="224" height="102" rx="5"/>
+    <text y="-25">«component»</text>
+    <text y="6" class="label">同版证据核验</text>
+    <text y="33">verify.mjs</text>
+  </g>
+  <g id="project" class="external" transform="translate(819 336)">
+    <rect class="box" x="-112" y="-51" width="224" height="102" rx="5"/>
+    <text y="-25">«component»</text>
+    <text y="6" class="label">目标项目</text>
+    <text y="33">现有记录与检查工具</text>
+  </g>
+  <g id="usage" class="internal" transform="translate(159 516)">
+    <rect class="box" x="-112" y="-51" width="224" height="102" rx="5"/>
+    <text y="-25">«component»</text>
+    <text y="6" class="label">预算与用量</text>
+    <text y="33">api-usage.mjs</text>
+  </g>
+  <g id="request" class="internal" transform="translate(452 516)">
+    <rect class="box" x="-112" y="-51" width="224" height="102" rx="5"/>
+    <text y="-25">«component»</text>
+    <text y="6" class="label">独立请求</text>
+    <text y="33">api.mjs</text>
+  </g>
+  <g id="provider" class="external" transform="translate(819 516)">
+    <rect class="box" x="-112" y="-51" width="224" height="102" rx="5"/>
+    <text y="-25">«component»</text>
+    <text y="6" class="label">OpenAI API</text>
+    <text y="33">两种协议 · 默认关闭</text>
+  </g>
+</svg>

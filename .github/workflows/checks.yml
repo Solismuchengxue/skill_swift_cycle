@@ -17,7 +17,7 @@ jobs:
           python-version: '3.12.10'
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '22.16.0'
+          node-version: '24.x'
       - name: Install validation dependencies
         run: >-
           python -m pip install --disable-pip-version-check --only-binary=:all: mistune==3.2.1 PyYAML==6.0.2 --no-deps
@@ -51,6 +51,15 @@ jobs:
           result = unittest.TextTestRunner(verbosity=2).run(suite)
           if not result.wasSuccessful() or result.skipped:
               raise SystemExit("Failed or skipped tests")
+      - name: Run offline Node regressions
+        shell: pwsh
+        run: |
+          $output = node --test --test-reporter=tap tests/handoff.test.mjs tests/verify.test.mjs tests/api.test.mjs
+          $result = $LASTEXITCODE
+          $output
+          if ($result -ne 0 -or !($output -match '^# pass [1-9]') -or !($output -match '^# skipped 0$') -or !($output -match '^# todo 0$')) {
+            throw 'Failed, empty or incomplete Node test run'
+          }
       - name: Compare documentation with the first parent
         shell: python -I -B -X utf8 {0}
         run: |

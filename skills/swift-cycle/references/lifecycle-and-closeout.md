@@ -19,7 +19,7 @@
 
 1. 先查本来源已有的派发记录。相同交接已经派发、未决或回执矛盾时，沿原记录对账，禁止再建。用现有上下文整理目标、最新决定、已完成与证据、停点、未提交改动、待办、阻塞、权限与保留项。只带必要路径，省略凭据、隐私及整段历史。此步不接管业务，不补写项目记录。
 2. 读取当前工具合同。缺少创建、身份核验或归档能力时只给脱敏交接稿，保留来源。核对当前原生 `threadId`、`hostId`、`projectId`、实际 cwd 与显示标题。必要时用一次 `list_threads` 本机历史页按实际 ID 补查，标题缺失可用 `read_thread(includeTurns=false)` 按 ID 补查。禁止从标题猜身份。
-3. 用 `list_projects` 确认已保存的同一 Local 项目且唯一根目录与 cwd 相同。仅当列表漏项且已核实 Windows 本机来源 ID、项目 ID 和目录时，可用已有 Python 以 `-I -B` 运行[包内只读核验器](../scripts/verify_local_project.py)，分别传 `--project-id` 和 `--cwd`。有冲突、多个根、非本机或无法核实均停止，不新建项目或工作树。
+3. 用 `list_projects` 确认已保存的同一 Local 项目且唯一根目录与 cwd 相同。仅当列表漏项且已核实 Windows 本机来源 ID、项目 ID 和目录时，可用已有 Node.js 24 LTS 或兼容版本以 `node` 运行[包内只读核验器](../scripts/verify-local-project.mjs)，分别传 `--project-id` 和 `--cwd`。仅接受退出 0 且唯一输出与来源一致。运行时或内置 SQLite 不可用、有冲突、多个根、非本机或无法核实均停止，不新建项目或工作树。
 4. 只调用一次 `create_thread`，设 `target.type=project`、`target.projectId` 为已核实值、`target.environment.type=local`。默认原样沿用来源标题，用户已明确指定新标题时采用指定值，未知则省略并说明。其余沿用宿主默认。把下方载荷填实后作为初始提示，禁止把命令本身作为提示。
 5. 派发即停止来源业务，在本回合按原字段报告收据。仅原生返回创建指令时逐字单独转达。只有 `clientThreadId`、准备中、超时、空回执或矛盾均为未决，不冒充 `threadId`，不重试。明确拒绝则报告失败。创建成功不等于已接收或已归档，来源不得自行归档。
 
