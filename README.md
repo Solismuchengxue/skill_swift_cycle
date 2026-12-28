@@ -109,9 +109,9 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 <a id="first-task"></a>
 <a id="first-use"></a>
 
-### 👋 Try a read-only handoff
+### 👋 First use · Check progress
 
-Open a project with progress notes and a work log. Select Swift Cycle and send this request.
+Open a project with progress notes and a work log. Select Swift Cycle from the skill menu and send this request. This check leaves the current chat open.
 
 > Where did we stop? What did we verify, and what still needs a decision? Read only.
 
@@ -139,6 +139,10 @@ To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md
 [Project setup](docs/MANUAL.md#project-setup) explains how to adopt the skill, initialize project files and enable automatic maintenance of progress notes and lessons. You can choose each separately. Installation alone enables none of them. When [adopting in an existing project](docs/milestones/M17_PLAN.md#field-binding), update the relevant instructions in place and keep project-specific exceptions.
 
 The [M20 update](docs/milestones/M20_PLAN.md) keeps [M19](docs/milestones/M19_PLAN.md) package checks with the installer. Check progress using relevant evidence. Before maintenance in a new chat, on a new task, after an update, or when moving from review to edits, reread the full entry and only the references you need.
+
+The [M21 source changes](docs/milestones/M21_PLAN.md) check the first task when setup, access or version availability changes. A maintainer test alone cannot show that a new user can follow the instructions.
+
+For maintenance or a focused review, read the full skill entry before opening the relevant references. Recover any missing sections if the output is truncated. Maintainers can [compare captured text with the entry](tools/README.md#复核技能入口读取).
 
 <a id="compatibility-and-boundaries"></a>
 <a id="help"></a>

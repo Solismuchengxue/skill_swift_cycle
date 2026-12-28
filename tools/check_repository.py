@@ -265,8 +265,47 @@ def check_profiles(pages, columns, errors):
             errors.append(f"{PROFILE}: {name} expected templates {sorted(wanted)}, got {sorted(templates)}")
 
 
+ENTRY_HEADING = re.compile(
+    r"首次使用|第一次使用|第一次试用|试一次|快速开始|安装和试用|"
+    r"\b(?:first use|quick ?start|getting started|install and try it)\b", re.I)
+
+
+def has_entry_section(page):
+    return any(ENTRY_HEADING.search(label(node)) for node in page.blocks if node["type"] == "heading")
+
+
+def entry_findings(page):
+    """Review signals on one Markdown draft. Never follow links or run examples."""
+    depth = None
+    for block in page.blocks:
+        if block["type"] == "heading":
+            level = block["attrs"]["level"]
+            if depth is None or level <= depth:
+                depth = level if ENTRY_HEADING.search(label(block)) else None
+        for node in walk([block]):
+            kind = node["type"]
+            if kind == "link":
+                url = urlsplit(node["attrs"]["url"])
+                name = label(node).strip()
+                if (not url.scheme and not url.netloc and url.path
+                        and re.fullmatch(r"[\w.-]+\.(?:py|ps1|sh|js|ts|md|json|toml|yaml|yml)", name, re.I)
+                        and name != posixpath.basename(unquote(url.path))):
+                    yield "file label differs from local target: " + name
+            if depth is None or kind not in ("block_code", "codespan", "text"):
+                continue
+            for line in node["raw"].splitlines():
+                if re.search(r"(?<![\w./])(?:[A-Za-z]:[\\/]|/(?:home|Users)/)[\w.-]+[\\/]", line):
+                    yield "machine-specific path in first use"
+                if kind != "text" and re.search(
+                        r"(?:^|[\s'\x22])(?:\.[\\/])?tests?[\\/](?:verify[_\w.-]*\.py|fixtures[\\/])", line):
+                    yield "maintenance example in first use"
+
+
 def check_homepage(f, page, guide, errors):
     """Inspect actual top-level lists, independently of translations and code samples."""
+    if not has_entry_section(page):
+        errors.append(f"{f}: no recognized first-use heading")
+    errors.extend(f"{f}: {finding}" for finding in entry_findings(page))
     passive = []
     for key in ("active", "automatic"):
         where = f"{f}#{key}"
@@ -1183,6 +1222,27 @@ def check_new_todo(text, root):
             raise ValueError(f"New TODO: empty section {name!r}")
 
 
+def check_skill_read(source, outputs):
+    """Compare one trusted entry with ordered, unwrapped tool returns. Report counts only."""
+    source = source.replace("\r\n", "\n")
+    match = FRONTMATTER.match(source)
+    meta = yaml.safe_load(match[1]) if match else None
+    if not isinstance(meta, dict) or meta.get("name") != "swift-cycle" or not source[match.end():].strip():
+        return 2, "UNKNOWN: expected a complete trusted Swift Cycle entry"
+    if not outputs or any(not part for part in outputs):
+        return 2, "UNKNOWN: missing return text"
+    expected = source.splitlines()
+    pos = 0
+    for part in outputs:
+        for line in part.splitlines():
+            if pos >= len(expected) or line != expected[pos]:
+                return 1, f"MISMATCH: first difference at line {pos + 1}, matched {pos}/{len(expected)}"
+            pos += 1
+    if pos != len(expected):
+        return 1, f"PARTIAL: matched {pos}/{len(expected)}, resume at line {pos + 1}"
+    return 0, f"COMPLETE: matched {pos} lines of returned text only"
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, default=ROOT)
@@ -1194,6 +1254,9 @@ def main():
     mode.add_argument("--prepare-evidence", nargs=2, type=Path, metavar=("RECEIPT", "NOTE"),
                       help="render an update from one trusted receipt JSON and a result note, without writing")
     mode.add_argument("--new-todo", type=Path, help="check only a new Chinese TODO draft before creation")
+    mode.add_argument("--check-entry", type=Path, help="screen one trusted Markdown draft for onboarding risks")
+    mode.add_argument("--check-skill-read", nargs="+", type=Path, metavar="FILE",
+                      help="compare trusted SKILL.md with ordered raw response files")
     cli.add_argument("--quick-validator", type=Path, help="path to the official quick_validate.py")
     cli.add_argument("--show-receipt", action="store_true", help="print the quick validator's run receipt as JSON")
     cli.add_argument("--todo-before", type=Path, help="review open tasks against an earlier TODO.md snapshot")
@@ -1220,8 +1283,28 @@ def main():
         print(json.dumps(report, sort_keys=True))
         return int(report["status"] == "block")
     try:
-        if (args.print_manifest or args.prepare_evidence or args.new_todo) and (args.quick_validator or args.todo_before):
+        if (args.print_manifest or args.prepare_evidence or args.new_todo or args.check_entry or args.check_skill_read) and (
+                args.quick_validator or args.todo_before):
             cli.error("Output and draft modes cannot run repository checks")
+        if args.check_skill_read:
+            entry, *parts = args.check_skill_read
+            if any(path.samefile(entry) for path in parts):
+                cli.error("The reference cannot serve as its own return")
+            code, message = check_skill_read(entry.read_text("utf-8-sig"),
+                                             [part.read_text("utf-8-sig") for part in parts])
+            print(message)
+            return code
+        if args.check_entry:
+            page = Page(args.check_entry.read_text("utf-8-sig"))
+            findings = Counter(entry_findings(page))
+            for finding, count in findings.items():
+                print(f"REVIEW ({count}): {finding}", file=sys.stderr)
+            if not has_entry_section(page):
+                print("NOT CHECKED: no recognized first-use heading", file=sys.stderr)
+                return 2
+            if not findings:
+                print("No entry signals. Verify the actual user task and version separately.")
+            return int(bool(findings))
         if args.prepare_evidence:
             source, note = args.prepare_evidence
             proof = read_receipt(source.read_text("utf-8-sig"))

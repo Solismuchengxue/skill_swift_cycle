@@ -1005,6 +1005,88 @@ class EvidenceTests(unittest.TestCase):
                 repo.run_receipt(tag, ["check.py"], program_hash, 0, b"", b"")
 
 
+class SkillReadTests(unittest.TestCase):
+    def setUp(self):
+        self.source = (repo.ROOT / repo.PACKAGE / "SKILL.md").read_text("utf-8")
+        self.lines = self.source.splitlines(keepends=True)
+
+    def test_short_reads_encounter_the_rule(self):
+        self.assertIn("先读完 SKILL.md", "".join(self.lines[:9]))
+        self.assertIn("完整读取当前入口", "".join(self.lines[:38]))
+
+    def test_partial_first_attempts_remain_partial(self):
+        for n in (9, 38):
+            code, reason = repo.check_skill_read(self.source, ["".join(self.lines[:n])])
+            self.assertEqual(code, 1)
+            self.assertIn(f"resume at line {n+1}", reason)
+        self.assertEqual(repo.check_skill_read(self.source, [self.source])[0], 0)
+
+    def test_ordered_parts_allow_transport_newlines(self):
+        parts = ["".join(self.lines[:38]).replace("\n", "\r\n"), "".join(self.lines[38:])]
+        self.assertEqual(repo.check_skill_read(self.source, parts)[0], 0)
+
+    def test_reject_gap_overlap_filter_and_different_version(self):
+        for parts in (self.lines[:38] + self.lines[39:], self.lines[:38] + self.lines[37:],
+                      self.lines[::-1], [s for s in self.lines if "入口" in s],
+                      [self.source.replace("先读完", "旧版", 1)], [self.source, "extra"]):
+            self.assertEqual(repo.check_skill_read(self.source, parts)[0], 1)
+
+    def test_unknown_is_not_a_success(self):
+        for source, returns in ((self.source, []), (self.source, [""]), ("summary", ["summary"])):
+            self.assertEqual(repo.check_skill_read(source, returns)[0], 2)
+
+    def test_reference_cannot_be_the_capture(self):
+        path = str(repo.ROOT / repo.PACKAGE / "SKILL.md")
+        with patch.object(sys, "argv", ["check", "--check-skill-read", path, path]), \
+                patch("sys.stderr", StringIO()), self.assertRaises(SystemExit) as error:
+            repo.main()
+        self.assertEqual(error.exception.code, 2)
+
+
+class EntryTests(unittest.TestCase):
+    def test_unpublished_skill_without_preview(self):
+        for title in ("首次使用", "First use"):
+            page = repo.Page(f"## {title}\n\n仅有源码。选中技能，询问进度，核对引用。\n")
+            self.assertTrue(repo.has_entry_section(page))
+            self.assertFalse(list(repo.entry_findings(page)))
+
+    def findings(self, text):
+        return list(repo.entry_findings(repo.Page(text)))
+
+    def test_first_use_includes_subheadings_and_stops_at_peer(self):
+        text = ("## 第一次使用\n\n~~~powershell\n$py = 'D:\\Private\\python.exe'\n"
+                "& $py tests/verify_host.py\n~~~\n### 样例\n\n~~~\ncat tests/fixtures/demo.json\n~~~\n"
+                "## 维护者\n\n~~~\npython tests/verify_tools.py\n~~~")
+        self.assertEqual(self.findings(text), ["machine-specific path in first use",
+                                               "maintenance example in first use",
+                                               "maintenance example in first use"])
+
+    def test_portable_paths_and_ordinary_use(self):
+        text = "## Quick start\n\n~~~sh\npython -m demo\ncat $HOME/.config/demo\n~~~\n"
+        self.assertFalse(self.findings(text))
+        self.assertEqual(len(self.findings(text + "See /Users/demo/bin/tool")), 1)
+
+    def test_correct_targets_and_descriptive_labels(self):
+        self.assertFalse(self.findings("[run.py](scripts/run.py#main) [guide](docs/help.md) "
+                                       "[demo.py](https://example.org/)"))
+
+    def test_existing_file_can_be_wrong_target(self):
+        self.assertEqual(self.findings("[host.py](references/host.md)"),
+                         ["file label differs from local target: host.py"])
+
+    def test_example_headings_do_not_activate_checks(self):
+        page = repo.Page("<!-- ## 第一次使用 -->\n\n~~~\n## First use\n~~~\n")
+        self.assertFalse(repo.has_entry_section(page))
+
+    def test_draft_cli_distinguishes_no_coverage(self):
+        for body, code in (("## Other", 2), ("## First use\n\nSelect the skill", 0),
+                           ("## 第一次使用\n\n~~~\npython tests/verify.py\n~~~", 1)):
+            with self.subTest(body=body), patch.object(sys, "argv", ["check", "--check-entry", "draft.md"]), \
+                    patch.object(Path, "read_text", return_value=body), patch("sys.stdout", StringIO()), \
+                    patch("sys.stderr", StringIO()):
+                self.assertEqual(repo.main(), code)
+
+
 class DraftTests(unittest.TestCase):
     def setUp(self):
         self.proof = repo.run_receipt("case-7", ["check.py"], "a" * 64, 1, b"raw\r\n", b"err\n")

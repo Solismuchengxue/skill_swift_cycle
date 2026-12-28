@@ -112,7 +112,7 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 ### 👋 第一次试用
 
-打开一个有进度和工作记录的项目，选中 Swift Cycle，发一句话。
+打开一个有进度和工作记录的项目，从技能菜单选中 Swift Cycle，发送下面的请求。这次查询不会归档当前聊天。
 
 > 上次做到哪了？哪些已经验证，哪些还等我决定？只读，先别改文件。
 
@@ -140,6 +140,10 @@ $swift-cycle handoff
 持续采用、初始化项目、自动维护进度和经验记录，可以[分别设置](docs/MANUAL.zh-CN.md#project-setup)。安装后不会自动开启这三项。 [已有项目接入](docs/milestones/M17_PLAN.md#field-binding)时，在原有条款中补缺，保留项目例外。
 
 [M20 加载规则](docs/milestones/M20_PLAN.md)沿用 [M19](docs/milestones/M19_PLAN.md) 的安装验包分工。查进度按需取证。新聊天、新任务、只读转写或更新后，维护前重读完整入口，只读所需参考。
+
+[M21 源码改动](docs/milestones/M21_PLAN.md)在接入、使用入口或版本可用性变化时走查首次任务。维护者测试通过仍需核对新用户能否按说明操作。
+
+维护或专项审查时，先读完入口再查所需参考。若输出被截断，补齐缺段。维护者可[核对实际返回的正文](tools/README.md#复核技能入口读取)。
 
 <a id="兼容性与边界"></a>
 <a id="help"></a>

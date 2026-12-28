@@ -174,7 +174,8 @@ skill_swift_cycle/
 │       ├── M17_PLAN.md               # 跨项目历史回放和适用条件
 │       ├── M18_PLAN.md               # 聊天命令与被动触发边界
 │       ├── M19_PLAN.md               # 按需加载与精简绑定
-│       └── M20_PLAN.md               # 技能加载与上下文效率
+│       ├── M20_PLAN.md               # 技能加载与上下文效率
+│       └── M21_PLAN.md               # 首次使用验收
 ├── skills/
 │   └── swift-cycle/                  # 唯一规范安装包
 │       ├── SKILL.md                  # 简短共享入口
@@ -272,6 +273,7 @@ skill_swift_cycle/
 | [M18 命令化与能力体系重构](docs/milestones/M18_PLAN.md) | 如何区分主动调用、自然语言任务与被动触发 | [五条只读命令](skills/swift-cycle/SKILL.md#readonly-commands)与[十条任务命令](skills/swift-cycle/SKILL.md#task-commands)共用[条件触发规则](skills/swift-cycle/SKILL.md#passive)，按[调用约定](docs/milestones/M18_PLAN.md#commands)区分查询与执行，保留交接专用条件。 |
 | [M19 按需加载与精简绑定](docs/milestones/M19_PLAN.md) | 项目何时需要验包 | 安装方在更新时完整核验。项目按[绑定来源](skills/swift-cycle/references/adoption-and-routing.md#agents-持久绑定合同)读取，更新后重读，冲突时暂停。本仓直接使用工作树源码。 |
 | [M20 技能加载与上下文效率](docs/milestones/M20_PLAN.md) | 何时重新加载 | [开工顺序](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)区分待命查询、同包续做和新授权。筛选结果不能证明读完入口。 |
+| [M21 首次使用验收](docs/milestones/M21_PLAN.md) | 新用户能否完成任务 | [上手规约](skills/swift-cycle/references/zh-CN.md#first-use-review)决定何时走查，复用 [Markdown 解析器](tools/check_repository.py)筛查路径、测试命令和文件名链接。技能不依赖本仓工具。 [入口正文比对](tools/README.md#复核技能入口读取)只检查指定的返回片段，不检索聊天。 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |
