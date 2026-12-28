@@ -12,7 +12,7 @@
 
 ### Swift Cycle 2.0
 
-[M26](milestones/M26_PLAN.md) 将源码、安装、实际加载与使用分开核对。用 [npx 方式](MANUAL.zh-CN.md#quick-start)试用默认分支或用 GitHub CLI 固定发布版本，避免项目级与用户级重叠。
+[v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0) 的[双机记录](#codex-user-installation-verification-2026-12-29)与 [M26 对照](milestones/M26_PLAN.md#当前状态与下一步)分列发布、安装、发现和实际加载。用 [npx 方式](MANUAL.zh-CN.md#quick-start)试用默认分支或用 GitHub CLI 固定发布版本，避免项目级与用户级重叠。
 
 | 要确认的事 | 适用范围与证据 |
 | --- | --- |
@@ -24,6 +24,23 @@
 [宿主与安装命令](#支持的宿主) · [手动安装](#manual-installation) · [更新与回退](#codex-installation-and-rollback) · [版本交付](#fixed-version-delivery) · [历史验证](#validation-history)
 
 Agent Skills 路径、调用语法或 GitHub CLI 支持变化时，重新核对本文。
+
+<a id="codex-user-installation-verification-2026-12-29"></a>
+
+### Codex 用户级 v2.0.0 安装核对（2026-12-29）
+
+两台 Windows 维护机从 `4ac8399` 更新到[固定发布版](#fixed-version-delivery)。均先在发现路径外保全旧包和原有登记，核对同盘候选，再沿用原用户级目录。运维主机的 SSH 读取遇本地配置权限限制，未修改权限，改用只读 HTTPS 获取同一 Git 标签。
+
+| 检查 | 第一台 | 第二台 |
+| --- | --- | --- |
+| 文件与来源 | GitHub CLI 固定到完整提交，27 文件逐字节匹配。另核入口正文、可移植字段与追加的来源登记，保留原安装时间 | Git 标签解析到同一提交，28 文件按路径、大小写和摘要核对 |
+| 原生发现 | 在当前项目和独立试用目录刷新，五项中只发现用户级 `swift-cycle` | 在现行运维项目使用两个独立进程刷新，五项中只发现用户级 `swift-cycle` |
+| 旧入口 | 移出 Dev Loop、Open Code Review、Swift Forge 和 API Ops | 移出 Dev Loop、Open Code Review 和 API Ops。Swift Forge 原未安装 |
+| 运行 | Node.js 25.2.1，API 默认关闭。实际登记后备只读核对本项目成功 | Node.js 26.7.0，API 默认关闭 |
+
+两端均在独立的临时只读回合中通过 Codex App Server 显式选中用户级入口。选择事件、加载路径及返回的新版 `usage` 规则整行均与各自的安装内容相符。每个回合均完成，工具调用为零，未发出独立 API 请求。
+
+两端原生发现错误均为零。第一台对安装后的核验模块执行七个样例，CLI 和模块结果一致，缺证、争议、反证、错大小写及候选变化均未被判为通过。桌面菜单点选、预填显示、实际付费、故障回切以及其他宿主安装均未在本次验证。
 
 <a id="handoff-menu"></a>
 
@@ -657,7 +674,11 @@ C 的入口比 B 短 248 字节，但 16 次合计读取的技能原文从 377,7
 
 ## 固定版本交付
 
-安装命令固定到 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0)。沿用[源码 27f7f67](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 的 20 文件技能包，Git 子树为 `7cbd9672153a6f44dc5dd4c665e66175f43a1a3d`。相较 v1.8.0 仅入口和治理参考变化。[本仓试用](milestones/M8_PLAN.md)与[外部定时检查](milestones/M9_PLAN.md)分别记录。 [双机验收记录](#codex-user-installation-verification-2026-12-20)列出安装方式、来源差异和实际加载结果。交接另见 [M11 本机验证](#sc11-03)。
+[v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0) 对应[合并提交 `98fbe0c`](https://github.com/Solismuchengxue/skill_swift_cycle/commit/98fbe0cc51a0c684dc73548c37edebf989a7bc52)，技能子树 `417dc399e768f634cb79d366e9a89250e2f9f81d`。[PR #22](https://github.com/Solismuchengxue/skill_swift_cycle/pull/22) 的 39 份补丁与本机一致，合并预览、[CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52345587550) 所测候选与实际合入结果的文件树一致。测试范围见 [M26](milestones/M26_PLAN.md#当前状态与下一步)。
+
+从公开仓库用 `skills@1.12.2` 隔离安装到一个 Codex 项目。系统 Git 的 `core.autocrlf=true` 将 28 个文本文件逐个转换为 CRLF，未发现其他字节差异。仅对安装子进程禁用该转换后原样重装，28 文件全部与 Git 原件逐字节一致。核对源码摘要时应区分检出字节与 Git 对象。发布副本与发现结果见[双机记录](#codex-user-installation-verification-2026-12-29)。
+
+此前固定版为 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0)。沿用[源码 27f7f67](https://github.com/Solismuchengxue/skill_swift_cycle/commit/27f7f6746a6db81b0ee0828b98255244975b3fc7) 的 20 文件技能包，Git 子树为 `7cbd9672153a6f44dc5dd4c665e66175f43a1a3d`。相较 v1.8.0 仅入口和治理参考变化。[本仓试用](milestones/M8_PLAN.md)与[外部定时检查](milestones/M9_PLAN.md)分别记录。 [双机验收记录](#codex-user-installation-verification-2026-12-20)列出安装方式、来源差异和实际加载结果。交接另见 [M11 本机验证](#sc11-03)。
 
 [v1.8.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.8.0) 沿用[已验收的源码提交 4d785c5](https://github.com/Solismuchengxue/skill_swift_cycle/commit/4d785c50ad1e3a64813ad4609bff8fcc90d92373)中的 `skills/swift-cycle/`。发布提交仅同步文档与功能图，技能子树为 `5f6836953de5732545aee9f0fe446ba42cd5d4fb`。20 个文件按[清单算法](#m4-local-acceptance)计算的 SHA-256 为 `d856dee1a810e00986707bfc92706843964a173fe8be9995f2527f224b1d2bc0`。[同版复验](#m5-evidence-review)每轮包含 75 个回归场景和 21 个新场景。[写入前专项](#m5-prewrite)与[交付前复核](#m5-delivery-review)单独记录。维护者使用的 `tools/` 不随技能安装。
 

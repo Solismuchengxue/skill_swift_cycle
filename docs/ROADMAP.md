@@ -2,7 +2,7 @@
 
 <a id="cycle-2"></a>
 
-> **Swift Cycle 2.0**　按[已确认需求](engineering_standard.md#cycle-2)进入 [M26](milestones/M26_PLAN.md)。统一入口，普通开发直接使用宿主，严格核验与可选外发按需调用本地程序。进度与未决项见 [TODO](../TODO.md)。
+> **[Swift Cycle v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0)**　已发布并完成[双机安装和显式加载](compatibility.md#codex-user-installation-verification-2026-12-29)。按[确认需求](engineering_standard.md#cycle-2)合并治理、开发与审查。独立 API 默认关闭，两种协议做了离线验证。[M26 验收](milestones/M26_PLAN.md#当前状态与下一步) · [进度与未决项](../TODO.md)
 
 > **前序基线**　[M21 首次使用验收](milestones/M21_PLAN.md)核对用户从首页完成首个任务的路径。[M20 技能加载与上下文效率](milestones/M20_PLAN.md)已随 PR #19 合入 `main`，双机安装通过，实际项目收益待验证。[M19 按需加载与精简绑定](milestones/M19_PLAN.md)本仓源码及本机候选隔离聊天抽验通过。[M18 命令化与能力体系重构](milestones/M18_PLAN.md)已通过 W4 源码和隔离聊天抽验，本机候选的纯文本与原生菜单帮助查询均通过。[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，进入[实际使用验证](milestones/M17_PLAN.md#field-binding)。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
@@ -43,11 +43,11 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M19 按需加载与精简绑定](milestones/M19_PLAN.md) | 安装方验包，项目按需读取。以本仓源码、绑定试填和异常场景复验为准。 |
 | [M20 技能加载与上下文效率](milestones/M20_PLAN.md) | 以历史记录和离线反例核对入口完整性、任务切换、版本来源与读取范围。 |
 | [M21 首次使用验收](milestones/M21_PLAN.md) | 区分用户操作和维护者复验，核对实际版本与链接目标。 |
-| [M22 合并范围与职责](milestones/M22_PLAN.md) | 四个旧入口逐一明确保留、替代、取消和退役条件，锁定历史与使用方风险。 |
-| [M23 开发推进与协作](milestones/M23_PLAN.md) | 三种实施范围在正确边界返回，重点审查固定对象。可独立任务交给宿主，缺人、禁派与缺证不得误签。 |
-| [M24 证据与交接](milestones/M24_PLAN.md) | 在无 Python 的安装包中验证同版、首败与返修，原交接正反例保持有效。 |
-| [M25 独立 API](milestones/M25_PLAN.md) | 两种协议共享授权与限额，关闭零请求，超时重启不重发。离线与真实账户证据分开。 |
-| [M26 集成与退役](milestones/M26_PLAN.md) | 复测单技能和旧任务。按主机、版本和使用方验收安装、协作、成本、实际切换及恢复，逐一退出旧入口。 |
+| [M22 合并范围与职责](milestones/M22_PLAN.md)<br>范围已核对 | 四个旧入口逐一明确保留、替代、取消和退役条件，锁定历史与使用方风险。 |
+| [M23 开发推进与协作](milestones/M23_PLAN.md)<br>规则与实测通过 | 三种实施范围在正确边界返回，重点审查固定对象。可独立任务交给宿主，缺人、禁派与缺证不得误签。 |
+| [M24 证据与交接](milestones/M24_PLAN.md)<br>本机与离线回归通过 | 在无 Python 的安装包中验证同版、首败与返修，原交接正反例保持有效。 |
+| [M25 独立 API](milestones/M25_PLAN.md)<br>离线验收通过 | 两种协议共享授权与限额，关闭零请求，超时重启不重发。离线与真实账户证据分开。 |
+| [M26 集成与退役](milestones/M26_PLAN.md)<br>已发布并完成切换 | [双机验收](compatibility.md#codex-user-installation-verification-2026-12-29)确认单一入口和显式加载。移出旧技能，保留恢复点和排除项。 | |
 
 ## 依赖与推进顺序
 

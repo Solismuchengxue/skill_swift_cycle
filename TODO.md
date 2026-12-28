@@ -2,13 +2,13 @@
 
 ## 当前进度
 
-> **Swift Cycle 2.0 · M26 集成与退役**　M22–M25 源码与 M26 本机集成通过。[验收样本](docs/milestones/M26_PLAN.md#当前状态与下一步)分列协作、质量和用量。
+> **Swift Cycle 2.0 · M22 至 M26 已交付**　[v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0) 已发布。[双机验收](docs/compatibility.md#codex-user-installation-verification-2026-12-29)通过，保留一个有效入口。四项旧技能退出日常使用。[联合实测](docs/milestones/M26_PLAN.md#当前状态与下一步)分列协作、质量和用量。
 >
-> **未验范围**　等待 PR、CI、合入发布与双机切换回执。独立 API 仅离线，不验证真实计费。保留旧仓、工作板及未提交内容。
+> **本次范围**　独立 API 默认关闭，双协议只做离线模拟。真实付费、故障回切和桌面点选未验证。排除项目的旧绑定仍可能失效。保留旧仓、工作板、未提交内容和恢复点。
 
 > **M21 首次使用验收**　[入口补正](docs/milestones/M21_PLAN.md)本地通过 198 项回归。[PR #21](https://github.com/Solismuchengxue/skill_swift_cycle/pull/21) 首版 823deab 的 192 项回归、CI 与双机安装记录单独保留。真实使用效果待验证。
 
-> **当前结果**　[M20 技能加载与上下文效率](docs/milestones/M20_PLAN.md)随 PR #19 合入 `62ef4be`，双机已更新。双语功能图补正在本地通过 185 项回归。[M19](docs/milestones/M19_PLAN.md) 已随 PR #18 合入 `ed987c2`，保留 178 项回归和隔离聊天抽验记录。
+> **前序结果**　[M20 技能加载与上下文效率](docs/milestones/M20_PLAN.md)随 PR #19 合入 `62ef4be`，双机已更新。双语功能图补正在本地通过 185 项回归。[M19](docs/milestones/M19_PLAN.md) 已随 PR #18 合入 `ed987c2`，保留 178 项回归和隔离聊天抽验记录。
 >
 > **未验范围**　真实验收错配案例仍缺。未系统验证模型实际执行与 Token 收益。[M15 整体验收](docs/milestones/M15_PLAN.md#m15-acceptance)的缺口保留。未验证静默刷新或压缩后恢复。
 >
@@ -16,7 +16,7 @@
 
 **整体目标**　让单个项目从需求确认、设计和实施走到可复查的验收，在保留工程经验的同时减少重复维护。
 
-**上一基线**　[PR #13](https://github.com/Solismuchengxue/skill_swift_cycle/pull/13) 已合入 `8e26844`，本仓 128 项回归通过，技能包未改动。[公开版 v1.9.0](docs/compatibility.md#codex-user-installation-verification-2026-12-20) 不含交接。
+**历史基线**　[PR #13](https://github.com/Solismuchengxue/skill_swift_cycle/pull/13) 已合入 `8e26844`，本仓 128 项回归通过，技能包未改动。[v1.9.0](docs/compatibility.md#codex-user-installation-verification-2026-12-20) 不含交接。
 
 ## 里程碑总览
 
@@ -53,27 +53,27 @@
 | [M19 按需加载与精简绑定](docs/milestones/M19_PLAN.md) · 本仓及本机抽验通过 | 日常按需读取，安装更新时完整核验 |
 | [M20 技能加载与上下文效率](docs/milestones/M20_PLAN.md) · 实际使用验证中 | 区分完整读取、按需复用与整包审计，验证任务切换 |
 | [M21 首次使用验收](docs/milestones/M21_PLAN.md) | 让新用户沿首页完成一项任务，区分可执行检查与人工核验 |
-| [M22 合并范围与职责](docs/milestones/M22_PLAN.md) | 对照四个原入口、明确取舍和迁移条件 |
-| [M23 开发推进与协作](docs/milestones/M23_PLAN.md) | 三种实施范围、返修停止、独测和重点审查共用同一套规则。 |
-| [M24 证据与交接](docs/milestones/M24_PLAN.md) | 按需核对候选、原例和影响面，迁移 Windows 项目登记后备检查。 |
-| [M25 独立 API](docs/milestones/M25_PLAN.md) | 双协议统一授权、用量和预留。只做离线模拟。 |
-| [M26 集成与退役](docs/milestones/M26_PLAN.md) | 验收单技能、实际分工和安装更新，退役四个旧入口。 |
-| M23 开发推进与协作 | 三种范围、重点审查与宿主分工 |
-| M24 证据与交接 | Node.js 核验、去除安装包 Python 依赖 |
-| M25 独立 API | 默认关闭，受控发送与用量核对 |
-| M26 集成与退役 | 验证单入口、原使用方切换和恢复能力 |
+| [M22 合并范围与职责](docs/milestones/M22_PLAN.md) · 已核对 | 对照四项旧技能，确认保留、替代和退役条件。 |
+| [M23 开发推进与协作](docs/milestones/M23_PLAN.md) · 规则与样例通过 | 宿主分工，按包、阶段或总目标推进，保留返修上限与重点审查。 |
+| [M24 证据与交接](docs/milestones/M24_PLAN.md) · 回归通过 | 按需核对候选、首败、原例和影响范围，Windows 登记后备已迁入 Node.js，安装包不依赖 Python。 |
+| [M25 独立 API](docs/milestones/M25_PLAN.md) · 离线验收通过 | 双协议统一授权、预留和用量管理，默认关闭，只做离线模拟。 |
+| [M26 集成与退役](docs/milestones/M26_PLAN.md) · 已交付 | 发布、双机显式加载、四项旧入口退役、使用方单行迁移及恢复点核对。 |
 
 ## 当前里程碑 TODO
 
 ### M26 集成与退役
+
+- [x] M26-P5　进度总览归并到正式计划行，五个里程碑各一行。复核职责和退出条件，合并前十项长期待办均保留。
 
 - [x] M26-P1　保留 GitHub CLI 首轮入口字节差异。原样重装复验，两次均只有来源字段、字段排序和正文前空行差异。分别比对可移植字段、来源、完整正文和其余 27 文件。npx 复制的 28 文件原字节一致。
 
 - [x] M26-P2　双语安装指引与组件图已更新。复验默认分支和固定版命令、18 条主动命令及 18 项按需行为，补入安装示例回归。三图双宽度实看通过。
 - [x] M26-A　同版独测、原例返修、异常与旧用法通过。新旧各两次原生只读验收均无误签，新版每次输入多 546 Token。两条新用法的帮助查询通过。
 - [x] M26-B　npx 与 GitHub CLI 隔离安装、原固定包复装、使用方边界及恢复点核对通过。仓库 192 项与两版 Node 各 74 项通过，官方格式校验和发布预演通过。
-- [ ] M26-C　验收后提交、推送并走 PR、CI。复核目标和合入版本，发布 v2.0.0。
-- [ ] M26-D　两机分别备份后按发布版本更新，复查唯一发现与实际加载，移出剩余旧入口。验证后只迁移获准的一条运维项目绑定，保留其他改动，绝不提交该项目。
+- [x] M26-C　[PR #22](https://github.com/Solismuchengxue/skill_swift_cycle/pull/22) 的 [Windows CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52345587550) 通过，39 份补丁及合并树核对一致。[v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0) 已发布，标签与合并提交均为 `98fbe0c`。
+- [x] M26-P3　公开源 npx 首轮入口多 153 字节，28 文件与 Git 原件仅有 LF 转 CRLF。隔离子进程设置 `core.autocrlf=false` 后重装，原逐字节对照全部通过，系统配置未改。
+- [x] M26-P4　第二台机器使用 SSH 取标签时受本机配置权限阻止，保留现场。用只读 HTTPS 取同一标签，完整提交、文件树和 28 文件与发布原件一致。
+- [x] M26-D　两端分别备份、固定版本安装和强制刷新，真实临时只读回合显式加载均通过。四个旧技能入口按原安装情况移出。只改现行运维规则中失效的一行，其他字节和暂存区不变，未提交使用项目。
 
 ### M25 独立 API
 
@@ -286,4 +286,4 @@
 
 ## 下一里程碑
 
-按 M22 → M23 → M24 → M25 → M26 推进。M17 实际使用验证继续保留，不授权修改使用项目。
+M22 至 M26 已按授权完成。沿用 M15、M17、M18、M20、M21 的实际使用观察和跨阶段跟进项。本次不新增里程碑，不扩大使用方修改范围。
