@@ -1005,6 +1005,44 @@ class EvidenceTests(unittest.TestCase):
                 repo.run_receipt(tag, ["check.py"], program_hash, 0, b"", b"")
 
 
+class SkillReadTests(unittest.TestCase):
+    def setUp(self):
+        self.source = (repo.ROOT / repo.PACKAGE / "SKILL.md").read_text("utf-8")
+        self.lines = self.source.splitlines(keepends=True)
+
+    def test_short_reads_encounter_the_rule(self):
+        self.assertIn("先读完 SKILL.md", "".join(self.lines[:9]))
+        self.assertIn("完整读取当前入口", "".join(self.lines[:38]))
+
+    def test_partial_first_attempts_remain_partial(self):
+        for n in (9, 38):
+            code, reason = repo.check_skill_read(self.source, ["".join(self.lines[:n])])
+            self.assertEqual(code, 1)
+            self.assertIn(f"resume at line {n+1}", reason)
+        self.assertEqual(repo.check_skill_read(self.source, [self.source])[0], 0)
+
+    def test_ordered_parts_allow_transport_newlines(self):
+        parts = ["".join(self.lines[:38]).replace("\n", "\r\n"), "".join(self.lines[38:])]
+        self.assertEqual(repo.check_skill_read(self.source, parts)[0], 0)
+
+    def test_reject_gap_overlap_filter_and_different_version(self):
+        for parts in (self.lines[:38] + self.lines[39:], self.lines[:38] + self.lines[37:],
+                      self.lines[::-1], [s for s in self.lines if "入口" in s],
+                      [self.source.replace("先读完", "旧版", 1)], [self.source, "extra"]):
+            self.assertEqual(repo.check_skill_read(self.source, parts)[0], 1)
+
+    def test_unknown_is_not_a_success(self):
+        for source, returns in ((self.source, []), (self.source, [""]), ("summary", ["summary"])):
+            self.assertEqual(repo.check_skill_read(source, returns)[0], 2)
+
+    def test_reference_cannot_be_the_capture(self):
+        path = str(repo.ROOT / repo.PACKAGE / "SKILL.md")
+        with patch.object(sys, "argv", ["check", "--check-skill-read", path, path]), \
+                patch("sys.stderr", StringIO()), self.assertRaises(SystemExit) as error:
+            repo.main()
+        self.assertEqual(error.exception.code, 2)
+
+
 class EntryTests(unittest.TestCase):
     def test_unpublished_skill_without_preview(self):
         for title in ("首次使用", "First use"):

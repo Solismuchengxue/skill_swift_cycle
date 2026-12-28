@@ -1222,6 +1222,27 @@ def check_new_todo(text, root):
             raise ValueError(f"New TODO: empty section {name!r}")
 
 
+def check_skill_read(source, outputs):
+    """Compare one trusted entry with ordered, unwrapped tool returns. Report counts only."""
+    source = source.replace("\r\n", "\n")
+    match = FRONTMATTER.match(source)
+    meta = yaml.safe_load(match[1]) if match else None
+    if not isinstance(meta, dict) or meta.get("name") != "swift-cycle" or not source[match.end():].strip():
+        return 2, "UNKNOWN: expected a complete trusted Swift Cycle entry"
+    if not outputs or any(not part for part in outputs):
+        return 2, "UNKNOWN: missing return text"
+    expected = source.splitlines()
+    pos = 0
+    for part in outputs:
+        for line in part.splitlines():
+            if pos >= len(expected) or line != expected[pos]:
+                return 1, f"MISMATCH: first difference at line {pos + 1}, matched {pos}/{len(expected)}"
+            pos += 1
+    if pos != len(expected):
+        return 1, f"PARTIAL: matched {pos}/{len(expected)}, resume at line {pos + 1}"
+    return 0, f"COMPLETE: matched {pos} lines of returned text only"
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, default=ROOT)
@@ -1234,6 +1255,8 @@ def main():
                       help="render an update from one trusted receipt JSON and a result note, without writing")
     mode.add_argument("--new-todo", type=Path, help="check only a new Chinese TODO draft before creation")
     mode.add_argument("--check-entry", type=Path, help="screen one trusted Markdown draft for onboarding risks")
+    mode.add_argument("--check-skill-read", nargs="+", type=Path, metavar="FILE",
+                      help="compare trusted SKILL.md with ordered raw response files")
     cli.add_argument("--quick-validator", type=Path, help="path to the official quick_validate.py")
     cli.add_argument("--show-receipt", action="store_true", help="print the quick validator's run receipt as JSON")
     cli.add_argument("--todo-before", type=Path, help="review open tasks against an earlier TODO.md snapshot")
@@ -1260,9 +1283,17 @@ def main():
         print(json.dumps(report, sort_keys=True))
         return int(report["status"] == "block")
     try:
-        if (args.print_manifest or args.prepare_evidence or args.new_todo or args.check_entry) and (
+        if (args.print_manifest or args.prepare_evidence or args.new_todo or args.check_entry or args.check_skill_read) and (
                 args.quick_validator or args.todo_before):
             cli.error("Output and draft modes cannot run repository checks")
+        if args.check_skill_read:
+            entry, *parts = args.check_skill_read
+            if any(path.samefile(entry) for path in parts):
+                cli.error("The reference cannot serve as its own return")
+            code, message = check_skill_read(entry.read_text("utf-8-sig"),
+                                             [part.read_text("utf-8-sig") for part in parts])
+            print(message)
+            return code
         if args.check_entry:
             page = Page(args.check_entry.read_text("utf-8-sig"))
             findings = Counter(entry_findings(page))

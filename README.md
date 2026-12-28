@@ -142,6 +142,8 @@ The [M20 update](docs/milestones/M20_PLAN.md) keeps [M19](docs/milestones/M19_PL
 
 The [M21 source changes](docs/milestones/M21_PLAN.md) check the first task when setup, access or version availability changes. A maintainer test alone cannot show that a new user can follow the instructions.
 
+For maintenance or a focused review, read the full skill entry before opening the relevant references. Recover any missing sections if the output is truncated. Maintainers can [compare captured text with the entry](tools/README.md#复核技能入口读取).
+
 <a id="compatibility-and-boundaries"></a>
 <a id="help"></a>
 
