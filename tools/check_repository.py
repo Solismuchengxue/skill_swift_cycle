@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import uuid
+import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlsplit
 
 try:
@@ -266,6 +267,7 @@ def check_profiles(pages, columns, errors):
 
 def check_homepage(f, page, guide, errors):
     """Inspect actual top-level lists, independently of translations and code samples."""
+    passive = []
     for key in ("active", "automatic"):
         where = f"{f}#{key}"
         heading = page.section_nodes.get(key)
@@ -295,6 +297,8 @@ def check_homepage(f, page, guide, errors):
             if not title or title in seen:
                 errors.append(f"{location}: expected a unique task title, got {title!r}")
             seen.add(title)
+            if key == "automatic":
+                passive.append(title)
             description = "".join(label(part) for part in parts[1:])
             if not any(c.isalnum() for c in description):
                 errors.append(f"{location}: missing description for {title!r}")
@@ -306,6 +310,61 @@ def check_homepage(f, page, guide, errors):
                 links = [n["attrs"]["url"] for n in walk([parts[0]]) if n["type"] == "link"]
                 if links != [expected]:
                     errors.append(f"{location}: expected {expected}, got {links}")
+    return passive
+
+
+def check_capability_map(root, names, pages, home, passive, errors):
+    suffix = "_en" if home == "README.md" else ""
+    path = f"docs/images/swift_cycle_capabilities{suffix}.svg"
+    for doc in ([home] if suffix else [home, "DESIGN.md"]):
+        maps = [n for n in walk(pages[doc].blocks) if n["type"] == "image"
+                and "swift_cycle_capabilities" in n["attrs"]["url"]]
+        if len(maps) != 1 or maps[0]["attrs"]["url"] != path or "M20" not in label(maps[0]).split():
+            errors.append(f"{doc}: expected M20 capability map {path}")
+    if path not in names:
+        errors.append(f"{path}: missing capability map")
+        return
+    try:
+        svg = ET.fromstring((root / path).read_text("utf-8"))
+    except (ET.ParseError, ValueError) as exc:
+        errors.append(f"{path}: invalid SVG: {exc}")
+        return
+    ns = "{http://www.w3.org/2000/svg}"
+    if svg.tag != ns + "svg":
+        errors.append(f"{path}: expected SVG root")
+        return
+    for key, token in (("source", "M20"), ("stable", "v1.9.0")):
+        nodes = svg.findall(f"{ns}text[@id='{key}']")
+        if len(nodes) != 1 or token not in (nodes[0].text or "").split():
+            errors.append(f"{path}: expected {key} label with {token}")
+
+    commands = [name for name, _ in ACTIVE_ROUTES]
+    actions, checks = [], []
+    for key in ("setup", "design", "build", "verify", "learn", "handover", "core"):
+        group = svg.find(f"{ns}g[@id='{key}']")
+        if group is None:
+            errors.append(f"{path}: missing module {key}")
+            continue
+        actions.extend(group.get("data-actions", "").split())
+        indices = group.get("data-checks", "").split()
+        checks.extend(indices)
+        expected = [name for i, name in enumerate(passive, 1) if str(i) in indices]
+        if group.findtext(ns + "title") != " · ".join(expected):
+            errors.append(f"{path}: {key} checks must match {home}")
+        if key != "core":
+            for kind in ("action", "check"):
+                text = group.findtext(f"{ns}text[@class='{kind}']", "").strip()
+                if not text or text in commands or "$swift-cycle" in text:
+                    errors.append(f"{path}: {key} missing {kind} description")
+    if Counter(actions) != Counter(commands):
+        errors.append(f"{path}: active skills must match {home}")
+    if Counter(checks) != Counter(map(str, range(1, len(passive) + 1))):
+        errors.append(f"{path}: passive checks must match {home}")
+    for edge in ("setup-design", "design-build", "build-verify", "repair", "verify-learn",
+                 "learn-core", "core-design", "learn-handover", "handover-setup"):
+        line = svg.find(f"{ns}g[@id='flow']/{ns}path[@id='{edge}']")
+        if line is None or not line.get("d") or not line.get("marker-end"):
+            errors.append(f"{path}: missing arrow {edge}")
 
 
 def navigation(f, page, errors):
@@ -313,11 +372,11 @@ def navigation(f, page, errors):
         errors.append(f"{f}: expected Star History last, got {page.headings[-1]}")
     if f in LANDINGS:
         guide = GUIDES[LANDINGS.index(f)]
-        check_homepage(f, page, guide, errors)
+        passive = check_homepage(f, page, guide, errors)
         for url in (guide, guide + "#active", guide + "#automatic", "tools/README.md", "#active", "#automatic"):
             if url not in page.hrefs:
                 errors.append(f"{f}: missing navigation to {url}")
-        return
+        return passive
     for key in ("automatic", "preview", "roadmap"):
         present = key in page.ids
         link = "#" + key in page.hrefs
@@ -651,7 +710,9 @@ def check(root, baseline=None):
                 errors.append(f"{f}: expected at most H{previous + 1}, got H{level} {title}")
             previous = level
         if f in LANDINGS or f in GUIDES or f == TEMPLATES + "README.md":
-            navigation(f, page, errors)
+            passive = navigation(f, page, errors)
+            if f in LANDINGS:
+                check_capability_map(root, names, pages, f, passive, errors)
     check_design_tree(pages["DESIGN.md"], names, errors)
     # A valid link elsewhere does not make a plan accessible from the reading guide.
     routes = plan_routes(pages["DESIGN.md"])

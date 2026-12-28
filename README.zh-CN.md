@@ -18,13 +18,15 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🧩 功能全景图
 
-![Swift Cycle v1.9.0 功能图，区分项目治理、体检与升级评估、仓库工具及外部检查](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle M20 项目循环：接入、设计、实施、验收、文档更新与按需交接，验收未通过时返回实施](docs/images/swift_cycle_capabilities.svg)
+
+[查看大图](docs/images/swift_cycle_capabilities.svg) · 图示对应 `main` 的 M20 源码。公开稳定版 v1.9.0 使用自然语言。
 
 <a id="active"></a>
 
 ## 🎯 主动技能 · 聊天命令
 
-**M18 候选源码** · 在聊天中发送一条命令，按需在后面加对象和限制。v1.9.0 请用[自然语言示例](docs/MANUAL.zh-CN.md#active)。
+**当前源码** · 在聊天中发送一条命令，按需在后面加对象和限制。v1.9.0 请用[自然语言示例](docs/MANUAL.zh-CN.md#active)。
 
 **只读查询**
 
@@ -71,7 +73,7 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 - **持续推进**　目标、范围和授权不变时，继续下一项，遇到需要你取舍的变化再停下来确认。
 - **完成条件核对**　收尾时，对照验收条件核查结果、验证证据和必要的人工确认。
 
-**专项检查 · M18 候选源码**
+**专项检查**
 
 - **临时材料与恢复**　写前检查临时目录，清理前核实恢复条件。
 - **绑定与记录保护**　接入时保留原规则，缺档先追查历史。
@@ -137,7 +139,7 @@ $swift-cycle handoff
 
 持续采用、初始化项目、自动维护进度和经验记录，可以[分别设置](docs/MANUAL.zh-CN.md#project-setup)。安装后不会自动开启这三项。 [已有项目接入](docs/milestones/M17_PLAN.md#field-binding)时，在原有条款中补缺，保留项目例外。
 
-[M20 本仓候选](docs/milestones/M20_PLAN.md)沿用 [M19](docs/milestones/M19_PLAN.md) 的安装验包分工。查进度按需取证。新聊天、新任务、只读转写或更新后，维护前重读完整入口，只读所需参考。
+[M20 加载规则](docs/milestones/M20_PLAN.md)沿用 [M19](docs/milestones/M19_PLAN.md) 的安装验包分工。查进度按需取证。新聊天、新任务、只读转写或更新后，维护前重读完整入口，只读所需参考。
 
 <a id="兼容性与边界"></a>
 <a id="help"></a>
