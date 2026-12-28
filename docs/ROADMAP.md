@@ -1,6 +1,6 @@
 # Swift Cycle 产品路线图
 
-> **当前阶段**　[M20 技能加载与上下文效率](milestones/M20_PLAN.md)本机候选和隔离聊天复验通过，实际项目收益待验证。[M19 按需加载与精简绑定](milestones/M19_PLAN.md)本仓源码及本机候选隔离聊天抽验通过。[M18 命令化与能力体系重构](milestones/M18_PLAN.md)已通过 W4 源码和隔离聊天抽验，本机候选的纯文本与原生菜单帮助查询均通过。[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，进入[实际使用验证](milestones/M17_PLAN.md#field-binding)。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
+> **当前阶段**　[M20 技能加载与上下文效率](milestones/M20_PLAN.md)已随 PR #19 合入 `main`，双机安装通过，实际项目收益待验证。[M19 按需加载与精简绑定](milestones/M19_PLAN.md)本仓源码及本机候选隔离聊天抽验通过。[M18 命令化与能力体系重构](milestones/M18_PLAN.md)已通过 W4 源码和隔离聊天抽验，本机候选的纯文本与原生菜单帮助查询均通过。[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，进入[实际使用验证](milestones/M17_PLAN.md#field-binding)。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 提供升级影响评估和外部复查指引。[M6](milestones/M6_PLAN.md) 和 [M7](milestones/M7_PLAN.md) 在隔离项目中验证维护工具。M8、M9 本仓试点通过，定时器已撤销。
 

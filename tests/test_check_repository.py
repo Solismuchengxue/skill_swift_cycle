@@ -646,6 +646,36 @@ class RepositoryTests(unittest.TestCase):
         self.assertIn("quick_validate failed (exit 1)", out.getvalue())
         self.assertIn("invalid format", err.getvalue())
 
+    def test_capability_maps_reject_stale_or_misgrouped_labels(self):
+        for suffix in ("", "_en"):
+            path = f"docs/images/swift_cycle_capabilities{suffix}.svg"
+            svg = (repo.ROOT / path).read_text("utf-8")
+            for before, after, message in (
+                ("M20", "M19", "expected source label"),
+                ("v1.9.0", "v1.8.0", "expected stable label"),
+                ('id="repair"', 'id="old"', "missing arrow repair"),
+                ('data-actions="status upgrade"', 'data-actions="help upgrade"', "active skills"),
+                ('class="check"', 'class="old"', "setup missing check description"),
+                ('data-checks="1 11 12"', 'data-checks="11 12"', "passive checks"),
+                ("</svg>", "", "invalid SVG"),
+            ):
+                with self.subTest(path=path, before=before):
+                    self.assertIn(f"{path}: {message}", self.with_changes(**{path: svg.replace(before, after)}))
+
+    def test_map_shows_descriptions_instead_of_commands(self):
+        for suffix in ("", "_en"):
+            path = f"docs/images/swift_cycle_capabilities{suffix}.svg"
+            svg = (repo.ROOT / path).read_text("utf-8")
+            start = svg.index('class="action">') + len('class="action">')
+            for text in ("", "help", "$swift-cycle help"):
+                changed = svg[:start] + text + svg[svg.index("</text>", start):]
+                self.assertIn(f"{path}: setup missing action description", self.with_changes(**{path: changed}))
+
+    def test_plain_link_cannot_replace_embedded_map(self):
+        for path in (*repo.LANDINGS, "DESIGN.md"):
+            text = (repo.ROOT / path).read_text("utf-8").replace("![Swift Cycle M20", "[Swift Cycle M20")
+            self.assertIn(f"{path}: expected M20 capability map", self.with_changes(**{path: text}))
+
     def test_empty_homepage_entry_reports_location(self):
         f = repo.LANDINGS[0]
         text = (repo.ROOT / f).read_text("utf-8")

@@ -18,13 +18,15 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 ## 🧩 How the pieces fit together
 
-![Swift Cycle v1.9.0 covers project workflows, health and upgrade reviews alongside repository tools and external checks](docs/images/swift_cycle_capabilities_en.svg)
+![Swift Cycle M20 project workflow from setup to verification, rework, documentation and optional handoff](docs/images/swift_cycle_capabilities_en.svg)
+
+[Open the full map](docs/images/swift_cycle_capabilities_en.svg) · The map shows `main` at M20. The v1.9.0 release uses natural language.
 
 <a id="active"></a>
 
 ## 🎯 Active skills · Chat commands
 
-**M18 source candidate** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
+**On `main`** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
 
 **Read-only checks**
 
@@ -71,7 +73,7 @@ With Swift Cycle loaded, the agent applies the checks that fit the current task.
 - **Continuing work** — Keep going while the goal, scope and permissions hold, pausing when a change calls for your decision.
 - **Completion checks** — Check results, supporting evidence and any required human confirmation against the acceptance criteria.
 
-**Targeted checks · M18 source candidate**
+**Targeted checks**
 
 - **Temporary files and recovery** — Check scratch space before writing and recovery options before cleanup.
 - **Binding and record protection** — Preserve project rules and trace missing records before rebuilding.
@@ -136,7 +138,7 @@ To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md
 
 [Project setup](docs/MANUAL.md#project-setup) explains how to adopt the skill, initialize project files and enable automatic maintenance of progress notes and lessons. You can choose each separately. Installation alone enables none of them. When [adopting in an existing project](docs/milestones/M17_PLAN.md#field-binding), update the relevant instructions in place and keep project-specific exceptions.
 
-The [M20 candidate](docs/milestones/M20_PLAN.md) keeps [M19](docs/milestones/M19_PLAN.md) package checks with the installer. Check progress using relevant evidence. Before maintenance in a new chat, on a new task, after an update, or when moving from review to edits, reread the full entry and only the references you need.
+The [M20 update](docs/milestones/M20_PLAN.md) keeps [M19](docs/milestones/M19_PLAN.md) package checks with the installer. Check progress using relevant evidence. Before maintenance in a new chat, on a new task, after an update, or when moving from review to edits, reread the full entry and only the references you need.
 
 <a id="compatibility-and-boundaries"></a>
 <a id="help"></a>
