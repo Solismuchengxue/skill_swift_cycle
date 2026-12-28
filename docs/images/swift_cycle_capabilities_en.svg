@@ -11,7 +11,7 @@
   <rect width="960" height="792" rx="24" fill="#f7fbfe"/>
   <rect width="960" height="792" rx="24" fill="url(#dots)"/>
   <text x="32" y="42" font-size="23" font-weight="700" fill="#163950" text-anchor="start">Project workflow</text>
-  <text x="928" y="41" font-size="17" font-weight="700" fill="#006d66" text-anchor="end" id="source">main  ·  M20 source</text>
+  <text x="928" y="41" font-size="17" font-weight="700" fill="#006d66" text-anchor="end" id="source">18 commands  ·  18 conditional checks</text>
   <g id="flow" stroke-linecap="round">
     <path id="setup-design" d="M396 146H561" fill="none" stroke="#079c8c" stroke-width="5"  marker-end="url(#arrow)"/>
     <path id="design-build" d="M756 151Q847 162 807 288" fill="none" stroke="#079c8c" stroke-width="5"  marker-end="url(#arrow)"/>
@@ -65,10 +65,10 @@
 <path d="M-21-16-34-4l13 12M21-16 34-4 21 8M6-23-6 15" fill="none" stroke="#fff" stroke-width="5"/>
 <path d="M-68 34H68l-9 11H-59Z" fill="#d4e4f9"/><path d="M-12 35h24"/>
 <circle cx="48" cy="28" r="21" fill="#ffe1a3"/><path fill="#ffa427" d="M48 13v14l8 2-11 14V31l-8-2Z"/></g>
-    <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Implement</text>
-    <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">Check impact as you build</text>
+    <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Build together</text>
+    <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">One task, stage or goal</text>
   </g>
-  <g id="verify" transform="translate(660 619)" data-actions="health review accept" data-checks="6 10 14 16">
+  <g id="verify" transform="translate(660 619)" data-actions="health review accept api usage" data-checks="6 10 14 16">
     <title>Issue tracking · Completion checks · External reviews and tools · Technical debt</title>
     <circle r="81" fill="#e6efff"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -78,7 +78,7 @@
 <circle cx="20" cy="4" r="29" fill="#80e6d9"/><circle cx="20" cy="4" r="22" stroke="none" fill="white"/>
 <path d="m8 4 8 8L32-5" fill="none" stroke="#008876" stroke-width="5"/></g>
     <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Review &amp; verify</text>
-    <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">Check the evidence</text>
+    <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">Verify evidence and usage</text>
   </g>
   <g id="learn" transform="translate(300 619)" data-actions="docs lessons cleanup" data-checks="7 8">
     <title>Documentation updates · Capturing lessons</title>
@@ -102,5 +102,5 @@
     <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Hand off on request</text>
     <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">Archive after receipt</text>
   </g>
-  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">Stable v1.9.0 differs from the current source</text>
+  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">v2.0.0  ·  Host collaboration by default. Independent API off until enabled.</text>
 </svg>

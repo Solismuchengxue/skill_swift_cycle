@@ -18,22 +18,22 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🧩 功能全景图
 
-![Swift Cycle M20 项目循环：接入、设计、实施、验收、文档更新与按需交接，验收未通过时返回实施](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle 2.0 项目循环：接入、设计、实施、验收、文档更新与按需交接，验收未通过时返回实施](docs/images/swift_cycle_capabilities.svg)
 
-[查看大图](docs/images/swift_cycle_capabilities.svg) · 图示对应 `main` 的 M20 源码。公开稳定版 v1.9.0 使用自然语言。
+[查看大图](docs/images/swift_cycle_capabilities.svg) · 一个 Agent 可以独立完成，按需使用宿主协作。独立 API 默认关闭。
 
 <a id="active"></a>
 
 ## 🎯 主动技能 · 聊天命令
 
-**当前源码** · 在聊天中发送一条命令，按需在后面加对象和限制。v1.9.0 请用[自然语言示例](docs/MANUAL.zh-CN.md#active)。
+**Swift Cycle 2.0** · 在聊天中发送一条命令，按需在后面加对象和限制。v1.9.0 请用[自然语言示例](docs/MANUAL.zh-CN.md#active)。
 
 **只读查询**
 
 - **[`$swift-cycle help`](docs/MANUAL.zh-CN.md#readonly-commands)**　查看命令和权限。加 `handoff` 只解释交接。
 - **[`$swift-cycle status`](docs/MANUAL.zh-CN.md#project-setup)**<a id="project-setup"></a>　查看进度、阻塞和下一步。
 - **[`$swift-cycle health`](docs/MANUAL.zh-CN.md#health)**<a id="health"></a>　从八个方面体检项目，列出缺口。
-- **[`$swift-cycle review`](docs/MANUAL.zh-CN.md#health)**　审查指定对象，例如 `README.md`。
+- **[`$swift-cycle review`](docs/MANUAL.zh-CN.md#health)**　只读审查文档、实现、架构或固定版本的 PR。
 - **[`$swift-cycle upgrade`](docs/MANUAL.zh-CN.md#readonly-commands)**　比较版本影响，不安装。
 - **[`$swift-cycle cleanup`](docs/MANUAL.zh-CN.md#documentation)**<a id="documentation"></a>　列出整理建议，不移动或删除文件。
 - **[`$swift-cycle accept`](docs/MANUAL.zh-CN.md#delivery)**<a id="delivery"></a>　对照验收证据，不代签或销项。
@@ -50,8 +50,13 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 - **[`$swift-cycle init`](docs/MANUAL.zh-CN.md#project-setup)**　补齐必要文档和记录，不绑定。
 - **[`$swift-cycle adopt`](docs/MANUAL.zh-CN.md#project-setup)**　将持续采用规则融入项目指引，不初始化。
-- **[`$swift-cycle implement`](docs/MANUAL.zh-CN.md#implementation)**<a id="implementation"></a>　按已确认的范围实施、验证和返修。
+- **[`$swift-cycle implement`](docs/MANUAL.zh-CN.md#implementation)**<a id="implementation"></a>　选一包、一个里程碑或已确认的总目标，按需分工、验证和返修。
 - **[`$swift-cycle handoff`](docs/MANUAL.zh-CN.md#handoff)**　单独发送，创建接班聊天，确认接收后归档原聊天。
+
+**可选独立 API**
+
+- **[`$swift-cycle api`](docs/MANUAL.zh-CN.md#api-commands)**　查看非敏感设置，开启或关闭请求准备。实际外发须另获准。
+- **[`$swift-cycle usage`](docs/MANUAL.zh-CN.md#api-commands)**　只读本地用量、估算费用和未决预留。
 
 <a id="工作方式"></a>
 <a id="共享事实与本地执行"></a>
@@ -96,10 +101,18 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🚀 安装和试用
 
-在 Windows 上首次安装 v1.9.0，使用 PowerShell 7 和支持 `gh skill install` 的 GitHub CLI。已有安装请先看[更新与回退](docs/compatibility.md#codex-installation-and-rollback)。
+2.0 的基础治理可直接使用。按需[核验证据](skills/swift-cycle/references/verification.md)和 Windows 项目登记后备检查使用 Node.js 24 LTS 或兼容版本，无需 Python 或安装 npm 依赖。
+
+**首次安装到一个 Codex 项目**　从项目根目录运行以下命令，获取默认分支中的技能。已有安装先看[更新与回退](docs/compatibility.md#codex-installation-and-rollback)，只保留一个有效入口。
+
+```sh
+npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
+```
+
+**固定用户级版本**　如果希望在 Windows 上为所有项目固定到 [v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0)，可选下面的 GitHub CLI 命令。两种方式选一种。
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.9.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.0.0
 ```
 
 <a id="claude-code"></a>
@@ -123,7 +136,7 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 **回答示例**　一次[只读接班](docs/MANUAL.zh-CN.md#preview)发现测试漏掉了 2100 年这个反例，因此判断该阶段暂不能结束。
 
-### 🔄 交接到新聊天（源码版）
+### 🔄 交接到新聊天
 
 在已保存的本地项目中单独发送这一行，不带反引号。
 
@@ -131,7 +144,7 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 $swift-cycle handoff
 ```
 
-安装 M14 源码版后，也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`。接班核实接收后仅归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff) · v1.9.0 尚未提供。
+也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`。接班方核实接收与授权后仅归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff)
 
 ### ⚙️ 以后都想用
 
@@ -159,7 +172,9 @@ $swift-cycle handoff
 
 [开发路线](docs/ROADMAP.md) · [当前进度](TODO.md) · [版本与安装验证](docs/compatibility.md#status)
 
-[M14 源码版](docs/milestones/M14_PLAN.md#current-candidates)在状态变化时回查原待办，按需要提供界面预览或可试用的原型。这些调整尚未发布，v1.9.0 不含本轮改动。
+**[2.0 路线](docs/ROADMAP.md#cycle-2)**　将开发推进、审查和可选 API 核验合入一个 Swift Cycle。移出旧入口前核对使用方和恢复副本。见[迁移范围](docs/milestones/M22_PLAN.md)。
+
+[M14 交接与展示](docs/milestones/M14_PLAN.md#current-candidates)要求状态变化时回查原待办，并按需要提供界面预览或可试用的原型。
 
 [M15 试点](docs/milestones/M15_PLAN.md)把当前结果、未验范围和下一步放在进度开头。修改、接班或恢复前仍须完整读取两类记录。[五项源码调整](docs/milestones/M15_PLAN.md#usage-candidates)尚未纳入[用量对照](docs/milestones/M15_PLAN.md#w9-second)。
 
@@ -168,7 +183,7 @@ $swift-cycle handoff
 维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查、回归测试和[文档增量对照](tools/README.md#incremental)，官方格式校验留在本机。
 
 - [使用手册](docs/MANUAL.zh-CN.md) · 查调用示例、预期结果和写入权限
-- [GitHub 协作](docs/MANUAL.zh-CN.md#github-collaboration) · 源码版可选，支持只在本地工作或关联任务与草稿 PR
+- [GitHub 协作](docs/MANUAL.zh-CN.md#github-collaboration) · 按需启用，支持只在本地工作或关联任务与草稿 PR
 - [设计说明](DESIGN.md) · 了解助手怎样使用项目记录
 - [Lint 与测试](tools/README.md) · 在本地运行仓库检查
 

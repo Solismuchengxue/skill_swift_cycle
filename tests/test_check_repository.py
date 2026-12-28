@@ -572,6 +572,55 @@ class IncrementalTests(unittest.TestCase):
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_install_examples_match_release_and_project_scope(self):
+        project = "Solismuchengxue/skill_swift_cycle"
+        local = f"npx skills add {project} --skill swift-cycle --agent codex --copy"
+        command = f"gh skill install {project} swift-cycle"
+        pinned = command + ' --dir "$env:USERPROFILE\\.agents\\skills" --pin ' + repo.RELEASE
+        for path in (*repo.LANDINGS, *repo.GUIDES):
+            lines = (repo.ROOT / path).read_text("utf-8").splitlines()
+            self.assertEqual(lines.count(local), 1, path)
+            self.assertEqual(lines.count(pinned), 1, path)
+            for line in lines:
+                if line.startswith(command):
+                    self.assertTrue(line.endswith("--pin " + repo.RELEASE), path)
+
+    def test_delivery_scopes_in_entry_manuals_and_reference(self):
+        package = repo.ROOT / repo.PACKAGE
+        entry = (package / "SKILL.md").read_text("utf-8")
+        ref = (package / "references/development.md").read_text("utf-8")
+        for mode, boundary in (("adaptive", "工作包"), ("milestone", "阶段整体验收"),
+                               ("continuous", "总目标整体验收")):
+            self.assertIn(f"`{mode}`", entry)
+            self.assertRegex(ref, rf"(?m)^\| `{mode}` [^\n]*{boundary}")
+            for guide in repo.GUIDES:
+                self.assertIn(f"$swift-cycle implement {mode} ", (repo.ROOT / guide).read_text("utf-8"))
+        for alias in ("refactor-review", "pr-review"):
+            self.assertIn(f"`{alias}`", entry)
+            for guide in repo.GUIDES:
+                self.assertIn(f"$swift-cycle {alias} ", (repo.ROOT / guide).read_text("utf-8"))
+
+    def test_installed_modules_are_explicit(self):
+        original = repo.manifest(repo.ROOT)
+        for extra in ("scripts/verify_local_project.py", "package.json", "scripts/other.mjs"):
+            with patch.object(repo, "manifest", return_value={**original, extra: "unexpected"}):
+                self.assertIn("unexpected runtime inventory", self.with_changes())
+
+    def test_reference_inventory_checks_identity_and_reachability(self):
+        path = repo.PACKAGE + "SKILL.md"
+        entry = (repo.ROOT / path).read_text("utf-8")
+        hidden = entry.replace("references/development.md", "references/governance-boundaries.md")
+        self.assertIn("unlinked ['skills/swift-cycle/references/development.md']", self.with_changes(**{path: hidden}))
+        with patch.object(repo, "REFERENCES", repo.REFERENCES.difference({"development"}) | {"missing"}):
+            self.assertIn("expected reference set", self.with_changes())
+
+    def test_delegation_review_and_stop_rules_are_explicit(self):
+        ref = (repo.ROOT / repo.PACKAGE / "references/development.md").read_text("utf-8")
+        for rule in ("不启动实施", "嵌套", "开启逐包自动验收", "三轮有据返修", "连续两轮", "恢复不清零",
+                     "唯一写入者", "未参与实施", "不能自动改派付费", "未跟踪", "base 和 head",
+                     "交付前重查两端", "空报告不等于通过"):
+            self.assertIn(rule, ref)
+
     def test_github_collaboration_routes(self):
         """Readers and the installed entry must reach the same optional guidance."""
         fragment = "#github-collaboration"
@@ -651,8 +700,8 @@ class RepositoryTests(unittest.TestCase):
             path = f"docs/images/swift_cycle_capabilities{suffix}.svg"
             svg = (repo.ROOT / path).read_text("utf-8")
             for before, after, message in (
-                ("M20", "M19", "expected source label"),
-                ("v1.9.0", "v1.8.0", "expected stable label"),
+                ("18 ", "17 ", "expected source label"),
+                ("v2.0.0", "v1.8.0", "expected stable label"),
                 ('id="repair"', 'id="old"', "missing arrow repair"),
                 ('data-actions="status upgrade"', 'data-actions="help upgrade"', "active skills"),
                 ('class="check"', 'class="old"', "setup missing check description"),
@@ -673,8 +722,8 @@ class RepositoryTests(unittest.TestCase):
 
     def test_plain_link_cannot_replace_embedded_map(self):
         for path in (*repo.LANDINGS, "DESIGN.md"):
-            text = (repo.ROOT / path).read_text("utf-8").replace("![Swift Cycle M20", "[Swift Cycle M20")
-            self.assertIn(f"{path}: expected M20 capability map", self.with_changes(**{path: text}))
+            text = (repo.ROOT / path).read_text("utf-8").replace("![Swift Cycle 2.0", "[Swift Cycle 2.0")
+            self.assertIn(f"{path}: expected 2.0 capability map", self.with_changes(**{path: text}))
 
     def test_empty_homepage_entry_reports_location(self):
         f = repo.LANDINGS[0]
@@ -704,7 +753,7 @@ class RepositoryTests(unittest.TestCase):
                     changes[f] = text[:start] + text[end + 1:] + "\n```md\n" + text[start:end] + "\n```\n"
                 errors = self.with_changes(**changes)
                 for f in changes:
-                    count = 16 if key == "active" else 18
+                    count = 18
                     self.assertIn(f"{f}#{key}: expected {count} entries, got {count - 1}", errors)
 
     def test_duplicate_passive_entry_cannot_replace_another(self):

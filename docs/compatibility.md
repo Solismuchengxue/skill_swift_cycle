@@ -6,12 +6,20 @@
 
 ## 状态
 
+**2.0 迁移起点**　[M22](milestones/M22_PLAN.md) 以 M21 合并提交 `4ac8399` 为源码对照。原包没有新版独立 API 和 Node.js 核验入口。项目当前工作树、安装副本和公开标签各自核实。
+
+<a id="cycle-2"></a>
+
+### Swift Cycle 2.0
+
+[M26](milestones/M26_PLAN.md) 将源码、安装、实际加载与使用分开核对。用 [npx 方式](MANUAL.zh-CN.md#quick-start)试用默认分支或用 GitHub CLI 固定发布版本，避免项目级与用户级重叠。
+
 | 要确认的事 | 适用范围与证据 |
 | --- | --- |
-| 按首页命令安装 | [v1.9.0](#codex-user-installation-verification-2026-12-20) 含 20 个文件。两台 Windows 维护机曾在真实回合显式加载该版本。当时未验证桌面点选。 |
-| 使用交接命令 | v1.9.0 不含交接。两台维护机均已从 [M11](milestones/M11_PLAN.md) `22291be` 更新到 [M14 源码版](#handoff-menu)，旧独立入口保持停用。第一台完成了 [SC11-03](#sc11-03) 和两种交接实测，第二台核验了安装和原生发现。 |
-| 判断源码是否已安装 | [M12 持续推进](milestones/M12_PLAN.md)与 [M13 可选协作](milestones/M13_PLAN.md)已合入源码。使用前仍要核对实际加载的包。[M14](milestones/M14_PLAN.md#current-candidates) 的交接修复不在 v1.9.0 中。核对固定提交、技能目录和[安装回执](#handoff-menu)。 |
-| 查询 M18 命令 | [五条查询](../skills/swift-cycle/SKILL.md#readonly-commands)和[十条任务命令](../skills/swift-cycle/SKILL.md#task-commands)仅见于 M18 候选源码。[本机帮助查询](milestones/M18_PLAN.md#w4-check)已核对纯文本和菜单点选。使用前须确认加载该入口，旧安装和 v1.9.0 不适用。 |
+| 安装内容 | 28 个文件，含 9 份参考、12 份模板和 5 个 Node.js 模块。Windows 隔离安装本地候选，`skills@1.12.2` 复制的 28 个文件逐字节一致。GitHub CLI 生成了来源元数据，另核入口原字段和正文，其余 27 个文件一致。 |
+| 任务与协作 | [查询](../skills/swift-cycle/SKILL.md#readonly-commands)、[任务](../skills/swift-cycle/SKILL.md#task-commands)、[交接](#handoff-menu)和[开关与用量](../skills/swift-cycle/SKILL.md#api-commands)共 18 条主动命令。多 Agent 和聊天操作取决于宿主能力与授权。历史交接用例仅覆盖各自实测环境。 |
+| 运行条件 | 普通治理不运行辅助程序。严格核验、Windows 项目登记后备和独立请求使用 Node.js 24 LTS 或兼容版本。无 Python 或第三方 npm 运行依赖。双协议只做离线验证，未发出付费请求。 |
+| 历史对照 | [v1.9.0](#codex-user-installation-verification-2026-12-20) 有 20 个文件，没有后来的交接与新命令。早期[M18 帮助查询](milestones/M18_PLAN.md#w4-check)、[M14 交接](#handoff-menu)与双机记录按各自版本理解。 |
 
 [宿主与安装命令](#支持的宿主) · [手动安装](#manual-installation) · [更新与回退](#codex-installation-and-rollback) · [版本交付](#fixed-version-delivery) · [历史验证](#validation-history)
 
@@ -73,9 +81,9 @@ Agent Skills 路径、调用语法或 GitHub CLI 支持变化时，重新核对�
 
 | 宿主 | 用户范围安装 | 官方文档记载的显式调用 | 说明 |
 | --- | --- | --- | --- |
-| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.9.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
-| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v1.9.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
-| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v1.9.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
+| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.0.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
+| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.0.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
+| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.0.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
 
 GitHub CLI 还支持其他 Agent 宿主。运行`gh skill install --help`查看当前可用的`--agent`值，不依赖静态清单。
 
@@ -96,8 +104,8 @@ Codex 新装到用户级时，可使用 `$HOME/.agents/skills/swift-cycle` 下�
 ## Codex 更新与回退
 
 1. **确认实际入口和来源。** 在日常项目上下文中读回启用的用户级 `swift-cycle` 及其路径，确认活动目录独立、真实，且只有一个有效用户级入口。发现重复入口或路径与预期不符时，先厘清现有安装再切换。记录当前版本及完整文件清单，并明确目标固定标签或已验证备份的来源。
-2. **在干净旁路准备目标包。** 旁路应与活动目录同卷，并位于所有技能发现目录之外。使用固定标签时，将 `$stagingRoot` 设为干净旁路根目录、`$targetTag` 设为目标标签，再运行 `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$stagingRoot" --pin "$targetTag"`。也可完整复制经过核对的备份到旁路。逐一核对相对路径、大小写、文件数和 SHA-256，拒绝多余文件；使用安装器时，核对其加入的来源元数据，并将其余文件及入口可移植内容与固定源码比对。
-3. **保全当前版本后受控切换。** 在发现目录之外保全原活动目录的完整内容并核对清单。从原活动路径移开已保全的目录，再将已验证候选整体切入该真实路径。备份和停用副本留在发现范围外。若切换或核验失败，保留失败副本和证据，在原活动路径空出后整体恢复已验证的旧包。遇到占用或路径不符时停止切换，保留可恢复材料。
+2. **在干净旁路准备目标包。** 旁路应与活动目录同卷，并位于所有技能发现目录之外。先备份安装登记。GitHub CLI 即使指定 `--dir` 也可能更新用户级技能锁，准备阶段可使用隔离的用户目录。使用固定标签时，将 `$stagingRoot` 设为干净旁路根目录、`$targetTag` 设为目标标签，再运行 `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$stagingRoot" --pin "$targetTag"`。也可完整复制经过核对的备份到旁路。逐一核对相对路径、大小写、文件数和 SHA-256，拒绝多余文件；使用安装器时，核对其加入的来源元数据，并将其余文件及入口可移植内容与固定源码比对。
+3. **保全当前版本后受控切换。** 在发现目录之外保全原活动目录的完整内容并核对清单。从原活动路径移开已保全的目录，再将已验证候选整体切入该真实路径。只合并目标技能的来源登记，核实其他条目及原安装时间未变。备份和停用副本留在发现范围外。若切换或核验失败，保留失败副本和证据，在原活动路径空出后整体恢复已验证的旧包。遇到占用或路径不符时停止切换，保留可恢复材料。
 4. **读回安装和宿主发现。** 核对活动目录的实际文件清单、摘要和来源。以桌面同版原生 `skills/list(forceReload=true)` 或宿主的等价方式，确认日常项目上下文仅发现一个启用的预期用户级入口，路径正确且发现错误为零。发生回切时对恢复结果做同样复核。桌面菜单点选及回合内加载各需实际验证。
 
 [历史覆盖演练](#release-v1-5-0-and-local-installation-2026-10-28)曾留下 11 个旧文件和错误大小写。[v1.6.0 双机安装](#codex-user-installation-verification-2026-12-09)核实了干净候选、备份、切换和原生发现；故障回切仍需独立证据。

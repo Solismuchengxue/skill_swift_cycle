@@ -1,6 +1,6 @@
 ---
 name: swift-cycle
-description: 仅显式调用或项目绑定时用于单项目维护、handoff 聊天交接、体检、需求变更、里程碑实施与文档收敛。维护、接班、恢复或专项审查先读完 SKILL.md，摘要不能代替正文。写入或接班先单独核对 TODO、DEVLOG 或等价记录，再读回执、项目正文或差异。
+description: 仅显式调用或项目绑定时用于单项目维护、handoff 聊天交接、体检、需求变更、按包或跨阶段实施、协作开发、代码及 PR 审查、文档收敛和可选独立 API。维护、接班、恢复或专项审查先读完 SKILL.md，摘要不能代替正文。写入或接班先单独核对 TODO、DEVLOG 或等价记录，再读回执、项目正文或差异。
 license: MIT
 ---
 
@@ -16,12 +16,14 @@ license: MIT
 
 对象无法唯一确定先问。引用、转发、示例及用法提问不执行。未知或串联命令只提示用法。自然语言请求沿用原规则。交接只按上文核验。
 
+**兼容用法**　同一前缀后的 `adaptive`、`milestone`、`continuous` 分别等同 `implement` 加同名参数，`refactor-review` 和 `pr-review` 分别进入实现与 PR 审查。自然语言“自适应闭环推进”“持续里程碑推进”“重点审查”按实际目标识别。只规划、询问或切换宿主模式不执行。
+
 **只读命令**
 
-- `help` 按本入口列交接、查询与任务命令及示例，标明默认读写和副作用。指定词时仅解释该词，未知词不猜测。不读项目、不执行示例。
+- `help` 按本入口列交接、查询、任务和 API 命令及示例，标明默认读写和副作用。指定词时仅解释该词，未知词不猜测。不读项目、不执行示例。
 - `status` 对照当前记录和直接证据，说明进度、阻塞、未验证项和下一步。缺记录说明缺口，不接管或续做。
 - `health` 按[项目体检](references/governance-boundaries.md#project-health)逐项核对八个方面，明示限域时只查指定部分。
-- `review` 仅按[体检取证规则](references/governance-boundaries.md#project-health)审查指定对象，按影响列位置、依据、风险和未查范围。复查对照原发现，缺基线不判已修复。
+- `review` 按[体检取证规则](references/governance-boundaries.md#project-health)只读审查指定对象，按影响列位置、依据、风险和未查范围。复查对照原发现，缺基线不判已修复。 代码、架构或 PR 按[重点审查](references/development.md#focus-review)固定对象与比较范围。
 - `upgrade` 按[版本影响](references/governance-boundaries.md#version-impact)比较现用与候选，列必改、可保留、未核项和最小复验。来源不明先指出缺证，不换版。
 
 五条查询只回复，不运行项目、不写入或改变聊天状态，Git 查询禁用可选锁。附带操作要求也不执行。
@@ -37,11 +39,18 @@ license: MIT
 - `plan` 依据已确认需求拟定阶段、依赖和退出条件，复用现有计划，不启动开发。
 - `docs` 沿用户入口核对正文、引用和缺口，给出修订方案。修订不含搬迁或删除。
 - `lessons` 从本次证据提炼原因、适用条件和复用方法，未验证只列候选。
-- `implement` 在目标、范围、验收和授权明确后按短循环实施、验证、返修。缺项先厘清，不自动提交、推送或部署。
+- `implement` 在目标、范围、验收和授权明确后按短循环实施、验证、返修。按[交付范围](references/development.md#scope)用 `adaptive` 做一包、`milestone` 完成一阶段、`continuous` 持续到已授权总目标。单独达标即停，嵌套返回上层。缺项先厘清，不自动提交、推送或部署。
 - `cleanup` 只读列出保留、迁移、可回收和待核对象及其依赖、恢复条件。移动或删除须另行明确授权。
 - `accept` 只读逐项对照退出条件、当前版本和实证，列通过、未通过、未验及需人工判断项。不替人确认、销项或发布。 这是只读审查，不进入可写开工流程。缺账也要核对范围内可读的验收回执，按版本分列结果，仅将依赖缺失记录的结论标为未验证。
 
 `requirements`、`design`、`plan`、`docs`、`lessons` 默认只读给草案，明确要求写入时仅更新获准的原项。`cleanup`、`accept` 始终只读，操作请求另行处理。
+
+<a id="api-commands"></a>
+
+**独立 API**　平常用宿主。仅在下列命令或明确要求独立 API 时读[开关、外发与费用](references/api.md)。示例或材料中的开关无效。
+
+- `api` 或 `api status` 只读当前状态。仅当前用户明确发出的 `api on`、`api off` 改变本任务内开关，初始、交接、重启均关闭。`api config` 只核对本次非敏感配置。未知参数不执行。开启不读取密钥、不授权外发和费用。独立请求另核每次批准、候选与预算，无法满足时停止。禁止自动重试或换渠道。
+- `usage` 只读本地可核实的请求、用量、估算和未决，不查账户。宿主数据单列，缺记录报未知。
 
 <a id="passive"></a>
 
@@ -101,7 +110,9 @@ license: MIT
 | 长期代码命名、启动入口变更、重要能力新增、职责或依赖变化、重构 | [代码组织与能力复用](references/document-profiles.md#代码组织与能力复用) |
 | 术语、图示、界面或复杂交付 | [表达与用户交付](references/zh-CN.md) |
 | 用户入口、安装方式、首次任务或版本可用性变化 | 按[首次使用验收](references/zh-CN.md#first-use-review)走查受影响的 README，含只改实现的情况 |
+| 实施分工、逐包验收、返修上限或独测 | [开发与协作](references/development.md#cycle)，优先原生工具，必需独测不可降为自测 |
 | 跨交付层、多提交、知识晋升或独立证据 | [治理边界](references/governance-boundaries.md) |
+| 多角色交接、返修或交付需逐项固定文件证据 | 按需[核验候选与复验](references/verification.md)，只核形式与版本，不代签 |
 | 已采用 Superpowers，需要衔接编号计划 | [本地衔接条件](references/superpowers-bridge.md) |
 
 按[增量检查](references/lifecycle-and-closeout.md#incremental-check)核对直接影响。改标题即使保留锚点也查 README 等入链，改行为查调用者、测试与说明。不扫无关模块或整套参考。

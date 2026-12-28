@@ -18,22 +18,22 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 ## 🧩 How the pieces fit together
 
-![Swift Cycle M20 project workflow from setup to verification, rework, documentation and optional handoff](docs/images/swift_cycle_capabilities_en.svg)
+![Swift Cycle 2.0 project workflow from setup to verification, rework, documentation and optional handoff](docs/images/swift_cycle_capabilities_en.svg)
 
-[Open the full map](docs/images/swift_cycle_capabilities_en.svg) · The map shows `main` at M20. The v1.9.0 release uses natural language.
+[Open the full map](docs/images/swift_cycle_capabilities_en.svg) · Work with one agent or a team. Independent API checks are optional.
 
 <a id="active"></a>
 
 ## 🎯 Active skills · Chat commands
 
-**On `main`** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
+**In Swift Cycle 2.0** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
 
 **Read-only checks**
 
 - **[`$swift-cycle help`](docs/MANUAL.md#readonly-commands)** — List commands and permissions. Add `handoff` for help without transferring.
 - **[`$swift-cycle status`](docs/MANUAL.md#project-setup)**<a id="project-setup"></a> — Check progress, blockers and next steps.
 - **[`$swift-cycle health`](docs/MANUAL.md#health)**<a id="health"></a> — Check eight areas for gaps across the project.
-- **[`$swift-cycle review`](docs/MANUAL.md#health)** — Review a target such as `README.md`.
+- **[`$swift-cycle review`](docs/MANUAL.md#health)** — Review docs, code, architecture or a fixed PR revision without making changes.
 - **[`$swift-cycle upgrade`](docs/MANUAL.md#readonly-commands)** — Assess a version change without installing it.
 - **[`$swift-cycle cleanup`](docs/MANUAL.md#documentation)**<a id="documentation"></a> — Propose cleanup without moving or deleting files.
 - **[`$swift-cycle accept`](docs/MANUAL.md#delivery)**<a id="delivery"></a> — Check evidence without signing off or closing tasks.
@@ -50,8 +50,13 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 - **[`$swift-cycle init`](docs/MANUAL.md#project-setup)** — Initialize missing essentials without binding the project.
 - **[`$swift-cycle adopt`](docs/MANUAL.md#project-setup)** — Integrate ongoing use into project instructions without initialization.
-- **[`$swift-cycle implement`](docs/MANUAL.md#implementation)**<a id="implementation"></a> — Implement, verify and fix within the agreed scope.
+- **[`$swift-cycle implement`](docs/MANUAL.md#implementation)**<a id="implementation"></a> — Deliver one work package, a milestone or an agreed goal. Delegate when needed, verify and retest.
 - **[`$swift-cycle handoff`](docs/MANUAL.md#handoff)** — Send alone to create a successor chat. The source is archived after confirmed receipt.
+
+**Optional independent API**
+
+- **[`$swift-cycle api`](docs/MANUAL.md#api-commands)** — Check settings or switch request preparation on or off. Sending requires separate approval.
+- **[`$swift-cycle usage`](docs/MANUAL.md#api-commands)** — Inspect local token counts, estimated cost and pending reservations.
 
 <a id="how-it-works"></a>
 <a id="shared-truth-and-local-execution"></a>
@@ -95,10 +100,18 @@ These steps run only during a task, never in the background. Read-only requests 
 
 ## 🚀 Install and try it
 
-For a fresh install of v1.9.0 in Codex on Windows, use PowerShell 7 and a GitHub CLI that supports `gh skill install`. If you already have a copy, check the [update and rollback steps](docs/compatibility.md#codex-installation-and-rollback) first.
+In 2.0, basic project work needs no scripts. Optional [evidence checks](skills/swift-cycle/references/verification.md) and the Windows project lookup fallback use Node.js 24 LTS or a compatible version, with no Python or npm dependencies.
+
+**For one Codex project**, run this in the project root to install from the default branch. If you have an existing copy, follow [update and rollback](docs/compatibility.md#codex-installation-and-rollback) first. Keep a single active copy.
+
+```sh
+npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
+```
+
+**For a fixed user-wide install** on Windows, choose the following GitHub CLI command for [v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0). Use just one of these methods.
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v1.9.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.0.0
 ```
 
 <a id="claude-code"></a>
@@ -122,7 +135,7 @@ The agent should point to the records behind its answer. If the records are miss
 
 **Sample answer** · In a [read-only handoff](docs/MANUAL.md#preview), the agent flagged a missing test for the year 2100 and kept the stage open.
 
-### 🔄 Move to a new chat (source version)
+### 🔄 Move to a new chat
 
 In a saved local project, send this line without backticks.
 
@@ -130,7 +143,7 @@ In a saved local project, send this line without backticks.
 $swift-cycle handoff
 ```
 
-If you installed Swift Cycle from the M14 source, you can also select Swift Cycle from the skill menu and add one space and `handoff`. The new chat verifies receipt before archiving only the original. [Requirements](docs/MANUAL.md#handoff) · Unavailable in v1.9.0.
+You can also select Swift Cycle from the skill menu and type one space followed by `handoff`. The new chat verifies receipt and authorization before archiving only the original. [Requirements](docs/MANUAL.md#handoff)
 
 ### ⚙️ Use it on future tasks
 
@@ -158,7 +171,9 @@ For maintenance or a focused review, read the full skill entry before opening th
 
 [Roadmap](docs/ROADMAP.md) · [Current work](TODO.md) · [Version and installation checks](docs/compatibility.md#status)
 
-The [unreleased M14 changes](docs/milestones/M14_PLAN.md#current-candidates) trace status updates back to the original task and distinguish a visual preview from a prototype you can try. They are not included in v1.9.0.
+**[2.0 roadmap](docs/ROADMAP.md#cycle-2)** · Swift Cycle combines implementation, review and optional API checks. Check existing bindings and back up each installation before retiring an entry. See the [migration scope](docs/milestones/M22_PLAN.md).
+
+[M14](docs/milestones/M14_PLAN.md#current-candidates) traces status updates to the original task and distinguishes a visual preview from a prototype you can try.
 
 The [M15 pilot](docs/milestones/M15_PLAN.md) starts a status update with the result, what remains unverified and the next step. Before editing, taking over or resuming work, read both project records in full. The [five source changes](docs/milestones/M15_PLAN.md#usage-candidates) came after the [usage comparison](docs/milestones/M15_PLAN.md#w9-second).
 
@@ -167,7 +182,7 @@ The [M17 source changes](docs/milestones/M17_PLAN.md#adaptation) follow project-
 Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks, regression tests and a [documentation comparison](tools/README.md#incremental) against the first parent. Official format validation stays local.
 
 - [User manual](docs/MANUAL.md) — Prompts, expected results and write permissions
-- [GitHub collaboration](docs/MANUAL.md#github-collaboration) — Optional in the source version. Keep work local or link a task to a draft PR.
+- [GitHub collaboration](docs/MANUAL.md#github-collaboration) — Keep work local or link a task to a draft PR.
 - [Design](DESIGN.md) — How the agent uses project records
 - [Lint and tests](tools/README.md) — Run local checks
 
