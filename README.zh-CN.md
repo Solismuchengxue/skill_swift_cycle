@@ -186,7 +186,7 @@ $swift-cycle handoff
 
 维护者可[核对入口读取](tools/README.md#复核技能入口读取)，按[首次使用要求](skills/swift-cycle/references/zh-CN.md#first-use-review)走查用户任务。历史实验及未验范围见[版本记录](docs/compatibility.md#status)。
 
-维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查、回归测试和[文档增量对照](tools/README.md#incremental)，官方格式校验留在本机。
+维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。[PR 工作流](tools/README.md#pr-checks)检查结构、运行回归并与第一父提交做[文档增量对照](tools/README.md#incremental)。官方格式校验留在本机。[M30](docs/milestones/M30_PLAN.md) 记录 CI 维护与待实测事项。
 
 - [使用手册](docs/MANUAL.zh-CN.md) · 查调用示例、预期结果和写入权限
 - [GitHub 协作](docs/MANUAL.zh-CN.md#github-collaboration) · 按需启用，支持只在本地工作或关联任务与草稿 PR

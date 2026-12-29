@@ -24,7 +24,11 @@ python -I -B -X utf8 -m unittest discover -s tests -v
 node --test --test-reporter=tap tests/handoff.test.mjs tests/verify.test.mjs tests/api.test.mjs
 ```
 
+<a id="pr-checks"></a>
+
 工作流 `.github/workflows/checks.yml` 在 PR 上比较合并结果与目标分支，检查空白错误和仓库结构，再运行四组 Python 回归、Node.js 24 LTS 离线回归和文档增量对照。任一组缺失、用例跳过或失败都会报错。使用标准 Windows 托管环境，只读访问仓库。官方技能格式校验与本地基线对照另跑。测试需能在本仓 `tmp/` 创建硬链接和目录联接。交接回归只使用临时登记库与源码断言，不创建或归档聊天，不等同于宿主实测。
+
+维护三个 Action 时，比对官方稳定标签与完整提交，读取相同提交的 `action.yml` 核实组件运行时和默认参数。保持检出深度为 2、禁止持久化凭据，按原方式运行测试。文档检查器不索引 `.github/`，另核对工作流差异、PR 实际检出的合并预览、步骤、测试数量和注解。变更未结事项时按[原始待办复核](#review-evidence)，保留需要人工判断的提示。
 
 检查其他项目时，先从项目指引、依赖配置和测试说明列出已有命令及来源，核实权限和依赖后再执行。只读盘点时保留已有进度记录，不运行可能写入的命令。缺工具或未获授权时标明未运行。测试通过后仍需按影响核对文档链接。
 

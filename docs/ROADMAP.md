@@ -1,5 +1,9 @@
 # Swift Cycle 产品路线图
 
+<a id="m30"></a>
+
+> **[M30 工程维护与历史待办收敛](milestones/M30_PLAN.md) 已验收**　三项 GitHub Actions 升级通过 Windows 检查。原十项待办已逐一核对，余下九项归入[四组现场观察](../TODO.md#跨阶段跟进)。现行发布版不变。
+
 <a id="cycle-21"></a>
 
 > **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0)**　[M27](milestones/M27_PLAN.md) 统一权限、推进和验收，[M28](milestones/M28_PLAN.md) 降低日常读取量，[M29](milestones/M29_PLAN.md) 复用程序规则并对照实际回合。已按[确认需求](engineering_standard.md#cycle-21)验收并发布。两台 Windows 主机均已完成[备份、更新和显式加载复验](compatibility.md#codex-user-installation-verification-v2-1-0)，待办见[项目进度](../TODO.md)。独立 API 关闭。
@@ -55,28 +59,21 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M27 功能归类与规则统一](milestones/M27_PLAN.md)<br>已发布 | 同一请求的权限、开工顺序、验收判据与停止点一致。 |
 | [M28 入口与按需阅读精简](milestones/M28_PLAN.md)<br>已发布 | 常用包基础必读正文减少 22.7%，专项检查按条件可达。 |
 | [M29 程序复用与综合回归](milestones/M29_PLAN.md)<br>已发布 | 旧接口和离线账目互读通过。[同题验证](milestones/M29_PLAN.md#native-pairs)区分判断、输入、缓存与输出。 |
+| [M30 工程维护与历史待办收敛](milestones/M30_PLAN.md)<br>验收通过 | [组件运行时](engineering_standard.md#m30)警告消失，原有检查保留。[十项去向](milestones/M30_PLAN.md#follow-up)可追溯。 |
 
 ## 依赖与推进顺序
 
 ```mermaid
-flowchart LR
-    A["M1–M5<br/>工程循环与体检"] --> B["M6–M9<br/>迁移与复查试点"]
-    B --> C["M10<br/>工程质量自动化"] --> D["M11<br/>任务交接"]
-    D --> E["M12<br/>持续迭代"] --> F["M13<br/>可选 GitHub 协作"]
-    F --> G["M14<br/>真实项目验证"] --> H["M15<br/>上下文治理"]
-    H --> I["M16<br/>治理自动化"]
-    I --> J["M17<br/>自适应检查"]
-    J --> K["M18<br/>命令化与能力体系"]
-    K --> L["M19<br/>按需加载与精简绑定"]
-    L --> M["M20<br/>技能加载与上下文效率"]
-    M --> N["M21<br/>首次使用验收"]
-    N --> O["M22<br/>范围与职责"] --> P["M23<br/>宿主协作"]
-    P --> Q["M24<br/>证据与交接"] --> R["M25<br/>独立 API"] --> S["M26<br/>集成与退役"]
-    S --> T["M27–M29<br/>统一规则与精简"]
-
-    style A fill:#dcfce7,stroke:#16a34a,color:#166534
-    style B fill:#dcfce7,stroke:#16a34a,color:#166534
-    style C fill:#dbeafe,stroke:#2563eb,color:#1e40af
+flowchart TB
+    subgraph base["工程治理"]
+        direction LR
+        A["M1–M9<br/>工程循环与迁移"] --> B["M10–M14<br/>协作与项目验证"] --> C["M15–M21<br/>上下文与首次使用"]
+    end
+    subgraph delivery["合并与维护"]
+        direction LR
+        D["M22–M26<br/>整合与退役"] --> E["M27–M29<br/>规则统一与精简"] --> F["M30<br/>工作流与待办"]
+    end
+    base --> delivery
 ```
 
 - **M3 → M4**　沿用接班、首败登记与按变化同步的验证。M3 两类接班任务的参考读取量下降，未观察到文档总写入次数下降。M4 单独核对了无变化接班和修正后重放，这两例均无写入。
@@ -97,6 +94,7 @@ flowchart LR
 - **M20 → M21**　只在用户入口或使用条件变化时补查首次任务，不给普通问答增加检查。
 - **M22 → M26**　先定职责再验证范围与停止条件。用同一候选核验规则约束独测和外部意见，最后对照旧使用场景。M15、M17、M21 保留的现场观察不随版本号关闭。
 - **M27 → M29**　先统一行为，再缩短高频路径，最后冻结同一候选做程序回归和宿主对照。各项证据见阶段计划，当前位置见[进度](../TODO.md)。
+- **M29 → M30**　保留已发布技能包，改进仓库 CI。按实际使用场景集中跟踪仍需现场证明的事项。
 
 ## 风险、待决事项与调整触发
 

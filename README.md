@@ -185,7 +185,7 @@ In a new chat, on a new package, after an update or when switching to edits, rea
 
 Maintainers can [check the entry text](tools/README.md#复核技能入口读取) and [walk through the first task](skills/swift-cycle/references/zh-CN.md#first-use-review). See [version history](docs/compatibility.md#status) for earlier comparisons and open questions.
 
-Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks, regression tests and a [documentation comparison](tools/README.md#incremental) against the first parent. Official format validation stays local.
+Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The [PR workflow](tools/README.md#pr-checks) checks structure, runs regressions and [compares documentation](tools/README.md#incremental) against the first parent. [M30](docs/milestones/M30_PLAN.md) covers CI maintenance and the remaining field checks. Official format validation stays local.
 
 - [User manual](docs/MANUAL.md) — Prompts, expected results and write permissions
 - [GitHub collaboration](docs/MANUAL.md#github-collaboration) — Keep work local or link a task to a draft PR.
