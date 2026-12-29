@@ -1,7 +1,7 @@
 interface:
   display_name: "Swift Cycle / 快速螺旋"
   short_description: "从需求、按包实施和多 Agent 协作到项目验收"
-  default_prompt: "请先读完 $swift-cycle 的 SKILL.md，按本次授权处理项目。可写任务先独立核对 TODO、DEVLOG 或等价记录，通过后再另行读取 README、源码或差异。"
+  default_prompt: "请先读完 $swift-cycle 的 SKILL.md，按本次授权处理项目。写入、接班或恢复请遵循入口的开工顺序，先读所需同版参考，再独立核对两类记录。"
 
 policy:
   allow_implicit_invocation: false

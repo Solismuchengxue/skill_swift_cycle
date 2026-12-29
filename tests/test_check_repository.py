@@ -5,6 +5,7 @@ import re
 import sys
 import unittest
 from unittest.mock import patch
+from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import check_repository as repo
@@ -29,12 +30,17 @@ class LifecycleTests(unittest.TestCase):
         cls.entry = repo.Page((package / "SKILL.md").read_text("utf-8"))
         page = repo.Page((package / "references/lifecycle-and-closeout.md").read_text("utf-8"))
         cls.sections = {}
+        cls.links = {}
         section = None
         for block in page.blocks:
             if block["type"] == "heading" and block["attrs"]["level"] <= 2:
                 section = repo.label(block)
                 cls.sections[section] = []
-            elif section and block["type"] == "list":
+                cls.links[section] = set()
+            if section:
+                cls.links[section].update(unquote(n["attrs"]["url"]) for n in repo.walk([block])
+                                          if n["type"] == "link")
+            if section and block["type"] == "list":
                 cls.sections[section].extend(repo.label(item) for item in block["children"])
             elif section and block["type"] == "paragraph":
                 cls.sections[section].append(repo.label(block))
@@ -44,8 +50,19 @@ class LifecycleTests(unittest.TestCase):
                             for block in self.sections[section]), (section, terms))
 
     def test_milestone_code_review_limits(self):
-        self.require_together("完成判断", "本期有代码变更", "补丁", "基线", "应用顺序", "可重建")
-        self.require_together("完成判断", "重复实现", "动态注册", "外部入口", "疑点", "不据此删除")
+        self.require_together("里程碑验收与技术债", "本期有代码变更", "补丁", "基线", "应用顺序", "可重建")
+        self.require_together("里程碑验收与技术债", "重复实现", "动态注册", "外部入口", "疑点", "不据此删除")
+
+    def test_conditional_checks_remain_reachable_from_required_sections(self):
+        for section, title, terms in (
+            ("每包同步与轻巡", "恢复核对", ("接续版本", "原工作树", "自动维护不能替代恢复")),
+            ("每包同步与轻巡", "打包与交互", ("实际入包", "分发许可")),
+            ("完成判断", "里程碑验收与技术债", ("总体退出条件", "人工确认")),
+            ("完成判断", "运行与复评", ("环境", "恢复条件", "窗口")),
+        ):
+            with self.subTest(section=section, title=title):
+                self.assertIn("#" + title, self.links[section])
+                self.require_together(title, *terms)
 
     def test_maintenance_rules_keep_exceptions_with_triggers(self):
         profiles = (repo.ROOT / repo.PACKAGE / "references/document-profiles.md").read_text("utf-8")
@@ -600,6 +617,49 @@ class RepositoryTests(unittest.TestCase):
             for guide in repo.GUIDES:
                 self.assertIn(f"$swift-cycle {alias} ", (repo.ROOT / guide).read_text("utf-8"))
 
+    def test_permission_groups_reject_moves_even_when_all_commands_are_present(self):
+        for f in (repo.PACKAGE + "SKILL.md", *repo.GUIDES):
+            text = (repo.ROOT / f).read_text("utf-8")
+            prefix = "$swift-cycle " if f in repo.GUIDES else ""
+            row = next(s for s in text.splitlines() if s.startswith("- `" + prefix + "accept"))
+            moved = text.replace(row + "\n", "").replace("- `" + prefix + "init", row + "\n- `" + prefix + "init")
+            errors = []
+            repo.check_command_groups(f, repo.Page(moved), errors)
+            self.assertTrue(any("#readonly-commands" in e for e in errors), errors)
+            self.assertTrue(any("#project-commands" in e for e in errors), errors)
+
+    def test_command_examples_require_visible_prefix_and_permitted_role(self):
+        for guide in repo.GUIDES:
+            text = (repo.ROOT / guide).read_text("utf-8")
+            changed = text.replace("- `$swift-cycle cleanup ", "- `cleanup ", 1)
+            errors = []
+            repo.check_command_groups(guide, repo.Page(changed), errors)
+            self.assertIn("#readonly-commands", "\n".join(errors))
+            self.assertIn("开启逐包自动验收", text)
+        self.assertEqual(len(repo.ACTIVE_ROUTES), 18)
+        self.assertEqual([name for name, _ in repo.COMMAND_GROUPS["project-commands"]],
+                         ["init", "adopt", "implement"])
+
+    def test_fenced_and_empty_examples_do_not_satisfy_a_group(self):
+        path = repo.PACKAGE + "SKILL.md"
+        text = (repo.ROOT / path).read_text("utf-8")
+        row = next(s for s in text.splitlines() if s.startswith("- `usage`"))
+        for replacement in ("", "-", "\n```text\n" + row + "\n```"):
+            errors = []
+            repo.check_command_groups(path, repo.Page(text.replace(row, replacement)), errors)
+            self.assertIn("#api-commands", "\n".join(errors))
+
+    def test_read_only_and_stop_boundaries(self):
+        package = repo.ROOT / repo.PACKAGE
+        entry = (package / "SKILL.md").read_text("utf-8")
+        section = entry.split('id="readonly-commands">', 1)[1].split('id="task-commands">', 1)[0]
+        for term in ("只读", "不运行项目", "不移动或删除", "不代签", "缺账", "按版本", "未验证"):
+            self.assertIn(term, section)
+        scope = (package / "references/development.md").read_text("utf-8").split('id="cycle">', 1)[0]
+        for term in ("用户叫停", "达标即停", "上层", "本层尚未达标", "不另起循环"):
+            self.assertIn(term, scope)
+        self.assertIn("开启逐包自动验收", (package / "templates/AGENTS.md").read_text("utf-8"))
+
     def test_installed_modules_are_explicit(self):
         original = repo.manifest(repo.ROOT)
         for extra in ("scripts/verify_local_project.py", "package.json", "scripts/other.mjs"):
@@ -701,11 +761,11 @@ class RepositoryTests(unittest.TestCase):
             svg = (repo.ROOT / path).read_text("utf-8")
             for before, after, message in (
                 ("18 ", "17 ", "expected source label"),
-                ("v2.0.0", "v1.8.0", "expected stable label"),
+                (repo.RELEASE, "v1.8.0", "expected stable label"),
                 ('id="repair"', 'id="old"', "missing arrow repair"),
                 ('data-actions="status upgrade"', 'data-actions="help upgrade"', "active skills"),
                 ('class="check"', 'class="old"', "setup missing check description"),
-                ('data-checks="1 11 12"', 'data-checks="11 12"', "passive checks"),
+                ('data-checks="1 2 3"', 'data-checks="2 3"', "passive checks"),
                 ("</svg>", "", "invalid SVG"),
             ):
                 with self.subTest(path=path, before=before):
@@ -722,8 +782,8 @@ class RepositoryTests(unittest.TestCase):
 
     def test_plain_link_cannot_replace_embedded_map(self):
         for path in (*repo.LANDINGS, "DESIGN.md"):
-            text = (repo.ROOT / path).read_text("utf-8").replace("![Swift Cycle 2.0", "[Swift Cycle 2.0")
-            self.assertIn(f"{path}: expected 2.0 capability map", self.with_changes(**{path: text}))
+            text = (repo.ROOT / path).read_text("utf-8").replace("![Swift Cycle ", "[Swift Cycle ")
+            self.assertIn(f"{path}: expected {repo.RELEASE_SERIES} capability map", self.with_changes(**{path: text}))
 
     def test_empty_homepage_entry_reports_location(self):
         f = repo.LANDINGS[0]
@@ -854,12 +914,19 @@ class RepositoryTests(unittest.TestCase):
                 text = (repo.ROOT / path).read_text("utf-8").split('<a id="automatic">', 1)[1]
                 return re.split(r"^#{2,3} ", text, maxsplit=2, flags=re.M)[1]
 
-            names = re.findall(r"^- \*\*(.+?)\*\*", passive(home), re.M)
+            overview = passive(home)
+            groups = re.split(r"^\*\*.+?\*\*$", overview, flags=re.M)
+            self.assertEqual([group.count("- **") for group in groups], [0, 3, 4, 4, 3, 4])
+            names = re.findall(r"^- \*\*(.+?)\*\*", overview, re.M)
             self.assertEqual(len(names), 18)
             manual = passive(guide)
-            for name in names:
-                with self.subTest(guide=guide, name=name):
-                    self.assertIn(f"**{name}**", manual)
+            rows = re.findall(r"^\| \*\*(.+?)\*\*", manual, re.M)
+            self.assertEqual([title.removesuffix(" · v1.9.0") for title in rows], names)
+            for line in overview.splitlines():
+                if line.startswith("- **"):
+                    description = line.split("**", 2)[-1].lstrip(" —　")
+                    self.assertTrue(description)
+                    self.assertNotIn(description, manual)
 
     def test_summary_detects_parallel_row_loss(self):
         for key in ("health", "automatic"):

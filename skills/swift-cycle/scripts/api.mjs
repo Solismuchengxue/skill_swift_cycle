@@ -4,8 +4,9 @@ import { fstatSync, lstatSync, openSync, readSync, closeSync } from 'node:fs'
 import { join, relative, isAbsolute, sep } from 'node:path'
 import { freezeCandidate } from './verify.mjs'
 import { parseStrictJson } from './strict-json.mjs'
-import { check, keys, digest, positive, cost, directory, usage, reserve } from './api-usage.mjs'
+import { check, checkOptions, keys, digest, positive, cost, directory, usage, reserve } from './api-usage.mjs'
 
+const limits = Object.freeze({defaultProtocol:'responses', maxTimeoutMs:120000, maxFiles:16, maxWireBytes:131072})
 const routes = {
   responses:'https://api.openai.com/v1/responses',
   chat:'https://api.openai.com/v1/chat/completions'
@@ -47,16 +48,14 @@ function before(root,vault,mode,session,packet) {
   const {plan,task,paths,policy:p} = packet
   keys(p,'request organization project credentialRef model effort tier inputLimit outputLimit budget rates priceRef expires timeoutMs'+
     (Object.hasOwn(p,'protocol')?' protocol':''))
-  const protocol = Object.hasOwn(p,'protocol') ? p.protocol : 'responses'
-  check(['responses','chat'].includes(protocol))
+  const protocol = Object.hasOwn(p,'protocol') ? p.protocol : limits.defaultProtocol
+  checkOptions(protocol,p.effort,p.tier)
   check(/^[0-9a-f]{32}$/.test(p.request) && typeof p.request === 'string')
   for (const s of [p.organization,p.project,p.credentialRef,p.model,p.priceRef])
     check(safe(s) && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(s))
-  check(['none','minimal','low','medium','high','xhigh'].includes(p.effort))
-  check(['default','priority','flex'].includes(p.tier))
-  check(positive(p.timeoutMs) <= 120000 && positive(p.outputLimit) <= 100000)
+  check(positive(p.timeoutMs) <= limits.maxTimeoutMs && positive(p.outputLimit) <= 100000)
   check(positive(p.expires) > Date.now() && p.expires <= Date.now()+900000)
-  check(safe(task) && task.length <= 2048 && Array.isArray(paths) && paths.length && paths.length <= 16)
+  check(safe(task) && task.length <= 2048 && Array.isArray(paths) && paths.length && paths.length <= limits.maxFiles)
   for (const path of [...plan.inputs,...plan.outputs,...plan.dependencies,...plan.replay.map(x=>x.failure.path)])
     check(safe(path) && !sensitive.test(path.normalize('NFKC')))
   const frozen = freezeCandidate(root,plan)
@@ -76,7 +75,7 @@ function before(root,vault,mode,session,packet) {
     : {...shared,messages:[{role:'system',content:system},{role:'user',content:payload}],
       max_completion_tokens:p.outputLimit,reasoning_effort:p.effort,response_format:{type:'json_schema',json_schema:format}})
   const bytes = Buffer.byteLength(body)
-  check(bytes <= 131072 && positive(p.inputLimit) >= bytes && p.inputLimit <= 10000000)
+  check(bytes <= limits.maxWireBytes && positive(p.inputLimit) >= bytes && p.inputLimit <= 10000000)
   const amount = cost(p.rates,{input:p.inputLimit,output:p.outputLimit,cached:null,reasoning:null})
   check(amount <= positive(p.budget))
   const endpoint = routes[protocol]
@@ -201,21 +200,23 @@ export function createApi({root,vault,mock}={}) {
     check(session && outside(directory(root),directory(vault)) && outside(vault,root))
     return before(root,vault,mode,session,packet)
   }
+  const status = () => ({mode,enabled:session!==null})
+  function preview(input) {
+    if (!session) return blocked('OFF')
+    try {
+      const {intent,approval} = prepare(structuredClone(input))
+      return {status:'PREVIEW',intent,approval}
+    } catch { return blocked('POLICY_OR_SCOPE') }
+  }
   return {
-    status:()=>({mode,enabled:session!==null}),
-    on(){ revoke(); session=randomUUID(); return this.status() },
-    off(){ revoke(); return this.status() },
+    status,
+    on(){ revoke(); session=randomUUID(); return status() },
+    off(){ revoke(); return status() },
     usage:()=>usage(vault,mode),
+    preview,
+    // Keep config(packet) for existing callers. Only preview reads materials.
     config(input) {
-      if (input === undefined) {
-        return {mode, enabled:session !== null, routes:{...routes}, defaultProtocol:'responses',
-          maxTimeoutMs:120000, maxFiles:16, maxWireBytes:131072}
-      }
-      if (!session) return blocked('OFF')
-      try {
-        const {intent,approval} = prepare(structuredClone(input))
-        return {status:'PREVIEW',intent,approval}
-      } catch { return blocked('POLICY_OR_SCOPE') }
+      return input === undefined ? {...status(),routes:{...routes},...limits} : preview(input)
     },
     async send(input,operation) {
       if (!session) return blocked('OFF')

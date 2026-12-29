@@ -1,5 +1,9 @@
 # Swift Cycle 产品路线图
 
+<a id="cycle-21"></a>
+
+> **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0)**　[M27](milestones/M27_PLAN.md) 统一权限、推进和验收，[M28](milestones/M28_PLAN.md) 降低日常读取量，[M29](milestones/M29_PLAN.md) 复用程序规则并对照实际回合。按[已确认需求](engineering_standard.md#cycle-21)完成本地验收。[交付与安装进度](../TODO.md)单独核对。独立 API 关闭。
+
 <a id="cycle-2"></a>
 
 > **[Swift Cycle v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0)**　已发布并完成[双机安装和显式加载](compatibility.md#codex-user-installation-verification-2026-12-29)。按[确认需求](engineering_standard.md#cycle-2)合并治理、开发与审查。独立 API 默认关闭，两种协议做了离线验证。[M26 验收](milestones/M26_PLAN.md#当前状态与下一步) · [进度与未决项](../TODO.md)
@@ -47,7 +51,10 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M23 开发推进与协作](milestones/M23_PLAN.md)<br>规则与实测通过 | 三种实施范围在正确边界返回，重点审查固定对象。可独立任务交给宿主，缺人、禁派与缺证不得误签。 |
 | [M24 证据与交接](milestones/M24_PLAN.md)<br>本机与离线回归通过 | 在无 Python 的安装包中验证同版、首败与返修，原交接正反例保持有效。 |
 | [M25 独立 API](milestones/M25_PLAN.md)<br>离线验收通过 | 两种协议共享授权与限额，关闭零请求，超时重启不重发。离线与真实账户证据分开。 |
-| [M26 集成与退役](milestones/M26_PLAN.md)<br>已发布并完成切换 | [双机验收](compatibility.md#codex-user-installation-verification-2026-12-29)确认单一入口和显式加载。移出旧技能，保留恢复点和排除项。 | |
+| [M26 集成与退役](milestones/M26_PLAN.md)<br>已发布并完成切换 | [双机验收](compatibility.md#codex-user-installation-verification-2026-12-29)确认单一入口和显式加载。后续完成剩余绑定迁移与旧技能退役，保留恢复点。 |
+| [M27 功能归类与规则统一](milestones/M27_PLAN.md)<br>本地通过 | 同一请求的权限、开工顺序、验收判据与停止点一致。 |
+| [M28 入口与按需阅读精简](milestones/M28_PLAN.md)<br>本地通过 | 常用包基础必读正文减少 22.7%，专项检查按条件可达。 |
+| [M29 程序复用与综合回归](milestones/M29_PLAN.md)<br>本地通过 | 旧接口和离线账目互读通过。[同题验证](milestones/M29_PLAN.md#native-pairs)区分判断、输入、缓存与输出。 |
 
 ## 依赖与推进顺序
 
@@ -65,6 +72,7 @@ flowchart LR
     M --> N["M21<br/>首次使用验收"]
     N --> O["M22<br/>范围与职责"] --> P["M23<br/>宿主协作"]
     P --> Q["M24<br/>证据与交接"] --> R["M25<br/>独立 API"] --> S["M26<br/>集成与退役"]
+    S --> T["M27–M29<br/>统一规则与精简"]
 
     style A fill:#dcfce7,stroke:#16a34a,color:#166534
     style B fill:#dcfce7,stroke:#16a34a,color:#166534
@@ -88,6 +96,7 @@ flowchart LR
 - **M19 → M20**　区分日常确认与整包审计，明确新任务重读和同包复用条件。
 - **M20 → M21**　只在用户入口或使用条件变化时补查首次任务，不给普通问答增加检查。
 - **M22 → M26**　先定职责再验证范围与停止条件。用同一候选核验规则约束独测和外部意见，最后对照旧使用场景。M15、M17、M21 保留的现场观察不随版本号关闭。
+- **M27 → M29**　先统一行为，再缩短高频路径，最后冻结同一候选做程序回归和宿主对照。各项证据见阶段计划，当前位置见[进度](../TODO.md)。
 
 ## 风险、待决事项与调整触发
 

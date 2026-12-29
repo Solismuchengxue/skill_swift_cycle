@@ -18,7 +18,7 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 ## 🧩 How the pieces fit together
 
-![Swift Cycle 2.0 project workflow from setup to verification, rework, documentation and optional handoff](docs/images/swift_cycle_capabilities_en.svg)
+![Swift Cycle 2.1 project workflow from setup to verification, rework, documentation and optional handoff](docs/images/swift_cycle_capabilities_en.svg)
 
 [Open the full map](docs/images/swift_cycle_capabilities_en.svg) · Work with one agent or a team. Independent API checks are optional.
 
@@ -26,7 +26,7 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 ## 🎯 Active skills · Chat commands
 
-**In Swift Cycle 2.0** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
+**In Swift Cycle 2.1** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
 
 **Read-only checks**
 
@@ -46,11 +46,14 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 - **[`$swift-cycle docs`](docs/MANUAL.md#documentation)** — Find documentation gaps and suggest edits.
 - **[`$swift-cycle lessons`](docs/MANUAL.md#experience)**<a id="experience"></a> — Extract lessons supported by evidence.
 
-**Can change files or chats**
+**Project changes**
 
 - **[`$swift-cycle init`](docs/MANUAL.md#project-setup)** — Initialize missing essentials without binding the project.
 - **[`$swift-cycle adopt`](docs/MANUAL.md#project-setup)** — Integrate ongoing use into project instructions without initialization.
 - **[`$swift-cycle implement`](docs/MANUAL.md#implementation)**<a id="implementation"></a> — Deliver one work package, a milestone or an agreed goal. Delegate when needed, verify and retest.
+
+**Chat transfer · send alone**
+
 - **[`$swift-cycle handoff`](docs/MANUAL.md#handoff)** — Send alone to create a successor chat. The source is archived after confirmed receipt.
 
 **Optional independent API**
@@ -67,26 +70,37 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 With Swift Cycle loaded, the agent applies the checks that fit the current task.
 
+**Starting a task**
+
 - **Starting work** — Review progress and lessons before taking over, resuming work or making changes.
-- **Hidden assumptions** — Even when tests pass, look for assumptions the requirements, design and tests may all have missed.
-- **Reuse** — Before adding a feature or refactoring, check whether existing code can be reused or extended.
-- **Impact analysis** — Identify callers, tests and instructions affected by the change.
-- **Immediate verification** — After each small step, start by testing the part most likely to break.
-- **Issue tracking** — Log confirmed defects, failures in agreed checks and delivery blockers, then verify any fixes.
-- **Documentation updates** — When progress or behavior changes, update only the affected tasks, design notes and instructions.
-- **Capturing lessons** — Record when a useful approach applies and why it worked.
-- **Continuing work** — Keep going while the goal, scope and permissions hold, pausing when a change calls for your decision.
-- **Completion checks** — Check results, supporting evidence and any required human confirmation against the acceptance criteria.
-
-**Targeted checks**
-
 - **Temporary files and recovery** — Check scratch space before writing and recovery options before cleanup.
 - **Binding and record protection** — Preserve project rules and trace missing records before rebuilding.
+
+**Analysis and design**
+
+- **Hidden assumptions** — Even when tests pass, look for assumptions the requirements, design and tests may all have missed.
+- **Reuse** — Before adding a feature or refactoring, check whether existing code can be reused or extended.
 - **Visual explanations** — Compare alternatives and provide an interactive example when requested.
-- **External reviews and tools** — Compare prior findings on request without scheduling checks.
+- **Impact analysis** — Identify callers, tests and instructions affected by the change.
+
+**Implementation**
+
+- **Immediate verification** — After each small step, start by testing the part most likely to break.
+- **Issue tracking** — Log confirmed defects, failures in agreed checks and delivery blockers, then verify any fixes.
 - **Durable names** — Name long-lived modules and tests by responsibility.
-- **Technical debt** — Check patches and duplication when closing a code milestone.
 - **Startup checks** — Check callers, packaging and rollback when startup changes.
+
+**Acceptance**
+
+- **Completion checks** — Check results, supporting evidence and any required human confirmation against the acceptance criteria.
+- **External reviews and tools** — Compare prior findings on request without scheduling checks.
+- **Technical debt** — Check patches and duplication when closing a code milestone.
+
+**Ongoing maintenance**
+
+- **Documentation updates** — When progress or behavior changes, update only the affected tasks, design notes and instructions.
+- **Capturing lessons** — Record when a useful approach applies and why it worked.
+- **Continuing work** — Continue within the agreed scope until the goal is met. A nested task returns its result to the parent.
 - **Instructions and records** — Look for stale instructions and duplicate records at handover.
 
 <a id="governance-boundaries"></a>
@@ -100,7 +114,7 @@ These steps run only during a task, never in the background. Read-only requests 
 
 ## 🚀 Install and try it
 
-In 2.0, basic project work needs no scripts. Optional [evidence checks](skills/swift-cycle/references/verification.md) and the Windows project lookup fallback use Node.js 24 LTS or a compatible version, with no Python or npm dependencies.
+In 2.1, basic project work needs no scripts. Optional [evidence checks](skills/swift-cycle/references/verification.md) and the Windows project lookup fallback use Node.js 24 LTS or a compatible version, with no Python or npm dependencies.
 
 **For one Codex project**, run this in the project root to install from the default branch. If you have an existing copy, follow [update and rollback](docs/compatibility.md#codex-installation-and-rollback) first. Keep a single active copy.
 
@@ -108,10 +122,10 @@ In 2.0, basic project work needs no scripts. Optional [evidence checks](skills/s
 npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
 ```
 
-**For a fixed user-wide install** on Windows, choose the following GitHub CLI command for [v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0). Use just one of these methods.
+**For a fixed user-wide install** on Windows, choose the following GitHub CLI command for [v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0). Use just one of these methods.
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.0.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.1.0
 ```
 
 <a id="claude-code"></a>
@@ -151,11 +165,7 @@ To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md
 
 [Project setup](docs/MANUAL.md#project-setup) explains how to adopt the skill, initialize project files and enable automatic maintenance of progress notes and lessons. You can choose each separately. Installation alone enables none of them. When [adopting in an existing project](docs/milestones/M17_PLAN.md#field-binding), update the relevant instructions in place and keep project-specific exceptions.
 
-The [M20 update](docs/milestones/M20_PLAN.md) keeps [M19](docs/milestones/M19_PLAN.md) package checks with the installer. Check progress using relevant evidence. Before maintenance in a new chat, on a new task, after an update, or when moving from review to edits, reread the full entry and only the references you need.
-
-The [M21 source changes](docs/milestones/M21_PLAN.md) check the first task when setup, access or version availability changes. A maintainer test alone cannot show that a new user can follow the instructions.
-
-For maintenance or a focused review, read the full skill entry before opening the relevant references. Recover any missing sections if the output is truncated. Maintainers can [compare captured text with the entry](tools/README.md#复核技能入口读取).
+In a new chat, on a new package, after an update or when switching to edits, read the complete entry and the relevant references from the same version. Before edits, takeover or recovery, then read both project records separately. A status check needs only the relevant evidence. Projects can enable [per-package checks](docs/MANUAL.md#implementation) separately.
 
 <a id="compatibility-and-boundaries"></a>
 <a id="help"></a>
@@ -171,13 +181,9 @@ For maintenance or a focused review, read the full skill entry before opening th
 
 [Roadmap](docs/ROADMAP.md) · [Current work](TODO.md) · [Version and installation checks](docs/compatibility.md#status)
 
-**[2.0 roadmap](docs/ROADMAP.md#cycle-2)** · Swift Cycle combines implementation, review and optional API checks. Check existing bindings and back up each installation before retiring an entry. See the [migration scope](docs/milestones/M22_PLAN.md).
+**[Swift Cycle 2.1](docs/ROADMAP.md#cycle-21)** · Commands now follow the same permission groups in the entry and both guides. The entry and two required sections use 22.7% fewer UTF-8 bytes. [See the comparison and its limits](docs/milestones/M29_PLAN.md#native-pairs).
 
-[M14](docs/milestones/M14_PLAN.md#current-candidates) traces status updates to the original task and distinguishes a visual preview from a prototype you can try.
-
-The [M15 pilot](docs/milestones/M15_PLAN.md) starts a status update with the result, what remains unverified and the next step. Before editing, taking over or resuming work, read both project records in full. The [five source changes](docs/milestones/M15_PLAN.md#usage-candidates) came after the [usage comparison](docs/milestones/M15_PLAN.md#w9-second).
-
-The [M17 source changes](docs/milestones/M17_PLAN.md#adaptation) follow project-specific records, trace open tasks through edits and check each acceptance claim against evidence for the relevant version and scope. If later work depends on temporary files, [check their location and references](docs/milestones/M17_PLAN.md#field-materials) before closing the task. [Maintenance checks](docs/milestones/M17_PLAN.md#field-candidates) cover naming, launch paths, leftover code and stale instructions. Snapshot tools remain optional.
+Maintainers can [check the entry text](tools/README.md#复核技能入口读取) and [walk through the first task](skills/swift-cycle/references/zh-CN.md#first-use-review). See [version history](docs/compatibility.md#status) for earlier comparisons and open questions.
 
 Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The PR workflow runs structure checks, regression tests and a [documentation comparison](tools/README.md#incremental) against the first parent. Official format validation stays local.
 

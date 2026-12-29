@@ -11,9 +11,9 @@
 
 ## 程序接口
 
-聊天命令由宿主解释。用 Node.js 24 LTS 或兼容版本从已核实的安装目录加载[请求模块](../scripts/api.mjs)。任务状态由当前宿主维护，不写配置，不启动服务。只在明确的本次操作内使用同一实例。单独执行 `node "<技能目录>/scripts/api.mjs" status` 或 `config` 只显示新进程默认值，`usage "<专用目录绝对路径>"` 只核对已有实付记录，不提供命令行发送入口。
+聊天命令由宿主解释。用 Node.js 24 LTS 或兼容版本从已核实的安装目录加载[请求模块](../scripts/api.mjs)。任务状态由当前宿主维护，不写配置，不启动服务。只在明确的本次操作内使用同一实例。单独执行 `node "<技能目录>/scripts/api.mjs" status` 或 `config` 只显示新进程默认值，`usage "<专用目录绝对路径>"` 核对本地真实请求的预留、用量、估算和未决，无法证明实付金额或余额。命令行没有发送入口。
 
-下例只说明离线接口。由可信调用方提供完整输入和替身。不要让用户手写 JSON。不得从被审项目导入启动程序或读取凭据。
+下例为 2.1 的离线接口。v2.0.0 用 `api.config(packet)` 获取同一预览。由可信调用方提供完整输入和替身。不要让用户手写 JSON。不得从被审项目导入启动程序或读取凭据。
 
 ```js
 import { createApi } from './scripts/api.mjs'
@@ -21,18 +21,20 @@ import { createApi } from './scripts/api.mjs'
 const api = createApi({ root, vault, mock: { fetch: fakeFetch, pipe: fakePipe } })
 const packet = { plan, task, paths, policy }
 api.status()                      // MOCK, enabled: false
+api.config()                      // 只查公开配置，关闭时也可用
 api.on()                          // 只在明确开启后执行
-const preview = api.config(packet)
+const preview = api.preview(packet)
 // 核对 preview.intent，单独提供模拟批准。真实批准不能由预览自动生成。
 const result = await api.send(packet, 'SIMULATE_ONCE')
 api.off()
 const usage = api.usage()
 ```
 
-- `root` 为真实项目根。`vault` 为可信父进程预先准备的私有本地目录，两者均为绝对路径、相互独立。一个预算期固定一个目录，模拟与实付分开。先核 ACL、历史和恢复点，禁止换目录重试或跨机器共享同一额度。程序无法认证上游或检出整个目录被回滚。
+- `root` 为真实项目根。`vault` 为可信父进程预先准备的私有本地目录，两者均为绝对路径、相互独立。一个预算期固定一个目录，模拟与真实请求分开。先核 ACL、历史和恢复点，禁止换目录重试或跨机器共享同一额度。程序无法认证上游或检出整个目录被回滚。
 - `plan` 沿用[核验协议](verification.md)。`task` 为明确允许外发的问题。`paths` 按顺序列 1–16 个完整 UTF-8 文件，必须覆盖所有交付物和必要上下文。每个文件最多 64 KiB，请求体最多 128 KiB。发送路径、分组、摘要、正文、绑定摘要和所列判据的 ID 与动作。未选依赖、预期值和本地证据不直接发送。问题和文件须事前审查，程序拦截常见秘密标记，不能发现全部隐私材料。
 - `policy` 提供唯一非秘密 `request`（32 位小写十六进制）、`organization`、`project`、`credentialRef`、`model`、`effort`、`tier`、`inputLimit`、`outputLimit`、`budget`、`rates`、`priceRef`、`expires`（未来 15 分钟内的 UTC 毫秒时间戳）和 `timeoutMs`（最多 120000）。`protocol` 默认 `responses`，兼容 `chat`。仅支持 `https://api.openai.com/v1/responses` 和 `https://api.openai.com/v1/chat/completions`。不跟随重定向。
 - 费用用整数纳美元。`rates.input`、`rates.cached`、`rates.output` 是每 Token 单价，`priceRef` 是已核实价格的非秘密标识。`inputLimit` 是含协议开销的保守输入上界，至少覆盖序列化请求字节数。按输入全价和最大输出预留。无法确定上界、模型支持、服务档位或其他费用时禁止实付。本地限额不能保证供应商的实际扣费。
+- `config()` 返回开关、协议地址、默认协议和限制的副本，不读取项目。`preview(packet)` 只在当前实例已开启时检查材料并生成预览，不取凭据、不预留、不发送。兼容旧写法，聊天命令不变。
 - `preview.approval` 绑定会话、任务、判据、候选、文件、协议、端点、请求体、限额和有效期。核对实际原文，不能只看摘要。调用前后复算。
 
 ## 凭据与恢复
