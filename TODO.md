@@ -2,7 +2,7 @@
 
 ## 当前进度
 
-> **[Swift Cycle v2.2.0](#稳定维护) 发布准备中**　[入口读取修正](#跨阶段跟进)和生命周期维护已通过本仓验收。待 PR、CI、合并与正式发布，再逐机备份、更新和复验。独立 API 保持关闭。
+> **[Swift Cycle v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0) 已发布**　[PR #28](https://github.com/Solismuchengxue/skill_swift_cycle/pull/28) 通过 [Windows CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52575750969)，已合入 `0e4aee8`。两台 Windows 主机均已[备份、更新并复验](docs/compatibility.md#codex-user-installation-verification-v2-2-0)。继续[稳定维护](docs/ROADMAP.md#stable-maintenance)，常规待办已清零，[交接异常](#跨阶段跟进)按事件处理。独立 API 保持关闭。
 
 > **[M30](docs/milestones/M30_PLAN.md) 维护验收通过**　[Windows CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52508225496) 已消除三个组件的 Node.js 20 警告。其余九项的[原始记录与后续决定](docs/milestones/M30_PLAN.md#maintenance-decision)可追溯。
 
@@ -71,7 +71,7 @@
 
 ### 稳定维护
 
-- [ ] **v2.2.0 交付**　按同一候选核对本地检查、PR 和 CI。合并后核实发布标签与提交，再分别验证两台 Windows 主机的旧包备份、新包内容、原生发现、显式加载及离线检查。
+- [x] **v2.2.0 交付**　[发布提交和清单](docs/compatibility.md#fixed-version-delivery)与 CI 所测文件树一致。隔离安装与标签的 28 个文件完全一致。两台主机各自核对旧包备份、登记和更新结果，两次原生刷新均唯一启用，临时只读回合显式加载了新版入口，离线核验通过。
 
 - [x] **核验目录首检**　Node.js 25.2.1 只跑 `config is a snapshot` 显示通过，却多出一个自建目录。空目录也复现了同步回收返回后原址仍在。[等待回收并复查原路径](tests/workspace.mjs)后，两例复验通过，Node.js 24.22.1 和 25.2.1 各通过 77 项离线回归，未再新增核验目录。保留首次现场与原有目录。
 
@@ -363,7 +363,7 @@
 
 ### 阻塞与待确认
 
-[桌面菜单点选和预填显示](docs/compatibility.md#codex-user-installation-verification-v2-1-0)未验证，消息和加载回执不足以确认界面行为。异常恢复另核。隔离故障回退演练已取消，未执行。保留[更新与回退指引](docs/compatibility.md#codex-installation-and-rollback)及已核对的旧包。
+[桌面菜单点选和预填显示](docs/compatibility.md#codex-user-installation-verification-v2-2-0)未验证，消息和加载回执不足以确认界面行为。异常恢复另核。隔离故障回退演练已取消，未执行。保留[更新与回退指引](docs/compatibility.md#codex-installation-and-rollback)及已核对的旧包。
 
 ## 下一里程碑
 

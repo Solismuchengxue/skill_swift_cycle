@@ -2,7 +2,7 @@
 
 <a id="stable-maintenance"></a>
 
-> **Swift Cycle 已进入[稳定维护期](engineering_standard.md#stable-maintenance)**　以实际缺陷和兼容性问题为主，暂停主动扩展功能。[v2.2.0](compatibility.md#status) 修正入口读取，按用途变化复核依赖与生成流程。[维护记录](../TODO.md#跨阶段跟进)保留入口复验与取消采用专项的依据。交接异常发生时按原规则处理。当前未安排新里程碑。
+> **Swift Cycle 已进入[稳定维护期](engineering_standard.md#stable-maintenance)**　以实际缺陷和兼容性问题为主，暂停主动扩展功能。[v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0) 修正入口读取，按用途变化复核依赖与生成流程。两台 Windows 主机已完成[备份、更新和显式加载复验](compatibility.md#codex-user-installation-verification-v2-2-0)。[维护记录](../TODO.md#跨阶段跟进)保留入口复验与取消采用专项的依据。交接异常发生时按原规则处理。当前未安排新里程碑。
 
 <a id="m30"></a>
 

@@ -6,7 +6,7 @@
 
 ## 状态
 
-**[Swift Cycle v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0)**　入口要求读完连续正文，截断时先补齐。任务结束或用途变化时，核对现存依赖、重跑和升级可能带回的内容，保留证据与恢复点。与 v2.1.0 相比，28 个文件中有 6 个更新，命令和运行依赖不变。[本仓验收](../TODO.md#稳定维护)与安装复验分开记录。独立 API 保持关闭。
+**[Swift Cycle v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0)**　入口要求读完连续正文，截断时先补齐。任务结束或用途变化时，核对现存依赖、重跑和升级可能带回的内容，保留证据与恢复点。与 v2.1.0 相比，28 个文件中有 6 个更新，命令和运行依赖不变。[本仓验收](../TODO.md#稳定维护)与[双机复验](#codex-user-installation-verification-v2-2-0)分开记录。独立 API 保持关闭。
 
 **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0)**　保留 18 条命令、5 个快捷用法和 18 项条件检查，安装包仍为 28 个文件。旧版离线预览与用量记录可继续使用。[原生同题对照](milestones/M29_PLAN.md#native-pairs)使用隔离项目路径。[用户级安装核对](#codex-user-installation-verification-v2-1-0)另列发布后的实际加载与未验范围。独立 API 保持关闭。
 
@@ -28,6 +28,22 @@
 [宿主与安装命令](#支持的宿主) · [手动安装](#manual-installation) · [更新与回退](#codex-installation-and-rollback) · [版本交付](#fixed-version-delivery) · [历史验证](#validation-history)
 
 Agent Skills 路径、调用语法或 GitHub CLI 支持变化时，重新核对本文。
+
+<a id="codex-user-installation-verification-v2-2-0"></a>
+
+### Codex 用户级 v2.2.0 安装核对
+
+2026-12-30，两台 Windows 主机均先在技能发现目录外备份 v2.1.0，核对旧包和原有登记，再沿用各自的用户级路径切换到[同一正式版本](#fixed-version-delivery)。保留旧目录和独立备份。
+
+| 检查 | 第一台 | 第二台 |
+| --- | --- | --- |
+| 安装与登记 | GitHub CLI 固定到完整提交。27 个文件与 Git 原件逐字节相同，另核 `SKILL.md` 的正文、字段和安装器追加的来源。保留初装时间及其他登记。 | 取回正式标签，核对提交和技能子树，28 个文件的路径和内容均与 Git 原件相同。保持原有独立安装方式，共享登记未变。 |
+| 原生发现 | 从本仓和隔离项目各强制刷新一次。 | 从运维项目用两个独立进程分别强制刷新。 |
+| 离线核验 | 安装后的证据核验通过 7 个样例，覆盖冻结、完整证据、缺证、争议、反证、路径差异及文件变化。 | 切换前用固定版本通过 17 项证据核验和 40 项离线 API 回归，无跳过。切换后，实际安装的模块导入和命令行清单冻结均通过。 |
+
+两台主机每次均只发现一个启用的用户级 `swift-cycle`，发现错误为零，四个退役入口未出现。各自在 Codex App Server 临时只读回合显式选择已安装的入口。提示中未提供目标段落，返回的标题后首段与新版原文逐字一致。两个回合均无工具调用。独立 API 的 `status` 和 `config` 均显示 `enabled=false`，未发起真实独立请求。
+
+本次验证覆盖显式加载。桌面菜单点选、实际故障回退、其他宿主安装和后续每个会话能否主动读完入口仍未验证。
 
 <a id="codex-user-installation-verification-v2-1-0"></a>
 
@@ -695,6 +711,10 @@ C 的入口比 B 短 248 字节，但 16 次合计读取的技能原文从 377,7
 <a id="fixed-version-delivery"></a>
 
 ## 固定版本交付
+
+[v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0) 的标签指向[合并提交 `0e4aee8`](https://github.com/Solismuchengxue/skill_swift_cycle/commit/0e4aee8144c6352e55953244058561f6c5722561)，技能子树为 `af345b5ac5b01ecd1fd49fda576a0ea4ce4844ab`。[PR #28](https://github.com/Solismuchengxue/skill_swift_cycle/pull/28) 的 26 个文件均与本机 Git 对象一致。[Windows CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52575750969) 检出的合并预览与实际合并的文件树一致，202 项 Python 和 77 项 Node.js 测试通过。涉及两条原待办的提示见[逐项记录](../TODO.md#跨阶段跟进)。
+
+发布后用 `npx` 和本地缓存的 `skills@1.12.2` 从公开仓库默认分支复制到隔离的 Codex 项目。仅对子进程关闭 Git 自动换行转换。28 个文件与标签逐字节相同，用户级安装及登记未变。默认分支会继续变化，固定版本的复验见[双机记录](#codex-user-installation-verification-v2-2-0)。
 
 [v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0) 的标签指向[合并提交 `eac5cee`](https://github.com/Solismuchengxue/skill_swift_cycle/commit/eac5ceef360af4d440404f4b2de0f2f31163a0e2)，技能子树为 `4fde92b81735512c2af8988012fb6cc4fee95414`。[PR #24](https://github.com/Solismuchengxue/skill_swift_cycle/pull/24) 的 30 个文件与本机对象一致。[CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52464261546) 检出的合并预览和实际合入结果具有相同的文件树。测试与用量限制见 [M29](milestones/M29_PLAN.md#native-pairs)。
 
