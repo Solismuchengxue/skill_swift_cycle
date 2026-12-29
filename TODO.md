@@ -2,7 +2,7 @@
 
 ## 当前进度
 
-> **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0) 已发布**　[PR #24](https://github.com/Solismuchengxue/skill_swift_cycle/pull/24) 通过 [CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52464261546)，已合入 `eac5cee`。第一台 Windows 主机已[备份、更新并复验](docs/compatibility.md#codex-user-installation-verification-v2-1-0)，第二台待恢复连接。独立 API 保持关闭。[M29 同题对照与限制](docs/milestones/M29_PLAN.md#native-pairs)保留。
+> **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0) 已发布**　[PR #24](https://github.com/Solismuchengxue/skill_swift_cycle/pull/24) 通过 [CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52464261546)，已合入 `eac5cee`。两台 Windows 主机均已[备份、更新并复验](docs/compatibility.md#codex-user-installation-verification-v2-1-0)。独立 API 保持关闭。[M29 同题对照与限制](docs/milestones/M29_PLAN.md#native-pairs)保留。
 >
 > **已交付**　[v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0) 已发布并通过[双机验收](docs/compatibility.md#codex-user-installation-verification-2026-12-29)。[M26](docs/milestones/M26_PLAN.md#当前状态与下一步) 记录当时范围。后续已处理原排除项目的绑定并完成四项旧技能退役。保留 API 账目与恢复点。真实付费、故障回切和桌面点选未验证。
 
@@ -66,13 +66,17 @@
 
 ### M29 程序复用与综合回归
 
+- [x] M29-P6　跨机复算旧包时，首次使用 `git archive` 导出的 28 个文件全部转成 CRLF，摘要不符。改用 Git 原始对象并与关闭自动换行的导出件对照，v2.0.0、v2.1.0 两份清单均与第二台主机一致。
+
+- [x] M29-P5　第二台主机首次取包时系统证书吊销检查服务不可达，改用 Git 的 OpenSSL 验证 HTTPS 并取回标签。续接脚本因变量未初始化在切换前中止。读回旧包身份、备份与固定版，复验后完成切换。
+
 - [x] M29-P4　首次无头浏览器写出中文样张后未在 50 秒内退出，英文未执行。延长等待重验，两个样张正常完成。中文 410、英文 840 像素宽度下版本显示及表格正常。
 
 - [x] M29-P3　首次 `gh skill publish --dry-run` 遍历工作区时，离线回归正在回收自己的测试目录，预检报告路径消失。回归完成后原命令退出 0。提交前另对交付树复核。
 
 - [x] M29-D　已推送 `bdd7219` 并合入 `eac5cee`。PR 30 个文件的对象与本机一致，CI 合并预览与实际合并树相同。GitHub 最新正式版及本地取回的 v2.1.0 标签均指向同一提交。
-- [ ] M29-E　第一台已备份原安装与登记并核实恢复副本，按发布提交更新。28 文件、唯一启用入口、原生只读回合、7 例离线验收和独立 API 关闭状态均通过。第二台待同范围复验。
-- [ ] M29-P2　第二台主机首次协调时未连接，远程运维聊天及备用通道均不可用。保留旧安装，待恢复连接再核对负责人并执行。
+- [x] M29-E　两台主机分别备份并复核旧包与登记，按发布提交更新。各自核实 28 文件、唯一启用入口、只读回合显式加载及独立 API 关闭。第一台通过 7 个安装后样例，第二台通过 57 项离线回归。见[双机结果](docs/compatibility.md#codex-user-installation-verification-v2-1-0)。
+- [x] M29-P2　第二台主机首次协调时未连接，原发送无回执。恢复后核对运维聊天和现场，确认无同版安装及在途任务，仅切换一次，最终回执已核实。
 
 - [x] M29-P1　首轮验收题第 3 回合及停止题第 2 至 4 回合有两条消息，仅留末条，较早文字无法复原。原组保留。改为逐条采集，原两题交叉复验 8 回合，均能区分进度提示、最终答复和用量。逐轮限制见 M29 计划。
 
@@ -325,4 +329,4 @@
 
 ## 下一里程碑
 
-[M29](docs/milestones/M29_PLAN.md) 已随 v2.1.0 发布，第二台主机的安装复验待完成。后续里程碑未指定。
+[M29](docs/milestones/M29_PLAN.md) 已随 v2.1.0 发布并完成双机复验。后续里程碑未指定。

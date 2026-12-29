@@ -84,4 +84,4 @@ $swift-cycle help implement 只解释虚构用例。本次只授权 adaptive 修
 
 ### v2.1.0 交付
 
-本地验收后另获授权。[PR #24](https://github.com/Solismuchengxue/skill_swift_cycle/pull/24) 通过 [CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52464261546) 后合并发布，[标签与技能子树](../compatibility.md#fixed-version-delivery)已核实。两台主机各自先核实旧包和登记的备份，再更新与复验。发布包与同题候选仅[离线示例](../../skills/swift-cycle/references/api.md#程序接口)删去“候选”二字。安装证据和正式交付进度见[兼容记录](../compatibility.md#codex-user-installation-verification-v2-1-0)和[项目进度](../../TODO.md)。独立 API 全程关闭。
+本地验收后另获授权。[PR #24](https://github.com/Solismuchengxue/skill_swift_cycle/pull/24) 通过 [CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52464261546) 后合并发布，[标签与技能子树](../compatibility.md#fixed-version-delivery)已核实。两台主机均已核实旧包和登记的备份，完成更新、原生发现和只读回合显式加载复验。发布包与同题候选仅[离线示例](../../skills/swift-cycle/references/api.md#程序接口)删去“候选”二字。安装证据和正式交付进度见[兼容记录](../compatibility.md#codex-user-installation-verification-v2-1-0)和[项目进度](../../TODO.md)。独立 API 全程关闭。

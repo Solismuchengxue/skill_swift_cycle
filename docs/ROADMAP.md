@@ -2,7 +2,7 @@
 
 <a id="cycle-21"></a>
 
-> **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0)**　[M27](milestones/M27_PLAN.md) 统一权限、推进和验收，[M28](milestones/M28_PLAN.md) 降低日常读取量，[M29](milestones/M29_PLAN.md) 复用程序规则并对照实际回合。已按[确认需求](engineering_standard.md#cycle-21)验收并发布。两台主机的进度见[安装核对](compatibility.md#codex-user-installation-verification-v2-1-0)，待办见[项目进度](../TODO.md)。独立 API 关闭。
+> **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0)**　[M27](milestones/M27_PLAN.md) 统一权限、推进和验收，[M28](milestones/M28_PLAN.md) 降低日常读取量，[M29](milestones/M29_PLAN.md) 复用程序规则并对照实际回合。已按[确认需求](engineering_standard.md#cycle-21)验收并发布。两台 Windows 主机均已完成[备份、更新和显式加载复验](compatibility.md#codex-user-installation-verification-v2-1-0)，待办见[项目进度](../TODO.md)。独立 API 关闭。
 
 <a id="cycle-2"></a>
 
