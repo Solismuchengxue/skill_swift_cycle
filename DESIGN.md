@@ -35,7 +35,7 @@
 
 例如，同一阶段可由两人分别改前端与文档，负责人集成后固定交付物。若上游接口再变，原验证者须重测相关页面。只改 TODO 且它不是交付物或输入时，沿用同版证据。缺设备读数时，代码审查通过仍不满足设备验收。
 
-[v2.1.0 安装核对](docs/compatibility.md#codex-user-installation-verification-v2-1-0)分列备份、版本、发现和实际加载。[v2.0.0 双机安装验收](docs/compatibility.md#codex-user-installation-verification-2026-12-29)覆盖固定发布包、旧入口退役、原生发现与真实回合显式加载。[v1.9.0](docs/compatibility.md#codex-user-installation-verification-2026-12-20) 保留历史依据。桌面菜单点选单独跟踪。
+[v2.2.0 安装核对](docs/compatibility.md#codex-user-installation-verification-v2-2-0)分列备份、版本、发现和实际加载。[v2.1.0](docs/compatibility.md#codex-user-installation-verification-v2-1-0) 保留当时的核对结果。[v2.0.0 双机安装验收](docs/compatibility.md#codex-user-installation-verification-2026-12-29)覆盖固定发布包、旧入口退役、原生发现与真实回合显式加载。[v1.9.0](docs/compatibility.md#codex-user-installation-verification-2026-12-20) 保留历史依据。桌面菜单点选单独跟踪。
 
 <a id="cycle-21"></a>
 
