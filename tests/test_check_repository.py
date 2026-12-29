@@ -22,19 +22,34 @@ def sample(guide, operation):
 
 
 class LifecycleTests(unittest.TestCase):
-    """Check what the two required sections expose, not agent compliance."""
+    """Check the rules visible from each route, without inferring agent behavior."""
 
     @classmethod
     def setUpClass(cls):
         package = repo.ROOT / repo.PACKAGE
         cls.entry = repo.Page((package / "SKILL.md").read_text("utf-8"))
-        page = repo.Page((package / "references/lifecycle-and-closeout.md").read_text("utf-8"))
-        cls.sections = {}
-        cls.links = {}
+        cls.sections, cls.links = {}, {}
+        refs = package / "references"
+        cls.index_rules(refs / "lifecycle-and-closeout.md")
+        cls.index_rules(refs / "document-profiles.md", {
+            "代码组织与能力复用": 2, "有界整理": 3, "临时材料与回收": 3,
+        })
+        cls.index_rules(refs / "governance-boundaries.md", {"项目体检": 2})
+
+    @classmethod
+    def index_rules(cls, path, titles=None):
+        page = repo.Page(path.read_text("utf-8"))
         section = None
         for block in page.blocks:
-            if block["type"] == "heading" and block["attrs"]["level"] <= 2:
-                section = repo.label(block)
+            if block["type"] == "heading":
+                title = repo.label(block)
+                level = block["attrs"]["level"]
+                wanted = 2 if titles is None else titles.get(title)
+                section = title if level == wanted else None
+                if not section:
+                    continue
+                if section in cls.sections:
+                    raise AssertionError(f"Ambiguous rule heading: {section}")
                 cls.sections[section] = []
                 cls.links[section] = set()
             if section:
@@ -65,7 +80,6 @@ class LifecycleTests(unittest.TestCase):
                 self.require_together(title, *terms)
 
     def test_maintenance_rules_keep_exceptions_with_triggers(self):
-        profiles = (repo.ROOT / repo.PACKAGE / "references/document-profiles.md").read_text("utf-8")
         cases = [
             ("代码组织与能力复用", ("按职责命名", "迁移", "保留阶段编号", "固定引用")),
             ("代码组织与能力复用", ("启动入口", "打包", "回退", "各有入口", "外部调用方", "用户入口验证", "已退役")),
@@ -73,19 +87,33 @@ class LifecycleTests(unittest.TestCase):
         ]
         for heading, terms in cases:
             with self.subTest(heading=heading, terms=terms):
-                marker = re.search(r"^#{2,3} " + re.escape(heading) + "$", profiles, re.MULTILINE)
-                self.assertIsNotNone(marker)
-                section = profiles[marker.end():].split("\n##", 1)[0]
-                self.assertTrue(any(all(term in p for term in terms) for p in section.split("\n\n")))
+                self.require_together(heading, *terms)
 
     def test_temporary_materials_revisited_when_dependencies_change(self):
         self.require_together("完成判断", "临时", "后续依赖", "原址", "引用", "未结")
 
     def test_cleanup_outcome_keeps_distinct_measures(self):
-        text = (repo.ROOT / repo.PACKAGE / "references/document-profiles.md").read_text("utf-8")
-        section = text.split("### 临时材料与回收", 1)[1].split("\n##", 1)[0]
-        for terms in (("嵌套仓库", "硬链接", "重建"), ("归位", "回收站", "实际释放", "净变化")):
-            self.assertTrue(any(all(term in line for term in terms) for line in section.splitlines()), terms)
+        self.require_together("临时材料与回收", "嵌套仓库", "硬链接", "重建")
+        self.require_together("临时材料与回收", "归位", "回收站", "实际释放", "净变化")
+
+    def test_changes_follow_actual_use_without_planning_disposal(self):
+        self.require_together("每包同步与轻巡", "探索", "无需预定去留", "首败")
+        self.require_together("每包同步与轻巡", "职责", "位置", "用途", "仍在用", "失效", "重新生成", "获准")
+        self.assertIn("lifecycle-and-closeout.md#incremental-check", self.links["有界整理"])
+        self.require_together("有界整理", "现行入口", "冻结原件", "重新采用", "来源")
+
+    def test_retirement_keeps_other_uses_and_resume_evidence(self):
+        self.require_together("完成判断", "中断", "接续", "退役")
+        self.assertIn("#审查交付与退役", self.links["完成判断"])
+        self.require_together("审查、交付与退役", "分别结束", "审查", "迁移", "验证", "原件", "复验", "恢复", "授权")
+        self.require_together("临时材料与回收", "自建", "无人使用", "不承担恢复", "候选")
+        self.require_together("临时材料与回收", "自建", "当次授权", "恢复点", "固定合同")
+        self.require_together("里程碑验收与技术债", "复用包内证据", "跨包", "阶段措施")
+
+    def test_cleanup_advice_and_verified_retirement_have_different_limits(self):
+        self.require_together("项目体检", "清理", "使用者", "生成流程", "可恢复性", "只读")
+        self.require_together("临时材料与回收", "重跑", "升级", "重现", "未实测")
+        self.require_together("临时材料与回收", "回收站", "不永久删除")
 
     def test_long_records_before_work(self):
         self.assertIn("references/lifecycle-and-closeout.md#work-start-and-handoff", self.entry.hrefs)
@@ -114,6 +142,11 @@ class LifecycleTests(unittest.TestCase):
         self.require_together("每包同步与轻巡", "同一执行者", "同包", "绑定", "入口", "参考文件",
                               "摘要", "新增", "版本号")
         self.require_together("每包同步与轻巡", "接班", "重读入口", "同版参考", "独立读完两类记录")
+
+    def test_reload_overrides_same_package_reuse(self):
+        self.require_together("每包同步与轻巡", "新聊天", "新包", "只读转写", "换树", "接班",
+                              "恢复", "更新", "缓存命中", "重读入口")
+        self.require_together("每包同步与轻巡", "同一执行者", "首读完整", "未变", "摘要")
 
 
 class AdoptionTests(unittest.TestCase):
@@ -211,7 +244,7 @@ class AdoptionTests(unittest.TestCase):
     def test_binding_example_exposes_reload_before_opening_skill(self):
         text = (self.package / "templates/AGENTS.md").read_text("utf-8")
         binding, = [line for line in text.splitlines() if "$swift-cycle" in line]
-        for term in ("读完入口", "新聊天", "新包", "只读转写", "更新后重读",
+        for term in ("读完入口", "模型", "连续全文", "新聊天", "新包", "只读转写", "更新后重读",
                      "同包核实未变", "日常不验整包", "冲突", "明确禁用"):
             self.assertIn(term, binding)
 
@@ -1129,6 +1162,26 @@ class SkillReadTests(unittest.TestCase):
     def test_short_reads_encounter_the_rule(self):
         self.assertIn("先读完 SKILL.md", "".join(self.lines[:9]))
         self.assertIn("完整读取当前入口", "".join(self.lines[:38]))
+
+    def test_visible_return_rule_precedes_commands(self):
+        opening = self.source.split('<a id="readonly-commands">', 1)[0]
+        for term in ("模型", "工具返回", "首行", "末行", "缓存命中", "哈希"):
+            self.assertIn(term, opening)
+
+    def test_new_package_keyword_filter(self):
+        # M30 returned only the last 24 matching lines from a successful read.
+        keywords = re.compile("开工|每包|授权|验收|实际证据|回执|触发|GitHub|行动|持续|限制")
+        visible = [line for line in self.lines if keywords.search(line)][-24:]
+        self.assertEqual(repo.check_skill_read(self.source, visible)[0], 1)
+
+    def test_switch_to_edits_with_unchanged_entry(self):
+        # Recheck only the new return, even after a complete read-only turn.
+        self.assertEqual(repo.check_skill_read(self.source, [self.source])[0], 0)
+        keywords = re.compile(r"专项审查|开工、接班或恢复|可写任务、接班|按\[完成判断\]|"
+                              r"简单问题直答|GitHub 或依赖|独立 API\*\*")
+        visible = [line for line in self.lines if keywords.search(line)]
+        self.assertEqual(repo.check_skill_read(self.source, visible)[0], 1)
+        self.assertEqual(repo.check_skill_read(self.source, [])[0], 2)
 
     def test_partial_first_attempts_remain_partial(self):
         for n in (9, 38):

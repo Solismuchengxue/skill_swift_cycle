@@ -102,5 +102,5 @@
     <text x="0" y="88" font-size="25" font-weight="700" fill="#10374a" class="action">按需交接</text>
     <text x="0" y="115" font-size="18" font-weight="500" fill="#306678" class="check">确认接收后归档</text>
   </g>
-  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">v2.1.0  ·  使用宿主原生协作，独立 API 默认关闭</text>
+  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">v2.2.0  ·  使用宿主原生协作，独立 API 默认关闭</text>
 </svg>

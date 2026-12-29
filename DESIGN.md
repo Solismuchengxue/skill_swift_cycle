@@ -1,6 +1,6 @@
 # Swift Cycle 概要设计
 
-> 功能图和命令对应 Swift Cycle 2.1。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
+> 功能图和命令对应 Swift Cycle 2.2。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
 > 最近更新：2026-12-29
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
@@ -55,7 +55,7 @@
 
 ### 功能模块图
 
-![Swift Cycle 2.1 项目循环与返修、交接路径](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle 2.2 项目循环与返修、交接路径](docs/images/swift_cycle_capabilities.svg)
 
 [中文原图](docs/images/swift_cycle_capabilities.svg) · [English diagram](docs/images/swift_cycle_capabilities_en.svg) · [产品路线图](docs/ROADMAP.md#阶段结果与退出条件)
 
@@ -114,7 +114,7 @@
 | 临时材料集中 | 可写任务必须有根级 tmp/；只读不创建 | Git 精确忽略 /tmp/，可控输出仅按工具/子进程重定向；保留已有内容，不改全局环境或授予清理权限 |
 | 项目进度与经验 | 当前阶段、未解决问题和适用经验在候选首次读取前可定位 | [开工与接班](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)先独立读完两类记录，覆盖正文限制。进度变化时[核对同一事项](skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral)的现行结论与剩余条件 |
 | 项目体检与持续治理 | 选择日常或全面检查范围，复核已授权修正及剩余问题 | [技能入口](skills/swift-cycle/SKILL.md#按需加载)选择范围，[治理参考](skills/swift-cycle/references/governance-boundaries.md#project-health)按事实归类。复用现有来源，不新增扫描服务、台账或模板。见 [M4 验收](docs/milestones/M4_PLAN.md#w1-验收基线) |
-| 每包收敛 | 结果、验证和说明同时完成 | [按变化同步](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)，保留首败、复验与延期责任。明确工作包按章节读取参考，范围变化时补读 |
+| 每包收敛 | 结果、验证和说明同时完成 | [按变化同步](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)，保留首败、复验与延期责任。用途变化沿直接影响查使用者和生成流程，按[退役条件](skills/swift-cycle/references/lifecycle-and-closeout.md#审查交付与退役)判断仍需保留的能力。见[规则回归](tests/test_check_repository.py) |
 | 语言与展示 | 会话语言和文件语言分别解析 | 文件优先用户明确要求，再用既有主语言或项目语言，保留精确技术标识。[README](skills/swift-cycle/references/document-profiles.md#readme-展示) 用 Emoji 导航，直达功能、预览和路线。其他模板不继承此风格 |
 | 调用速查 | [中文手册](docs/MANUAL.zh-CN.md#active)与[英文手册](docs/MANUAL.md#active)按九类任务展示请求、结果和写入影响 | [被动技能](docs/MANUAL.zh-CN.md#automatic)说明触发条件和权限边界 |
 | 图示与工具 | 图示按语义、实际关系和可用权限交付 | 新架构图默认原生 SVG，已有 Figma 原稿与导出配套维护。流程、时序及状态图优先 Mermaid，详见[工程图](skills/swift-cycle/references/zh-CN.md#工程图) |
@@ -249,7 +249,7 @@ skill_swift_cycle/
 │   ├── api.test.mjs                   # 离线双协议、异常与跨进程预算
 │   ├── handoff.test.mjs               # 登记与命令行隔离测试
 │   ├── verify.test.mjs                # 证据与首败反例
-│   └── workspace.mjs                  # 受限临时目录
+│   └── workspace.mjs                  # 核对并收回本次 Node 测试自建目录
 ├── tmp/                              # 可写任务临时工作区，Git 忽略
 └── tools/                            # 仅供源码维护
     ├── check_repository.py           # 检查源码、包清单、记录差异及草稿
@@ -323,7 +323,7 @@ skill_swift_cycle/
 | [M17 自适应工程治理与自动化检查](docs/milestones/M17_PLAN.md) | 哪些判断可以跨项目复用 | [日常核对](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)按实际入口追踪状态与待办，[验收](skills/swift-cycle/references/lifecycle-and-closeout.md#完成判断)逐项核证，涉及[材料归位](skills/swift-cycle/references/document-profiles.md#临时材料与回收)时核实原件和引用。[隔离复核](tools/README.md#snapshot-review)和[按需复核](tools/README.md#impact-review)只用于本仓试验。[长期维护](docs/milestones/M17_PLAN.md#field-candidates)沿用代码组织、阶段整理与完成判断 |
 | [M18 命令化与能力体系重构](docs/milestones/M18_PLAN.md) | 如何区分主动调用、自然语言任务与被动触发 | [五条只读命令](skills/swift-cycle/SKILL.md#readonly-commands)与[十条任务命令](skills/swift-cycle/SKILL.md#task-commands)共用[条件触发规则](skills/swift-cycle/SKILL.md#passive)，按[调用约定](docs/milestones/M18_PLAN.md#commands)区分查询与执行，保留交接专用条件。 |
 | [M19 按需加载与精简绑定](docs/milestones/M19_PLAN.md) | 项目何时需要验包 | 安装方在更新时完整核验。项目按[绑定来源](skills/swift-cycle/references/adoption-and-routing.md#agents-持久绑定合同)读取，更新后重读，冲突时暂停。本仓直接使用工作树源码。 |
-| [M20 技能加载与上下文效率](docs/milestones/M20_PLAN.md) | 何时重新加载 | [开工顺序](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)区分待命查询、同包续做和新授权。筛选结果不能证明读完入口。 |
+| [M20 技能加载与上下文效率](docs/milestones/M20_PLAN.md) | 何时重新加载 | [开工顺序](skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff)区分待命查询、同包续做和新授权。以模型可见的连续原文核对完整性，缓存或摘要只辅助核对版本。 |
 | [M21 首次使用验收](docs/milestones/M21_PLAN.md) | 新用户能否完成任务 | [上手规约](skills/swift-cycle/references/zh-CN.md#first-use-review)决定何时走查，复用 [Markdown 解析器](tools/check_repository.py)筛查路径、测试命令和文件名链接。技能不依赖本仓工具。 [入口正文比对](tools/README.md#复核技能入口读取)只检查指定的返回片段，不检索聊天。 |
 | [M22 合并范围与职责](docs/milestones/M22_PLAN.md) | 旧功能如何接续 | [单入口与职责](#cycle-2)及旧消费者的切换前提，保留有独立价值的行为样例。 |
 | [M23 开发推进与协作](docs/milestones/M23_PLAN.md) | 谁做、何时返回 | 核对三种推进范围、独测、权限和审查对象 |

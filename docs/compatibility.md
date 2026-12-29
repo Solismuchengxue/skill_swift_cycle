@@ -6,6 +6,8 @@
 
 ## 状态
 
+**[Swift Cycle v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0)**　入口要求读完连续正文，截断时先补齐。任务结束或用途变化时，核对现存依赖、重跑和升级可能带回的内容，保留证据与恢复点。与 v2.1.0 相比，28 个文件中有 6 个更新，命令和运行依赖不变。[本仓验收](../TODO.md#稳定维护)与安装复验分开记录。独立 API 保持关闭。
+
 **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0)**　保留 18 条命令、5 个快捷用法和 18 项条件检查，安装包仍为 28 个文件。旧版离线预览与用量记录可继续使用。[原生同题对照](milestones/M29_PLAN.md#native-pairs)使用隔离项目路径。[用户级安装核对](#codex-user-installation-verification-v2-1-0)另列发布后的实际加载与未验范围。独立 API 保持关闭。
 
 **2.0 迁移起点**　[M22](milestones/M22_PLAN.md) 以 M21 合并提交 `4ac8399` 为源码对照。原包没有新版独立 API 和 Node.js 核验入口。项目当前工作树、安装副本和公开标签各自核实。
@@ -118,9 +120,9 @@ Agent Skills 路径、调用语法或 GitHub CLI 支持变化时，重新核对�
 
 | 宿主 | 用户范围安装 | 官方文档记载的显式调用 | 说明 |
 | --- | --- | --- | --- |
-| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.1.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
-| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.1.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
-| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.1.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
+| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.2.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
+| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.2.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
+| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.2.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
 
 GitHub CLI 还支持其他 Agent 宿主。运行`gh skill install --help`查看当前可用的`--agent`值，不依赖静态清单。
 
