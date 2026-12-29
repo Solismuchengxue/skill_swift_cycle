@@ -1,6 +1,6 @@
 # Swift Cycle 概要设计
 
-> 功能图和命令对应 Swift Cycle 2.0。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
+> 功能图和命令对应 Swift Cycle 2.1。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
 > 最近更新：2026-12-29
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
@@ -37,6 +37,14 @@
 
 [v2.0.0 双机安装验收](docs/compatibility.md#codex-user-installation-verification-2026-12-29)覆盖固定发布包、旧入口退役、原生发现与真实回合显式加载。[v1.9.0](docs/compatibility.md#codex-user-installation-verification-2026-12-20) 保留历史依据。桌面菜单点选单独跟踪。
 
+<a id="cycle-21"></a>
+
+### 精简后的职责
+
+按[2.1 需求](docs/engineering_standard.md#cycle-21)，入口负责识别权限和开工顺序，开发参考按授权范围选择结束点，生命周期统一逐项验收与记录。体检、专项审查、清理建议和验收共用取证方法，各自限定对象。项目规则决定是否逐包自动验收，当前任务开关单独控制独立请求。
+
+日常包只加载必要规则。跨机恢复、交付复算与里程碑技术债等场景按触发条件选读。沿用现有校验器和回归，避免增加运行时配置或任务状态库。
+
 [v1.8.0 的技能包](docs/compatibility.md#fixed-version-delivery)在隔离 Codex 项目中完成[两轮整包验收](docs/compatibility.md#m5-evidence-review)，每轮 96 个场景。此前的[十个本地场景](docs/compatibility.md#candidate-record-recheck)与[双机用户级安装和显式加载](docs/compatibility.md#codex-user-installation-verification-2026-12-14)对应 [v1.7.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.7.0)，[项目级跨机验收](docs/compatibility.md#cross-host-joint-acceptance-2026-12-09)对应 v1.6.0。各阶段成果见[路线图](docs/ROADMAP.md)。
 
 此前的模板与参考以 25a9c0d 合入 main，本仓库文档自用以 3784966 交付。此基线通过新 Agent 的三个有界场景，发布固定 v1.5.0，并在当轮将本机 Skill 更新到同一固定包。v1.4.0 和 2026-10-19 的本地安装记录留作历史依据。见 [v1.5.0 交付记录](docs/compatibility.md#release-v1-5-0-and-local-installation-2026-10-28)。
@@ -47,7 +55,7 @@
 
 ### 功能模块图
 
-![Swift Cycle 2.0 项目循环与返修、交接路径](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle 2.1 项目循环与返修、交接路径](docs/images/swift_cycle_capabilities.svg)
 
 [中文原图](docs/images/swift_cycle_capabilities.svg) · [English diagram](docs/images/swift_cycle_capabilities_en.svg) · [产品路线图](docs/ROADMAP.md#阶段结果与退出条件)
 
@@ -86,7 +94,7 @@
 | 可选模板 | 十份核心模板与 MANUAL、ADR 两份可选提纲，按[文档职责](skills/swift-cycle/references/document-profiles.md#文档职责与按需选择)选用 | [templates/](skills/swift-cycle/templates/) 提供可改写的 Markdown。双花括号和注释提示要回答的问题，无需模板引擎。见[试填与验证范围](docs/compatibility.md#template-examples-2026-12-15) |
 | 宿主元数据 | Codex 显示信息、默认提示词及关闭系统层隐式调用 | [agents/openai.yaml](skills/swift-cycle/agents/openai.yaml) |
 | 按需核验 | 分别核对[交付候选](skills/swift-cycle/references/verification.md)和[Windows 登记](skills/swift-cycle/references/lifecycle-and-closeout.md#handoff) | Node.js 原生 ESM，文件摘要和判据分开绑定，共用严格 JSON 解析。登记工具用 `node:sqlite` 仅查既有本地 ID，无法确认就停止相关交接 |
-| 独立 API | [检查配置和用量](skills/swift-cycle/references/api.md)，逐请求审核材料、预算和匿名管道凭据 | [请求模块](skills/swift-cycle/scripts/api.mjs)复用同版核验和原生 fetch。[费用模块](skills/swift-cycle/scripts/api-usage.mjs)在项目外的受限目录预留额度并记录回执，未决拒绝续发。没有通用任务状态库 |
+| 独立 API | [检查配置和用量](skills/swift-cycle/references/api.md)，逐请求审核材料、预算和匿名管道凭据 | [请求模块](skills/swift-cycle/scripts/api.mjs)共用配置与预览的限制，调用前复核同版候选。[费用模块](skills/swift-cycle/scripts/api-usage.mjs)在项目外预留额度、核对回执。新请求和历史预留分别验证协议、推理及服务档位，未决拒绝续发 |
 | 维护仓库 | 用户入口、概要设计、工程规约、兼容证据和本地行动 | 本页、双语 README、[AGENTS](AGENTS.md)及 docs/；不全量装入 Skill |
 
 新增能力、职责/依赖变化或重构时，先有界检索已有实现、调用者与测试，说明复用/扩展/新建理由；重构用相关回归保留行为。导航只维护受影响能力，不建第二份能力台账。
@@ -201,7 +209,10 @@ skill_swift_cycle/
 │       ├── M23_PLAN.md               # 实施范围、停止点与原生协作
 │       ├── M24_PLAN.md               # 同版核验、返修与交接后备
 │       ├── M25_PLAN.md               # 独立请求与费用边界
-│       └── M26_PLAN.md               # 联合验收、双机切换与恢复
+│       ├── M26_PLAN.md               # 联合验收、双机切换与恢复
+│       ├── M27_PLAN.md               # 统一权限、开工和停止条件
+│       ├── M28_PLAN.md               # 基础读取与专项触发
+│       └── M29_PLAN.md               # 程序复用与同题验证
 ├── skills/
 │   └── swift-cycle/                  # 唯一规范安装包
 │       ├── SKILL.md                  # 简短共享入口
@@ -317,6 +328,9 @@ skill_swift_cycle/
 | [M24 证据与交接](docs/milestones/M24_PLAN.md) | 怎样核对版本和原例 | 对照原始失败、路径、独测身份及交接登记 |
 | [M25 独立 API](docs/milestones/M25_PLAN.md) | 何时可外发 | 两种协议共享授权，超时、拒答和异常恢复 |
 | [M26 集成与退役](docs/milestones/M26_PLAN.md) | 发布和切换达到哪一层 | 按源码、实际协作、安装、发现及恢复分别核对 |
+| [M27 统一规则](docs/milestones/M27_PLAN.md) | 同一命令能否写入、何时停 | 变动权限、推进范围或验收判断时 |
+| [M28 按需阅读](docs/milestones/M28_PLAN.md) | 哪些正文必须读取 | 核对初次读取和专项触发时 |
+| [M29 综合回归](docs/milestones/M29_PLAN.md) | 如何验证兼容与实际用量 | 复用程序规则、比较候选或判断结果时 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |

@@ -18,7 +18,7 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🧩 功能全景图
 
-![Swift Cycle 2.0 项目循环：接入、设计、实施、验收、文档更新与按需交接，验收未通过时返回实施](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle 2.1 项目循环：接入、设计、实施、验收、文档更新与按需交接，验收未通过时返回实施](docs/images/swift_cycle_capabilities.svg)
 
 [查看大图](docs/images/swift_cycle_capabilities.svg) · 一个 Agent 可以独立完成，按需使用宿主协作。独立 API 默认关闭。
 
@@ -26,7 +26,7 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🎯 主动技能 · 聊天命令
 
-**Swift Cycle 2.0** · 在聊天中发送一条命令，按需在后面加对象和限制。v1.9.0 请用[自然语言示例](docs/MANUAL.zh-CN.md#active)。
+**Swift Cycle 2.1** · 在聊天中发送一条命令，按需在后面加对象和限制。v1.9.0 请用[自然语言示例](docs/MANUAL.zh-CN.md#active)。
 
 **只读查询**
 
@@ -46,11 +46,14 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 - **[`$swift-cycle docs`](docs/MANUAL.zh-CN.md#documentation)**　检查文档并提出修订建议。
 - **[`$swift-cycle lessons`](docs/MANUAL.zh-CN.md#experience)**<a id="experience"></a>　提炼有证据支持的经验。
 
-**可修改项目或聊天**
+**可修改项目**
 
 - **[`$swift-cycle init`](docs/MANUAL.zh-CN.md#project-setup)**　补齐必要文档和记录，不绑定。
 - **[`$swift-cycle adopt`](docs/MANUAL.zh-CN.md#project-setup)**　将持续采用规则融入项目指引，不初始化。
 - **[`$swift-cycle implement`](docs/MANUAL.zh-CN.md#implementation)**<a id="implementation"></a>　选一包、一个里程碑或已确认的总目标，按需分工、验证和返修。
+
+**单独发送的聊天操作**
+
 - **[`$swift-cycle handoff`](docs/MANUAL.zh-CN.md#handoff)**　单独发送，创建接班聊天，确认接收后归档原聊天。
 
 **可选独立 API**
@@ -67,26 +70,37 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 加载 Swift Cycle 后，助手会根据当前任务做相应检查。
 
+**开工**
+
 - **开工检查**　接班、恢复工作或准备修改前，先核对进度和经验记录。
-- **专业盲点检查**　即使测试通过，也会留意需求、设计和测试共同忽略的前提。
-- **能力复用**　新增功能或重构前，先查已有实现能否直接复用或扩展。
-- **影响分析**　改动一处时，检查哪些调用方、测试和说明会受影响。
-- **即时验证**　每完成一小步，优先验证这次改动最容易出错的地方。
-- **问题跟踪**　确认缺陷、约定的检查失败或交付受阻时，先登记问题，修复后复验。
-- **文档同步**　进度或行为有变化时，只更新受影响的待办、设计和使用说明。
-- **经验沉淀**　遇到值得复用的做法，记下适用条件和采用理由。
-- **持续推进**　目标、范围和授权不变时，继续下一项，遇到需要你取舍的变化再停下来确认。
-- **完成条件核对**　收尾时，对照验收条件核查结果、验证证据和必要的人工确认。
-
-**专项检查**
-
 - **临时材料与恢复**　写前检查临时目录，清理前核实恢复条件。
 - **绑定与记录保护**　接入时保留原规则，缺档先追查历史。
+
+**分析与设计**
+
+- **专业盲点检查**　即使测试通过，也会留意需求、设计和测试共同忽略的前提。
+- **能力复用**　新增功能或重构前，先查已有实现能否直接复用或扩展。
 - **方案与视觉表达**　需要取舍时给对照，要试操作时给交互样例。
-- **外部复查与工具协作**　收到复查请求时核对上次结果，不自行安排巡检。
+- **影响分析**　改动一处时，检查哪些调用方、测试和说明会受影响。
+
+**开发实施**
+
+- **即时验证**　每完成一小步，优先验证这次改动最容易出错的地方。
+- **问题跟踪**　确认缺陷、约定的检查失败或交付受阻时，先登记问题，修复后复验。
 - **长期代码命名**　为长期维护的模块和测试按职责命名。
-- **技术债检查**　含代码的里程碑收尾时检查补丁和重复实现。
 - **启动入口检查**　启动方式变化时核对调用方、打包和回退。
+
+**验收**
+
+- **完成条件核对**　收尾时，对照验收条件核查结果、验证证据和必要的人工确认。
+- **外部复查与工具协作**　收到复查请求时核对上次结果，不自行安排巡检。
+- **技术债检查**　含代码的里程碑收尾时检查补丁和重复实现。
+
+**持续维护**
+
+- **文档同步**　进度或行为有变化时，只更新受影响的待办、设计和使用说明。
+- **经验沉淀**　遇到值得复用的做法，记下适用条件和采用理由。
+- **持续推进**　仅在授权目标尚未完成且范围不变时继续。达标即停，嵌套任务交回上层。
 - **常驻规则与账本检查**　交接阶段检查失效指令和重复记录。
 
 <a id="治理边界"></a>
@@ -101,7 +115,7 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🚀 安装和试用
 
-2.0 的基础治理可直接使用。按需[核验证据](skills/swift-cycle/references/verification.md)和 Windows 项目登记后备检查使用 Node.js 24 LTS 或兼容版本，无需 Python 或安装 npm 依赖。
+2.1 的基础治理可直接使用。按需[核验证据](skills/swift-cycle/references/verification.md)和 Windows 项目登记后备检查使用 Node.js 24 LTS 或兼容版本，无需 Python 或安装 npm 依赖。
 
 **首次安装到一个 Codex 项目**　从项目根目录运行以下命令，获取默认分支中的技能。已有安装先看[更新与回退](docs/compatibility.md#codex-installation-and-rollback)，只保留一个有效入口。
 
@@ -109,10 +123,10 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
 ```
 
-**固定用户级版本**　如果希望在 Windows 上为所有项目固定到 [v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0)，可选下面的 GitHub CLI 命令。两种方式选一种。
+**固定用户级版本**　如果希望在 Windows 上为所有项目固定到 [v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0)，可选下面的 GitHub CLI 命令。两种方式选一种。
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.0.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.1.0
 ```
 
 <a id="claude-code"></a>
@@ -152,11 +166,7 @@ $swift-cycle handoff
 
 持续采用、初始化项目、自动维护进度和经验记录，可以[分别设置](docs/MANUAL.zh-CN.md#project-setup)。安装后不会自动开启这三项。 [已有项目接入](docs/milestones/M17_PLAN.md#field-binding)时，在原有条款中补缺，保留项目例外。
 
-[M20 加载规则](docs/milestones/M20_PLAN.md)沿用 [M19](docs/milestones/M19_PLAN.md) 的安装验包分工。查进度按需取证。新聊天、新任务、只读转写或更新后，维护前重读完整入口，只读所需参考。
-
-[M21 源码改动](docs/milestones/M21_PLAN.md)在接入、使用入口或版本可用性变化时走查首次任务。维护者测试通过仍需核对新用户能否按说明操作。
-
-维护或专项审查时，先读完入口再查所需参考。若输出被截断，补齐缺段。维护者可[核对实际返回的正文](tools/README.md#复核技能入口读取)。
+新聊天、新包、只读转写或更新后，先读完入口和所需同版参考。写入、接班或恢复时，再单独核对两类记录。查进度只取所需证据。[逐包验收](docs/MANUAL.zh-CN.md#implementation)由项目另行设置。
 
 <a id="兼容性与边界"></a>
 <a id="help"></a>
@@ -172,13 +182,9 @@ $swift-cycle handoff
 
 [开发路线](docs/ROADMAP.md) · [当前进度](TODO.md) · [版本与安装验证](docs/compatibility.md#status)
 
-**[2.0 路线](docs/ROADMAP.md#cycle-2)**　将开发推进、审查和可选 API 核验合入一个 Swift Cycle。移出旧入口前核对使用方和恢复副本。见[迁移范围](docs/milestones/M22_PLAN.md)。
+**[Swift Cycle 2.1](docs/ROADMAP.md#cycle-21)**　入口和双语手册按同一套权限分组，入口与两节必读正文合计减少 22.7% 的 UTF-8 字节。[本地对照与限制](docs/milestones/M29_PLAN.md#native-pairs)。
 
-[M14 交接与展示](docs/milestones/M14_PLAN.md#current-candidates)要求状态变化时回查原待办，并按需要提供界面预览或可试用的原型。
-
-[M15 试点](docs/milestones/M15_PLAN.md)把当前结果、未验范围和下一步放在进度开头。修改、接班或恢复前仍须完整读取两类记录。[五项源码调整](docs/milestones/M15_PLAN.md#usage-candidates)尚未纳入[用量对照](docs/milestones/M15_PLAN.md#w9-second)。
-
-[M17 源码调整](docs/milestones/M17_PLAN.md#adaptation)沿用项目约定的记录入口，追踪改写后的待办，按版本和范围逐项核对验收结论。后续工作依赖临时文件时，收尾前[核对保管位置与引用](docs/milestones/M17_PLAN.md#field-materials)。[长期维护检查](docs/milestones/M17_PLAN.md#field-candidates)涵盖命名、启动路径、遗留代码和过期指令。快照工具仍可选。
+维护者可[核对入口读取](tools/README.md#复核技能入口读取)，按[首次使用要求](skills/swift-cycle/references/zh-CN.md#first-use-review)走查用户任务。历史实验及未验范围见[版本记录](docs/compatibility.md#status)。
 
 维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。PR 工作流运行结构检查、回归测试和[文档增量对照](tools/README.md#incremental)，官方格式校验留在本机。
 

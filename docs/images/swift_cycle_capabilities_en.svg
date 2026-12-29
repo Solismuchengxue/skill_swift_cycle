@@ -25,7 +25,7 @@
     <path id="core-design" d="M550 265 570 199" fill="none" stroke="#079c8c" stroke-width="5" stroke-dasharray="8 10" marker-end="url(#arrow)"/>
     <text x="475" y="242" font-size="17" font-weight="600" fill="#006d66" >Next cycle</text>
   </g>
-  <g id="core" data-actions="status upgrade" data-checks="9">
+  <g id="core" data-actions="status upgrade" data-checks="17">
     <title>Continuing work</title>
     <circle cx="480" cy="385" r="135" fill="#dcf5f3"/>
     <circle cx="480" cy="385" r="125" fill="#10374a"/>
@@ -34,7 +34,7 @@
     <text x="480" y="448" font-size="18" font-weight="500" fill="#9df3df" >Progress &amp; upgrades</text>
     <text x="480" y="473" font-size="17" font-weight="500" fill="#9df3df" >Stay within scope</text>
   </g>
-  <g id="setup" transform="translate(300 146)" data-actions="help init adopt" data-checks="1 11 12">
+  <g id="setup" transform="translate(300 146)" data-actions="help init adopt" data-checks="1 2 3">
     <title>Starting work · Temporary files and recovery · Binding and record protection</title>
     <circle r="81" fill="#ddf6f2"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -46,7 +46,7 @@
     <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Set up</text>
     <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">Check scope and records</text>
   </g>
-  <g id="design" transform="translate(660 146)" data-actions="requirements design plan" data-checks="2 3 13">
+  <g id="design" transform="translate(660 146)" data-actions="requirements design plan" data-checks="4 5 6">
     <title>Hidden assumptions · Reuse · Visual explanations</title>
     <circle r="81" fill="#e6efff"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -57,7 +57,7 @@
     <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Plan &amp; design</text>
     <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">Compare alternatives</text>
   </g>
-  <g id="build" transform="translate(780 385)" data-actions="implement" data-checks="4 5 15 17">
+  <g id="build" transform="translate(780 385)" data-actions="implement" data-checks="7 8 10 11">
     <title>Impact analysis · Immediate verification · Durable names · Startup checks</title>
     <circle r="81" fill="#ddf6f2"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -68,7 +68,7 @@
     <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Build together</text>
     <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">One task, stage or goal</text>
   </g>
-  <g id="verify" transform="translate(660 619)" data-actions="health review accept api usage" data-checks="6 10 14 16">
+  <g id="verify" transform="translate(660 619)" data-actions="health review accept api usage" data-checks="9 12 13 14">
     <title>Issue tracking · Completion checks · External reviews and tools · Technical debt</title>
     <circle r="81" fill="#e6efff"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -80,7 +80,7 @@
     <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Review &amp; verify</text>
     <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">Verify evidence and usage</text>
   </g>
-  <g id="learn" transform="translate(300 619)" data-actions="docs lessons cleanup" data-checks="7 8">
+  <g id="learn" transform="translate(300 619)" data-actions="docs lessons cleanup" data-checks="15 16">
     <title>Documentation updates · Capturing lessons</title>
     <circle r="81" fill="#ddf6f2"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -102,5 +102,5 @@
     <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Hand off on request</text>
     <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">Archive after receipt</text>
   </g>
-  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">v2.0.0  ·  Host collaboration by default. Independent API off until enabled.</text>
+  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">v2.1.0  ·  Host collaboration by default. Independent API off until enabled.</text>
 </svg>

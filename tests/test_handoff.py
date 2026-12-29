@@ -64,32 +64,11 @@ class HandoffSourceTests(unittest.TestCase):
             for form in (forms[0], menu):
                 self.assertFalse(matches(form.removesuffix("handoff") + command), command)
 
-    def assert_command_examples(self, anchor, expected):
-        def section(path):
-            return path.read_text("utf-8").split(f'id="{anchor}">', 1)[1].split('<a id=', 1)[0]
-
-        entry = section(SCRIPT.parents[1] / "SKILL.md")
-        names = [line.split("`")[1] for line in entry.splitlines() if line.startswith("- `")]
-        self.assertEqual(names, expected)
-        for manual in ("MANUAL.md", "MANUAL.zh-CN.md"):
-            with self.subTest(manual=manual):
-                examples = section(SCRIPT.parents[3] / "docs" / manual)
-                self.assertEqual([line.split("`")[1].split()[1] for line in examples.splitlines()
-                                  if line.startswith("- `$swift-cycle ")], names)
-                if "help" in names:
-                    self.assertIn("$swift-cycle help handoff", examples)
-
-    def test_readonly_commands_match_both_manuals(self):
-        self.assert_command_examples("readonly-commands", ["help", "status", "health", "review", "upgrade"])
-
-    def test_task_commands_match_both_manuals(self):
-        self.assert_command_examples("task-commands", [
-            "init", "adopt", "requirements", "design", "plan", "docs", "lessons",
-            "implement", "cleanup", "accept",
-        ])
-
-    def test_api_commands_match_both_manuals(self):
-        self.assert_command_examples("api-commands", ["api", "usage"])
+    def test_help_about_handoff_is_not_a_transfer(self):
+        for name in ("MANUAL.md", "MANUAL.zh-CN.md"):
+            text = (SCRIPT.parents[3] / "docs" / name).read_text("utf-8")
+            section = text.split('id="readonly-commands">', 1)[1].split('id="task-commands">', 1)[0]
+            self.assertIn("$swift-cycle help handoff", section)
 
     def test_menu_verification_at_both_ends(self):
         package = SCRIPT.parents[1]

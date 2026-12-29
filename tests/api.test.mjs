@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {join, dirname} from 'node:path'
 import {fork, spawnSync} from 'node:child_process'
 import {once} from 'node:events'
@@ -48,7 +49,7 @@ function fixture(t,chat=false) {
   x.mock=mock
   x.restart=()=>createApi({root,vault,mock})
   x.api=x.restart()
-  x.previewNow=()=>x.preview=x.api.config(packet)
+  x.previewNow=()=>x.preview=x.api.preview(packet)
   x.enable=()=>{x.api.on();return x.previewNow()}
   x.send=()=>x.api.send(packet,op)
   return x
@@ -78,6 +79,82 @@ async function worker() {
 if (process.argv[2] === 'synthetic-pipes') {
   await worker()
 } else {
+
+test('config is a snapshot and old and new previews have identical limits and approvals', t=>{
+  const x=fixture(t)
+  const config=x.api.config()
+  assert.deepEqual(config,createApi({mock:{}}).config())
+  assert.deepEqual(config,{mode:'MOCK',enabled:false,defaultProtocol:'responses',
+    routes:{responses:'https://api.openai.com/v1/responses',chat:'https://api.openai.com/v1/chat/completions'},
+    maxTimeoutMs:120000,maxFiles:16,maxWireBytes:131072})
+  assert.deepEqual(x.api.preview(x.packet),{status:'BLOCKED',reason:'OFF'})
+  config.routes.responses='invalid'
+  config.defaultProtocol='chat'
+  config.maxTimeoutMs=1
+  const preview=x.enable()
+  assert.deepEqual(x.api.config(x.packet),preview)
+  assert.equal(preview.intent.protocol,'responses')
+  assert.equal(preview.intent.endpoint,x.api.config().routes.responses)
+  assert.equal(x.api.config().enabled,true)
+  assert.equal(x.api.preview().status,'BLOCKED')
+  for (const [field,value] of [['protocol',undefined],['protocol','constructor'],['tier','auto'],['effort','max']]) {
+    const packet=structuredClone(x.packet)
+    packet.policy[field]=value
+    assert.deepEqual(x.api.preview(packet),{status:'BLOCKED',reason:'POLICY_OR_SCOPE'})
+    assert.deepEqual(x.api.config(packet),x.api.preview(packet))
+  }
+  x.api.off()
+  assert.deepEqual(x.api.config(x.packet),x.api.preview(x.packet))
+  assert.deepEqual(x.reads,[])
+  assert.deepEqual(x.requests,[])
+  assert.equal(x.files(),'')
+})
+
+test('published limits apply at the boundary and one unit over',async t=>{
+  const x=fixture(t)
+  const {maxTimeoutMs,maxFiles,maxWireBytes}=x.api.config()
+  const {policy,paths,plan}=x.packet
+  Object.assign(policy,{inputLimit:200000,budget:500000,timeoutMs:maxTimeoutMs})
+  x.put('A.md','a'); x.put('B.md','b')
+  assert.equal(x.enable().status,'PREVIEW')
+  assert.equal((await x.send()).status,'OPINION')
+  const overhead=Buffer.byteLength(x.requests[0].options.body)-2
+  const remaining=maxWireBytes-overhead-65536
+  x.put('A.md','a'.repeat(65536))
+  x.put('B.md','b'.repeat(remaining))
+  assert.equal(x.previewNow().status,'PREVIEW')
+  x.put('B.md','b'.repeat(remaining+1))
+  assert.equal(x.previewNow().status,'BLOCKED')
+  x.put('A.md','a'); x.put('B.md','b')
+  policy.timeoutMs++
+  assert.equal(x.previewNow().status,'BLOCKED')
+  policy.timeoutMs=maxTimeoutMs
+  while(paths.length<=maxFiles) {
+    const name='input-'+paths.length
+    x.put(name,'a')
+    paths.push(name)
+    plan.inputs.push(name)
+    if(paths.length>=maxFiles) assert.equal(x.previewNow().status,paths.length===maxFiles?'PREVIEW':'BLOCKED')
+  }
+  assert.equal(x.requests.length,1)
+})
+
+test('ledger checks options independently, even with a correct checksum',async t=>{
+  const x=fixture(t,true)
+  x.enable()
+  assert.equal((await x.send()).status,'OPINION')
+  const path=join(x.vault,x.packet.policy.request+'.hold')
+  const original=readFileSync(path,'utf8')
+  for(const bad of [{protocol:'constructor'},{tier:'auto'},{requestedEffort:'max'}]) {
+    const {data}=JSON.parse(original)
+    Object.assign(data,bad)
+    const checksum=createHash('sha256').update(JSON.stringify(data)).digest('hex')
+    writeFileSync(path,JSON.stringify({data,checksum}))
+    assert.deepEqual(x.restart().usage(),{status:'UNKNOWN'})
+  }
+  writeFileSync(path,original)
+  assert.equal(x.restart().usage().estimate,310)
+})
 
 test('OFF, preview, stale session, explicit opt-in',async t=>{
   const x=fixture(t)
@@ -265,9 +342,12 @@ test('damaged receipt blocks spending',async t=>{
 
 test('status, off and rejected sends cannot touch the credential channel', async t => {
   const x = fixture(t)
-  const trap = { get task() { assert.fail('disabled inputs must not be evaluated') } }
-  assert.equal(x.api.config(trap).status, 'BLOCKED')
-  assert.equal((await x.api.send(trap, op)).status, 'BLOCKED')
+  let inspected = false
+  const trap = { get task() { inspected = true } }
+  assert.equal(x.api.preview(trap).reason, 'OFF')
+  assert.equal(x.api.config(trap).reason, 'OFF')
+  assert.equal((await x.api.send(trap, op)).reason, 'OFF')
+  assert.equal(inspected, false)
   x.enable()
   const read = x.mock.pipe
   x.mock.pipe = fd => { if (!fd) x.api.off(); return read(fd) }
@@ -332,7 +412,7 @@ test('standalone inspection is local and cannot enable a persistent session', t 
   assert.equal(JSON.parse(run('config').stdout).defaultProtocol, 'responses')
   assert.equal(JSON.parse(run('usage',vault).stdout).status, 'READY')
   assert.equal(JSON.parse(run('usage',root).stdout).status, 'BLOCKED')
-  assert.equal(run('on').status, 1)
+  for (const command of ['on','preview','send']) assert.equal(run(command).status, 1)
   assert.deepEqual(readdirSync(vault), [])
 })
 

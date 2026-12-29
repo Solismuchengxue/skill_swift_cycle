@@ -31,30 +31,29 @@ PROFILE = PACKAGE + "references/document-profiles.md"
 STANDARD = "docs/engineering_standard.md"
 LANDINGS = ("README.md", "README.zh-CN.md")
 GUIDES = ("docs/MANUAL.md", "docs/MANUAL.zh-CN.md")
-RELEASE = "v2.0.0"
+RELEASE = "v2.1.0"
+RELEASE_SERIES = RELEASE.removeprefix("v").rsplit(".", 1)[0]
 GROUPS = ("project-setup", "health", "requirements", "design", "planning", "implementation",
           "documentation", "experience", "delivery", "automatic")
-# Ordered chat commands and their reader-facing manual sections.
-ACTIVE_ROUTES = (
-    ("help", "readonly-commands"),
-    ("status", "project-setup"),
-    ("health", "health"),
-    ("review", "health"),
-    ("upgrade", "readonly-commands"),
-    ("cleanup", "documentation"),
-    ("accept", "delivery"),
-    ("requirements", "requirements"),
-    ("design", "design"),
-    ("plan", "planning"),
-    ("docs", "documentation"),
-    ("lessons", "experience"),
-    ("init", "project-setup"),
-    ("adopt", "project-setup"),
-    ("implement", "implementation"),
-    ("handoff", "handoff"),
-    ("api", "api-commands"),
-    ("usage", "api-commands"),
-)
+# One permission order for the entry, manuals and landing pages. Handoff is a
+# standalone message, checked separately from commands that accept arguments.
+COMMAND_GROUPS = {
+    "readonly-commands": (
+        ("help", "readonly-commands"), ("status", "project-setup"), ("health", "health"),
+        ("review", "health"), ("upgrade", "readonly-commands"), ("cleanup", "documentation"),
+        ("accept", "delivery"),
+    ),
+    "task-commands": (
+        ("requirements", "requirements"), ("design", "design"), ("plan", "planning"),
+        ("docs", "documentation"), ("lessons", "experience"),
+    ),
+    "project-commands": (
+        ("init", "project-setup"), ("adopt", "project-setup"), ("implement", "implementation"),
+    ),
+    "handoff": (("handoff", "handoff"),),
+    "api-commands": (("api", "api-commands"), ("usage", "api-commands")),
+}
+ACTIVE_ROUTES = tuple(route for group in COMMAND_GROUPS.values() for route in group)
 PASSIVE_COUNT = 18
 REFERENCES = {
     "adoption-and-routing", "api", "development", "document-profiles", "governance-boundaries",
@@ -123,7 +122,8 @@ class Page(HTMLParser):
                 if self._hrefs:
                     t["hrefs"] = self._hrefs
                     self.hrefs.update(self._hrefs)
-                pending.extend(self.ids[count:])
+                t["ids"] = self.ids[count:]
+                pending.extend(t["ids"])
             elif kind in ("link", "image"):
                 self.links.append(t["attrs"]["url"])
                 if kind == "link":
@@ -309,6 +309,31 @@ def entry_findings(page):
                     yield "maintenance example in first use"
 
 
+def check_command_groups(f, page, errors):
+    """Check examples in their own sections. Fences and prose cannot supply a missing command."""
+    groups = {k: [] for k in COMMAND_GROUPS if k != "handoff"}
+    section = None
+    for block in page.blocks:
+        # A stand-alone <a> is usually inline HTML inside a paragraph.
+        if block["type"] in ("paragraph", "block_html"):
+            for node in walk([block]):
+                for key in node.get("ids", ()):
+                    section = key if key in groups else None
+        if section and block["type"] == "list":
+            for item in block["children"]:
+                body = next(iter(item["children"]), {})
+                first = next(iter(body.get("children", ())), {})
+                code = first["raw"] if first.get("type") == "codespan" else ""
+                if f in GUIDES:
+                    prefix, _, code = code.partition(" ")
+                    code = code.partition(" ")[0] if prefix == "$swift-cycle" else ""
+                groups[section].append(code)
+    for key, actual in groups.items():
+        expected = [name for name, _ in COMMAND_GROUPS[key]]
+        if actual != expected:
+            errors.append(f"{f}#{key}: expected commands {expected}, got {actual}")
+
+
 def check_homepage(f, page, guide, errors):
     """Inspect actual top-level lists, independently of translations and code samples."""
     if not has_entry_section(page):
@@ -322,16 +347,20 @@ def check_homepage(f, page, guide, errors):
             errors.append(f"{where}: expected an anchored H2")
             continue
         items = []
+        group_sizes = []
         inside = False
         for block in page.blocks:
             if block["type"] == "heading":
                 inside = block is heading
             elif inside and block["type"] == "list" and not block["attrs"]["ordered"]:
+                group_sizes.append(len(block["children"]))
                 items.extend(block["children"])
         count = len(ACTIVE_ROUTES) if key == "active" else PASSIVE_COUNT
         if len(items) != count:
             errors.append(f"{where}: expected {count} entries, got {len(items)}")
             continue
+        if key == "active" and group_sizes != [len(g) for g in COMMAND_GROUPS.values()]:
+            errors.append(f"{where}: unexpected permission groups {group_sizes}")
         seen = set()
         for i, item in enumerate(items, 1):
             location = f"{where} item {i}"
@@ -366,8 +395,8 @@ def check_capability_map(root, names, pages, home, passive, errors):
     for doc in ([home] if suffix else [home, "DESIGN.md"]):
         maps = [n for n in walk(pages[doc].blocks) if n["type"] == "image"
                 and "swift_cycle_capabilities" in n["attrs"]["url"]]
-        if len(maps) != 1 or maps[0]["attrs"]["url"] != path or "2.0" not in label(maps[0]).split():
-            errors.append(f"{doc}: expected 2.0 capability map {path}")
+        if len(maps) != 1 or maps[0]["attrs"]["url"] != path or RELEASE_SERIES not in label(maps[0]).split():
+            errors.append(f"{doc}: expected {RELEASE_SERIES} capability map {path}")
     if path not in names:
         errors.append(f"{path}: missing capability map")
         return
@@ -763,6 +792,8 @@ def check(root, baseline=None):
             if level > previous + 1:
                 errors.append(f"{f}: expected at most H{previous + 1}, got H{level} {title}")
             previous = level
+        if f == PACKAGE + "SKILL.md" or f in GUIDES:
+            check_command_groups(f, page, errors)
         if f in LANDINGS or f in GUIDES or f == TEMPLATES + "README.md":
             passive = navigation(f, page, errors)
             if f in LANDINGS:

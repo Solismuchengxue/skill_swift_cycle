@@ -15,6 +15,13 @@ export function keys(obj, names) {
 }
 const sha = s => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s)
 
+// Validate the original request and each stored reservation independently.
+export function checkOptions(protocol, effort, tier) {
+  check(['responses','chat'].includes(protocol))
+  check(['none','minimal','low','medium','high','xhigh'].includes(effort))
+  check(['default','flex','priority'].includes(tier))
+}
+
 export function cost(rates, usage) {
   keys(rates,'input cached output')
   keys(usage,'input cached output reasoning')
@@ -72,8 +79,7 @@ function scan(dir,mode) {
     if (!/^[a-f0-9]{32}\.hold$/.test(name)) continue
     const h = load(dir,name)
     keys(h,'mode request approval reserve budget rates inputLimit outputLimit protocol model tier requestedEffort priceRef')
-    check(['responses','chat'].includes(h.protocol) && ['default','flex','priority'].includes(h.tier))
-    check(['none','minimal','low','medium','high','xhigh'].includes(h.requestedEffort))
+    checkOptions(h.protocol,h.requestedEffort,h.tier)
     check([h.model,h.priceRef].every(s => typeof s === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(s)))
     check(h.mode === mode && typeof h.request === 'string' && name === h.request+'.hold' && sha(h.approval))
     cap ??= positive(h.budget)

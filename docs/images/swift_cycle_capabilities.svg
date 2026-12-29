@@ -25,7 +25,7 @@
     <path id="core-design" d="M550 265 570 199" fill="none" stroke="#079c8c" stroke-width="5" stroke-dasharray="8 10" marker-end="url(#arrow)"/>
     <text x="475" y="242" font-size="17" font-weight="600" fill="#006d66" >下一轮</text>
   </g>
-  <g id="core" data-actions="status upgrade" data-checks="9">
+  <g id="core" data-actions="status upgrade" data-checks="17">
     <title>持续推进</title>
     <circle cx="480" cy="385" r="135" fill="#dcf5f3"/>
     <circle cx="480" cy="385" r="125" fill="#10374a"/>
@@ -34,7 +34,7 @@
     <text x="480" y="448" font-size="18" font-weight="500" fill="#9df3df" >查看进度 · 评估升级</text>
     <text x="480" y="473" font-size="17" font-weight="500" fill="#9df3df" >按授权持续推进</text>
   </g>
-  <g id="setup" transform="translate(300 146)" data-actions="help init adopt" data-checks="1 11 12">
+  <g id="setup" transform="translate(300 146)" data-actions="help init adopt" data-checks="1 2 3">
     <title>开工检查 · 临时材料与恢复 · 绑定与记录保护</title>
     <circle r="81" fill="#ddf6f2"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -46,7 +46,7 @@
     <text x="0" y="88" font-size="25" font-weight="700" fill="#10374a" class="action">接入项目</text>
     <text x="0" y="115" font-size="18" font-weight="500" fill="#306678" class="check">核对授权和记录</text>
   </g>
-  <g id="design" transform="translate(660 146)" data-actions="requirements design plan" data-checks="2 3 13">
+  <g id="design" transform="translate(660 146)" data-actions="requirements design plan" data-checks="4 5 6">
     <title>专业盲点检查 · 能力复用 · 方案与视觉表达</title>
     <circle r="81" fill="#e6efff"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -57,7 +57,7 @@
     <text x="0" y="88" font-size="25" font-weight="700" fill="#10374a" class="action">规划与设计</text>
     <text x="0" y="115" font-size="18" font-weight="500" fill="#306678" class="check">比较方案与取舍</text>
   </g>
-  <g id="build" transform="translate(780 385)" data-actions="implement" data-checks="4 5 15 17">
+  <g id="build" transform="translate(780 385)" data-actions="implement" data-checks="7 8 10 11">
     <title>影响分析 · 即时验证 · 长期代码命名 · 启动入口检查</title>
     <circle r="81" fill="#ddf6f2"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -68,7 +68,7 @@
     <text x="0" y="88" font-size="25" font-weight="700" fill="#10374a" class="action">按范围协作</text>
     <text x="0" y="115" font-size="18" font-weight="500" fill="#306678" class="check">一包、一阶段或总目标</text>
   </g>
-  <g id="verify" transform="translate(660 619)" data-actions="health review accept api usage" data-checks="6 10 14 16">
+  <g id="verify" transform="translate(660 619)" data-actions="health review accept api usage" data-checks="9 12 13 14">
     <title>问题跟踪 · 完成条件核对 · 外部复查与工具协作 · 技术债检查</title>
     <circle r="81" fill="#e6efff"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -80,7 +80,7 @@
     <text x="0" y="88" font-size="25" font-weight="700" fill="#10374a" class="action">审查与验收</text>
     <text x="0" y="115" font-size="18" font-weight="500" fill="#306678" class="check">核对同版证据与用量</text>
   </g>
-  <g id="learn" transform="translate(300 619)" data-actions="docs lessons cleanup" data-checks="7 8">
+  <g id="learn" transform="translate(300 619)" data-actions="docs lessons cleanup" data-checks="15 16">
     <title>文档同步 · 经验沉淀</title>
     <circle r="81" fill="#ddf6f2"/>
     <ellipse cx="0" cy="53" rx="61" ry="7" fill="#10374a" opacity=".09"/>
@@ -102,5 +102,5 @@
     <text x="0" y="88" font-size="25" font-weight="700" fill="#10374a" class="action">按需交接</text>
     <text x="0" y="115" font-size="18" font-weight="500" fill="#306678" class="check">确认接收后归档</text>
   </g>
-  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">v2.0.0  ·  使用宿主原生协作，独立 API 默认关闭</text>
+  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">v2.1.0  ·  使用宿主原生协作，独立 API 默认关闭</text>
 </svg>

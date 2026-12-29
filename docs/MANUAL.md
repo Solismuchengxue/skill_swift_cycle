@@ -12,32 +12,35 @@
 
 <a id="readonly-commands"></a>
 
-**Read-only commands · 2.0**  Send one line or select Swift Cycle in the skill menu, type a space, then the command and its target.
+**Read-only commands · 2.1**  Send one line or select Swift Cycle in the skill menu, type a space, then the command and its target.
 
 - `$swift-cycle help` — List commands and their limits.
 - `$swift-cycle status` — Check progress, blockers and next steps.
 - `$swift-cycle health` — Check all eight areas and report gaps.
 - `$swift-cycle review README.md` — Review only README.md.
-- `$swift-cycle upgrade v2.0.0` — Assess differences against v2.0.0 without installing it.
+- `$swift-cycle upgrade v2.1.0` — Assess differences against v2.1.0 without installing it.
+- `$swift-cycle cleanup project folders` — Suggest cleanup without moving or deleting anything.
+- `$swift-cycle accept current stage` — Assess evidence without signing off or closing tasks.
 
 Ambiguous targets prompt a question. These queries do not run the project or write files. `$swift-cycle help handoff` only explains usage. Sending `$swift-cycle handoff` alone starts a [chat transfer](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff). The receiving chat can archive the source after confirming receipt.
 
 <a id="task-commands"></a>
 
-**Task commands · 2.0**  Send one at a time. `init`, `adopt` and `implement` can change files. Append “read only” to preview.
+**Drafts by default** · Specify what to write before asking for edits.
 
-- `$swift-cycle init` — Initialize this project without binding it.
-- `$swift-cycle adopt` — Bind the project without initializing it.
 - `$swift-cycle requirements bulk import` — Draft requirements and acceptance examples.
 - `$swift-cycle design import page` — Propose a page layout.
 - `$swift-cycle plan import feature` — Propose stages without starting development.
 - `$swift-cycle docs README.md` — Suggest revisions.
 - `$swift-cycle lessons recent troubleshooting` — Extract reusable lessons.
-- `$swift-cycle implement agreed import checks` — Implement and verify within the approved scope.
-- `$swift-cycle cleanup project folders` — Suggest cleanup without moving or deleting anything.
-- `$swift-cycle accept current stage` — Assess evidence without signing off or closing tasks.
 
-Requirements, design, planning, documentation and lessons produce drafts until you specify what to write. Neither initialization nor adoption enables automatic record keeping. Cleanup and acceptance always stay read-only.
+<a id="project-commands"></a>
+
+**Project changes** · Confirm scope and permission first. Add “read only” for a proposal. Neither initialization nor adoption enables automatic record keeping.
+
+- `$swift-cycle init` — Initialize this project without binding it.
+- `$swift-cycle adopt` — Bind the project without initializing it.
+- `$swift-cycle implement agreed import checks` — Implement and verify within the approved scope.
 
 <a id="api-commands"></a>
 
@@ -48,7 +51,7 @@ Use these as chat commands. Ordinary development stays on the host. No key is ne
 - `$swift-cycle api status` checks the current task. Use `$swift-cycle api config` to inspect non-secret settings, `$swift-cycle api on` to allow preparation and `$swift-cycle api off` to revoke it. A new task, handoff or restart starts off.
 - `$swift-cycle usage` reads local evidence. It separates recorded tokens, estimates and outstanding reservations. It never checks an account balance.
 
-Switching on does not authorize spending. Each request needs a trusted launcher, a specific question, approved files, model, endpoint and budget. The [Node.js module](../skills/swift-cycle/scripts/api.mjs) supports Responses and Chat Completions. Review [the protocol](../skills/swift-cycle/references/api.md) before use. If a request times out, keep its reservation and investigate. Never paste a key into a chat or command. Both protocols have offline tests only.
+Switching on does not authorize spending. Each request needs a trusted launcher, a specific question, approved files, model, endpoint and budget. The [Node.js module](../skills/swift-cycle/scripts/api.mjs) supports Responses and Chat Completions. See [configuration and preview](../skills/swift-cycle/references/api.md#程序接口). Version 2.1 still accepts the v2.0.0 preview call. If a request times out, keep its reservation and investigate. Never paste a key into a chat or command. Both protocols have offline tests only.
 
 <a id="first-task"></a>
 
@@ -70,7 +73,7 @@ You'll get a decision, the evidence behind it and any remaining risks. [See why 
 
 **Ask directly.** Select the skill, copy the prompt under a task name and substitute your own file names. You can also ask in your own words.
 
-**Version** · Commands use 2.0. [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) adds the four prompts marked v1.9.0. Check which version your session loaded before using them. Start with a [read-only check](#health).
+**Version** · Commands use 2.1. [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) adds the four prompts marked v1.9.0. Check which version your session loaded before using them. Start with a [read-only check](#health).
 
 **Read only** uses existing evidence. **Writes** means the prompt requests project changes. Send it only if you intend those edits. Staging, committing, pushing, publishing and installing require separate permission.
 
@@ -100,7 +103,7 @@ New Git projects track `TODO.md` and ignore `DEVLOG.md` and root `tmp/` by defau
 
 ### 🔎 Project health
 
-**[Focused review in 2.0](../skills/swift-cycle/references/development.md#focus-review)** · `$swift-cycle refactor-review import module` traces the implementation and its callers. `$swift-cycle pr-review PR #42 in this repository` checks the base and head commits, coverage and gaps. Both are read-only and post no comments.
+**[Focused review in 2.1](../skills/swift-cycle/references/development.md#focus-review)** · `$swift-cycle refactor-review import module` traces the implementation and its callers. `$swift-cycle pr-review PR #42 in this repository` checks the base and head commits, coverage and gaps. Both are read-only and post no comments.
 
 <details>
 <summary>Find gaps, assess upgrades and recheck fixes · 5 prompts</summary>
@@ -167,13 +170,15 @@ Asking to “align everything” gets a list of differences and their impact. Sp
 
 ### 💻 Implementation
 
-**[Delivery scope in 2.0](../skills/swift-cycle/references/development.md#scope)** · Confirm scope, acceptance criteria and write access first. For the same import project, send one of these requests.
+**[Delivery scope in 2.1](../skills/swift-cycle/references/development.md#scope)** · Confirm scope, acceptance criteria and write access first. For the same import project, send one of these requests.
 
 - `$swift-cycle implement adaptive fix import parsing` stops after the work package passes.
 - `$swift-cycle implement milestone finish the import stage` also requires a preview and a successful stage check.
 - `$swift-cycle implement continuous complete the import and export goal` continues through export and a round-trip test.
 
 You can omit `implement` before these three scope words. Planning alone starts no implementation. Use the current agent by default and delegate when authorized. Required independent tests need someone who did not implement the change to check the integrated version.
+
+**Per-package checks** · To check each frozen package before delivery, add `开启逐包自动验收` and the applicable folders or package types to the root `AGENTS.md`. Existing [acceptance criteria](../skills/swift-cycle/references/development.md#cycle) apply with or without this setting. It grants no sign-off, record keeping or independent API access. Use `$swift-cycle accept current stage` to inspect existing evidence only.
 
 <details>
 <summary>Build, refactor or investigate a failure · 4 prompts</summary>
@@ -244,43 +249,33 @@ A failed required check blocks milestone closure. Keep the issue and its accepta
 
 ### 🔄 Passive skills
 
-Once the skill is loaded, these checks run as part of the current task. A read-only request stays read-only. The skill does not run a background service.
-
-Three common checks appear below. Expand the table for other triggers.
-
-- **Reuse** — Before adding a feature or refactoring, [check existing code, callers and tests](../skills/swift-cycle/references/document-profiles.md#代码组织与能力复用). Explain what can be reused or extended and which behavior must stay intact.
-- **Immediate verification** — After each small change, run the authorized check closest to the risk. If it cannot run, report what remains unverified.
-- **Continuing work** — [Continue within the agreed scope](../skills/swift-cycle/references/adoption-and-routing.md#自动继续与暂停) while the goal, permissions and recovery options hold. Pause for a new decision or an unauthorized side effect.
+Checks apply only to the current task. Read-only requests produce findings only. The order follows the [overview](../README.md#automatic).
 
 <details>
-<summary>9 triggers and their limits</summary>
+<summary>18 triggers and their limits</summary>
 
 | Trigger and action | Limits |
 | :--- | :--- |
-| **Starting work**<br>Before edits, handoff or recovery, [read progress and lessons separately](../skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff) before opening project content | Read first. Trace missing history before creating anything |
-| **External follow-up · v1.9.0**<br>When explicitly invoked by another system, [compare with the previous result](../skills/swift-cycle/references/governance-boundaries.md#version-impact) | Read only by default. Flag missing baselines. The caller handles scheduling, notifications and persistence |
-| **Before writing project files**<br>Create or reuse [root `tmp/`](../skills/swift-cycle/references/document-profiles.md#项目根临时目录) and check Git ignore rules | Read-only tasks leave files untouched. Report path conflicts, tracked files or required edits outside the approved scope before proceeding |
-| **On authorized edits with record maintenance enabled**<br>Fill confirmed gaps or create records known never to have existed | Recover missing history first and preserve the Git policy |
-| **Documentation updates** and **Capturing lessons**<br>During each work package, verify the result and check the affected docs, links and progress | Update only what changed within scope. Save reusable lessons and when they apply |
-| **Issue tracking**<br>On a confirmed defect or failed acceptance check, [record the failure and read it back](../skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral) before authorized repair and retest | Only the designated writer logs it. A read-only review just reports it |
-| **Completion checks**<br>Before closing a milestone, check overall exit criteria and required human confirmation | Completed tasks still need evidence. No automatic release |
-| **Impact analysis**<br>During routine edits, [check direct effects](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check). Renaming a heading prompts a check of links to it | Report issues outside the authorized scope without fixing them |
-| **Hidden assumptions**<br>Consider assumptions shared by requirements, code and tests. Check sources online when needed | Raise questions or suggestions without changing requirements |
-
-In an [audio example](compatibility.md#m4-domain-acceptance), the tests covered only the endpoints. Reviewing the underlying assumption exposed a wrong value in the middle.
+| **Starting work**<br>Read the relevant references, then [check both records](../skills/swift-cycle/references/lifecycle-and-closeout.md#work-start-and-handoff) separately | Edits, takeover and recovery require both records in full. Status queries use relevant evidence only |
+| **Temporary files and recovery**<br>Check [root scratch space](../skills/swift-cycle/references/document-profiles.md#项目根临时目录) and Git ignores before edits | No creation on read-only tasks. Preserve conflicting paths and files still in use |
+| **Binding and record protection**<br>Check [record origins](../skills/swift-cycle/references/document-profiles.md#本地记录与初始化预检) during adoption or when records are missing | Keep existing rules. Recover history before creating authorized records that never existed |
+| **Hidden assumptions**<br>Check assumptions shared by requirements, code and tests | Verify when needed and preserve requirements. See the [audio example](compatibility.md#m4-domain-acceptance) |
+| **Reuse**<br>Inspect [existing code and callers](../skills/swift-cycle/references/document-profiles.md#代码组织与能力复用) before a feature or refactor | Use existing tests and required behavior to explain the design choice |
+| **Visual explanations**<br>Show alternatives or an [interactive example](../skills/swift-cycle/references/zh-CN.md#界面与交互) for hands-on requests | Identify what is simulated and what is actually implemented |
+| **Impact analysis**<br>Check [direct effects](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check) of a rename or behavior change | Check incoming links even for heading edits. Report issues outside scope |
+| **Immediate verification**<br>Run the closest existing check after each small change | Separate missing tools, skipped checks, failures and gaps in coverage |
+| **Issue tracking**<br>[Record and read back](../skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral) confirmed defects, agreed check failures and blockers | Only the designated writer logs them. Retest the original case and affected behavior after repairs |
+| **Durable names**<br>Check that names of new long-lived modules and tests describe their purpose | Preserve historical migrations and fixed paths |
+| **Startup checks**<br>Trace a changed launch path from the user entry to scripts and packaging | Verify callers, identity checks and rollback |
+| **Completion checks**<br>Match [exit criteria](../skills/swift-cycle/references/lifecycle-and-closeout.md#完成判断) to the version and coverage | Missing required evidence blocks completion. Sign-off and release are separate decisions |
+| **External reviews and tools · v1.9.0**<br>[Compare earlier findings](../skills/swift-cycle/references/governance-boundaries.md#version-impact) on an explicit external request | Read only by default. Flag missing baselines. The caller handles scheduling, storage and alerts |
+| **Technical debt**<br>Inspect [patches and duplication](../skills/swift-cycle/references/lifecycle-and-closeout.md#里程碑验收与技术债) when closing a code milestone | Check dynamic registration and external callers before judging apparently unused code |
+| **Documentation updates**<br>Follow current references when behavior or progress changes | Update only affected items within scope. Preserve snapshots |
+| **Capturing lessons**<br>Record reusable decisions with their reasons and limits | Keep unverified ideas tentative and avoid duplicating the activity log |
+| **Continuing work**<br>Check the agreed [delivery scope](../skills/swift-cycle/references/development.md#scope) | Stop when it is met. Return nested results to the parent. Pause affected work if permissions or recovery conditions change |
+| **Instructions and records**<br>Check standing instructions against the plan at a stage handover | Keep exceptions, open issues, initial failures and recovery conditions |
 
 </details>
-
-**Task-specific checks · 2.0**
-
-- **Temporary files and recovery** — Check scratch space before writing and recovery options before cleanup.
-- **Binding and record protection** — Preserve project rules and trace missing records before rebuilding.
-- **Visual explanations** — Compare alternatives and provide an interactive example when requested.
-- **External reviews and tools** — Compare prior findings on request without scheduling checks.
-- **Durable names** — Name long-lived modules and tests by responsibility.
-- **Technical debt** — Check patches and duplication when closing a code milestone.
-- **Startup checks** — Check callers, packaging and rollback when startup changes.
-- **Instructions and records** — Look for stale instructions and duplicate records at handover.
 
 <a id="handoff"></a>
 
@@ -339,7 +334,7 @@ The tests missed 2100. The logic in `model.py` gives February 29 days that year,
 ## 🧰 Prerequisites
 
 - Open the project in a tool that supports Agent Skills. You can start a read-only review with the code and docs you already have.
-- For installation with GitHub CLI, run `gh skill install --help` to check that your GitHub CLI supports [skill installation](https://cli.github.com/manual/gh_skill_install). Version 2.0 has no Python or third-party npm runtime dependencies. Use Node.js 24 LTS or a compatible version for the [independent API](#api-commands), [evidence checks](../skills/swift-cycle/references/verification.md) or for the Windows fallback when a known local project is missing from the host list. The fallback reads only the existing registration. Missing built-in SQLite support or an unverified project blocks chat creation.
+- For installation with GitHub CLI, run `gh skill install --help` to check that your GitHub CLI supports [skill installation](https://cli.github.com/manual/gh_skill_install). Version 2.1 has no Python or third-party npm runtime dependencies. Use Node.js 24 LTS or a compatible version for the [independent API](#api-commands), [evidence checks](../skills/swift-cycle/references/verification.md) or for the Windows fallback when a known local project is missing from the host list. The fallback reads only the existing registration. Missing built-in SQLite support or an unverified project blocks chat creation.
 
 <a id="quick-start"></a>
 <a id="codex"></a>
@@ -356,10 +351,10 @@ The tests missed 2100. The logic in `model.py` gives February 29 days that year,
 npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
 ```
 
-**Pin v2.0.0 for your Codex user account** · Run this in PowerShell 7 on Windows.
+**Pin v2.1.0 for your Codex user account** · Run this in PowerShell 7 on Windows.
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.0.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.1.0
 ```
 
 Check for all 28 files in `.agents/skills/swift-cycle/` at the chosen scope. For GitHub CLI, also check `gh skill list`. In a new chat, [select the skill](https://learn.chatgpt.com/docs/build-skills) and send `$swift-cycle help` before the read-only example below.
@@ -373,13 +368,13 @@ Check for all 28 files in `.agents/skills/swift-cycle/` at the chosen scope. For
 - **[Claude Code](https://code.claude.com/docs/en/skills)** · After installation, use `/swift-cycle` in chat.
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.0.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.1.0
 ```
 
 - **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)** · Use `/swift-cycle` in the CLI.
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.0.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.1.0
 ```
 
 - **Manual setup** · Choose a specific version and copy the complete `skills/swift-cycle/` directory following the [manual instructions](compatibility.md#manual-installation). When maintaining this repository, use its source as described in [AGENTS.md](../AGENTS.md#swift-cycle).
@@ -439,7 +434,7 @@ For help, open a [GitHub issue](https://github.com/Solismuchengxue/skill_swift_c
 
 | Question | Where to check |
 | --- | --- |
-| What do the install commands provide? | [2.0](compatibility.md#status) includes 18 active commands for handoff, delivery, review and more. The independent API starts off. Check which package your session loaded. |
+| What do the install commands provide? | [2.1](compatibility.md#status) includes 18 active commands for handoff, delivery, review and more. The independent API starts off. Check which package your session loaded. |
 | Can I hand off a chat? | [M11](milestones/M11_PLAN.md) was tested with plain text on [one machine](compatibility.md#sc11-03). For the skill menu, check the [M14 installation and test results](compatibility.md#handoff-menu). Confirm the loaded copy includes the [command](#handoff). v1.9.0 lacks it. |
 | When does work resume or stop? | [M12](milestones/M12_PLAN.md) tested working to a stop condition in one turn and retrying only a blocked check after user intervention. Automatic wake-up across turns remains unverified. |
 | Do I need GitHub? | Local work remains the default. [M13](milestones/M13_PLAN.md) added [optional collaboration](#github-collaboration) to the source tree. v1.9.0 lacks this guidance. |

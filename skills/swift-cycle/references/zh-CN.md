@@ -2,9 +2,9 @@
 
 “只读接班”在当前聊天恢复进度。“交接到新聊天”由用户单独发送 `$swift-cycle handoff` 触发。纯文本和技能菜单形式按[同一规则](lifecycle-and-closeout.md#handoff)核对。分别报告已派发、已接收和来源已归档，未确认的步骤保留原状态。
 
-[只读命令](../SKILL.md#readonly-commands)中的 `status` 只查进度，`review` 只查指定对象，`health` 默认全面体检，`upgrade` 只评估升级影响，`help` 只说明用法。
+[只读命令](../SKILL.md#readonly-commands)中，`help` 解释用法，`status` 查进度，`health` 做体检，`review` 查指定对象，`upgrade` 评估版本影响，`cleanup` 提整理建议，`accept` 核对证据。不能把建议写成已删除，把证据判断写成已签收。
 
-[任务命令](../SKILL.md#task-commands)按实际权限说明结果。区分初始化与持续采用、草案与已写入、清理建议与已删除、验收判断与正式批准。[被动技能](../SKILL.md#passive)随任务触发。
+[草案](../SKILL.md#task-commands)写明是否已获准落盘。[项目操作](../SKILL.md#project-commands)区分初始化、持续采用和实施。[被动技能](../SKILL.md#passive)随任务触发。
 
 “工作包”是一次能独立验证的结果，“里程碑”包含阶段必需的包和整体验收，“持续推进”受已授权的总目标限制。说明[哪个层级交付后停止](development.md#scope)。分清实施者自测、另一角色独测、技术意见和正式签收。
 
