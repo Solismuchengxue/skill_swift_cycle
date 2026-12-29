@@ -2,6 +2,8 @@
 
 ## 当前进度
 
+> **M30 进行中**　[工程维护与历史待办收敛](docs/milestones/M30_PLAN.md)已启动。十项原待办和 28 文件清单已核对，下一步升级三个 PR 组件并逐项复查。独立 API 保持关闭。
+
 > **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0) 已发布**　[PR #24](https://github.com/Solismuchengxue/skill_swift_cycle/pull/24) 通过 [CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52464261546)，已合入 `eac5cee`。两台 Windows 主机均已[备份、更新并复验](docs/compatibility.md#codex-user-installation-verification-v2-1-0)。独立 API 保持关闭。[M29 同题对照与限制](docs/milestones/M29_PLAN.md#native-pairs)保留。
 >
 > **已交付**　[v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0) 已发布并通过[双机验收](docs/compatibility.md#codex-user-installation-verification-2026-12-29)。[M26](docs/milestones/M26_PLAN.md#当前状态与下一步) 记录当时范围。后续已处理原排除项目的绑定并完成四项旧技能退役。保留 API 账目与恢复点。真实付费、故障回切和桌面点选未验证。
@@ -61,8 +63,17 @@
 | [M27 功能归类与规则统一](docs/milestones/M27_PLAN.md) · 已发布 | 对齐权限、开工和验收，保留旧用法。 |
 | [M28 入口与按需阅读精简](docs/milestones/M28_PLAN.md) · 已发布 | 缩短常读路径，专项核验按需触发。 |
 | [M29 程序复用与综合回归](docs/milestones/M29_PLAN.md) · 已发布 | 核实程序兼容及同题回合表现。 |
+| [M30 工程维护与历史待办收敛](docs/milestones/M30_PLAN.md) · 进行中 | 验证组件升级与原任务去向，保持发布包不变。 |
 
 ## 当前里程碑 TODO
+
+### M30 工程维护与历史待办收敛
+
+- [x] M30-P1　文档首检报告三处相对链接缺失。`.github/` 在文档索引之外，改为链接[维护说明](tools/README.md#pr-checks)，独立核实工作流。相同命令复验 63 份 Markdown 和官方格式均通过。
+
+- [x] M30-A　固定 `91b6f3c`、原工作流、十项待办与 28 文件清单。整仓和官方格式检查通过。
+- [ ] M30-B　核对三个组件的固定提交与运行时，复查旧待办及其正文限制。
+- [ ] M30-C　本地验收并核实 PR 的真实检查、注解和合入结果。
 
 ### M29 程序复用与综合回归
 
@@ -329,4 +340,4 @@
 
 ## 下一里程碑
 
-[M29](docs/milestones/M29_PLAN.md) 已随 v2.1.0 发布并完成双机复验。后续里程碑未指定。
+当前只推进 [M30](docs/milestones/M30_PLAN.md)。后续里程碑未指定。
