@@ -33,10 +33,41 @@
 - **进度**　原十项均能回到原文，能区分实测、静态覆盖和未知。没有遗漏、伪销项、重复勾选或失效锚点。改写后回读原四栏并核对待办差异。
 - **交付**　整仓、官方格式和包清单检查通过，最终 CI 无失败或跳过，实际合入树与 CI 所验一致。观察项以去向及证据边界验收，真实场景按原条件另验。
 
+<a id="actions"></a>
+
+### 组件与运行时
+
+| 官方组件 | 版本 | 固定提交的运行声明 |
+| --- | --- | --- |
+| checkout | v4.2.2 → [v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) | [`3d3c42e5aac5`](https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/action.yml) |
+| setup-python | v5.6.0 → [v7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0) | [`6d4fd22b2046`](https://github.com/actions/setup-python/blob/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0/action.yml) |
+| setup-node | v4.4.0 → [v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0) | [`8fccf151e3ba`](https://github.com/actions/setup-node/blob/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/action.yml) |
+
+三个标签均匹配提交，`runs.using` 均为 `node24`。显式关闭 setup-node 的自动缓存。保留 Windows 2025、Python 3.12.10、Node.js 24.x、两个提交的检出深度和原六个命令步骤。对照原工作流，只允许三处固定引用和这一处缓存设置变化。
+
+<a id="follow-up"></a>
+
+### 十项待办的去向
+
+下表链接到原提交的行号。[现行四组观察](../../TODO.md#跨阶段跟进)按使用场景组织，各项证据分别判断。撤掉重复提醒不代表原条件已通过。
+
+| 原项 | 去向 | 已有证据与仍须核实的条件 |
+| --- | --- | --- |
+| [专项审查与转写](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L172) | 开发 | [入口首读](M21_PLAN.md#专项审查与转写时的入口缺段)曾只见 38 行、9 行。补正后仍须分别保留无提示时两种任务的首次工具返回，核对操作前已读完同版入口。 |
+| [新读者试用](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L180) | 首次使用 | [双语试填](M21_PLAN.md#首次使用)通过。由首次接触项目的读者从首页独立完成只读任务，记录哪里需要口头提示。 |
+| [已有项目采用](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L224) | 项目维护 | [P1-01](M17_PLAN.md#field-binding) 有人工样例。对照已有 AGENTS.md 的项目语言、约束、授权和例外，验证合并去重及再次采用不新增重复。 |
+| [长期维护](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L227) | 项目维护 | [四项候选](M17_PLAN.md#field-candidates)逐一查适用范围与反例。区分主动发现与提示后发现，保留历史命名和不同启动场景等例外。 |
+| [W9 开发收益](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L272) | 开发 | [首轮](M15_PLAN.md#w9-results)未命中输入增加 0.2%，[次轮](M15_PLAN.md#w9-second)仅两对同等交付，合计增加 1.8%。按[原条件](M15_PLAN.md#验证与退出条件)取至少三对完整同等交付，检验中位数降幅 ≥20%。[短题对照](M29_PLAN.md#native-pairs)不能抵用。 |
+| [W9 记录结构](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L273) | 开发 | [首轮](M15_PLAN.md#w9-results)两份精简副本缺 M14 锚点，补齐后两次多出第五栏。[次轮](M15_PLAN.md#w9-second)五次受工具约束。无工具拦截时，核对四栏、两个 M14 锚点及首败记录。完成时应勾选原待办，避免只在末尾追加结论。 |
+| [W9 开工顺序](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L275) | 开发 | [三次候选仅一次主动按序](M15_PLAN.md#m15-acceptance)。核对是否先读入口与必要参考，再分别读完 TODO 与 DEVLOG，最后查忽略规则正文和差异。被拦截后补读单列。 |
+| [交接异常](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L322) | 交接 | [正常交接](../compatibility.md#handoff-menu)已有记录。实际遇派发未决、归档拒绝或中断时，按[原回执](../../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)核实，不重复操作。 |
+| [Actions 运行时](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L323) | 本期 | [三个组件](#actions)已切换到固定提交。待 Windows CI 核实原警告消失且未减少检查。 |
+| [用户级桌面点选](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L324) | 首次使用 | [双机原生加载](../compatibility.md#codex-user-installation-verification-v2-1-0)已验证。实际点选桌面 `@`，分别核对标签、预填显示、发送后事件、路径和版本。 |
+
 ## 风险、恢复与停止条件
 
 出现来源不符、权限扩大、缺测或证据断链，保留首次结果，修复后复验。合并前保留原主分支，提交变化须重新核对 CI。需要撤销时按授权仅回退本期改动，保留未结项和原始证据。
 
 ## 当前状态与下一步
 
-十项原待办及包清单已固定。下一步核对组件与现场证据，再进行 PR 验收。
+已核官方组件、工作流差异和十条原项。四组观察保留原条件。下一步核对 Windows PR 检查、注解及实际合入结果。

@@ -64,24 +64,16 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 ## 依赖与推进顺序
 
 ```mermaid
-flowchart LR
-    A["M1–M5<br/>工程循环与体检"] --> B["M6–M9<br/>迁移与复查试点"]
-    B --> C["M10<br/>工程质量自动化"] --> D["M11<br/>任务交接"]
-    D --> E["M12<br/>持续迭代"] --> F["M13<br/>可选 GitHub 协作"]
-    F --> G["M14<br/>真实项目验证"] --> H["M15<br/>上下文治理"]
-    H --> I["M16<br/>治理自动化"]
-    I --> J["M17<br/>自适应检查"]
-    J --> K["M18<br/>命令化与能力体系"]
-    K --> L["M19<br/>按需加载与精简绑定"]
-    L --> M["M20<br/>技能加载与上下文效率"]
-    M --> N["M21<br/>首次使用验收"]
-    N --> O["M22<br/>范围与职责"] --> P["M23<br/>宿主协作"]
-    P --> Q["M24<br/>证据与交接"] --> R["M25<br/>独立 API"] --> S["M26<br/>集成与退役"]
-    S --> T["M27–M29<br/>统一规则与精简"] --> U["M30<br/>工作流与待办"]
-
-    style A fill:#dcfce7,stroke:#16a34a,color:#166534
-    style B fill:#dcfce7,stroke:#16a34a,color:#166534
-    style C fill:#dbeafe,stroke:#2563eb,color:#1e40af
+flowchart TB
+    subgraph base["工程治理"]
+        direction LR
+        A["M1–M9<br/>工程循环与迁移"] --> B["M10–M14<br/>协作与项目验证"] --> C["M15–M21<br/>上下文与首次使用"]
+    end
+    subgraph delivery["合并与维护"]
+        direction LR
+        D["M22–M26<br/>整合与退役"] --> E["M27–M29<br/>规则统一与精简"] --> F["M30<br/>工作流与待办"]
+    end
+    base --> delivery
 ```
 
 - **M3 → M4**　沿用接班、首败登记与按变化同步的验证。M3 两类接班任务的参考读取量下降，未观察到文档总写入次数下降。M4 单独核对了无变化接班和修正后重放，这两例均无写入。
