@@ -61,7 +61,7 @@
 | [W9 记录结构](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L273) | 开发 | [首轮](M15_PLAN.md#w9-results)两份精简副本缺 M14 锚点，补齐后两次多出第五栏。[次轮](M15_PLAN.md#w9-second)五次受工具约束。无工具拦截时，核对四栏、两个 M14 锚点及首败记录。完成时应勾选原待办，避免只在末尾追加结论。 |
 | [W9 开工顺序](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L275) | 开发 | [三次候选仅一次主动按序](M15_PLAN.md#m15-acceptance)。核对是否先读入口与必要参考，再分别读完 TODO 与 DEVLOG，最后查忽略规则正文和差异。被拦截后补读单列。 |
 | [交接异常](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L322) | 交接 | [正常交接](../compatibility.md#handoff-menu)已有记录。实际遇派发未决、归档拒绝或中断时，按[原回执](../../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)核实，不重复操作。 |
-| [Actions 运行时](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L323) | 本期 | [三个组件](#actions)已切换到固定提交。待 Windows CI 核实原警告消失且未减少检查。 |
+| [Actions 运行时](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L323) | 本期 | [三个组件](#actions)已切换到固定提交。[Windows CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52508225496) 验证原警告消失，六个命令步骤全部通过。此项结清。 |
 | [用户级桌面点选](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L324) | 首次使用 | [双机原生加载](../compatibility.md#codex-user-installation-verification-v2-1-0)已验证。实际点选桌面 `@`，分别核对标签、预填显示、发送后事件、路径和版本。 |
 
 ## 风险、恢复与停止条件
@@ -70,4 +70,8 @@
 
 ## 当前状态与下一步
 
-已核官方组件、工作流差异和十条原项。四组观察保留原条件。下一步核对 Windows PR 检查、注解及实际合入结果。
+本期维护验收通过。十项中结清组件运行时一项，其余九项按首次使用两项、项目维护两项、开发四项、交接一项保留。由本仓负责人在实际场景出现时分别复查，没有合适样本时保留未验状态。
+
+- **本地**　官方格式、63 份 Markdown 和 28 个技能包文件基线通过。Python 195 项、Node.js 24 与 25 各 77 项通过。对照原工作流，权限扩大、检出过浅、保留凭据、浮动标签、恢复自动缓存、删减步骤、忽略失败、改变触发方式八种变体均能检出。
+- **Windows**　[首轮实跑](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52508225496) 检出 `2d816ce33429`，合并预览与候选 `a67015f5cf4a` 的文件树一致。Python 195 项、Node.js 77 项均通过，无跳过。原运行时警告已消失。唯一提示要求复核十处待办改写，已按原行逐项核对。
+- **交付核对**　[PR #26](https://github.com/Solismuchengxue/skill_swift_cycle/pull/26) 留存最终提交、检查与合并结果。验收记录变化后重新运行完整检查，合并后对照实跑文件树、主分支与技能子树。保持 v2.1.0 和安装副本不变。

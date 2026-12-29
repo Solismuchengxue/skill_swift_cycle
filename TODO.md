@@ -2,7 +2,7 @@
 
 ## 当前进度
 
-> **M30 进行中**　[组件与历史待办](docs/milestones/M30_PLAN.md)已逐项核对。三个组件的升级待 Windows PR 实跑验收，其余九项合并为[四组现场观察](#跨阶段跟进)。独立 API 保持关闭。
+> **[M30](docs/milestones/M30_PLAN.md) 维护验收通过**　[Windows CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52508225496) 已消除三个组件的 Node.js 20 警告。十项历史待办结清一项，其余九项按[四组现场观察](#跨阶段跟进)跟进。独立 API 保持关闭。
 
 > **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0) 已发布**　[PR #24](https://github.com/Solismuchengxue/skill_swift_cycle/pull/24) 通过 [CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52464261546)，已合入 `eac5cee`。两台 Windows 主机均已[备份、更新并复验](docs/compatibility.md#codex-user-installation-verification-v2-1-0)。独立 API 保持关闭。[M29 同题对照与限制](docs/milestones/M29_PLAN.md#native-pairs)保留。
 >
@@ -63,7 +63,7 @@
 | [M27 功能归类与规则统一](docs/milestones/M27_PLAN.md) · 已发布 | 对齐权限、开工和验收，保留旧用法。 |
 | [M28 入口与按需阅读精简](docs/milestones/M28_PLAN.md) · 已发布 | 缩短常读路径，专项核验按需触发。 |
 | [M29 程序复用与综合回归](docs/milestones/M29_PLAN.md) · 已发布 | 核实程序兼容及同题回合表现。 |
-| [M30 工程维护与历史待办收敛](docs/milestones/M30_PLAN.md) · 进行中 | 验证组件升级与原任务去向，保持发布包不变。 |
+| [M30 工程维护与历史待办收敛](docs/milestones/M30_PLAN.md) · 验收通过 | [PR #26](https://github.com/Solismuchengxue/skill_swift_cycle/pull/26) 更新工作流，逐项复核待办。技能包不变。 |
 
 ## 当前里程碑 TODO
 
@@ -75,7 +75,7 @@
 
 - [x] M30-A　固定 `91b6f3c`、原工作流、十项待办与 28 文件清单。整仓和官方格式检查通过。
 - [x] M30-B　核对官方标签和运行时，原工作流六个命令步骤不变，8 个配置反例均被拒绝。[十项去向](docs/milestones/M30_PLAN.md#follow-up)逐条保留。
-- [ ] M30-C　核实本地回归及 PR 实跑。对照原三处 Node.js 20 警告、所有检查和合入结果。
+- [x] M30-C　本地与 [Windows PR 回归](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52508225496) 均通过 Python 195 项和 Node.js 77 项。组件运行时警告消失，十处待办改写已逐条核对。最终检查与合并记录见 [PR #26](https://github.com/Solismuchengxue/skill_swift_cycle/pull/26)。
 
 ### M29 程序复用与综合回归
 
@@ -339,4 +339,4 @@
 
 ## 下一里程碑
 
-当前只推进 [M30](docs/milestones/M30_PLAN.md)。后续里程碑未指定。
+后续里程碑未指定。出现对应场景时按[跨阶段跟进](#跨阶段跟进)分别复查。

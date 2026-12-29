@@ -2,7 +2,7 @@
 
 <a id="m30"></a>
 
-> **[M30 工程维护与历史待办收敛](milestones/M30_PLAN.md)**　升级三个 GitHub Actions 组件，逐项复查十条历史待办。仅涉及仓库维护，现行发布版不变。
+> **[M30 工程维护与历史待办收敛](milestones/M30_PLAN.md) 已验收**　三项 GitHub Actions 升级通过 Windows 检查。原十项待办已逐一核对，余下九项归入[四组现场观察](../TODO.md#跨阶段跟进)。现行发布版不变。
 
 <a id="cycle-21"></a>
 
@@ -59,7 +59,7 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M27 功能归类与规则统一](milestones/M27_PLAN.md)<br>已发布 | 同一请求的权限、开工顺序、验收判据与停止点一致。 |
 | [M28 入口与按需阅读精简](milestones/M28_PLAN.md)<br>已发布 | 常用包基础必读正文减少 22.7%，专项检查按条件可达。 |
 | [M29 程序复用与综合回归](milestones/M29_PLAN.md)<br>已发布 | 旧接口和离线账目互读通过。[同题验证](milestones/M29_PLAN.md#native-pairs)区分判断、输入、缓存与输出。 |
-| [M30 工程维护与历史待办收敛](milestones/M30_PLAN.md)<br>进行中 | [维护要求](engineering_standard.md#m30)有对应实跑证据，十条待办均可追溯，未验部分有明确的复查条件。 |
+| [M30 工程维护与历史待办收敛](milestones/M30_PLAN.md)<br>验收通过 | [组件运行时](engineering_standard.md#m30)警告消失，原有检查保留。[十项去向](milestones/M30_PLAN.md#follow-up)可追溯。 |
 
 ## 依赖与推进顺序
 
