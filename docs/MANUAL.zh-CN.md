@@ -479,5 +479,5 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 ## 📄 限制与许可
 
 - 仅处理获准的单个项目。采用技能不授权提交、推送、发布、部署、安装、付费、访问凭据或删除文件。临时材料集中在根级 `tmp/`，清理前仍须确认用途和权限。
-- [v2.0.0 双机实测](compatibility.md#codex-user-installation-verification-2026-12-29)覆盖 Windows 上的显式加载。桌面菜单点选、Claude Code 与 Copilot CLI 安装仍未验证。见[兼容性与证据](compatibility.md#status)。
+- [v2.1.0 双机复验](compatibility.md#codex-user-installation-verification-v2-1-0)覆盖两台 Windows 主机的备份、更新、原生发现与显式加载。桌面菜单点选、Claude Code 与 Copilot CLI 安装仍未验证。见[兼容性与证据](compatibility.md#status)。
 - [MIT License](../LICENSE)
