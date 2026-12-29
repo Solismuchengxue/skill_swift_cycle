@@ -1,8 +1,12 @@
 # Swift Cycle 产品路线图
 
+<a id="stable-maintenance"></a>
+
+> **Swift Cycle 已进入[稳定维护期](engineering_standard.md#stable-maintenance)**　以实际缺陷和兼容性问题为主，暂停主动扩展功能。仅保留[两项常规验证](../TODO.md#跨阶段跟进)，交接异常发生时按原规则处理。当前未安排新里程碑。
+
 <a id="m30"></a>
 
-> **[M30 工程维护与历史待办收敛](milestones/M30_PLAN.md) 已验收**　三项 GitHub Actions 升级通过 Windows 检查。原十项待办已逐一核对，余下九项归入[四组现场观察](../TODO.md#跨阶段跟进)。现行发布版不变。
+> **[M30 工程维护与历史待办收敛](milestones/M30_PLAN.md) 已验收**　三项 GitHub Actions 升级通过 Windows 检查。结清组件升级，余下九项的[后续处理](milestones/M30_PLAN.md#maintenance-decision)保留原始证据。现行发布版不变。
 
 <a id="cycle-21"></a>
 
@@ -12,7 +16,7 @@
 
 > **[Swift Cycle v2.0.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.0.0)**　已发布并完成[双机安装和显式加载](compatibility.md#codex-user-installation-verification-2026-12-29)。按[确认需求](engineering_standard.md#cycle-2)合并治理、开发与审查。独立 API 默认关闭，两种协议做了离线验证。[M26 验收](milestones/M26_PLAN.md#当前状态与下一步) · [进度与未决项](../TODO.md)
 
-> **前序基线**　[M21 首次使用验收](milestones/M21_PLAN.md)核对用户从首页完成首个任务的路径。[M20 技能加载与上下文效率](milestones/M20_PLAN.md)已随 PR #19 合入 `main`，双机安装通过，实际项目收益待验证。[M19 按需加载与精简绑定](milestones/M19_PLAN.md)本仓源码及本机候选隔离聊天抽验通过。[M18 命令化与能力体系重构](milestones/M18_PLAN.md)已通过 W4 源码和隔离聊天抽验，本机候选的纯文本与原生菜单帮助查询均通过。[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，进入[实际使用验证](milestones/M17_PLAN.md#field-binding)。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
+> **前序基线**　[M21 首次使用验收](milestones/M21_PLAN.md)核对用户从首页完成首个任务的路径。[M20 技能加载与上下文效率](milestones/M20_PLAN.md)已随 PR #19 合入 `main`，双机安装通过，实际项目收益待验证。[M19 按需加载与精简绑定](milestones/M19_PLAN.md)本仓源码及本机候选隔离聊天抽验通过。[M18 命令化与能力体系重构](milestones/M18_PLAN.md)已通过 W4 源码和隔离聊天抽验，本机候选的纯文本与原生菜单帮助查询均通过。[M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md) · [本仓整体验收](milestones/M17_PLAN.md#acceptance)通过，[已有项目采用](milestones/M17_PLAN.md#field-binding)仍待实测。[M15 整体验收](milestones/M15_PLAN.md#m15-acceptance)保留自主执行与开发收益缺口。[当前进度](../TODO.md) · [功能模块图](../DESIGN.md#capability-map)
 
 [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 提供升级影响评估和外部复查指引。[M6](milestones/M6_PLAN.md) 和 [M7](milestones/M7_PLAN.md) 在隔离项目中验证维护工具。M8、M9 本仓试点通过，定时器已撤销。
 
@@ -44,9 +48,9 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M12 目标驱动持续迭代](milestones/M12_PLAN.md)<br>已合入 main | 在 Codex Persistent 模式下，首检失败后登记、返修、复验，随后自行执行下一项，达标停止。另测无可行修法时暂停，用户接管并要求继续后只复验受阻项。 |
 | [M13 GitHub 协作式开发](milestones/M13_PLAN.md)<br>已合入 main | 本地任务无须 GitHub。按需关联 Issue、PR 和 Milestone，保留唯一任务正文，按当前提交复核，交付止于获准步骤。 |
 | [M14 真实项目验证](milestones/M14_PLAN.md)<br>交付验收通过 | 七轮复盘后追加菜单交接修复，共调整 11 项规约，补充 4 项示例。[两台维护机均已更新](compatibility.md#handoff-menu)，第一台完成两种交接实测。按[退出条件](milestones/M14_PLAN.md#验证与退出条件)评估实际收益仍缺同项目维护成本对照。 |
-| [M15 轻量化与上下文治理](milestones/M15_PLAN.md)<br>实际使用验证中 | 缩短常驻指引，避免重复读账。按[退出条件](milestones/M15_PLAN.md#验证与退出条件)核对保护行为和同任务新增输入，暂不扩大采用范围。 |
+| [M15 轻量化与上下文治理](milestones/M15_PLAN.md)<br>开工顺序待验证 | [原整体验收](milestones/M15_PLAN.md#m15-acceptance)未通过。保留读取与记录保护，取消完整开发的固定降幅目标。 |
 | [M16 工程治理自动化与质量防退化](milestones/M16_PLAN.md)<br>本仓试点通过 | 按已审提交检查增量，新增问题不能被旧问题减少抵消。按[退出条件](milestones/M16_PLAN.md#验证与退出条件)核对误报、漏报和未验输入。 |
-| [M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md)<br>实际使用验证中 | [8 组提交回放](milestones/M17_PLAN.md#样本与结果)后，用[五项 P1 样例](milestones/M17_PLAN.md#p1)核对适用条件，再做[独立盲测与 P2 对照](milestones/M17_PLAN.md#p2)。[四项判断](milestones/M17_PLAN.md#adaptation)进入技能，工具保持可选。 |
+| [M17 自适应工程治理与自动化检查](milestones/M17_PLAN.md)<br>已有项目采用待验证 | [8 组提交回放](milestones/M17_PLAN.md#样本与结果)后，用[五项 P1 样例](milestones/M17_PLAN.md#p1)核对适用条件，再做[独立盲测与 P2 对照](milestones/M17_PLAN.md#p2)。[四项判断](milestones/M17_PLAN.md#adaptation)进入技能，工具保持可选。 |
 | [M18 命令化与能力体系重构](milestones/M18_PLAN.md)<br>W4 本机抽验通过 | [主动命令](milestones/M18_PLAN.md#commands)逐项验证调用和写入边界，[被动技能](milestones/M18_PLAN.md#passive)覆盖触发与不触发场景，保留自然语言任务与交接保护。 |
 | [M19 按需加载与精简绑定](milestones/M19_PLAN.md) | 安装方验包，项目按需读取。以本仓源码、绑定试填和异常场景复验为准。 |
 | [M20 技能加载与上下文效率](milestones/M20_PLAN.md) | 以历史记录和离线反例核对入口完整性、任务切换、版本来源与读取范围。 |
@@ -94,7 +98,7 @@ flowchart TB
 - **M20 → M21**　只在用户入口或使用条件变化时补查首次任务，不给普通问答增加检查。
 - **M22 → M26**　先定职责再验证范围与停止条件。用同一候选核验规则约束独测和外部意见，最后对照旧使用场景。M15、M17、M21 保留的现场观察不随版本号关闭。
 - **M27 → M29**　先统一行为，再缩短高频路径，最后冻结同一候选做程序回归和宿主对照。各项证据见阶段计划，当前位置见[进度](../TODO.md)。
-- **M29 → M30**　保留已发布技能包，改进仓库 CI。按实际使用场景集中跟踪仍需现场证明的事项。
+- **M29 → M30**　保留已发布技能包，改进仓库 CI。逐项核对历史待办，记录当时的证据和限制。
 
 ## 风险、待决事项与调整触发
 
@@ -104,5 +108,5 @@ flowchart TB
 - 工具能验证结构时，仍须另查实际行为。缺少有效对照、必要证据或恢复条件时，保留原有规则和现用版本。阶段验收不自动授权发布、安装或迁移。
 - 已有等价文档、特殊目录或跟踪策略时，先确认职责是否满足。发现架构或业务目标冲突时保留现场，由项目负责人决定取舍。
 - 宿主行为、官方指南或模型能力变化时，复核来源、日期和适用环境。证据不足标明未验证，保留[历史联验](compatibility.md#cross-host-joint-acceptance-2026-12-09)的原始范围。M7 只验显式按次触发。M9 在本仓完成限时调度并撤销，长期启用需另行确认。
-- 必验项失败时由授权写入者登记并读回，再返修复验。延期保留影响和恢复条件，接收阶段确认后更新原条目。桌面菜单点选仍在 [TODO](../TODO.md) 单独跟踪。
+- 必验项失败时由授权写入者登记并读回，再返修复验。延期保留影响和恢复条件，接收阶段确认后更新原条目。桌面点选与自动预填仍未验证，范围见[安装核对](compatibility.md#codex-user-installation-verification-v2-1-0)。
 - 需求或依赖实质变化时调整未完成阶段，保留已完成阶段当时的范围与证据。既有 Figma 原稿继续保留，新增架构图沿用 [M1 绘图决策](milestones/M1_PLAN.md#w5-选型决策)。

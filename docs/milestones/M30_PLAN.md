@@ -49,9 +49,9 @@
 
 ### 十项待办的去向
 
-下表链接到原提交的行号。[现行四组观察](../../TODO.md#跨阶段跟进)按使用场景组织，各项证据分别判断。撤掉重复提醒不代表原条件已通过。
+下表按 M30 验收时的[四组观察](https://github.com/Solismuchengxue/skill_swift_cycle/blob/c18c9ded9ca4d4f1879810801614553104399cde/TODO.md#L327-L334)记录当时的判断，逐行链接原始待办。当前范围见[稳定维护期决定](#maintenance-decision)。
 
-| 原项 | 去向 | 已有证据与仍须核实的条件 |
+| 原项 | M30 时的去向 | 当时的证据与验证条件 |
 | --- | --- | --- |
 | [专项审查与转写](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L172) | 开发 | [入口首读](M21_PLAN.md#专项审查与转写时的入口缺段)曾只见 38 行、9 行。补正后仍须分别保留无提示时两种任务的首次工具返回，核对操作前已读完同版入口。 |
 | [新读者试用](https://github.com/Solismuchengxue/skill_swift_cycle/blob/91b6f3cb44413f13574ab65a86c59af1ab679077/TODO.md#L180) | 首次使用 | [双语试填](M21_PLAN.md#首次使用)通过。由首次接触项目的读者从首页独立完成只读任务，记录哪里需要口头提示。 |
@@ -70,8 +70,16 @@
 
 ## 当前状态与下一步
 
-本期维护验收通过。十项中结清组件运行时一项，其余九项按首次使用两项、项目维护两项、开发四项、交接一项保留。由本仓负责人在实际场景出现时分别复查，没有合适样本时保留未验状态。
+<a id="maintenance-decision"></a>
+
+**2026-12-29 · 稳定维护期。** M30 已验收，结清组件运行时一项。其余九项按[维护范围](../engineering_standard.md#stable-maintenance)调整，保留原始结果。取消的验证不计为通过。
+
+- **三项并为两项**　专项审查与只读转写、W9 开工顺序合并为技能加载与开工顺序验证。已有项目采用独立保留。复查条件集中在[项目进度](../../TODO.md#跨阶段跟进)。
+- **取消五项专项跟踪**　新读者独立试用、用户级桌面点选仍未验证。长期维护四项和 W9 记录结构继续沿用现有规则、程序检查与人工复核，停止单独观察。取消 W9 完整开发未命中缓存输入中位数下降 20% 的目标和配对试验，原样本不足，仍未证明降幅。
+- **一项按事件处理**　遇到派发未决、归档拒绝或中断恢复，执行[交接规则](../../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)。不为取证主动重演异常。
+
+### M30 验收记录
 
 - **本地**　官方格式、63 份 Markdown 和 28 个技能包文件基线通过。Python 195 项、Node.js 24 与 25 各 77 项通过。对照原工作流，权限扩大、检出过浅、保留凭据、浮动标签、恢复自动缓存、删减步骤、忽略失败、改变触发方式八种变体均能检出。
 - **Windows**　[首轮实跑](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52508225496) 检出 `2d816ce33429`，合并预览与候选 `a67015f5cf4a` 的文件树一致。Python 195 项、Node.js 77 项均通过，无跳过。原运行时警告已消失。唯一提示要求复核十处待办改写，已按原行逐项核对。
-- **交付核对**　[PR #26](https://github.com/Solismuchengxue/skill_swift_cycle/pull/26) 留存最终提交、检查与合并结果。验收记录变化后重新运行完整检查，合并后对照实跑文件树、主分支与技能子树。保持 v2.1.0 和安装副本不变。
+- **交付核对**　[PR #26](https://github.com/Solismuchengxue/skill_swift_cycle/pull/26) 的[最终 CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52508771369) 与[主分支合并提交](https://github.com/Solismuchengxue/skill_swift_cycle/commit/c18c9ded9ca4d4f1879810801614553104399cde)文件树一致。技能子树与 v2.1.0 相同，未发布或更新安装。

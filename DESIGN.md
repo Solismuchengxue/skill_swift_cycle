@@ -333,7 +333,7 @@ skill_swift_cycle/
 | [M27 统一规则](docs/milestones/M27_PLAN.md) | 同一命令能否写入、何时停 | 变动权限、推进范围或验收判断时 |
 | [M28 按需阅读](docs/milestones/M28_PLAN.md) | 哪些正文必须读取 | 核对初次读取和专项触发时 |
 | [M29 综合回归](docs/milestones/M29_PLAN.md) | 如何验证兼容与实际用量 | 复用程序规则、比较候选或判断结果时 |
-| [M30 工程维护](docs/milestones/M30_PLAN.md) | 工作流能否保持原检查，旧待办有哪些现场条件 | 更新 PR 依赖或复查历史事项时 |
+| [M30 工程维护](docs/milestones/M30_PLAN.md) | 工作流保留了哪些检查，历史待办如何处理 | 更新 PR 依赖或核对[稳定维护范围](docs/engineering_standard.md#stable-maintenance)时 |
 | [M6 版本影响](docs/milestones/M6_PLAN.md) / [M7 按次检查](docs/milestones/M7_PLAN.md) | 何时迁移，如何隔离权限与失败 | 复用维护仓检查 |
 | [路线图](docs/ROADMAP.md) / [M5 技能自检与升级](docs/milestones/M5_PLAN.md) | 哪些规则可以自动检查，如何对照验证升级候选 | 复用[三份基线](docs/compatibility.md#m5-w1-baselines)、复核各包依赖和 M6 进入条件 |
 | [M4 项目体检与持续治理](docs/milestones/M4_PLAN.md) | 八个检查维度、实测结果和可复用样例 | 复查 M4 或选择回归场景 |

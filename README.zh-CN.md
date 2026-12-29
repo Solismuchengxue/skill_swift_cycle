@@ -182,11 +182,13 @@ $swift-cycle handoff
 
 [开发路线](docs/ROADMAP.md) · [当前进度](TODO.md) · [版本与安装验证](docs/compatibility.md#status)
 
+**[稳定维护期](docs/ROADMAP.md#stable-maintenance)**　Swift Cycle 优先处理实际缺陷和兼容性问题，暂停主动扩展功能。[两项常规验证](TODO.md#跨阶段跟进)分别核对技能加载与开工顺序、已有项目无损采用。
+
 **[Swift Cycle 2.1](docs/ROADMAP.md#cycle-21)**　入口和双语手册按同一套权限分组，入口与两节必读正文合计减少 22.7% 的 UTF-8 字节。[本地对照与限制](docs/milestones/M29_PLAN.md#native-pairs)。
 
 维护者可[核对入口读取](tools/README.md#复核技能入口读取)，按[首次使用要求](skills/swift-cycle/references/zh-CN.md#first-use-review)走查用户任务。历史实验及未验范围见[版本记录](docs/compatibility.md#status)。
 
-维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。[PR 工作流](tools/README.md#pr-checks)检查结构、运行回归并与第一父提交做[文档增量对照](tools/README.md#incremental)。官方格式校验留在本机。[M30](docs/milestones/M30_PLAN.md) 记录 CI 维护与待实测事项。
+维护者可以在本地运行 Skill Lint，检查技能包、链接、模板和双语入口。[PR 工作流](tools/README.md#pr-checks)检查结构、运行回归并与第一父提交做[文档增量对照](tools/README.md#incremental)。官方格式校验留在本机。[M30](docs/milestones/M30_PLAN.md#maintenance-decision) 记录 CI 升级和历史待办的处理结果。
 
 - [使用手册](docs/MANUAL.zh-CN.md) · 查调用示例、预期结果和写入权限
 - [GitHub 协作](docs/MANUAL.zh-CN.md#github-collaboration) · 按需启用，支持只在本地工作或关联任务与草稿 PR
