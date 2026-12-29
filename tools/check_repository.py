@@ -31,7 +31,7 @@ PROFILE = PACKAGE + "references/document-profiles.md"
 STANDARD = "docs/engineering_standard.md"
 LANDINGS = ("README.md", "README.zh-CN.md")
 GUIDES = ("docs/MANUAL.md", "docs/MANUAL.zh-CN.md")
-RELEASE = "v2.1.0"
+RELEASE = "v2.2.0"
 RELEASE_SERIES = RELEASE.removeprefix("v").rsplit(".", 1)[0]
 GROUPS = ("project-setup", "health", "requirements", "design", "planning", "implementation",
           "documentation", "experience", "delivery", "automatic")

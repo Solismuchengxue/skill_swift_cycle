@@ -18,7 +18,7 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 ## 🧩 How the pieces fit together
 
-![Swift Cycle 2.1 project workflow from setup to verification, rework, documentation and optional handoff](docs/images/swift_cycle_capabilities_en.svg)
+![Swift Cycle 2.2 project workflow from setup to verification, rework, documentation and optional handoff](docs/images/swift_cycle_capabilities_en.svg)
 
 [Open the full map](docs/images/swift_cycle_capabilities_en.svg) · Work with one agent or a team. Independent API checks are optional.
 
@@ -26,7 +26,7 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 ## 🎯 Active skills · Chat commands
 
-**In Swift Cycle 2.1** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
+**In Swift Cycle 2.2** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
 
 **Read-only checks**
 
@@ -35,7 +35,7 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 - **[`$swift-cycle health`](docs/MANUAL.md#health)**<a id="health"></a> — Check eight areas for gaps across the project.
 - **[`$swift-cycle review`](docs/MANUAL.md#health)** — Review docs, code, architecture or a fixed PR revision without making changes.
 - **[`$swift-cycle upgrade`](docs/MANUAL.md#readonly-commands)** — Assess a version change without installing it.
-- **[`$swift-cycle cleanup`](docs/MANUAL.md#documentation)**<a id="documentation"></a> — Propose cleanup without moving or deleting files.
+- **[`$swift-cycle cleanup`](docs/MANUAL.md#documentation)**<a id="documentation"></a> — Check what still uses the files and how to recover them. Nothing is moved or deleted.
 - **[`$swift-cycle accept`](docs/MANUAL.md#delivery)**<a id="delivery"></a> — Check evidence without signing off or closing tasks.
 
 **Drafts unless you request edits**
@@ -81,7 +81,7 @@ With Swift Cycle loaded, the agent applies the checks that fit the current task.
 - **Hidden assumptions** — Even when tests pass, look for assumptions the requirements, design and tests may all have missed.
 - **Reuse** — Before adding a feature or refactoring, check whether existing code can be reused or extended.
 - **Visual explanations** — Compare alternatives and provide an interactive example when requested.
-- **Impact analysis** — Identify callers, tests and instructions affected by the change.
+- **Impact analysis** — Check callers, tests and instructions. When you replace a feature, look for ways the old one could return.
 
 **Implementation**
 
@@ -114,7 +114,7 @@ These steps run only during a task, never in the background. Read-only requests 
 
 ## 🚀 Install and try it
 
-In 2.1, basic project work needs no scripts. Optional [evidence checks](skills/swift-cycle/references/verification.md) and the Windows project lookup fallback use Node.js 24 LTS or a compatible version, with no Python or npm dependencies.
+In 2.2, basic project work needs no scripts. Optional [evidence checks](skills/swift-cycle/references/verification.md) and the Windows project lookup fallback use Node.js 24 LTS or a compatible version, with no Python or npm dependencies.
 
 **For one Codex project**, run this in the project root to install from the default branch. If you have an existing copy, follow [update and rollback](docs/compatibility.md#codex-installation-and-rollback) first. Keep a single active copy.
 
@@ -122,10 +122,10 @@ In 2.1, basic project work needs no scripts. Optional [evidence checks](skills/s
 npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
 ```
 
-**For a fixed user-wide install** on Windows, choose the following GitHub CLI command for [v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0). Use just one of these methods.
+**For a fixed user-wide install** on Windows, choose the following GitHub CLI command for [v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0). Use just one of these methods.
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.1.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.2.0
 ```
 
 <a id="claude-code"></a>
@@ -165,7 +165,7 @@ To keep using Swift Cycle, ask the agent to add it to the project’s `AGENTS.md
 
 [Project setup](docs/MANUAL.md#project-setup) explains how to adopt the skill, initialize project files and enable automatic maintenance of progress notes and lessons. You can choose each separately. Installation alone enables none of them. When [adopting in an existing project](docs/milestones/M17_PLAN.md#field-binding), update the relevant instructions in place and keep project-specific exceptions.
 
-In a new chat, on a new package, after an update or when switching to edits, read the complete entry and the relevant references from the same version. Before edits, takeover or recovery, then read both project records separately. A status check needs only the relevant evidence. Projects can enable [per-package checks](docs/MANUAL.md#implementation) separately.
+Read the full entry in a new chat or work package, after updates, and when switching to edits, taking over or resuming interrupted work. If a tool reads the entry, make sure the model receives every line in order. Then read the relevant references from the same version. Before edits, takeover or recovery, read both project records separately. Reuse a complete read only within the same work package after checking that nothing relevant changed. A status check needs only the relevant evidence. Projects can enable [per-package checks](docs/MANUAL.md#implementation) separately.
 
 <a id="compatibility-and-boundaries"></a>
 <a id="help"></a>
@@ -181,9 +181,9 @@ In a new chat, on a new package, after an update or when switching to edits, rea
 
 [Roadmap](docs/ROADMAP.md) · [Current work](TODO.md) · [Version and installation checks](docs/compatibility.md#status)
 
-**[Stable maintenance](docs/ROADMAP.md#stable-maintenance)** · Swift Cycle now prioritizes reported defects and compatibility issues. Feature expansion is on hold. The [two remaining checks](TODO.md#跨阶段跟进) cover how the skill starts work and how it fits into existing project instructions.
+**[Stable maintenance](docs/ROADMAP.md#stable-maintenance)** · Bug fixes and compatibility take priority. Feature expansion is on hold. When a file’s purpose changes, [Swift Cycle 2.2](TODO.md#稳定维护) checks what still depends on it and what could recreate it. It preserves evidence and recovery copies. See the [maintenance record](TODO.md#跨阶段跟进) for the entry fix and adoption decision.
 
-**[Swift Cycle 2.1](docs/ROADMAP.md#cycle-21)** · Commands now follow the same permission groups in the entry and both guides. The entry and two required sections use 22.7% fewer UTF-8 bytes. [See the comparison and its limits](docs/milestones/M29_PLAN.md#native-pairs).
+**[Swift Cycle 2.1](docs/ROADMAP.md#cycle-21)** · Commands follow the same permission groups in the entry and both guides. In the 2.1.0 comparison, the entry and two required sections used 22.7% fewer UTF-8 bytes. [See the comparison and its limits](docs/milestones/M29_PLAN.md#native-pairs).
 
 Maintainers can [check the entry text](tools/README.md#复核技能入口读取) and [walk through the first task](skills/swift-cycle/references/zh-CN.md#first-use-review). See [version history](docs/compatibility.md#status) for earlier comparisons and open questions.
 

@@ -17,7 +17,7 @@ git diff --cached --check
 
 第一条命令可单独核对结构，包括 DESIGN 目录树中的双语手册、正式里程碑计划和维护脚本、Python 与 Node 回归及可安装模块。完整验证须追加 `--quick-validator`，修改校验器时同时运行第二条命令。
 
-从仓库根运行全部回归测试时，先满足下方[隔离样例要求](#project-link-check)并确认 Node.js 与硬链接可用。推荐显式指定测试目录，也可以省略 `-s tests` 从仓库根发现。两种方式都应包含仓库校验、交接、项目迁移和只读触发四组用例。核对用例数和退出码，零用例不能视为通过。
+从仓库根运行全部回归测试时，先满足[隔离样例要求](#project-link-check)，确认 Node.js 与硬链接可用。推荐显式指定测试目录，也可省略 `-s tests` 从根目录发现。两种方式都应包含仓库校验、交接、项目迁移和只读触发四组用例。核对用例数和退出码，零用例不算通过。Node [测试助手](../tests/workspace.mjs)只回收本次自建目录，先核对路径和文件身份，再检查原路径确已消失。两个 Python 隔离组按原约定保留样例。
 
 ```console
 python -I -B -X utf8 -m unittest discover -s tests -v
@@ -120,7 +120,7 @@ python -I -B -X utf8 tools/check_repository.py --todo-before tmp/TODO.before.md 
 
 ### 复核技能入口读取
 
-审查加载问题时，先确认当时生效的入口版本、执行者、回合和开工顺序。从获准记录取同一次读取的实际返回正文，去掉传输包装，按原顺序每段单独保留 UTF-8 文本。保留空行，不补缺行。仅在行号连续无缺时去掉工具加的行号。不要把筛选结果、旧回合、事后补读或重新复制的源码当成首次返回。
+审查加载问题时，先确认当时生效的入口版本、执行者、回合和开工顺序。工具有多层返回时，核对最终交给模型的正文。内层标准输出和缓存状态只用于定位原因。从获准记录取同一次读取的实际返回正文，去掉传输包装，按原顺序每段单独保留 UTF-8 文本。保留空行，不补缺行。仅在行号连续无缺时去掉工具加的行号。不要把筛选结果、旧回合、事后补读或重新复制的源码当成首次返回。
 
 ```console
 python -I -B -X utf8 tools/check_repository.py --check-skill-read tmp/reference/SKILL.md tmp/part1.txt tmp/part2.txt

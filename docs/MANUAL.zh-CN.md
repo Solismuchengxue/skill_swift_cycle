@@ -12,13 +12,13 @@
 
 <a id="readonly-commands"></a>
 
-**只读命令 · 2.1**　直接发送一条，或在技能菜单选中 Swift Cycle 后空一格，输入命令词及对象。
+**只读命令 · 2.2**　直接发送一条，或在技能菜单选中 Swift Cycle 后空一格，输入命令词及对象。
 
 - `$swift-cycle help` — 列出命令和使用边界。
 - `$swift-cycle status` — 查看进度、阻塞和下一步。
 - `$swift-cycle health` — 全面体检，列出问题和未验证项。
 - `$swift-cycle review README.md` — 仅审查 README.md。
-- `$swift-cycle upgrade v2.1.0` — 评估与 v2.1.0 的差异，不安装。
+- `$swift-cycle upgrade v2.2.0` — 评估与 v2.2.0 的差异，不安装。
 - `$swift-cycle cleanup 项目目录` — 只列整理方案，不移动或删除。
 - `$swift-cycle accept 当前阶段` — 核对实证，不代签或销项。
 
@@ -51,7 +51,7 @@
 - `$swift-cycle api status` 查看当前任务状态。`$swift-cycle api config` 核对非敏感配置，`$swift-cycle api on` 允许准备独立请求，`$swift-cycle api off` 撤销。新任务、交接或重启后默认关闭。
 - `$swift-cycle usage` 只读本地证据，分开列出已记录用量、估算与未决预留，不查账户余额。
 
-开启不授予费用权限。每次实际外发都要有可信启动方、明确问题、获准文件、模型、端点和预算。[Node.js 程序](../skills/swift-cycle/scripts/api.mjs)支持 Responses 和 Chat Completions。[程序接口](../skills/swift-cycle/references/api.md#程序接口)区分查询和预览。v2.0.0 的预览写法在 2.1 中仍可用。超时保留预留并核账，不重发。不要把密钥放入聊天或命令行。两个协议目前仅通过离线测试。
+开启不授予费用权限。每次实际外发都要有可信启动方、明确问题、获准文件、模型、端点和预算。[Node.js 程序](../skills/swift-cycle/scripts/api.mjs)支持 Responses 和 Chat Completions。[程序接口](../skills/swift-cycle/references/api.md#程序接口)区分查询和预览。v2.0.0 的预览写法在 2.2 中仍可用。超时保留预留并核账，不重发。不要把密钥放入聊天或命令行。两个协议目前仅通过离线测试。
 
 <a id="first-task"></a>
 
@@ -73,7 +73,7 @@ $swift-cycle 你来接班。
 
 **主动调用**　选中技能后，复制任务名下的示例，换成自己的文件名和需求。也可以直接用自己的话提问。
 
-**适用版本**　命令按 2.1 说明。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 新增四个标有 v1.9.0 的入口。使用前确认本次会话加载的版本。初次使用可从[只读体检](#health)开始。
+**适用版本**　命令按 2.2 说明。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 新增四个标有 v1.9.0 的入口。使用前确认本次会话加载的版本。初次使用可从[只读体检](#health)开始。
 
 **只读** 表示仅查已有资料。**写入** 表示会改项目文件，请先确认范围。暂存、提交、推送、发布和安装仍需另行授权。
 
@@ -103,7 +103,7 @@ $swift-cycle 你来接班。
 
 ### 🔎 项目体检
 
-**2.1 的[重点审查](../skills/swift-cycle/references/development.md#focus-review)**　`$swift-cycle refactor-review 导入模块` 追查实现和调用者。`$swift-cycle pr-review 当前仓库 PR #42` 核对目标和来源提交、覆盖和未验证项。两者都只读，不发布评论。
+**2.2 的[重点审查](../skills/swift-cycle/references/development.md#focus-review)**　`$swift-cycle refactor-review 导入模块` 追查实现和调用者。`$swift-cycle pr-review 当前仓库 PR #42` 核对目标和来源提交、覆盖和未验证项。两者都只读，不发布评论。
 
 <details>
 <summary>全面体检、升级影响、授权修正与复查 · 5 个示例</summary>
@@ -170,7 +170,7 @@ $swift-cycle 你来接班。
 
 ### 💻 开发实施
 
-**2.1 的[实施范围](../skills/swift-cycle/references/development.md#scope)**　只在范围和验收条件清楚且获准后写入。以同一导入任务为例，任选一条发送。
+**2.2 的[实施范围](../skills/swift-cycle/references/development.md#scope)**　只在范围和验收条件清楚且获准后写入。以同一导入任务为例，任选一条发送。
 
 - `$swift-cycle implement adaptive 修复导入解析` 通过该包验证就停。
 - `$swift-cycle implement milestone 完成导入阶段` 还须交付预览并通过阶段验收。
@@ -249,7 +249,7 @@ $swift-cycle 你来接班。
 
 ### 🔄 被动技能
 
-技能仅按当前任务触发检查，不自行巡检。只读时只报告。与[首页](../README.zh-CN.md#automatic)顺序一致。
+技能仅按当前任务触发检查，不自行巡检。只读时只报告。与[首页](../README.zh-CN.md#automatic)顺序一致。2.2 会检查重跑或升级是否带回旧内容，`cleanup` 只给建议，不移动或删除。
 
 <details>
 <summary>展开 18 种触发条件与权限边界</summary>
@@ -262,7 +262,7 @@ $swift-cycle 你来接班。
 | **专业盲点检查**<br>检查需求、实现和测试共同依赖的假设 | 必要时查证，不能自行更改需求。见[音频样例](compatibility.md#m4-domain-acceptance) |
 | **能力复用**<br>新增或重构前查[实现与调用方](../skills/swift-cycle/references/document-profiles.md#代码组织与能力复用) | 对照保留行为和已有测试，说明选择复用、扩展或新建的依据 |
 | **方案与视觉表达**<br>取舍时展示对照，试操作时提供[可交互样例](../skills/swift-cycle/references/zh-CN.md#界面与交互) | 说明模拟范围，不能把预览当成已交付功能 |
-| **影响分析**<br>改名或改行为时查[直接影响](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check) | 标题变化也查入链，超出授权的关联问题只报告 |
+| **影响分析**<br>改名、改行为或用途变化时查[直接影响](../skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check) | 改标题查入链，替换方案查旧调用方和生成流程。超出授权只报告 |
 | **即时验证**<br>每个小改动后先跑最贴近风险的现有检查 | 区分工具缺失、跳过、失败和未覆盖 |
 | **问题跟踪**<br>确认缺陷、约定检查失败或交付受阻时[先登记读回](../skills/swift-cycle/references/lifecycle-and-closeout.md#problem-recording-and-deferral) | 只读者只报告。由指定写入者登记，返修后复验原例与影响面 |
 | **长期代码命名**<br>新增长期维护的模块和测试时查名称是否反映职责 | 保留有理由的迁移编号及已有固定路径 |
@@ -273,7 +273,7 @@ $swift-cycle 你来接班。
 | **文档同步**<br>行为或进度改变时沿直接引用查现行说明和待办 | 仅同步有变化的获准内容，历史快照保留原结论 |
 | **经验沉淀**<br>出现可复用结论时记录适用条件和理由 | 未验证的想法只作候选，避免重复记录过程 |
 | **持续推进**<br>按[交付范围](../skills/swift-cycle/references/development.md#scope)核实本层目标 | 达标即停，子任务交回上层。缺授权或恢复条件变化时暂停相关步骤 |
-| **常驻规则与账本检查**<br>阶段交接时核对常驻指令与当前计划 | 保留例外、未结事项、首败及恢复条件 |
+| **常驻规则与账本检查**<br>交接或方案替换时复核常驻指令和一次性审查 | 保留例外、未结事项、首败及恢复条件。停用流程不授权删除记录 |
 
 </details>
 
@@ -334,7 +334,7 @@ python -I -B -X utf8 tools/check_repository.py
 ## 🧰 准备条件
 
 - 在支持 Agent Skills 的工具里打开目标项目。只读了解现状时，有现成的说明和代码就可以开始。
-- 选择 GitHub CLI 安装时，先运行 `gh skill install --help`，确认 GitHub CLI 支持[技能安装](https://cli.github.com/manual/gh_skill_install)。2.1 不需要 Python 或 npm 包依赖。使用[独立 API](#api-commands)、[严格核验](../skills/swift-cycle/references/verification.md)或 Windows 本机项目列表漏项时，需 Node.js 24 LTS 或兼容版本。后者只读核对本机登记，缺内置 SQLite 或无法核实时不创建聊天。
+- 选择 GitHub CLI 安装时，先运行 `gh skill install --help`，确认 GitHub CLI 支持[技能安装](https://cli.github.com/manual/gh_skill_install)。2.2 不需要 Python 或 npm 包依赖。使用[独立 API](#api-commands)、[严格核验](../skills/swift-cycle/references/verification.md)或 Windows 本机项目列表漏项时，需 Node.js 24 LTS 或兼容版本。后者只读核对本机登记，缺内置 SQLite 或无法核实时不创建聊天。
 
 <a id="quick-start"></a>
 <a id="快速开始"></a>
@@ -352,10 +352,10 @@ python -I -B -X utf8 tools/check_repository.py
 npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
 ```
 
-**固定到 v2.1.0**　在 Windows 的 PowerShell 7 中运行下方命令，安装到 Codex 用户目录。
+**固定到 v2.2.0**　在 Windows 的 PowerShell 7 中运行下方命令，安装到 Codex 用户目录。
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.1.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.2.0
 ```
 
 在所选范围检查 `.agents/skills/swift-cycle/` 是否有完整的 28 个文件。用 GitHub CLI 安装时另查 `gh skill list`。在新会话中[选择技能](https://learn.chatgpt.com/docs/build-skills)，先用 `$swift-cycle help` 核对命令，再做下方只读试用。
@@ -369,13 +369,13 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 - **[Claude Code](https://code.claude.com/docs/en/skills)**　安装后在对话中用 `/swift-cycle`。
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.1.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.2.0
 ```
 
 - **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)**　在 CLI 中用 `/swift-cycle`。
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.1.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.2.0
 ```
 
 - **手动接入**　选择明确的版本，按[手动安装说明](compatibility.md#manual-installation)复制完整的 `skills/swift-cycle/`。维护本仓库时按 [AGENTS.md](../AGENTS.md#swift-cycle)读取源码即可。
@@ -435,14 +435,14 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 
 | 想了解什么 | 查看哪里 |
 | --- | --- |
-| 安装命令提供的功能 | [2.1](compatibility.md#status) 有 18 条主动命令，含交接、开发、审查及默认关闭的独立 API。使用前核对实际加载的包。 |
+| 安装命令提供的功能 | [2.2](compatibility.md#status) 有 18 条主动命令，含交接、开发、审查及默认关闭的独立 API。使用前核对实际加载的包。 |
 | 能否用命令交接 | [M11](milestones/M11_PLAN.md) 已在[一台维护机](compatibility.md#sc11-03)实测纯文本交接。菜单形式见 [M14 安装及实测记录](compatibility.md#handoff-menu)。先确认实际加载的包包含[交接命令](#handoff)。v1.9.0 不含此命令。 |
 | 任务何时继续、何时停止 | [M12](milestones/M12_PLAN.md) 验证了同一回合连续执行到达标，以及用户接管后只复验受阻项。跨回合自动唤醒未验证。 |
 | 是否必须使用 GitHub | [M13](milestones/M13_PLAN.md) 的[可选协作](#github-collaboration)已合入源码，默认仍可本地工作。v1.9.0 不含这套指引。 |
 | 哪些改进尚在评估 | 已在一台维护机上实测[两种交接方式](compatibility.md#handoff-menu)。[M14 调整](milestones/M14_PLAN.md#current-candidates)对真实项目维护成本的影响仍待验证。使用前核对项目实际加载的版本。 |
 | 只问进度需要读完整项目吗 | [M15 本仓试点](milestones/M15_PLAN.md)只核对当前进度和直接证据。转为修改、接班或恢复时重新独立读完两类记录。同一工作包内仅复用能核实未变化的完整检查，写后仍要读回。见[本仓实测范围](milestones/M15_PLAN.md#w9-second)。 |
 | 为什么报告写着通过，接手时还要核对？ | [M15 源码版](milestones/M15_PLAN.md#usage-candidates)会补读长记录中被截掉的限制，核对旧待办还有哪些有效。例如本机复算已通过，脚本却没随项目交付，就保留接收方复核的缺口。 |
-| 每次都要验包吗？ | 安装方在安装和更新时验包。日常核对[绑定来源](../skills/swift-cycle/references/adoption-and-routing.md#agents-持久绑定合同)。自 M20 起，新聊天、新任务、只读转写或更新后重读完整入口。同一任务内核实未变才复用。固定版本不符或来源冲突时暂停。 |
+| 每次都要验包吗？ | 安装方在安装和更新时验包。日常核对[绑定来源](../skills/swift-cycle/references/adoption-and-routing.md#agents-持久绑定合同)。新聊天、新包、只读转写、接班、恢复或更新后重读入口。用工具时，缓存命中也要把连续全文返回给模型。仅同包已读完且核实未变才复用。固定版本不符或来源冲突时暂停。 |
 | 取消的验收怎么写？ | [进度首段](../skills/swift-cycle/templates/TODO.md)先给结果、未验范围和下一步。例如“G 已交付。异机验收已取消，该环境仍未验证。下一步核对导出文件。”旧证据留在原处。 |
 
 [完整路线图](ROADMAP.md) · [当前进度](../TODO.md) · [技能入口](../skills/swift-cycle/SKILL.md) · [工程规约](engineering_standard.md)
