@@ -2,7 +2,7 @@
 
 <a id="cycle-21"></a>
 
-> **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0)**　[M27](milestones/M27_PLAN.md) 统一权限、推进和验收，[M28](milestones/M28_PLAN.md) 降低日常读取量，[M29](milestones/M29_PLAN.md) 复用程序规则并对照实际回合。按[已确认需求](engineering_standard.md#cycle-21)完成本地验收。[交付与安装进度](../TODO.md)单独核对。独立 API 关闭。
+> **[Swift Cycle v2.1.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.1.0)**　[M27](milestones/M27_PLAN.md) 统一权限、推进和验收，[M28](milestones/M28_PLAN.md) 降低日常读取量，[M29](milestones/M29_PLAN.md) 复用程序规则并对照实际回合。已按[确认需求](engineering_standard.md#cycle-21)验收并发布。两台主机的进度见[安装核对](compatibility.md#codex-user-installation-verification-v2-1-0)，待办见[项目进度](../TODO.md)。独立 API 关闭。
 
 <a id="cycle-2"></a>
 
@@ -52,9 +52,9 @@ M4 让维护者既能在日常工作中检查本次变更的影响，也能主�
 | [M24 证据与交接](milestones/M24_PLAN.md)<br>本机与离线回归通过 | 在无 Python 的安装包中验证同版、首败与返修，原交接正反例保持有效。 |
 | [M25 独立 API](milestones/M25_PLAN.md)<br>离线验收通过 | 两种协议共享授权与限额，关闭零请求，超时重启不重发。离线与真实账户证据分开。 |
 | [M26 集成与退役](milestones/M26_PLAN.md)<br>已发布并完成切换 | [双机验收](compatibility.md#codex-user-installation-verification-2026-12-29)确认单一入口和显式加载。后续完成剩余绑定迁移与旧技能退役，保留恢复点。 |
-| [M27 功能归类与规则统一](milestones/M27_PLAN.md)<br>本地通过 | 同一请求的权限、开工顺序、验收判据与停止点一致。 |
-| [M28 入口与按需阅读精简](milestones/M28_PLAN.md)<br>本地通过 | 常用包基础必读正文减少 22.7%，专项检查按条件可达。 |
-| [M29 程序复用与综合回归](milestones/M29_PLAN.md)<br>本地通过 | 旧接口和离线账目互读通过。[同题验证](milestones/M29_PLAN.md#native-pairs)区分判断、输入、缓存与输出。 |
+| [M27 功能归类与规则统一](milestones/M27_PLAN.md)<br>已发布 | 同一请求的权限、开工顺序、验收判据与停止点一致。 |
+| [M28 入口与按需阅读精简](milestones/M28_PLAN.md)<br>已发布 | 常用包基础必读正文减少 22.7%，专项检查按条件可达。 |
+| [M29 程序复用与综合回归](milestones/M29_PLAN.md)<br>已发布 | 旧接口和离线账目互读通过。[同题验证](milestones/M29_PLAN.md#native-pairs)区分判断、输入、缓存与输出。 |
 
 ## 依赖与推进顺序
 
