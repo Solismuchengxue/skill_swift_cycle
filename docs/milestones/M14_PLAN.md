@@ -245,7 +245,7 @@ P1 共 10 项，P2 共 5 项。[第七轮](#round-seven)将 09 提至 P1。03 �
 
 ## 当前状态与下一步
 
-**主动观察已结束。** [15 项](#current-candidates)按[六组情境](#candidate-validation)核对。首批回归 109 项，追加菜单检查后 111 项，补充用户直发核验后 112 项。[首次回归的环境限制](../../TODO.md#已发现问题)已保留。[两台维护机均核对了安装](../compatibility.md#handoff-menu)，第一台实测了纯文本和菜单交接。两个测试接班已按后续授权归档。桌面预填和异常恢复见[跟进项](../../TODO.md#跨阶段跟进)。
+**主动观察已结束。** [15 项](#current-candidates)按[六组情境](#candidate-validation)核对。首批回归 109 项，追加菜单检查后 111 项，补充用户直发核验后 112 项。[首次回归的环境限制](../../TODO.md#已发现问题)已保留。[两台维护机均核对了安装](../compatibility.md#handoff-menu)，第一台实测了纯文本和菜单交接。两个测试接班已按后续授权归档。桌面预填的未验范围见[兼容性记录](../compatibility.md#handoff-menu)，异常恢复按[交接规则](../../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)处理。
 
 后续若需判断实际效果，按[退出条件](#验证与退出条件)回查同一项目的历史，区分首次发现、用户提醒、返修与复验。不同项目分开判断。本轮不安排后台观察。
 

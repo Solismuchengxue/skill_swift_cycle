@@ -181,11 +181,13 @@ In a new chat, on a new package, after an update or when switching to edits, rea
 
 [Roadmap](docs/ROADMAP.md) · [Current work](TODO.md) · [Version and installation checks](docs/compatibility.md#status)
 
+**[Stable maintenance](docs/ROADMAP.md#stable-maintenance)** · Swift Cycle now prioritizes reported defects and compatibility issues. Feature expansion is on hold. The [two remaining checks](TODO.md#跨阶段跟进) cover how the skill starts work and how it fits into existing project instructions.
+
 **[Swift Cycle 2.1](docs/ROADMAP.md#cycle-21)** · Commands now follow the same permission groups in the entry and both guides. The entry and two required sections use 22.7% fewer UTF-8 bytes. [See the comparison and its limits](docs/milestones/M29_PLAN.md#native-pairs).
 
 Maintainers can [check the entry text](tools/README.md#复核技能入口读取) and [walk through the first task](skills/swift-cycle/references/zh-CN.md#first-use-review). See [version history](docs/compatibility.md#status) for earlier comparisons and open questions.
 
-Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The [PR workflow](tools/README.md#pr-checks) checks structure, runs regressions and [compares documentation](tools/README.md#incremental) against the first parent. [M30](docs/milestones/M30_PLAN.md) covers CI maintenance and the remaining field checks. Official format validation stays local.
+Maintainers can run Skill Lint locally to check the skill package, links, templates and both language editions. The [PR workflow](tools/README.md#pr-checks) checks structure, runs regressions and [compares documentation](tools/README.md#incremental) against the first parent. [M30](docs/milestones/M30_PLAN.md#maintenance-decision) records the CI upgrade and the decisions on earlier tasks. Official format validation stays local.
 
 - [User manual](docs/MANUAL.md) — Prompts, expected results and write permissions
 - [GitHub collaboration](docs/MANUAL.md#github-collaboration) — Keep work local or link a task to a draft PR.
