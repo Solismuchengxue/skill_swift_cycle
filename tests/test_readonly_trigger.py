@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -14,6 +13,9 @@ TOOLS = Path(__file__).resolve().parents[1] / "tools"
 TOOL = TOOLS / "readonly_trigger.py"
 sys.path.insert(0, str(TOOLS))
 import readonly_trigger as gate
+
+sys.path.insert(0, str(TOOLS.parent / "tests"))
+from workspace import FixtureCase
 
 PY = {"stack": "python", "read_only": True}
 JS = {"stack": "node", "read_only": True}
@@ -44,7 +46,7 @@ class BoundaryTests(unittest.TestCase):
                 gate.fixture_file(Path.cwd() / "TMP" / "case" / "policy.json", 100)
 
 
-class TriggerTests(unittest.TestCase):
+class TriggerTests(FixtureCase):
     @classmethod
     def setUpClass(cls):
         root = gate.checkout_root()
@@ -53,9 +55,8 @@ class TriggerTests(unittest.TestCase):
         tmp = root / "tmp"
         if tmp.is_symlink() or tmp.is_junction() or not tmp.is_dir() or tmp.resolve() != tmp:
             raise RuntimeError("tests require an existing, non-linked tmp/ directory")
-        cls.root = Path(tempfile.mkdtemp(prefix="trigger_", dir=tmp)) / "run"
+        cls.root = cls.workspace(tmp, "trigger_") / "run"
         cls.root.mkdir()
-        print(f"Fixtures retained: {cls.root.relative_to(Path.cwd())}", file=sys.stderr)
         cls.sources = {
             "py": (PY, "raise SystemExit(73)\n# 合成输入\n"),
             "js": (JS, 'export const text = "测试"; throw new Error(text);\n'),
@@ -90,6 +91,7 @@ class TriggerTests(unittest.TestCase):
         cls.nested_test = cls.nested.parents[1] / "tests" / Path(__file__).name
         cls.nested_test.parent.mkdir()
         cls.nested_test.write_bytes(Path(__file__).read_bytes())
+        cls.nested_test.with_name("workspace.py").write_bytes(Path(__file__).with_name("workspace.py").read_bytes())
         (cls.root.parent / "tmp").mkdir()
         policy_path = cls.root / "policy.json"
         policy = json.loads(policy_path.read_text("utf-8"))

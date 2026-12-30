@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 import time
 import unittest
 from unittest.mock import patch
@@ -14,6 +13,9 @@ from unittest.mock import patch
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 import project_migration as gate
+
+sys.path.insert(0, str(TOOLS.parent / "tests"))
+from workspace import FixtureCase, recycle
 
 OLD = b"[API](design-v17.md#api)"
 NEW = b"[API](design-v18.md#interfaces)"
@@ -75,13 +77,46 @@ def stop_observing():
     OBSERVED.clear()
 
 
-class Migration(unittest.TestCase):
+class RetentionTests(unittest.TestCase):
+    def test_only_an_uninterrupted_pass_releases_the_workspace(self):
+        class Probe(FixtureCase):
+            @classmethod
+            def setUpClass(cls):
+                cls._clean = None
+                cls.addClassCleanup(cls._finish, "sample", ())
+
+            def test_ok(self):
+                pass
+
+            def test_failed(self):
+                self.fail("keep evidence")
+
+            def test_skipped(self):
+                self.skipTest("incomplete")
+
+            def test_error(self):
+                raise RuntimeError("interrupted")
+
+        for outcome, keep, release in (("ok", "", True), ("ok", "1", False),
+                                       ("failed", "", False), ("skipped", "", False),
+                                       ("error", "", False)):
+            with (self.subTest(outcome=outcome, keep=keep),
+                  patch.dict(os.environ, SWIFT_CYCLE_KEEP_FIXTURES=keep),
+                  patch("workspace.recycle") as recycle, patch("sys.stderr")):
+                result = unittest.TestResult()
+                unittest.TestSuite([Probe("test_ok"), Probe("test_" + outcome)]).run(result)
+                self.assertEqual(result.testsRun, 2)
+                self.assertEqual(recycle.call_count, int(release))
+
+
+class Migration(FixtureCase):
     @classmethod
     def setUpClass(cls):
         global _observing, _hook_installed
-        cls.run_dir = Path(tempfile.mkdtemp(prefix="migration_", dir=fixture_base()))
-        example = fixture(cls.run_dir / "example")
-        print(json.dumps({"example": example.relative_to(Path.cwd()).as_posix()}))
+        cls.run_dir = cls.workspace(fixture_base(), "migration_")
+        if os.environ.get("SWIFT_CYCLE_KEEP_FIXTURES"):
+            example = fixture(cls.run_dir / "example")
+            print(json.dumps({"example": example.relative_to(Path.cwd()).as_posix()}))
         # Python audit hooks cannot be removed. Keep one, inactive outside this suite.
         if not _hook_installed:
             sys.addaudithook(observe)
@@ -107,6 +142,27 @@ class Migration(unittest.TestCase):
         else:
             self.assertEqual((changed, events), (set(), []))
         print(json.dumps(dict(case=case.name, mode=mode, events=events, **result)))
+
+    def test_fixture_cleanup_guards(self):
+        case = self.case()
+        identities = (case.parent.lstat(), case.lstat())
+        before = snapshot(case)
+        with patch.dict(sys.modules, {"send2trash": None}), patch("sys.stderr") as log:
+            recycle(case, identities)
+            log.write.assert_called()
+        with patch.dict(sys.modules, {"send2trash": unittest.mock.Mock()}) as modules:
+            move = modules["send2trash"].send2trash
+            with self.assertRaisesRegex(RuntimeError, "replaced"):
+                recycle(case, identities[::-1])
+            # A replacement after the directory walk also stops the move.
+            with (patch("workspace.checked_directory", side_effect=identities + identities[::-1]),
+                  self.assertRaisesRegex(RuntimeError, "replaced")):
+                recycle(case, identities)
+            move.assert_not_called()
+            with self.assertRaisesRegex(RuntimeError, "still present"):
+                recycle(case, identities)
+            move.assert_called_once_with(str(case))
+        self.assertEqual(snapshot(case), before)
 
     def test_same_payload(self):
         self.expect(self.case(target=BASE, allow=""), "unchanged")

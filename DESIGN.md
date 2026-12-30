@@ -1,7 +1,7 @@
 # Swift Cycle 概要设计
 
 > 功能图和命令对应 Swift Cycle 2.2。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
-> 最近更新：2026-12-29
+> 最近更新：2026-12-30
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
 <a id="swift-cycle-design"></a>
@@ -73,7 +73,9 @@
 
 使用技能时，可以主动请求“项目体检”或“全面对齐”。未明确修改范围时先列差异和影响。是否升级技能、发布版本、切换安装或迁移项目分别决定。
 
-[M7](docs/milestones/M7_PLAN.md) 在多类本地隔离项目中检验外部按次触发、同事件重放与故障隔离。M7 未验证调度。技能仍处理单个项目。下方 UML 只展示当前技能包的实际组成。
+[M7](docs/milestones/M7_PLAN.md) 在多类本地隔离项目中检验外部按次触发、同事件重放与故障隔离。M7 未验证调度。技能仍处理单个项目。
+
+[迁移回归](tests/test_project_migration.py)和[只读触发回归](tests/test_readonly_trigger.py)先各自验证执行根，再由[测试助手](tests/workspace.py)管理本次新建目录。保留异常现场，正常收尾时按[样例保留约定](tools/README.md#project-link-check)复核身份与回收结果。两项维护工具不负责回收。下方 UML 只展示当前技能包的实际组成。
 
 [M8](docs/milestones/M8_PLAN.md) 由技能解释单项目请求，复用项目检查。[M9](docs/milestones/M9_PLAN.md) 使用本地限时调度器调用仓库检查器，已验证只读检查与授权写入分离，试点已撤销。
 
@@ -249,6 +251,7 @@ skill_swift_cycle/
 │   ├── api.test.mjs                   # 离线双协议、异常与跨进程预算
 │   ├── handoff.test.mjs               # 登记与命令行隔离测试
 │   ├── verify.test.mjs                # 证据与首败反例
+│   ├── workspace.py                   # Python 隔离样例的保留与回收
 │   └── workspace.mjs                  # 核对并收回本次 Node 测试自建目录
 ├── tmp/                              # 可写任务临时工作区，Git 忽略
 └── tools/                            # 仅供源码维护
