@@ -18,7 +18,7 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🧩 功能全景图
 
-![Swift Cycle 2.2 项目循环：接入、设计、实施、验收、文档更新与按需交接，验收未通过时返回实施](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle 2.3 项目循环：接入、设计、实施、验收、文档更新与按需交接，验收未通过时返回实施](docs/images/swift_cycle_capabilities.svg)
 
 [查看大图](docs/images/swift_cycle_capabilities.svg) · 一个 Agent 可以独立完成，按需使用宿主协作。独立 API 默认关闭。
 
@@ -26,7 +26,7 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🎯 主动技能 · 聊天命令
 
-**Swift Cycle 2.2** · 在聊天中发送一条命令，按需在后面加对象和限制。v1.9.0 请用[自然语言示例](docs/MANUAL.zh-CN.md#active)。
+**Swift Cycle 2.3** · 在聊天中发送一条命令，按需在后面加对象和限制。v1.9.0 请用[自然语言示例](docs/MANUAL.zh-CN.md#active)。
 
 **只读查询**
 
@@ -115,7 +115,7 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 
 ## 🚀 安装和试用
 
-2.2 的基础治理可直接使用。按需[核验证据](skills/swift-cycle/references/verification.md)和 Windows 项目登记后备检查使用 Node.js 24 LTS 或兼容版本，无需 Python 或安装 npm 依赖。
+2.3 的基础治理可直接使用。按需[核验证据](skills/swift-cycle/references/verification.md)和 Windows 项目登记后备检查使用 Node.js 24 LTS 或兼容版本，无需 Python 或安装 npm 依赖。
 
 **首次安装到一个 Codex 项目**　从项目根目录运行以下命令，获取默认分支中的技能。已有安装先看[更新与回退](docs/compatibility.md#codex-installation-and-rollback)，只保留一个有效入口。
 
@@ -123,10 +123,10 @@ Swift Cycle 是给编程助手用的项目管理技能，帮你接着上次的�
 npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
 ```
 
-**固定用户级版本**　如果希望在 Windows 上为所有项目固定到 [v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0)，可选下面的 GitHub CLI 命令。两种方式选一种。
+**固定用户级版本**　如果希望在 Windows 上为所有项目固定到 [v2.3.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.3.0)，可选下面的 GitHub CLI 命令。两种方式选一种。
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.2.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.3.0
 ```
 
 <a id="claude-code"></a>
@@ -150,6 +150,8 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 
 **回答示例**　一次[只读接班](docs/MANUAL.zh-CN.md#preview)发现测试漏掉了 2100 年这个反例，因此判断该阶段暂不能结束。
 
+**2.3**　试问“切换路径会怎样影响延迟？演示一下，不改项目。”宿主支持时可在聊天中隔离演示。只想看文字可直接说明。
+
 ### 🔄 交接到新聊天
 
 在已保存的本地项目中单独发送这一行，不带反引号。
@@ -159,6 +161,8 @@ $swift-cycle handoff
 ```
 
 也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`。接班方核实接收与授权后仅归档原聊天，保留历史。[使用条件](docs/MANUAL.zh-CN.md#handoff)
+
+**2.3**　同一本地项目可有多个根目录。交接双方必须在主目录工作，并核对全部根目录一致。
 
 ### ⚙️ 以后都想用
 
@@ -182,7 +186,7 @@ $swift-cycle handoff
 
 [开发路线](docs/ROADMAP.md) · [当前进度](TODO.md) · [版本与安装验证](docs/compatibility.md#status)
 
-**[稳定维护期](docs/ROADMAP.md#stable-maintenance)**　优先修复缺陷和兼容性问题，暂停主动扩展功能。[Swift Cycle 2.2](TODO.md#稳定维护) 在用途变化时检查旧依赖和生成流程，保留仍需查证或恢复的材料。入口修正及采用专项取消见[维护记录](TODO.md#跨阶段跟进)。
+**[稳定维护期](docs/ROADMAP.md#stable-maintenance)**　优先修复缺陷和兼容性问题，暂停主动扩展功能。[Swift Cycle 2.3](TODO.md#稳定维护) 在用途变化时检查旧依赖和生成流程，保留仍需查证或恢复的材料。入口修正及采用专项取消见[维护记录](TODO.md#跨阶段跟进)。
 
 **[Swift Cycle 2.1](docs/ROADMAP.md#cycle-21)**　入口和双语手册按同一套权限分组。2.1.0 版本对照中，入口与两节必读正文合计减少 22.7% 的 UTF-8 字节。[本地对照与限制](docs/milestones/M29_PLAN.md#native-pairs)。
 

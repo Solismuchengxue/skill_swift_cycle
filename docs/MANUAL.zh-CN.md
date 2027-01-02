@@ -12,17 +12,19 @@
 
 <a id="readonly-commands"></a>
 
-**只读命令 · 2.2**　直接发送一条，或在技能菜单选中 Swift Cycle 后空一格，输入命令词及对象。
+**只读命令 · 2.3**　直接发送一条，或在技能菜单选中 Swift Cycle 后空一格，输入命令词及对象。
 
 - `$swift-cycle help` — 列出命令和使用边界。
 - `$swift-cycle status` — 查看进度、阻塞和下一步。
 - `$swift-cycle health` — 全面体检，列出问题和未验证项。
 - `$swift-cycle review README.md` — 仅审查 README.md。
-- `$swift-cycle upgrade v2.2.0` — 评估与 v2.2.0 的差异，不安装。
+- `$swift-cycle upgrade v2.3.0` — 评估与 v2.3.0 的差异，不安装。
 - `$swift-cycle cleanup 项目目录` — 只列整理方案，不移动或删除。
 - `$swift-cycle accept 当前阶段` — 核对实证，不代签或销项。
 
-对象不明确时先询问。只返回答复，不运行项目或修改文件。`$swift-cycle help handoff` 仅解释用法。单独发送 `$swift-cycle handoff` 会启动[聊天交接](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)，接班方确认接收后可归档原聊天。
+对象不明确时先询问。只返回答复，不运行项目或修改项目文件。`$swift-cycle help handoff` 仅解释用法。单独发送 `$swift-cycle handoff` 会启动[聊天交接](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)，接班方确认接收后可归档原聊天。
+
+**2.3**　回复可在项目外获准的聊天专用展示区提供交互演示。严格只读或禁止生成文件时不落盘，指定纯文字时只给文字。模拟不能代替实测。
 
 <a id="task-commands"></a>
 
@@ -51,7 +53,7 @@
 - `$swift-cycle api status` 查看当前任务状态。`$swift-cycle api config` 核对非敏感配置，`$swift-cycle api on` 允许准备独立请求，`$swift-cycle api off` 撤销。新任务、交接或重启后默认关闭。
 - `$swift-cycle usage` 只读本地证据，分开列出已记录用量、估算与未决预留，不查账户余额。
 
-开启不授予费用权限。每次实际外发都要有可信启动方、明确问题、获准文件、模型、端点和预算。[Node.js 程序](../skills/swift-cycle/scripts/api.mjs)支持 Responses 和 Chat Completions。[程序接口](../skills/swift-cycle/references/api.md#程序接口)区分查询和预览。v2.0.0 的预览写法在 2.2 中仍可用。超时保留预留并核账，不重发。不要把密钥放入聊天或命令行。两个协议目前仅通过离线测试。
+开启不授予费用权限。每次实际外发都要有可信启动方、明确问题、获准文件、模型、端点和预算。[Node.js 程序](../skills/swift-cycle/scripts/api.mjs)支持 Responses 和 Chat Completions。[程序接口](../skills/swift-cycle/references/api.md#程序接口)区分查询和预览。v2.0.0 的预览写法在 2.3 中仍可用。超时保留预留并核账，不重发。不要把密钥放入聊天或命令行。两个协议目前仅通过离线测试。
 
 <a id="first-task"></a>
 
@@ -73,7 +75,7 @@ $swift-cycle 你来接班。
 
 **主动调用**　选中技能后，复制任务名下的示例，换成自己的文件名和需求。也可以直接用自己的话提问。
 
-**适用版本**　命令按 2.2 说明。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 新增四个标有 v1.9.0 的入口。使用前确认本次会话加载的版本。初次使用可从[只读体检](#health)开始。
+**适用版本**　命令按 2.3 说明。[v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) 新增四个标有 v1.9.0 的入口。使用前确认本次会话加载的版本。初次使用可从[只读体检](#health)开始。
 
 **只读** 表示仅查已有资料。**写入** 表示会改项目文件，请先确认范围。暂存、提交、推送、发布和安装仍需另行授权。
 
@@ -103,7 +105,7 @@ $swift-cycle 你来接班。
 
 ### 🔎 项目体检
 
-**2.2 的[重点审查](../skills/swift-cycle/references/development.md#focus-review)**　`$swift-cycle refactor-review 导入模块` 追查实现和调用者。`$swift-cycle pr-review 当前仓库 PR #42` 核对目标和来源提交、覆盖和未验证项。两者都只读，不发布评论。
+**2.3 的[重点审查](../skills/swift-cycle/references/development.md#focus-review)**　`$swift-cycle refactor-review 导入模块` 追查实现和调用者。`$swift-cycle pr-review 当前仓库 PR #42` 核对目标和来源提交、覆盖和未验证项。两者都只读，不发布评论。
 
 <details>
 <summary>全面体检、升级影响、授权修正与复查 · 5 个示例</summary>
@@ -170,7 +172,7 @@ $swift-cycle 你来接班。
 
 ### 💻 开发实施
 
-**2.2 的[实施范围](../skills/swift-cycle/references/development.md#scope)**　只在范围和验收条件清楚且获准后写入。以同一导入任务为例，任选一条发送。
+**2.3 的[实施范围](../skills/swift-cycle/references/development.md#scope)**　只在范围和验收条件清楚且获准后写入。以同一导入任务为例，任选一条发送。
 
 - `$swift-cycle implement adaptive 修复导入解析` 通过该包验证就停。
 - `$swift-cycle implement milestone 完成导入阶段` 还须交付预览并通过阶段验收。
@@ -249,7 +251,7 @@ $swift-cycle 你来接班。
 
 ### 🔄 被动技能
 
-技能仅按当前任务触发检查，不自行巡检。只读时只报告。与[首页](../README.zh-CN.md#automatic)顺序一致。2.2 会检查重跑或升级是否带回旧内容，`cleanup` 只给建议，不移动或删除。
+技能仅按当前任务触发检查，不自行巡检。只读时只报告。与[首页](../README.zh-CN.md#automatic)顺序一致。2.3 会检查重跑或升级是否带回旧内容，`cleanup` 只给建议，不移动或删除。
 
 <details>
 <summary>展开 18 种触发条件与权限边界</summary>
@@ -290,6 +292,8 @@ $swift-cycle handoff
 也可从技能菜单选择 Swift Cycle，再输入一个空格和 `handoff`，不要附加其他内容。如果宿主将技能名记录为链接，两端都须对照来源宿主的可信技能入口核实目标。核实不了就保留原聊天，先查派发记录。[版本限制](compatibility.md#handoff-menu)
 
 这会授权创建一个同项目、同目录的接班聊天，默认沿用标题。接班核实来源和交接稿后，仅归档这次来源，保留历史。它再根据项目记录和原有权限继续。只想查看进度时用[只读接班](#project-setup)。
+
+**2.3**　多根项目从主目录发起交接。两端对照原派发核实主机、项目 ID、主目录和全部根目录。仅顺序不同可继续，证据不全或目录变化则停止。附加目录不增加权限。
 
 若宿主没有所需能力，使用脱敏交接稿手动接续。若已派发但没有明确结果，保留原聊天并核对首次收据，不要重发命令。归档结果不明时，核对原请求和宿主归档列表中的来源 ID，确认前暂停，不重复归档。明确被拒后停止交接，即使归档列表随后变化也不继续。工具转发、引用、附加参数及其他命令不会触发交接。
 
@@ -334,7 +338,7 @@ python -I -B -X utf8 tools/check_repository.py
 ## 🧰 准备条件
 
 - 在支持 Agent Skills 的工具里打开目标项目。只读了解现状时，有现成的说明和代码就可以开始。
-- 选择 GitHub CLI 安装时，先运行 `gh skill install --help`，确认 GitHub CLI 支持[技能安装](https://cli.github.com/manual/gh_skill_install)。2.2 不需要 Python 或 npm 包依赖。使用[独立 API](#api-commands)、[严格核验](../skills/swift-cycle/references/verification.md)或 Windows 本机项目列表漏项时，需 Node.js 24 LTS 或兼容版本。后者只读核对本机登记，缺内置 SQLite 或无法核实时不创建聊天。
+- 选择 GitHub CLI 安装时，先运行 `gh skill install --help`，确认 GitHub CLI 支持[技能安装](https://cli.github.com/manual/gh_skill_install)。2.3 不需要 Python 或 npm 包依赖。使用[独立 API](#api-commands)、[严格核验](../skills/swift-cycle/references/verification.md)或 Windows 本机项目列表漏项时，需 Node.js 24 LTS 或兼容版本。后者只读核对本机登记，缺内置 SQLite 或无法核实时不创建聊天。
 
 <a id="quick-start"></a>
 <a id="快速开始"></a>
@@ -352,10 +356,10 @@ python -I -B -X utf8 tools/check_repository.py
 npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
 ```
 
-**固定到 v2.2.0**　在 Windows 的 PowerShell 7 中运行下方命令，安装到 Codex 用户目录。
+**固定到 v2.3.0**　在 Windows 的 PowerShell 7 中运行下方命令，安装到 Codex 用户目录。
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.2.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.3.0
 ```
 
 在所选范围检查 `.agents/skills/swift-cycle/` 是否有完整的 28 个文件。用 GitHub CLI 安装时另查 `gh skill list`。在新会话中[选择技能](https://learn.chatgpt.com/docs/build-skills)，先用 `$swift-cycle help` 核对命令，再做下方只读试用。
@@ -369,13 +373,13 @@ gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERP
 - **[Claude Code](https://code.claude.com/docs/en/skills)**　安装后在对话中用 `/swift-cycle`。
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.2.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.3.0
 ```
 
 - **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)**　在 CLI 中用 `/swift-cycle`。
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.2.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.3.0
 ```
 
 - **手动接入**　选择明确的版本，按[手动安装说明](compatibility.md#manual-installation)复制完整的 `skills/swift-cycle/`。维护本仓库时按 [AGENTS.md](../AGENTS.md#swift-cycle)读取源码即可。
@@ -435,7 +439,7 @@ v1.8.0 收录了[修订后的模板](compatibility.md#template-examples-2026-12-
 
 | 想了解什么 | 查看哪里 |
 | --- | --- |
-| 安装命令提供的功能 | [2.2](compatibility.md#status) 有 18 条主动命令，含交接、开发、审查及默认关闭的独立 API。使用前核对实际加载的包。 |
+| 安装命令提供的功能 | [2.3](compatibility.md#status) 有 18 条主动命令，含交接、开发、审查及默认关闭的独立 API。使用前核对实际加载的包。 |
 | 能否用命令交接 | [M11](milestones/M11_PLAN.md) 已在[一台维护机](compatibility.md#sc11-03)实测纯文本交接。菜单形式见 [M14 安装及实测记录](compatibility.md#handoff-menu)。先确认实际加载的包包含[交接命令](#handoff)。v1.9.0 不含此命令。 |
 | 任务何时继续、何时停止 | [M12](milestones/M12_PLAN.md) 验证了同一回合连续执行到达标，以及用户接管后只复验受阻项。跨回合自动唤醒未验证。 |
 | 是否必须使用 GitHub | [M13](milestones/M13_PLAN.md) 的[可选协作](#github-collaboration)已合入源码，默认仍可本地工作。v1.9.0 不含这套指引。 |

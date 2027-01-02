@@ -682,6 +682,21 @@ class RepositoryTests(unittest.TestCase):
             repo.check_command_groups(path, repo.Page(text.replace(row, replacement)), errors)
             self.assertIn("#api-commands", "\n".join(errors))
 
+    def test_chat_demo_boundaries(self):
+        package = repo.ROOT / repo.PACKAGE
+        entry = (package / "SKILL.md").read_text("utf-8")
+        limits = entry.split('id="readonly-commands">', 1)[1].split('id="task-commands">', 1)[0]
+        for term in ("项目外", "聊天专用展示区", "严格只读", "不落盘", "纯文字", "不联网"):
+            self.assertIn(term, limits)
+        chat, docs = entry.split("## 图示、验证与交付", 1)[1].split("正式工程文档中", 1)
+        self.assertIn("交互演示", chat)
+        self.assertNotIn("优先 Mermaid", chat)
+        for term in ("UML", "SVG", "Mermaid"):
+            self.assertIn(term, docs)
+        guide = (package / "references/zh-CN.md").read_text("utf-8")
+        self.assertNotIn("快速讨论优先 Mermaid", guide)
+        self.assertIn("演示不能代替", guide)
+
     def test_read_only_and_stop_boundaries(self):
         package = repo.ROOT / repo.PACKAGE
         entry = (package / "SKILL.md").read_text("utf-8")

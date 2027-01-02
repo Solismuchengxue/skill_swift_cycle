@@ -102,5 +102,5 @@
     <text x="0" y="88" font-size="23" font-weight="700" fill="#10374a" class="action">Hand off on request</text>
     <text x="0" y="115" font-size="17" font-weight="500" fill="#306678" class="check">Archive after receipt</text>
   </g>
-  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">v2.2.0  ·  Host collaboration by default. Independent API off until enabled.</text>
+  <text x="480" y="772" font-size="16" font-weight="500" fill="#496576" id="stable">v2.3.0  ·  Host collaboration by default. Independent API off until enabled.</text>
 </svg>

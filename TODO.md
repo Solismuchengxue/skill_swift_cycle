@@ -2,7 +2,7 @@
 
 ## 当前进度
 
-> **稳定维护 · 常规待办为零**　仓库治理和临时材料复核均已通过本地验收。技能包保持 v2.2.0，本轮未发版或更新安装。独立 API 关闭。
+> **稳定维护 · 常规待办为零**　v2.3.0 包含多根目录交接和聊天演示规则。发布状态与安装核验见[版本记录](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.3.0)。未实发交接或归档。独立 API 关闭。
 
 [Swift Cycle v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0) 已发布。[PR #28](https://github.com/Solismuchengxue/skill_swift_cycle/pull/28) 通过 [Windows CI](https://github.com/Solismuchengxue/skill_swift_cycle/actions/runs/52575750969)，合入 `0e4aee8`。两台 Windows 主机均已[备份、更新并复验](docs/compatibility.md#codex-user-installation-verification-v2-2-0)。[桌面操作与回退](#阻塞与待确认)另列。[交接异常](#跨阶段跟进)按事件处理。
 
@@ -29,6 +29,10 @@
 
 ### 稳定维护
 
+- [x] **聊天演示**　区分项目只读与严格禁写，按需选择表达形式，保留正式工程图与验收要求。用双机实际项目复核。 已核对[回复边界](skills/swift-cycle/SKILL.md#readonly-commands)、双机全局规则及两个历史案例。Python 206 项、Node.js 81 项和官方格式检查通过。未验客户端点选或自动触发率。
+
+- [x] **多根目录交接**　[项目核验](skills/swift-cycle/references/lifecycle-and-closeout.md#项目核验)比对同一主机、项目 ID、主目录、双方实际工作目录和完整根集合。原始授权、派发和归档对账保留。[双机只读复验](docs/compatibility.md#status)、Python 205 项、Node.js 81 项和官方格式检查通过。
+
 - [x] **临时材料复核**　原有 212 个证据路径均可达。M15 的 58 处现场重建后，七个原始离线脚本通过。另复算 20 处历史副本和 338 份索引，封存清单无新增缺失。计入恢复材料后，`tmp/` 逻辑量从 396.26 降至 260.56 MiB，未测磁盘释放量。
 
 - [x] **样例保留**　两组 Python 测试原来每次都留目录。[调整收尾](tools/README.md#project-link-check)后连续两轮各 203 项通过，补反例后两组直跑 28、14 项通过。异常、指定留样或缺少回收工具时保留。
@@ -41,6 +45,10 @@
 - [x] **核验目录首检**　Node.js 25.2.1 的 `config is a snapshot` 通过却遗留目录，空目录也复现。[等待回收并检查原址](tests/workspace.mjs)后两例通过，Node.js 24.22.1 和 25.2.1 各 77 项无新增，两次首败现场保留。
 
 ### 已发现问题
+
+- [x] **多根交接回归首检**　Node.js 25.2.1 全组 80/81，沙箱拒绝第 72 项创建硬链接（EPERM）。交接专项单跑 24 项通过，主机原命令复验 81 项通过。
+
+- [x] **双根项目停在派发前**　旧规则与 Windows 后备都要求唯一根。候选支持维护目录和运行目录并列，宿主主目录不能由根序推定。未重放原命令，未创建接班。
 
 - [x] **收敛首检**　清单缺括号、核验副本误展开正则，分别修正后解析通过。演练路径补齐 `tmp/` 后复核 166 个 Git 目录，单存 13 份索引差异。
 - [x] **回放首检**　首次对照混用两版指引。按轮次取原件后，发现 Git 检查刷新六份索引，暂存内容相同。双样本复现后仅对子进程关闭自动刷新，七项原检查和重建前后字节核对通过。
