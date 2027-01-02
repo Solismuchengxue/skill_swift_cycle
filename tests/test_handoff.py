@@ -128,6 +128,17 @@ class HandoffSourceTests(unittest.TestCase):
                 self.assertIn(term, payload)
         self.assertLess(payload.index("不重复归档"), payload.index("set_thread_archived"))
 
+    def test_project_snapshot_precedes_archive(self):
+        ref = SCRIPT.parents[1] / "references/lifecycle-and-closeout.md"
+        rule = ref.read_text("utf-8").split("### 项目核验", 1)[1].split("### 中断后对账", 1)[0]
+        guards = self.successor_payload().split("set_thread_archived", 1)[0]
+        for side in (rule, guards):
+            for term in ("原派发", "主目录", "完整根集合", "rootPaths", "实际 cwd", "附加目录"):
+                self.assertIn(term, side)
+        for term in ("--primary", "--root", "补查单根", "禁止用后备绕过冲突"):
+            self.assertIn(term, rule)
+        self.assertIn("不归档、不补发、不推进业务", guards)
+
     def test_pending_dispatch_stays_with_original_successor(self):
         ref = SCRIPT.parents[1] / "references/lifecycle-and-closeout.md"
         recovery = ref.read_text("utf-8").split("### 中断后对账", 1)[1].split("### 接班载荷", 1)[0]

@@ -2,7 +2,7 @@
 
 <a id="stable-maintenance"></a>
 
-> **[稳定维护期](engineering_standard.md#stable-maintenance)**　[v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0) 已完成[双机交付](compatibility.md#codex-user-installation-verification-v2-2-0)。以实际缺陷和兼容性问题为主，暂停主动扩展功能。当前安排和限制见[项目进度](../TODO.md#当前进度)。
+> **[稳定维护期](engineering_standard.md#stable-maintenance)**　[2.3](compatibility.md#status) 支持多根目录交接和聊天演示。[v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0) 已完成[双机交付](compatibility.md#codex-user-installation-verification-v2-2-0)。以实际缺陷和兼容性问题为主，暂停主动扩展功能。当前安排和限制见[项目进度](../TODO.md#当前进度)。
 
 <a id="m30"></a>
 

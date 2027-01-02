@@ -12,17 +12,19 @@
 
 <a id="readonly-commands"></a>
 
-**Read-only commands · 2.2**  Send one line or select Swift Cycle in the skill menu, type a space, then the command and its target.
+**Read-only commands · 2.3**  Send one line or select Swift Cycle in the skill menu, type a space, then the command and its target.
 
 - `$swift-cycle help` — List commands and their limits.
 - `$swift-cycle status` — Check progress, blockers and next steps.
 - `$swift-cycle health` — Check all eight areas and report gaps.
 - `$swift-cycle review README.md` — Review only README.md.
-- `$swift-cycle upgrade v2.2.0` — Assess differences against v2.2.0 without installing it.
+- `$swift-cycle upgrade v2.3.0` — Assess differences against v2.3.0 without installing it.
 - `$swift-cycle cleanup project folders` — Suggest cleanup without moving or deleting anything.
 - `$swift-cycle accept current stage` — Assess evidence without signing off or closing tasks.
 
-Ambiguous targets prompt a question. These queries do not run the project or write files. `$swift-cycle help handoff` only explains usage. Sending `$swift-cycle handoff` alone starts a [chat transfer](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff). The receiving chat can archive the source after confirming receipt.
+Ambiguous targets prompt a question. These queries do not run the project or write project files. `$swift-cycle help handoff` only explains usage. Sending `$swift-cycle handoff` alone starts a [chat transfer](../skills/swift-cycle/references/lifecycle-and-closeout.md#handoff). The receiving chat can archive the source after confirming receipt.
+
+**In 2.3** · A reply may use an interactive demo in a permitted, isolated chat area outside the project. Strict read-only or no-file requests prevent file creation. Text-only requests get text. A simulation cannot verify real behavior.
 
 <a id="task-commands"></a>
 
@@ -51,7 +53,7 @@ Use these as chat commands. Ordinary development stays on the host. No key is ne
 - `$swift-cycle api status` checks the current task. Use `$swift-cycle api config` to inspect non-secret settings, `$swift-cycle api on` to allow preparation and `$swift-cycle api off` to revoke it. A new task, handoff or restart starts off.
 - `$swift-cycle usage` reads local evidence. It separates recorded tokens, estimates and outstanding reservations. It never checks an account balance.
 
-Switching on does not authorize spending. Each request needs a trusted launcher, a specific question, approved files, model, endpoint and budget. The [Node.js module](../skills/swift-cycle/scripts/api.mjs) supports Responses and Chat Completions. See [configuration and preview](../skills/swift-cycle/references/api.md#程序接口). Version 2.2 still accepts the v2.0.0 preview call. If a request times out, keep its reservation and investigate. Never paste a key into a chat or command. Both protocols have offline tests only.
+Switching on does not authorize spending. Each request needs a trusted launcher, a specific question, approved files, model, endpoint and budget. The [Node.js module](../skills/swift-cycle/scripts/api.mjs) supports Responses and Chat Completions. See [configuration and preview](../skills/swift-cycle/references/api.md#程序接口). Version 2.3 still accepts the v2.0.0 preview call. If a request times out, keep its reservation and investigate. Never paste a key into a chat or command. Both protocols have offline tests only.
 
 <a id="first-task"></a>
 
@@ -73,7 +75,7 @@ You'll get a decision, the evidence behind it and any remaining risks. [See why 
 
 **Ask directly.** Select the skill, copy the prompt under a task name and substitute your own file names. You can also ask in your own words.
 
-**Version** · Commands use 2.2. [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) adds the four prompts marked v1.9.0. Check which version your session loaded before using them. Start with a [read-only check](#health).
+**Version** · Commands use 2.3. [v1.9.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v1.9.0) adds the four prompts marked v1.9.0. Check which version your session loaded before using them. Start with a [read-only check](#health).
 
 **Read only** uses existing evidence. **Writes** means the prompt requests project changes. Send it only if you intend those edits. Staging, committing, pushing, publishing and installing require separate permission.
 
@@ -103,7 +105,7 @@ New Git projects track `TODO.md` and ignore `DEVLOG.md` and root `tmp/` by defau
 
 ### 🔎 Project health
 
-**[Focused review in 2.2](../skills/swift-cycle/references/development.md#focus-review)** · `$swift-cycle refactor-review import module` traces the implementation and its callers. `$swift-cycle pr-review PR #42 in this repository` checks the base and head commits, coverage and gaps. Both are read-only and post no comments.
+**[Focused review in 2.3](../skills/swift-cycle/references/development.md#focus-review)** · `$swift-cycle refactor-review import module` traces the implementation and its callers. `$swift-cycle pr-review PR #42 in this repository` checks the base and head commits, coverage and gaps. Both are read-only and post no comments.
 
 <details>
 <summary>Find gaps, assess upgrades and recheck fixes · 5 prompts</summary>
@@ -170,7 +172,7 @@ Asking to “align everything” gets a list of differences and their impact. Sp
 
 ### 💻 Implementation
 
-**[Delivery scope in 2.2](../skills/swift-cycle/references/development.md#scope)** · Confirm scope, acceptance criteria and write access first. For the same import project, send one of these requests.
+**[Delivery scope in 2.3](../skills/swift-cycle/references/development.md#scope)** · Confirm scope, acceptance criteria and write access first. For the same import project, send one of these requests.
 
 - `$swift-cycle implement adaptive fix import parsing` stops after the work package passes.
 - `$swift-cycle implement milestone finish the import stage` also requires a preview and a successful stage check.
@@ -249,7 +251,7 @@ A failed required check blocks milestone closure. Keep the issue and its accepta
 
 ### 🔄 Passive skills
 
-Checks apply only to the current task. Read-only requests produce findings only. See the [overview](../README.md#automatic). Version 2.2 checks whether a rerun or upgrade could bring back obsolete content. The `cleanup` command gives advice without moving or deleting files.
+Checks apply only to the current task. Read-only requests produce findings only. See the [overview](../README.md#automatic). Version 2.3 checks whether a rerun or upgrade could bring back obsolete content. The `cleanup` command gives advice without moving or deleting files.
 
 <details>
 <summary>18 triggers and their limits</summary>
@@ -290,6 +292,8 @@ $swift-cycle handoff
 You can also select Swift Cycle from the skill menu and type one space followed by `handoff`. Send nothing else. If the host records a link, both chats must verify its target against the original host’s trusted skill entry. If verification fails, keep the original chat and check dispatch history before doing anything else. [Version limits](compatibility.md#handoff-menu)
 
 This authorizes one successor in the same project and directory, retaining the title by default. After verifying the source and receiving the handoff, the successor archives only the source chat, keeping its history. It then resumes from project records within existing permissions. For a status check, use [read-only pickup](#project-setup).
+
+**In 2.3** — In a multi-root project, start from the primary directory. Both chats check the host, project ID, primary directory and all roots against the original dispatch. Reordering roots is fine. Missing evidence or a changed directory stops the transfer. Attached folders grant no extra permissions.
 
 If the host lacks the required tools, use the sanitized handoff note manually. If dispatch is uncertain, keep the source and reconcile the first receipt without resending. If the archive result is unclear, check the original request and the exact source ID in the host’s archive list before continuing. Do not archive again. An explicit denial stops the handoff even if the archive list changes later. Forwarded messages, quotes, extra arguments and other commands do not trigger a transfer.
 
@@ -334,7 +338,7 @@ The tests missed 2100. The logic in `model.py` gives February 29 days that year,
 ## 🧰 Prerequisites
 
 - Open the project in a tool that supports Agent Skills. You can start a read-only review with the code and docs you already have.
-- For installation with GitHub CLI, run `gh skill install --help` to check that your GitHub CLI supports [skill installation](https://cli.github.com/manual/gh_skill_install). Version 2.2 has no Python or third-party npm runtime dependencies. Use Node.js 24 LTS or a compatible version for the [independent API](#api-commands), [evidence checks](../skills/swift-cycle/references/verification.md) or for the Windows fallback when a known local project is missing from the host list. The fallback reads only the existing registration. Missing built-in SQLite support or an unverified project blocks chat creation.
+- For installation with GitHub CLI, run `gh skill install --help` to check that your GitHub CLI supports [skill installation](https://cli.github.com/manual/gh_skill_install). Version 2.3 has no Python or third-party npm runtime dependencies. Use Node.js 24 LTS or a compatible version for the [independent API](#api-commands), [evidence checks](../skills/swift-cycle/references/verification.md) or for the Windows fallback when a known local project is missing from the host list. The fallback reads only the existing registration. Missing built-in SQLite support or an unverified project blocks chat creation.
 
 <a id="quick-start"></a>
 <a id="codex"></a>
@@ -351,10 +355,10 @@ The tests missed 2100. The logic in `model.py` gives February 29 days that year,
 npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
 ```
 
-**Pin v2.2.0 for your Codex user account** · Run this in PowerShell 7 on Windows.
+**Pin v2.3.0 for your Codex user account** · Run this in PowerShell 7 on Windows.
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.2.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.3.0
 ```
 
 Check for all 28 files in `.agents/skills/swift-cycle/` at the chosen scope. For GitHub CLI, also check `gh skill list`. In a new chat, [select the skill](https://learn.chatgpt.com/docs/build-skills) and send `$swift-cycle help` before the read-only example below.
@@ -368,13 +372,13 @@ Check for all 28 files in `.agents/skills/swift-cycle/` at the chosen scope. For
 - **[Claude Code](https://code.claude.com/docs/en/skills)** · After installation, use `/swift-cycle` in chat.
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.2.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.3.0
 ```
 
 - **[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)** · Use `/swift-cycle` in the CLI.
 
 ```shell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.2.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.3.0
 ```
 
 - **Manual setup** · Choose a specific version and copy the complete `skills/swift-cycle/` directory following the [manual instructions](compatibility.md#manual-installation). When maintaining this repository, use its source as described in [AGENTS.md](../AGENTS.md#swift-cycle).
@@ -434,7 +438,7 @@ For help, open a [GitHub issue](https://github.com/Solismuchengxue/skill_swift_c
 
 | Question | Where to check |
 | --- | --- |
-| What do the install commands provide? | [2.2](compatibility.md#status) includes 18 active commands for handoff, delivery, review and more. The independent API starts off. Check which package your session loaded. |
+| What do the install commands provide? | [2.3](compatibility.md#status) includes 18 active commands for handoff, delivery, review and more. The independent API starts off. Check which package your session loaded. |
 | Can I hand off a chat? | [M11](milestones/M11_PLAN.md) was tested with plain text on [one machine](compatibility.md#sc11-03). For the skill menu, check the [M14 installation and test results](compatibility.md#handoff-menu). Confirm the loaded copy includes the [command](#handoff). v1.9.0 lacks it. |
 | When does work resume or stop? | [M12](milestones/M12_PLAN.md) tested working to a stop condition in one turn and retrying only a blocked check after user intervention. Automatic wake-up across turns remains unverified. |
 | Do I need GitHub? | Local work remains the default. [M13](milestones/M13_PLAN.md) added [optional collaboration](#github-collaboration) to the source tree. v1.9.0 lacks this guidance. |

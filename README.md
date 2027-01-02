@@ -18,7 +18,7 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 ## 🧩 How the pieces fit together
 
-![Swift Cycle 2.2 project workflow from setup to verification, rework, documentation and optional handoff](docs/images/swift_cycle_capabilities_en.svg)
+![Swift Cycle 2.3 project workflow from setup to verification, rework, documentation and optional handoff](docs/images/swift_cycle_capabilities_en.svg)
 
 [Open the full map](docs/images/swift_cycle_capabilities_en.svg) · Work with one agent or a team. Independent API checks are optional.
 
@@ -26,7 +26,7 @@ Swift Cycle helps a coding agent pick up an existing project, track changes and 
 
 ## 🎯 Active skills · Chat commands
 
-**In Swift Cycle 2.2** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
+**In Swift Cycle 2.3** · Send one command in chat. Add a target and limits as needed. For v1.9.0 use [natural language](docs/MANUAL.md#active).
 
 **Read-only checks**
 
@@ -114,7 +114,7 @@ These steps run only during a task, never in the background. Read-only requests 
 
 ## 🚀 Install and try it
 
-In 2.2, basic project work needs no scripts. Optional [evidence checks](skills/swift-cycle/references/verification.md) and the Windows project lookup fallback use Node.js 24 LTS or a compatible version, with no Python or npm dependencies.
+In 2.3, basic project work needs no scripts. Optional [evidence checks](skills/swift-cycle/references/verification.md) and the Windows project lookup fallback use Node.js 24 LTS or a compatible version, with no Python or npm dependencies.
 
 **For one Codex project**, run this in the project root to install from the default branch. If you have an existing copy, follow [update and rollback](docs/compatibility.md#codex-installation-and-rollback) first. Keep a single active copy.
 
@@ -122,10 +122,10 @@ In 2.2, basic project work needs no scripts. Optional [evidence checks](skills/s
 npx skills add Solismuchengxue/skill_swift_cycle --skill swift-cycle --agent codex --copy
 ```
 
-**For a fixed user-wide install** on Windows, choose the following GitHub CLI command for [v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0). Use just one of these methods.
+**For a fixed user-wide install** on Windows, choose the following GitHub CLI command for [v2.3.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.3.0). Use just one of these methods.
 
 ```powershell
-gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.2.0
+gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.3.0
 ```
 
 <a id="claude-code"></a>
@@ -149,6 +149,8 @@ The agent should point to the records behind its answer. If the records are miss
 
 **Sample answer** · In a [read-only handoff](docs/MANUAL.md#preview), the agent flagged a missing test for the year 2100 and kept the stage open.
 
+**In 2.3** · Try “Show how switching paths affects latency. Leave the project unchanged.” The host may offer an isolated chat demo. Ask for text only to skip the demo.
+
 ### 🔄 Move to a new chat
 
 In a saved local project, send this line without backticks.
@@ -158,6 +160,8 @@ $swift-cycle handoff
 ```
 
 You can also select Swift Cycle from the skill menu and type one space followed by `handoff`. The new chat verifies receipt and authorization before archiving only the original. [Requirements](docs/MANUAL.md#handoff)
+
+**In 2.3** — A saved local project can have multiple folders. Both chats must use its primary folder and verify the same complete set of roots.
 
 ### ⚙️ Use it on future tasks
 
@@ -181,7 +185,7 @@ Read the full entry in a new chat or work package, after updates, and when switc
 
 [Roadmap](docs/ROADMAP.md) · [Current work](TODO.md) · [Version and installation checks](docs/compatibility.md#status)
 
-**[Stable maintenance](docs/ROADMAP.md#stable-maintenance)** · Bug fixes and compatibility take priority. Feature expansion is on hold. When a file’s purpose changes, [Swift Cycle 2.2](TODO.md#稳定维护) checks what still depends on it and what could recreate it. It preserves evidence and recovery copies. See the [maintenance record](TODO.md#跨阶段跟进) for the entry fix and adoption decision.
+**[Stable maintenance](docs/ROADMAP.md#stable-maintenance)** · Bug fixes and compatibility take priority. Feature expansion is on hold. When a file’s purpose changes, [Swift Cycle 2.3](TODO.md#稳定维护) checks what still depends on it and what could recreate it. It preserves evidence and recovery copies. See the [maintenance record](TODO.md#跨阶段跟进) for the entry fix and adoption decision.
 
 **[Swift Cycle 2.1](docs/ROADMAP.md#cycle-21)** · Commands follow the same permission groups in the entry and both guides. In the 2.1.0 comparison, the entry and two required sections used 22.7% fewer UTF-8 bytes. [See the comparison and its limits](docs/milestones/M29_PLAN.md#native-pairs).
 

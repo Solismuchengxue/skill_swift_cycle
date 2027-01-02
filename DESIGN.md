@@ -1,6 +1,6 @@
 # Swift Cycle 概要设计
 
-> 功能图和命令对应 Swift Cycle 2.2。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
+> 功能图和命令对应 Swift Cycle 2.3。[项目体检](docs/milestones/M4_PLAN.md)支持只读核对与授权修正。日常修改按影响范围[加载参考](skills/swift-cycle/SKILL.md#按需加载)，简单查询和简短进展无需额外读取交付参考。各版本的验证范围见[兼容记录](docs/compatibility.md#status)。
 > 最近更新：2026-12-30
 > 需求依据：[已确认工程规约](docs/engineering_standard.md)；项目意图复用[中文用户入口](README.zh-CN.md#features)，英文入口同步表达。
 
@@ -55,7 +55,7 @@
 
 ### 功能模块图
 
-![Swift Cycle 2.2 项目循环与返修、交接路径](docs/images/swift_cycle_capabilities.svg)
+![Swift Cycle 2.3 项目循环与返修、交接路径](docs/images/swift_cycle_capabilities.svg)
 
 [中文原图](docs/images/swift_cycle_capabilities.svg) · [English diagram](docs/images/swift_cycle_capabilities_en.svg) · [产品路线图](docs/ROADMAP.md#阶段结果与退出条件)
 
@@ -66,7 +66,7 @@
 - **项目工程管理**是当前能力。接入与接班、需求与设计、实施与验收、文档与经验围绕一个项目展开。执行每个工作包时，维护者核对直接影响并同步相关说明。
 - **项目持续治理**面向使用技能的单个项目。[M4](docs/milestones/M4_PLAN.md)在[日常增量检查](skills/swift-cycle/references/lifecycle-and-closeout.md#incremental-check)和[只读体检](skills/swift-cycle/references/governance-boundaries.md#project-health)中共用事实依据。[授权修正](skills/swift-cycle/references/governance-boundaries.md#bounded-alignment)先核对现场与权限，再复验变化及剩余项。[M6](docs/milestones/M6_PLAN.md) 核对项目版本约定、使用接口与实际影响；维护仓的[局部链接检查](tools/README.md#project-link-check)把重复断链变成可重跑门槛。反复出现的缺陷优先沿用该项目已有的工具和测试验证，保留项目例外。
 - **GitHub 协作**　[可选流程](skills/swift-cycle/references/lifecycle-and-closeout.md#github-collaboration)复用本地记录。按项目约定选定一份任务正文，TODO 定位进度，PR 关联验证与差异，Milestone 聚合事项。宿主提供远端读写能力，技能不保存凭据、不引入后台同步或第二套账本。
-- **任务交接**　[交接专用命令](skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)有纯文本与技能菜单两种写法。两端核对同一回合原始用户消息，菜单目标须匹配宿主独立确认的技能入口。两种写法共用派发记录。复用已验证的 Windows 本地项目登记查询，包内核验器核对项目 ID 与唯一根，拒绝重复字段、字符串包装和与本机冲突的主机或项目类型。它没有聊天操作权限。普通进度恢复不触发交接。对账时分别核实操作回执和当前归档状态，记录缺失不触发重试。
+- **任务交接**　[交接专用命令](skills/swift-cycle/references/lifecycle-and-closeout.md#handoff)有纯文本与技能菜单两种写法。两端核对同一回合原始用户消息，菜单目标须匹配宿主独立确认的技能入口。两种写法共用派发记录。按原派发核对同机项目 ID、宿主主目录、实际工作目录和完整根集合。Windows 核验器可补查单根或交叉检查多根，拒绝重复字段、字符串包装、身份冲突与重复目录。它没有聊天操作权限。普通进度恢复不触发交接。对账时分别核实操作回执和当前归档状态，记录缺失不触发重试。
 - **技能自身管理**面向 Swift Cycle 源码仓库。[M5 计划](docs/milestones/M5_PLAN.md)区分仓库校验和用户安装包。[仓库工具](tools/README.md)检查栏目、链接、双语任务和模板引用。两份首页各自核对主动和被动列表，每份手册按折叠标题核对表格行数，再逐行比较双语结构。回归测试核对首页被动技能名称与手册的对应关系。按需[比较未结事项](tools/README.md#review-evidence)，改写或减少时核对销项依据。[写入前检查](tools/README.md#before-write)从可信回执生成证据，按工程规约核对新建 TODO 草稿。工具只读，授权写入与读回由调用方负责。[五组对照](docs/compatibility.md#m5-rule-comparison)后，[W5](docs/compatibility.md#m5-rule-decisions) 保留完整技能包，精简本仓的重复核对步骤。[W6 评估](docs/milestones/M5_PLAN.md#w6)用真实事件核对读写顺序、历史恢复和授权，再对照答复与落盘内容。工具留在维护仓库，保留项目的授权边界。
 
 [技能入口](skills/swift-cycle/SKILL.md#目标与边界)提醒模型留意用户与项目共同忽略的前提，必要时联网查证。疑点沿用现有需求确认与问题处理流程，无需专用模板。见[跨领域实测](docs/compatibility.md#m4-domain-acceptance)。
@@ -119,7 +119,7 @@
 | 每包收敛 | 结果、验证和说明同时完成 | [按变化同步](skills/swift-cycle/references/lifecycle-and-closeout.md#每包同步与轻巡)，保留首败、复验与延期责任。用途变化沿直接影响查使用者和生成流程，按[退役条件](skills/swift-cycle/references/lifecycle-and-closeout.md#审查交付与退役)判断仍需保留的能力。见[规则回归](tests/test_check_repository.py) |
 | 语言与展示 | 会话语言和文件语言分别解析 | 文件优先用户明确要求，再用既有主语言或项目语言，保留精确技术标识。[README](skills/swift-cycle/references/document-profiles.md#readme-展示) 用 Emoji 导航，直达功能、预览和路线。其他模板不继承此风格 |
 | 调用速查 | [中文手册](docs/MANUAL.zh-CN.md#active)与[英文手册](docs/MANUAL.md#active)按九类任务展示请求、结果和写入影响 | [被动技能](docs/MANUAL.zh-CN.md#automatic)说明触发条件和权限边界 |
-| 图示与工具 | 图示按语义、实际关系和可用权限交付 | 新架构图默认原生 SVG，已有 Figma 原稿与导出配套维护。流程、时序及状态图优先 Mermaid，详见[工程图](skills/swift-cycle/references/zh-CN.md#工程图) |
+| 图示与工具 | [聊天演示](skills/swift-cycle/references/zh-CN.md#界面与交互)按需复用宿主能力，不替代实测或正式图稿 | 工程文档的新架构图默认原生 SVG，已有 Figma 原稿与导出配套维护。流程、时序及状态图优先 Mermaid，详见[工程图](skills/swift-cycle/references/zh-CN.md#工程图) |
 
 ### 工程循环
 

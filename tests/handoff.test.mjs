@@ -53,14 +53,38 @@ for (const [label, record, reason] of [
   ['host', { ...entry, hostId: 'remote' }, /NOT_LOCAL/],
   ['kind', { ...entry, projectKind: 'remote' }, /NOT_LOCAL/],
   ['null host', { ...entry, hostId: null }, /NOT_LOCAL/],
-  ['empty root', { id, rootPaths: [] }, /ONE_ROOT/],
-  ['multiple roots', { id, rootPaths: [cwd, 'F:\\Other'] }, /ONE_ROOT/],
+  ['empty root', { id, rootPaths: [] }, /ROOTS/],
+  ['multiple roots without native evidence', { id, rootPaths: [cwd, 'F:\\Other'] }, /SNAPSHOT_REQUIRED/],
+  ['duplicate registration root', { id, rootPaths: [cwd, cwd + '/'] }, /DUPLICATE_ROOT/],
+  ['conflicting primary', { ...entry, path: 'F:\\Other' }, /PRIMARY_MISMATCH/],
   ['different directory', { id, rootPaths: ['F:\\Other'] }, /ROOT_MISMATCH/],
   ['non-string root', { id, rootPaths: [false] }, /PATH/],
   ['missing record', {}, /IDENTITY/],
   ['null', null, /RECORD/],
   ['wrapped record', JSON.stringify(entry), /RECORD/],
 ]) test('rejects ' + label, t => assert.throws(fixture(t, asMap(record)).read, reason))
+
+test('primary is independent of root order and the complete set is required', { skip: process.platform !== 'win32' }, t => {
+  const main = workspace(t), aux = workspace(t), other = workspace(t)
+  const roots = [aux, main]
+  const { file } = fixture(t, asMap({ id, rootPaths: roots }))
+  const before = readFileSync(file)
+  const check = (paths, primary = main, dir = main) => verifyProject(file, id, dir, primary, paths)
+  assert.deepEqual(check([main, aux + '/']), { projectId: id, hostId: 'local', path: main, rootPaths: roots })
+  assert.throws(() => check(roots, aux), /PRIMARY_MISMATCH/)
+  assert.throws(() => check(roots, main, aux), /PRIMARY_MISMATCH/)
+  assert.throws(() => check(roots, other, other), /ROOT_MISMATCH/)
+  assert.throws(() => check([main, main + '/']), /DUPLICATE_ROOT/)
+  for (const paths of [[main], [main, other], [...roots, other]]) {
+    assert.throws(() => check(paths), /ROOT_MISMATCH/)
+  }
+  for (const bad of [main + '\\missing', file, 'relative', false]) {
+    const rootPaths = [main, bad]
+    const db = fixture(t, asMap({ id, rootPaths }))
+    assert.throws(() => verifyProject(db.file, id, main, main, rootPaths), /ROOT_IDENTITY|PATH/)
+  }
+  assert.deepEqual(readFileSync(file), before)
+})
 
 test('rejects duplicate escaped fields in the SQLite object', t => {
   const raw = asMap(entry).replace('{"id"', '{"\\u0069d":"other","id"')
@@ -113,6 +137,25 @@ test('distinct Unicode paths cannot be collapsed by case conversion', t => {
     const { read } = fixture(t, asMap({ id, rootPaths: [left] }))
     assert.throws(() => read(right), /ROOT_MISMATCH/)
     assert.equal(read(left).path, left)
+  }
+})
+
+test('CLI compares a native multi-root snapshot without inferring missing inputs', { skip: process.platform !== 'win32' }, t => {
+  const main = workspace(t), aux = workspace(t)
+  const rootPaths = [main, aux]
+  const { home } = fixture(t, asMap({ id, rootPaths }))
+  const script = join(import.meta.dirname, '../skills/swift-cycle/scripts/verify-local-project.mjs')
+  const call = (...args) => spawnSync(process.execPath, [script, '--project-id', id, '--cwd', main, ...args], {
+    encoding: 'utf8', env: { CODEX_HOME: home, SystemRoot: process.env.SystemRoot },
+  })
+  const args = ['--primary', main, '--root', aux, '--root', main]
+  const reply = call(...args)
+  assert.equal(reply.status, 0, reply.stderr)
+  assert.deepEqual(JSON.parse(reply.stdout), { projectId: id, hostId: 'local', path: main, rootPaths })
+  for (const bad of [[], args.slice(2), args.slice(0, 4), [...args, '--primary', main], [...args, '--root', aux]]) {
+    const result = call(...bad)
+    assert.equal(result.status, 1)
+    assert.equal(result.stdout, '')
   }
 })
 

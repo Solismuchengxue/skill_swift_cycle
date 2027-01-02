@@ -6,6 +6,14 @@
 
 ## 状态
 
+[Swift Cycle v2.3.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.3.0) 与 v2.2.0 相比，28 个文件中更新 5 个，命令与运行依赖不变。独立 API 默认关闭。
+
+**聊天演示 · v2.3.0**　[回复边界](../skills/swift-cycle/SKILL.md#readonly-commands)区分项目只读与禁止生成文件。交互展示依赖宿主能力和权限，不要求安装插件，也不保证自动触发。
+
+**多根交接 · v2.3.0**　[项目核验](../skills/swift-cycle/references/lifecycle-and-closeout.md#项目核验)要求同一主机、同一项目、主目录与双方工作目录一致，完整根集合一致。Windows 后备只凭登记库不能判定多根主目录。v2.2.0 仍要求单根。
+
+两台 Windows 主机只读复验了实际登记。第一台的单根项目兼容原两参数与显式快照。第二台的维护目录与运行目录同属一个项目，原序、换序通过，缺根、误用运行目录、重复根和缺快照均拒绝。接班比对为模拟，未创建或归档聊天，未更新安装。
+
 **[Swift Cycle v2.2.0](https://github.com/Solismuchengxue/skill_swift_cycle/releases/tag/v2.2.0)**　入口要求读完连续正文，截断时先补齐。任务结束或用途变化时，核对现存依赖、重跑和升级可能带回的内容，保留证据与恢复点。与 v2.1.0 相比，28 个文件中有 6 个更新，命令和运行依赖不变。[本仓验收](../TODO.md#稳定维护)与[双机复验](#codex-user-installation-verification-v2-2-0)分开记录。独立 API 保持关闭。
 
 [宿主与安装](#supported-hosts) · [手动安装](#manual-installation) · [更新与回退](#codex-installation-and-rollback) · [显式调用](#invocation-policy) · [v2.2.0 双机结果](#codex-user-installation-verification-v2-2-0) · [版本交付](#fixed-version-delivery) · [历史验证](#validation-history)
@@ -24,9 +32,9 @@
 
 | 宿主 | 用户范围安装 | 官方文档记载的显式调用 | 说明 |
 | --- | --- | --- | --- |
-| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.2.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
-| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.2.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
-| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.2.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
+| Codex | PowerShell：`gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --dir "$env:USERPROFILE\.agents\skills" --pin v2.3.0` | ChatGPT 桌面版：通过 `@` 选择 Skill；Codex CLI／IDE 扩展：`$swift-cycle` | 此命令用于新安装。已有副本按[更新与回退](#codex-installation-and-rollback)处理。包内的 `agents/openai.yaml` 禁用隐式调用。 |
+| Claude Code | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent claude-code --scope user --pin v2.3.0` | `/swift-cycle` | Claude Code 支持基于文件系统的 Agent Skills。 |
+| GitHub Copilot | `gh skill install Solismuchengxue/skill_swift_cycle swift-cycle --agent github-copilot --scope user --pin v2.3.0` | Copilot CLI：`/swift-cycle`；不宣称其他界面共用该斜杠语法 | Copilot 在多个使用界面支持 Agent Skills，但只有 Copilot CLI 的文档明确记载了`/swift-cycle`。 |
 
 GitHub CLI 还支持其他 Agent 宿主。运行`gh skill install --help`查看当前可用的`--agent`值，不依赖静态清单。
 
